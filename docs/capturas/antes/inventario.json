@@ -1,0 +1,1120 @@
+{
+  "inicio": {
+    "mobile": {
+      "height": 9576,
+      "secs": [
+        {
+          "tag": "script",
+          "title": "{\"@context\":\"https://schema.org\",\"@type\":[\"CafeOrCoffeeShop\",\"BarOrPub",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 0,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Donde los encuentros saben mejor.",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 677,
+          "imgs": [
+            "fachada-calle",
+            "horizontal-crema_1200x476.3ueqy0yvwn4n2.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Calidad en cada detalle",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 1253,
+          "imgs": [
+            "plato-huevos-benedictinos.02inescuunle5.webp",
+            "plato-avocado-toast.1n1py6oys1vaj.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Un mismo lugar, diferentes momentos",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 1349,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Café · Tapeo · Cocktails",
+          "bg": "oklab(0.939315 -0.00302873 0.0180095)",
+          "ownBg": "oklab(0.939315 -0.00302873 0.0180095)",
+          "fixed": false,
+          "h": 2106,
+          "imgs": [
+            "cafe-cappuccino-croissants.2uj-dpfq71584.webp",
+            "tapeo-y-para-compartir.3vexpdka7e46_.webp",
+            "coctel-en-la-barra.1uz9ijqi0mgbi.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Donde los encuentros saben mejor.",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 506,
+          "imgs": [
+            "barra-noche"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Entrá. Recorré. Descubrí.",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 801,
+          "imgs": [
+            "salon-banqueta-ventana.0t897eukn3xrx.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Detrás de cada experiencia, hay conocimiento",
+          "bg": "oklab(0.987901 0.000453246 0.0116871)",
+          "ownBg": "oklab(0.987901 0.000453246 0.0116871)",
+          "fixed": false,
+          "h": 620,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Más que un café o un bar, un lugar para encontrarnos.",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 506,
+          "imgs": [
+            "copas-lampara"
+          ]
+        },
+        {
+          "tag": "div",
+          "title": "",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 80,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "La Cumbre, Córdoba",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 612,
+          "imgs": [
+            "fachada-frente.3jjz9a1ozwusu.webp"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "height": 9128,
+      "secs": [
+        {
+          "tag": "script",
+          "title": "{\"@context\":\"https://schema.org\",\"@type\":[\"CafeOrCoffeeShop\",\"BarOrPub",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 0,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Donde los encuentros saben mejor.",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 792,
+          "imgs": [
+            "fachada-calle",
+            "horizontal-crema_1200x476.3ueqy0yvwn4n2.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Calidad en cada detalle",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 1160,
+          "imgs": [
+            "plato-huevos-benedictinos.02inescuunle5.webp",
+            "plato-avocado-toast.1n1py6oys1vaj.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Un mismo lugar, diferentes momentos",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 852,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Café · Tapeo · Cocktails",
+          "bg": "oklab(0.939315 -0.00302873 0.0180095)",
+          "ownBg": "oklab(0.939315 -0.00302873 0.0180095)",
+          "fixed": false,
+          "h": 2240,
+          "imgs": [
+            "cafe-cappuccino-croissants.2uj-dpfq71584.webp",
+            "tapeo-y-para-compartir.3vexpdka7e46_.webp",
+            "coctel-en-la-barra.1uz9ijqi0mgbi.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Donde los encuentros saben mejor.",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 720,
+          "imgs": [
+            "barra-noche"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Entrá. Recorré. Descubrí.",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 925,
+          "imgs": [
+            "salon-banqueta-ventana.0t897eukn3xrx.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Detrás de cada experiencia, hay conocimiento",
+          "bg": "oklab(0.987901 0.000453246 0.0116871)",
+          "ownBg": "oklab(0.987901 0.000453246 0.0116871)",
+          "fixed": false,
+          "h": 498,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Más que un café o un bar, un lugar para encontrarnos.",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 720,
+          "imgs": [
+            "copas-lampara"
+          ]
+        },
+        {
+          "tag": "div",
+          "title": "",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 128,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "La Cumbre, Córdoba",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 552,
+          "imgs": [
+            "fachada-frente.3jjz9a1ozwusu.webp"
+          ]
+        }
+      ]
+    }
+  },
+  "carta": {
+    "mobile": {
+      "height": 3424,
+      "secs": [
+        {
+          "tag": "div",
+          "title": "CafeteríaSandwichesDesayunos & BrunchPasteleríaAlmuerzosTapeo & para c",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 45,
+          "imgs": []
+        },
+        {
+          "tag": "header",
+          "title": "Nuestra carta",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 338,
+          "imgs": [
+            "copas-bandeja"
+          ]
+        },
+        {
+          "tag": "nav",
+          "title": "Filtrar la carta por momento del día",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 120,
+          "imgs": []
+        },
+        {
+          "tag": "div",
+          "title": "Cafetería",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": true,
+          "h": 1854,
+          "imgs": [
+            "cafeteria.webp",
+            "sandwiches.webp",
+            "desayunos-y-brunch.webp",
+            "pasteleria.webp",
+            "almuerzos.webp",
+            "tapas-y-para-compartir.webp",
+            "postres.webp",
+            "botellero",
+            "cocteleria.webp"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "height": 3445,
+      "secs": [
+        {
+          "tag": "div",
+          "title": "CafeteríaSandwichesDesayunos & BrunchPasteleríaAlmuerzosTapeo & para c",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 45,
+          "imgs": []
+        },
+        {
+          "tag": "header",
+          "title": "Nuestra carta",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 432,
+          "imgs": [
+            "copas-bandeja"
+          ]
+        },
+        {
+          "tag": "nav",
+          "title": "Filtrar la carta por momento del día",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 152,
+          "imgs": []
+        },
+        {
+          "tag": "div",
+          "title": "Cafetería",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": true,
+          "h": 2274,
+          "imgs": [
+            "cafeteria.webp",
+            "sandwiches.webp",
+            "desayunos-y-brunch.webp",
+            "pasteleria.webp",
+            "almuerzos.webp",
+            "tapas-y-para-compartir.webp",
+            "postres.webp",
+            "botellero",
+            "cocteleria.webp"
+          ]
+        }
+      ]
+    }
+  },
+  "nosotros": {
+    "mobile": {
+      "height": 12270,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "Una historia que nació alrededor de una mesa",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 464,
+          "imgs": [
+            "grupo-barra"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Una historia que nació alrededor de una mesa",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 2507,
+          "imgs": [
+            "patio-barra-hiedra",
+            "flores",
+            "macarons-invitada",
+            "merchandising.2_jo74iyv74-z.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "«De nuestras raíces, nuestros viajes y el placer de compartir, nació u",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 506,
+          "imgs": [
+            "salon-lleno"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "¿Qué significa En Compañía?",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 1347,
+          "imgs": [
+            "barra-ventana"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Calidad en cada detalle",
+          "bg": "oklab(0.94085 0.00560443 0.0269679 / 0.6)",
+          "ownBg": "oklab(0.94085 0.00560443 0.0269679 / 0.6)",
+          "fixed": false,
+          "h": 1072,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Nuestra misión",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 799,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Nuestros valores",
+          "bg": "rgb(83, 107, 80)",
+          "ownBg": "rgb(83, 107, 80)",
+          "fixed": false,
+          "h": 1308,
+          "imgs": [
+            "sello-crema_1200x864.00y-v9gehyd6v.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "La experiencia",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 1299,
+          "imgs": [
+            "moza-ofreciendo"
+          ]
+        },
+        {
+          "tag": "div",
+          "title": "",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 515,
+          "imgs": [
+            "moza-mesa",
+            "dos-en-la-barra"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "La diferencia está en los detalles",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 879,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "«No buscamos solamente servir algo rico. Queremos que cada detalle hag",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 506,
+          "imgs": [
+            "coctel-citrico"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "height": 10334,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "Una historia que nació alrededor de una mesa",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 594,
+          "imgs": [
+            "grupo-barra"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Una historia que nació alrededor de una mesa",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 2197,
+          "imgs": [
+            "patio-barra-hiedra",
+            "flores",
+            "macarons-invitada",
+            "merchandising.2_jo74iyv74-z.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "«De nuestras raíces, nuestros viajes y el placer de compartir, nació u",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 720,
+          "imgs": [
+            "salon-lleno"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "¿Qué significa En Compañía?",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 1231,
+          "imgs": [
+            "barra-ventana"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Calidad en cada detalle",
+          "bg": "oklab(0.94085 0.00560443 0.0269679 / 0.6)",
+          "ownBg": "oklab(0.94085 0.00560443 0.0269679 / 0.6)",
+          "fixed": false,
+          "h": 759,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Nuestra misión",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 507,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Nuestros valores",
+          "bg": "rgb(83, 107, 80)",
+          "ownBg": "rgb(83, 107, 80)",
+          "fixed": false,
+          "h": 722,
+          "imgs": [
+            "sello-crema_1200x864.00y-v9gehyd6v.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "La experiencia",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 1207,
+          "imgs": [
+            "moza-ofreciendo"
+          ]
+        },
+        {
+          "tag": "div",
+          "title": "",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 440,
+          "imgs": [
+            "moza-mesa",
+            "dos-en-la-barra"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "La diferencia está en los detalles",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 696,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "«No buscamos solamente servir algo rico. Queremos que cada detalle hag",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 720,
+          "imgs": [
+            "coctel-citrico"
+          ]
+        }
+      ]
+    }
+  },
+  "formacion": {
+    "mobile": {
+      "height": 7983,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "Detrás de cada experiencia, hay conocimiento",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 464,
+          "imgs": [
+            "barra-en-accion"
+          ]
+        },
+        {
+          "tag": "p",
+          "title": "Invertimos especialmente en la formación y capacitación de nuestro equ",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 311,
+          "imgs": []
+        },
+        {
+          "tag": "div",
+          "title": "Conocimiento y formación",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 5586,
+          "imgs": [
+            "equipo-ronda-cuadernos.18vvye7ntlo1e.webp",
+            "cafe-filtrado.01wtbu5297q8k.webp",
+            "equipo-completo.01h0e9a35efbe.webp",
+            "bartender-sirviendo-gin.0cpqwtmtrkbjz.webp",
+            "cocina-equipo-trabajando.2rbsoe_1-pm3a.webp",
+            "equipo-sillon-sonrisas.3kttu6xzpykjj.webp",
+            "equipo-camisa.2l09cfwcq24us.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Cuidar los detalles. Ayudarnos. Comunicar. Hacer que cada persona sien",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 506,
+          "imgs": [
+            "espumante-copas"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "height": 7648,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "Detrás de cada experiencia, hay conocimiento",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 594,
+          "imgs": [
+            "barra-en-accion"
+          ]
+        },
+        {
+          "tag": "p",
+          "title": "Invertimos especialmente en la formación y capacitación de nuestro equ",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 278,
+          "imgs": []
+        },
+        {
+          "tag": "div",
+          "title": "Conocimiento y formación",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 5434,
+          "imgs": [
+            "equipo-ronda-cuadernos.18vvye7ntlo1e.webp",
+            "cafe-filtrado.01wtbu5297q8k.webp",
+            "equipo-completo.01h0e9a35efbe.webp",
+            "bartender-sirviendo-gin.0cpqwtmtrkbjz.webp",
+            "cocina-equipo-trabajando.2rbsoe_1-pm3a.webp",
+            "equipo-sillon-sonrisas.3kttu6xzpykjj.webp",
+            "equipo-camisa.2l09cfwcq24us.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Cuidar los detalles. Ayudarnos. Comunicar. Hacer que cada persona sien",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 720,
+          "imgs": [
+            "espumante-copas"
+          ]
+        }
+      ]
+    }
+  },
+  "galeria": {
+    "mobile": {
+      "height": 19795,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "Galería",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 464,
+          "imgs": [
+            "patio-barra-hiedra"
+          ]
+        },
+        {
+          "tag": "nav",
+          "title": "Capítulos de la galería",
+          "bg": "oklab(0.982718 0.000627965 0.0166873 / 0.9)",
+          "ownBg": "oklab(0.982718 0.000627965 0.0166873 / 0.9)",
+          "fixed": false,
+          "h": 69,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "El espacio",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": true,
+          "h": 3853,
+          "imgs": [
+            "patio-botellas",
+            "fachada-frente",
+            "botellero",
+            "copas-lampara",
+            "salon-banqueta-ventana.0t897eukn3xrx.webp",
+            "cartel-toldos",
+            "barra-ventana",
+            "barra-noche",
+            "salon-mesas.1r2bje6quxtsf.webp",
+            "salon-rincon-ventana.360knjpz573qf.webp",
+            "cartel-noche",
+            "fachada-calle"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Café y tapeo",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": true,
+          "h": 3881,
+          "imgs": [
+            "cafe-filtrado",
+            "cafe-cappuccino-croissants.2uj-dpfq71584.webp",
+            "bocados-bandeja",
+            "moza-mesa",
+            "plato-huevos-benedictinos.02inescuunle5.webp",
+            "plato-avocado-toast.1n1py6oys1vaj.webp",
+            "macarons",
+            "mozo-bandeja",
+            "plato-tostada-frutos-rojos.1iqhwwz8l876f.webp",
+            "plato-ensalada.29x23__dzx5cd.webp",
+            "plato-sopa-verde.1yeoa46ku9dgz.webp",
+            "plato-ensalada-2.138mnd51avlj6.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Cocktails",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": true,
+          "h": 3560,
+          "imgs": [
+            "coctel-rojo",
+            "coctel-twist",
+            "vasos-fila",
+            "coctel-mano",
+            "espumante-copas",
+            "aperitivo-barra",
+            "dos-copas",
+            "bandeja-aperitivos",
+            "limones",
+            "copas-bandeja",
+            "aperitivo-entrega",
+            "coctel-citrico"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "El equipo",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": true,
+          "h": 5496,
+          "imgs": [
+            "dos-en-la-barra",
+            "barra-en-accion",
+            "bartender-tonica",
+            "sonrisa-barra",
+            "preparando-copas",
+            "revolviendo-gin",
+            "midiendo-gin",
+            "cuchara-bartender",
+            "moza-ofreciendo",
+            "camisa-salon",
+            "sirviendo-aperitivo",
+            "cocina-retrato"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Momentos",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": true,
+          "h": 1403,
+          "imgs": [
+            "brindis-foto",
+            "salon-lleno",
+            "grupo-barra",
+            "patio-gente",
+            "flores"
+          ]
+        },
+        {
+          "tag": "dialog",
+          "title": "Galería",
+          "bg": "oklab(0.34918 0.0182478 0.0282963 / 0.95)",
+          "ownBg": "oklab(0.34918 0.0182478 0.0282963 / 0.95)",
+          "fixed": false,
+          "h": 0,
+          "imgs": []
+        }
+      ]
+    },
+    "desktop": {
+      "height": 24106,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "Galería",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 594,
+          "imgs": [
+            "patio-barra-hiedra"
+          ]
+        },
+        {
+          "tag": "nav",
+          "title": "Capítulos de la galería",
+          "bg": "oklab(0.982718 0.000627965 0.0166873 / 0.9)",
+          "ownBg": "oklab(0.982718 0.000627965 0.0166873 / 0.9)",
+          "fixed": false,
+          "h": 69,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "El espacio",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": true,
+          "h": 4896,
+          "imgs": [
+            "patio-botellas",
+            "fachada-frente",
+            "botellero",
+            "copas-lampara",
+            "salon-banqueta-ventana.0t897eukn3xrx.webp",
+            "cartel-toldos",
+            "barra-ventana",
+            "barra-noche",
+            "salon-mesas.1r2bje6quxtsf.webp",
+            "salon-rincon-ventana.360knjpz573qf.webp",
+            "cartel-noche",
+            "fachada-calle"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Café y tapeo",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": true,
+          "h": 4896,
+          "imgs": [
+            "cafe-filtrado",
+            "cafe-cappuccino-croissants.2uj-dpfq71584.webp",
+            "bocados-bandeja",
+            "moza-mesa",
+            "plato-huevos-benedictinos.02inescuunle5.webp",
+            "plato-avocado-toast.1n1py6oys1vaj.webp",
+            "macarons",
+            "mozo-bandeja",
+            "plato-tostada-frutos-rojos.1iqhwwz8l876f.webp",
+            "plato-ensalada.29x23__dzx5cd.webp",
+            "plato-sopa-verde.1yeoa46ku9dgz.webp",
+            "plato-ensalada-2.138mnd51avlj6.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Cocktails",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": true,
+          "h": 4388,
+          "imgs": [
+            "coctel-rojo",
+            "coctel-twist",
+            "vasos-fila",
+            "coctel-mano",
+            "espumante-copas",
+            "aperitivo-barra",
+            "dos-copas",
+            "bandeja-aperitivos",
+            "limones",
+            "copas-bandeja",
+            "aperitivo-entrega",
+            "coctel-citrico"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "El equipo",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": true,
+          "h": 6064,
+          "imgs": [
+            "dos-en-la-barra",
+            "barra-en-accion",
+            "bartender-tonica",
+            "sonrisa-barra",
+            "preparando-copas",
+            "revolviendo-gin",
+            "midiendo-gin",
+            "cuchara-bartender",
+            "moza-ofreciendo",
+            "camisa-salon",
+            "sirviendo-aperitivo",
+            "cocina-retrato"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Momentos",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": true,
+          "h": 2658,
+          "imgs": [
+            "brindis-foto",
+            "salon-lleno",
+            "grupo-barra",
+            "patio-gente",
+            "flores"
+          ]
+        },
+        {
+          "tag": "dialog",
+          "title": "Galería",
+          "bg": "oklab(0.34918 0.0182478 0.0282963 / 0.95)",
+          "ownBg": "oklab(0.34918 0.0182478 0.0282963 / 0.95)",
+          "fixed": false,
+          "h": 0,
+          "imgs": []
+        }
+      ]
+    }
+  },
+  "ubicacion": {
+    "mobile": {
+      "height": 3332,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "La Cumbre, Córdoba",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 464,
+          "imgs": [
+            "cartel-toldos"
+          ]
+        },
+        {
+          "tag": "div",
+          "title": "Dirección",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 1421,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Entrá. Recorré. Descubrí.",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 380,
+          "imgs": [
+            "cartel-noche"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "height": 2748,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "La Cumbre, Córdoba",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 594,
+          "imgs": [
+            "cartel-toldos"
+          ]
+        },
+        {
+          "tag": "div",
+          "title": "Dirección",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 1162,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Entrá. Recorré. Descubrí.",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 450,
+          "imgs": [
+            "cartel-noche"
+          ]
+        }
+      ]
+    }
+  },
+  "novedades": {
+    "mobile": {
+      "height": 2302,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "Lo que pasa en En Compañía",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 464,
+          "imgs": [
+            "patio-gente"
+          ]
+        },
+        {
+          "tag": "div",
+          "title": "Gin tonic de frutos rojos",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 770,
+          "imgs": [
+            "5d0c67d5-4244-4b06-8e24-b0b56d9f002e.webp"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "height": 1792,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "Lo que pasa en En Compañía",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 594,
+          "imgs": [
+            "patio-gente"
+          ]
+        },
+        {
+          "tag": "div",
+          "title": "Gin tonic de frutos rojos",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 657,
+          "imgs": [
+            "5d0c67d5-4244-4b06-8e24-b0b56d9f002e.webp"
+          ]
+        }
+      ]
+    }
+  }
+}

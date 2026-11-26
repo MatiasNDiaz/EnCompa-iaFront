@@ -416,21 +416,40 @@ test.describe("Web pública · contenido y accesibilidad", () => {
 });
 
 test.describe("Web pública · galería", () => {
-  test("una sola galería: /recorrido (El espacio) redirige a /galeria y el filtro Espacio reúne sus fotos", async ({
+  test("una sola galería: /recorrido redirige a /galeria, con capítulos en orden y un índice", async ({
     page,
   }) => {
     await page.goto("/recorrido");
     await expect(page).toHaveURL(/\/galeria$/);
     await expect(page.locator("h1")).toHaveText("Galería");
 
-    const filters = page.getByRole("group", { name: "Filtrar por categoría" });
-    const all = page.getByRole("list", { name: "Galería" }).getByRole("listitem");
-    const total = await all.count();
-    await filters.getByRole("button", { name: "Espacio" }).click();
-    await expect(filters.getByRole("button", { name: "Espacio" })).toHaveAttribute("aria-pressed", "true");
-    const espacio = await all.count();
-    expect(espacio).toBeGreaterThan(0);
-    expect(espacio).toBeLessThanOrEqual(total);
+    const chapters = page.locator("[data-chapter] h2");
+    await expect(chapters).toHaveText([
+      "El espacio",
+      "Café y tapeo",
+      "Cocktails",
+      "El equipo",
+      "Momentos",
+    ]);
+    const index = page.getByRole("navigation", { name: "Capítulos de la galería" });
+    await expect(index.getByRole("link")).toHaveCount(5);
+
+    // El índice lleva al capítulo y lo marca como actual.
+    await index.getByRole("link", { name: /Cocktails/ }).click();
+    await expect(page).toHaveURL(/#capitulo-cocktails$/);
+    await expect(index.getByRole("link", { name: /Cocktails/ })).toHaveAttribute(
+      "aria-current",
+      "location",
+    );
+
+    // Sin filtros de color sobre las fotos.
+    const filtered = await page.evaluate(
+      () =>
+        [...document.querySelectorAll("main img")].filter(
+          (i) => getComputedStyle(i).filter !== "none",
+        ).length,
+    );
+    expect(filtered).toBe(0);
   });
 
   test("el visor se maneja con teclado: abrir, flechas, contador y Esc", async ({ page }) => {
@@ -441,10 +460,10 @@ test.describe("Web pública · galería", () => {
 
     const viewer = page.getByRole("dialog");
     await expect(viewer).toBeVisible();
-    await expect(viewer.getByText(/^1 \/ \d+$/)).toBeVisible();
+    await expect(viewer.getByText(/^1 \/ \d+ · El espacio$/)).toBeVisible();
 
     await page.keyboard.press("ArrowRight");
-    await expect(page.getByRole("dialog").getByText(/^2 \/ \d+$/)).toBeVisible();
+    await expect(page.getByRole("dialog").getByText(/^2 \/ \d+ · El espacio$/)).toBeVisible();
 
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toBeHidden();

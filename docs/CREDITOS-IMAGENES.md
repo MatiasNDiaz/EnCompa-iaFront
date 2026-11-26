@@ -164,3 +164,28 @@ reemplazó por bloques foto + texto intercalados.
 papelería de `assets-fuente/marca-vieja-vermu/`) muestran "Café · Tapeo · Vermú". El
 cliente pidió usarlas igual (noviembre 2026). Las fotos del manual con sillones beige
 (`interior-salon`, `interior-sillon`) no son del local y no se usan en ningún lado.
+
+## Inauguración (noviembre 2026)
+
+`public/images/inauguracion/`, generadas con `npm run fotos:inauguracion` (1600 px, sin
+metadatos) desde `assets-fuente/Imagenes inauguracion/`. A las tomas de noche se les bajó
+el tono naranja.
+
+| Foto n.º | Dónde se usa |
+| --- | --- |
+| 213 | Inicio → Cocktails (reemplaza la foto de banco) · galería |
+| 23, 104 | Formación → portadas de Coctelería y Café · galería |
+| 143, 56 | Nosotros → el servicio · galería |
+| 297, 279, 3, 203, 43, 234 | Galería |
+
+Varias muestran invitados reconocibles (143, 297, 279): confirmar que estén de acuerdo.
+`Fachada de Café En Compañía.png` tiene credenciales de contenido (C2PA) de ChatGPT /
+gpt-image: no se usa hasta que el cliente lo decida.
+
+**Hero:** `fachada-dia` es la fachada real; el cliente borró con IA (ChatGPT) una moto que
+cruzaba por delante y confirmó que el resto quedó igual. Reemplaza a la fachada de noche.
+
+**Ubicación (inicio):** `fachada-frente` (edición con IA para sacar la moto; el edificio
+completo, con planta alta) reemplaza al render del proyecto.
+
+**Inicio → Cocktails:** foto 203 (la mano sosteniendo el trago).

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { OPENING } from "@/assets/inauguracion";
 import { FORMATION_PHOTOS, type SessionPhoto } from "@/assets/sesion";
 import { Reveal } from "@/components/motion/reveal";
 import { PageHeader } from "@/components/public/page-header";
@@ -186,8 +187,7 @@ function TrainingModule({ training, reversed }: { training: Training; reversed: 
   }));
   const certificateUrl = getMediaUrl(training.certificate_image_path);
   // Portada del CMS si existe; si no, una foto real del equipo (no una textura vacía).
-  const cover =
-    training.slug === "cocteleria" ? FORMATION_PHOTOS.cocteleria : FORMATION_PHOTOS.cafe;
+  const cover = training.slug === "cocteleria" ? OPENING.bartender : OPENING.cafe;
 
   return (
     <section aria-labelledby={`${training.slug}-title`} className="py-12 md:py-20">

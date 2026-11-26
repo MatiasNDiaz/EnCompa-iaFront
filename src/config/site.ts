@@ -1,5 +1,3 @@
-import { SPECIALS_NAV_HREF } from "./specials";
-
 /**
  * Datos de marca y navegación. Solo información oficial del CLAUDE.md; lo editable
  * (dirección, redes, horarios…) vive en `site_settings` y se administra desde el CMS.
@@ -32,23 +30,14 @@ export const SECONDARY_NAV: NavItem[] = [];
 
 export const ALL_NAV: NavItem[] = [...MAIN_NAV, ...SECONDARY_NAV];
 
-/**
- * Ítem "Plato del día": lleva a la carta → "Platos del día", directo a la lista.
- * Va después de "Inicio" y solo si hay platos publicados.
- */
-export const SPECIALS_NAV_ITEM: NavItem = { href: SPECIALS_NAV_HREF, label: "Plato del día" };
-
-/** Ítem "Novedades": va después de "Plato del día" y solo si hay alguna publicada. */
+/** Ítem "Novedades": va después de "Inicio" y solo si hay alguna publicada. */
 export const NEWS_NAV_ITEM: NavItem = { href: "/novedades", label: "Novedades" };
 
 /** Qué ítems condicionales se muestran (según haya contenido publicado). */
-export type NavExtras = { specials: boolean; news: boolean };
+export type NavExtras = { news: boolean };
 
 export function withExtras(items: NavItem[], extras: NavExtras): NavItem[] {
-  const added = [
-    ...(extras.specials ? [SPECIALS_NAV_ITEM] : []),
-    ...(extras.news ? [NEWS_NAV_ITEM] : []),
-  ];
+  const added = extras.news ? [NEWS_NAV_ITEM] : [];
   const home = items.findIndex((item) => item.href === "/");
   return [...items.slice(0, home + 1), ...added, ...items.slice(home + 1)];
 }

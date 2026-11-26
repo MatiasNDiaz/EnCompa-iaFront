@@ -12,7 +12,7 @@ import { NavLink } from "./nav-link";
 /**
  * Barra minimalista. Mobile: cuenta, logo centrado y menú. Desde md: logo a la izquierda,
  * navegación y "Nuestra carta" destacado.
- * `extras`: suma "Plato del día" y "Novedades" solo si hay contenido publicado.
+ * `extras`: suma "Novedades" solo si hay alguna publicada.
  */
 export function SiteHeader({ extras }: { extras: NavExtras }) {
   return (
@@ -28,7 +28,7 @@ export function SiteHeader({ extras }: { extras: NavExtras }) {
           <BrandLogo variant="dark" priority className="w-[7.5rem] sm:w-[8.5rem]" />
         </Link>
 
-        {/* Completa recién desde xl: con "Plato del día" y "Novedades" no entra en 1024 px. */}
+        {/* Completa recién desde xl: con "Novedades" no entra en 1024 px. */}
         <nav aria-label="Principal" className="hidden items-center gap-6 xl:flex 2xl:gap-9">
           {withExtras(MAIN_NAV, extras)
             .filter((item) => item.href !== "/carta")

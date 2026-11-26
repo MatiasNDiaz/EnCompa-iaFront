@@ -1,7 +1,7 @@
 import Image, { getImageProps } from "next/image";
 import type { CSSProperties } from "react";
 
-import { BRAND_IMAGES } from "@/assets/brand";
+import { OPENING } from "@/assets/inauguracion";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { LinkButton } from "@/components/shared/link-button";
 import { SITE } from "@/config/site";
@@ -21,7 +21,7 @@ const delay = (ms: number) => ({ "--hero-delay": `${ms}ms` }) as CSSProperties;
  * - Mobile: la foto arriba (entera, sin texto encima) y el texto debajo, sobre espresso.
  * - Desktop: composición editorial dividida (texto en columna espresso, imagen a la
  *   derecha).
- * - Foto del CMS (site_settings.hero_media_path) si existe; si no, la fachada de noche
+ * - Foto del CMS (site_settings.hero_media_path) si existe; si no, la fachada de día
  *   (desktop y mobile, con su tamaño cada uno vía <picture>).
  */
 export function HomeHero({
@@ -131,11 +131,11 @@ function HeroMedia({ heroUrl, heroPath }: { heroUrl: string | null; heroPath: st
   }
 
   // Calidad 60: es fondo bajo overlay oscuro; la diferencia no se percibe y pesa menos (LCP).
-  const common = { alt: "", priority: true, quality: 60 as const, fill: true };
-  // Desktop y mobile: la fachada iluminada de noche (a pedido del cliente, aunque el letrero
-  // diga "Vermú"). Si se carga una foto desde site_settings.hero_media_path, se reemplaza sola.
-  const desktop = getImageProps({ ...common, src: BRAND_IMAGES.fachadaNoche, sizes: "58vw" }).props;
-  const mobile = getImageProps({ ...common, src: BRAND_IMAGES.fachadaNoche, sizes: "100vw" }).props;
+  const common = { alt: "", priority: true, quality: 75 as const, fill: true };
+  // Desktop y mobile: la fachada real, de día. Si se carga una foto desde
+  // site_settings.hero_media_path, se reemplaza sola.
+  const desktop = getImageProps({ ...common, src: OPENING.fachada.image, sizes: "58vw" }).props;
+  const mobile = getImageProps({ ...common, src: OPENING.fachada.image, sizes: "100vw" }).props;
 
   return (
     <>
@@ -153,7 +153,7 @@ function HeroMedia({ heroUrl, heroPath }: { heroUrl: string | null; heroPath: st
           // imagen define el alto de la sección.
           style={{
             ...mobile.style,
-            backgroundImage: `url(${BRAND_IMAGES.fachadaNoche.blurDataURL})`,
+            backgroundImage: `url(${OPENING.fachada.image.blurDataURL})`,
             backgroundSize: "cover",
           }}
         />

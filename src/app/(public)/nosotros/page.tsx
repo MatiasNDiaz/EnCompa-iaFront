@@ -4,6 +4,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { PageHeader } from "@/components/public/page-header";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { BRAND_IMAGES } from "@/assets/brand";
+import { OPENING } from "@/assets/inauguracion";
 import { MediaImage } from "@/components/shared/media-image";
 import { staggerDelay } from "@/config/motion";
 import { getSiteContent, type SiteContentBlock } from "@/features/institutional/queries";
@@ -101,8 +102,29 @@ export default async function AboutPage() {
 
       {experience && <ItemsTrio block={experience} eyebrow="Cómo atendemos" />}
 
+      <ServicePhotos />
+
       {differentiation && <EditorialText block={differentiation} />}
     </>
+  );
+}
+
+/** El servicio en fotos reales: cada una entra desde su costado. */
+function ServicePhotos() {
+  return (
+    <div className="container-site grid gap-4 overflow-x-clip pb-8 md:grid-cols-2 md:gap-6">
+      {[OPENING.moza, OPENING.equipo].map(({ image, alt }, i) => (
+        <Reveal key={alt} variant={i === 0 ? "left" : "right"}>
+          <MediaImage
+            fallback={image}
+            alt={alt}
+            placeholderLabel="El servicio"
+            sizes="(min-width: 768px) 45vw, 100vw"
+            className="aspect-[3/2] rounded-2xl"
+          />
+        </Reveal>
+      ))}
+    </div>
   );
 }
 

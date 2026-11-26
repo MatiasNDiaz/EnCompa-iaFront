@@ -71,7 +71,9 @@ test.beforeAll(async ({ browser }, testInfo) => {
   const leftover = snapshot.find((row) => row.title?.startsWith("E2E "));
   if (leftover) {
     snapshot = [];
-    throw new Error(`daily_specials tiene datos de prueba («${leftover.title}»): revisar antes de correr.`);
+    throw new Error(
+      `daily_specials tiene datos de prueba («${leftover.title}»): revisar antes de correr.`,
+    );
   }
   await update("daily_specials", "moment=not.is.null", EMPTY);
 
@@ -100,18 +102,6 @@ const toast = (text: string | RegExp) =>
 const card = (moment: Moment) => page.getByRole("article", { name: momentLabel(moment) });
 
 const MOMENTS: Moment[] = ["morning", "midday", "evening"];
-
-/** Link "Plato del día" del menú principal (desktop: barra; mobile: menú desplegable). */
-async function navSpecialsLink(isMobile: boolean) {
-  if (!isMobile) {
-    return page
-      .getByRole("navigation", { name: "Principal" })
-      .first()
-      .getByRole("link", { name: "Plato del día" });
-  }
-  await page.getByRole("button", { name: "Abrir menú" }).click();
-  return page.getByRole("dialog", { name: "Menú" }).getByRole("link", { name: "Plato del día" });
-}
 
 test("panel: cargar y publicar los platos de mañana, mediodía y tarde/noche", async () => {
   test.setTimeout(120_000);
@@ -169,17 +159,16 @@ test("panel: cargar y publicar los platos de mañana, mediodía y tarde/noche", 
   }
 });
 
-test("menú: «Plato del día» lleva directo a los platos de la carta, con su animación", async ({
+test("los platos del día se ven en la carta, con su animación, y no están en el menú", async ({
   isMobile,
 }) => {
   await page.goto("/");
   // La home ya no tiene la sección del plato del día.
   await expect(page.locator("#plato-del-dia")).toHaveCount(0);
 
-  const link = await navSpecialsLink(isMobile);
-  await expect(link).toHaveAttribute("href", "/carta?ver=platos-del-dia#platos-del-dia");
-  await link.click();
-  await expect(page).toHaveURL(/\/carta\?ver=platos-del-dia#platos-del-dia$/);
+  if (isMobile) await page.getByRole("button", { name: "Abrir menú" }).click();
+  await expect(page.getByRole("link", { name: "Plato del día" })).toHaveCount(0);
+  await page.goto("/carta?ver=platos-del-dia#platos-del-dia");
 
   // Llega con la lista a la vista (título del primer plato justo debajo de la barra).
   const list = page.locator("#platos-del-dia");
@@ -234,9 +223,7 @@ test("carta: filtro «Platos del día» (a la derecha de «Todo») muestra los p
   await expect(page.getByRole("navigation", { name: "Secciones de la carta" })).toBeVisible();
 });
 
-test("quitar de la web: desaparecen la sección, el link del menú y el filtro de la carta; vaciar borra la foto", async ({
-  isMobile,
-}) => {
+test("quitar de la web: desaparecen la sección y el filtro de la carta; vaciar borra la foto", async () => {
   test.setTimeout(90_000);
   await page.goto("/admin/plato-del-dia");
   for (const moment of MOMENTS) {
@@ -247,8 +234,6 @@ test("quitar de la web: desaparecen la sección, el link del menú y el filtro d
 
   await page.goto("/");
   await expect(page.locator("#plato-del-dia")).toHaveCount(0);
-  if (isMobile) await page.getByRole("button", { name: "Abrir menú" }).click();
-  await expect(page.getByRole("link", { name: "Plato del día" })).toHaveCount(0);
 
   await page.goto("/carta");
   await expect(page.getByRole("link", { name: "Platos del día" })).toHaveCount(0);

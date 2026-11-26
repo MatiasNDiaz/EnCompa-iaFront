@@ -85,7 +85,7 @@ Hay un plato para cada momento: **Mañana**, **Mediodía** y **Tarde / Noche**.
 
 ![El formulario del plato del día](manual/10-plato-formulario.webp)
 
-En la web, los platos publicados se ven en la carta, en **Platos del día**, y en el menú aparece **Plato del día**. Para sacarlo, tocá **Quitar de la web** (los datos quedan guardados) o **Vaciar** (se borra todo para cargar uno nuevo).
+En la web, los platos publicados se ven en la carta, en **Platos del día**. Para sacarlo, tocá **Quitar de la web** (los datos quedan guardados) o **Vaciar** (se borra todo para cargar uno nuevo).
 
 ## 7. Cambiar el horario
 

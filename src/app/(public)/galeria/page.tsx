@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { OPENING } from "@/assets/inauguracion";
 import { LOCAL_PHOTOS } from "@/assets/local";
 import { SESSION_SPACE } from "@/assets/sesion";
 import { PageHeader } from "@/components/public/page-header";
@@ -33,7 +34,30 @@ const SPACE_PHOTOS: GalleryEntry[] = SESSION_SPACE.map(({ id, image, alt }) => (
   category: "espacio",
 }));
 
+const OPENING_PHOTOS: GalleryEntry[] = (
+  [
+    ["barra", "espacio"],
+    ["patio", "espacio"],
+    ["coctelTwist", "cocktails"],
+    ["bartender", "cocktails"],
+    ["cafe", "cafe"],
+    ["salon", "momentos"],
+    ["moza", "equipo"],
+    ["coctelBarra", "cocktails"],
+    ["equipo", "equipo"],
+    ["brindis", "momentos"],
+    ["macarons", "momentos"],
+  ] as const
+).map(([key, category]) => ({
+  id: `inauguracion-${key}`,
+  type: "image",
+  src: OPENING[key].image.src,
+  alt: OPENING[key].alt,
+  category,
+}));
+
 const DEFAULT_GALLERY: GalleryEntry[] = [
+  ...OPENING_PHOTOS,
   ...SPACE_PHOTOS,
   {
     id: "plato-huevos-benedictinos",

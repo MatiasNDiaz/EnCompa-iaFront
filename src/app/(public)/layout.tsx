@@ -6,12 +6,10 @@ import { SiteHeader } from "@/components/public/site-header";
 import { getOpeningExceptions } from "@/features/hours/queries";
 import { getPublishedNews } from "@/features/news/queries";
 import { getSiteSettings } from "@/features/settings/queries";
-import { getPublishedSpecials } from "@/features/specials/queries";
 
 export default async function PublicLayout({ children }: LayoutProps<"/">) {
-  const [settings, specials, exceptions, news] = await Promise.all([
+  const [settings, exceptions, news] = await Promise.all([
     getSiteSettings(),
-    getPublishedSpecials(),
     getOpeningExceptions(),
     getPublishedNews(),
   ]);
@@ -24,8 +22,8 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
       >
         Saltar al contenido
       </a>
-      {/* "Plato del día" y "Novedades" solo aparecen si hay algo publicado. */}
-      <SiteHeader extras={{ specials: specials.length > 0, news: news.length > 0 }} />
+      {/* "Novedades" solo aparece si hay algo publicado. */}
+      <SiteHeader extras={{ news: news.length > 0 }} />
       {/* pb en mobile: espacio para el botón fijo "Ver carta" (no tapa contenido). */}
       <main id="contenido" className="pb-24 md:pb-0">
         {children}

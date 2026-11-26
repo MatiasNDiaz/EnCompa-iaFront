@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 
+import { OPENING } from "@/assets/inauguracion";
 import { SESSION_PHOTOS } from "@/assets/sesion";
 import { Reveal } from "@/components/motion/reveal";
 import { BrandIcon, type BrandIconName } from "@/components/shared/brand-icon";
@@ -24,6 +25,7 @@ const OFFERS: {
 /** Fotos reales del local por bloque (sin rótulo). El resto usa la foto de banco de la carta. */
 const REAL_PHOTOS: Partial<Record<(typeof OFFERS)[number]["key"], StaticImageData>> = {
   offer_coffee: SESSION_PHOTOS.cafeCappuccinoCroissants,
+  offer_cocktails: OPENING.coctelBarra.image,
 };
 
 /** "Nuestra propuesta": Café / Tapeo / Cocktails, alternando imagen y texto. */

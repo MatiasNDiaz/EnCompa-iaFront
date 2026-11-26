@@ -1,10 +1,9 @@
 import { MapPin } from "lucide-react";
 import Image from "next/image";
 
-import { LOCAL_RENDERS, RENDER_CAPTION } from "@/assets/local";
+import { OPENING } from "@/assets/inauguracion";
 import { Reveal } from "@/components/motion/reveal";
 import { LinkButton } from "@/components/shared/link-button";
-import { IllustrativeTag } from "@/components/shared/media-image";
 import { SITE } from "@/config/site";
 import type { SiteSettings } from "@/features/settings/queries";
 
@@ -38,20 +37,19 @@ export function HomeLocation({ settings }: { settings: SiteSettings | null }) {
             </div>
           </Reveal>
 
-          {/* Fachada con terraza (render del proyecto, rotulado). */}
+          {/* Fachada de frente (foto del local). */}
           <Reveal
             variant="clip"
-            className="relative mx-4 mb-4 aspect-[16/10] overflow-hidden rounded-2xl md:col-span-6 md:mx-0 md:my-4 md:mr-4"
+            className="relative mx-4 mb-4 aspect-[3/2] overflow-hidden rounded-2xl md:col-span-6 md:mx-0 md:my-4 md:mr-4"
           >
             <Image
-              src={LOCAL_RENDERS.renderFachadaTerraza}
-              alt="Render de la fachada de En Compañía con la terraza"
+              src={OPENING.fachadaFrente.image}
+              alt={OPENING.fachadaFrente.alt}
               fill
               sizes="(min-width: 768px) 45vw, 100vw"
               placeholder="blur"
               className="object-cover"
             />
-            <IllustrativeTag label={RENDER_CAPTION} />
           </Reveal>
         </div>
       </div>

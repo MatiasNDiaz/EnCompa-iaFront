@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 
 import { Reveal } from "@/components/motion/reveal";
-import { PageHeader } from "@/components/public/page-header";
+import { BackdropQuote, FixedBackdrop } from "@/components/public/fixed-backdrop";
+import { PageBanner } from "@/components/public/page-banner";
+import { Photo } from "@/components/shared/photo";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { BRAND_IMAGES } from "@/assets/brand";
-import { OPENING } from "@/assets/inauguracion";
 import { MediaImage } from "@/components/shared/media-image";
 import { staggerDelay } from "@/config/motion";
 import { getSiteContent, type SiteContentBlock } from "@/features/institutional/queries";
+import type { PhotoId } from "@/content/photos";
+import { TEXTS } from "@/content/texts";
 import { toParagraphs } from "@/lib/text";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Nuestra historia",
@@ -24,11 +28,24 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Nuestra historia" title={history?.title ?? "Nuestra historia"} />
+      <PageBanner
+        photo="grupo-barra"
+        eyebrow="04 · Nuestra historia"
+        title={history?.title ?? "Nuestra historia"}
+        intro={TEXTS.historyLead}
+      />
 
-      {history && <EditorialText block={history} imageFallback />}
+      {history && <History block={history} />}
 
-      {name_meaning && <ItemsTrio block={name_meaning} eyebrow="Nuestra identidad" />}
+      {history?.quote && (
+        <FixedBackdrop photo="salon-lleno">
+          <BackdropQuote>«{history.quote}»</BackdropQuote>
+        </FixedBackdrop>
+      )}
+
+      {name_meaning && (
+        <ItemsTrio block={name_meaning} eyebrow="Nuestra identidad" photo="barra-ventana" />
+      )}
 
       {essence && (
         <section aria-labelledby="esencia" className="bg-secondary/60 py-20 md:py-28">
@@ -100,11 +117,19 @@ export default async function AboutPage() {
         </section>
       )}
 
-      {experience && <ItemsTrio block={experience} eyebrow="Cómo atendemos" />}
+      {experience && (
+        <ItemsTrio block={experience} eyebrow="Cómo atendemos" photo="moza-ofreciendo" />
+      )}
 
       <ServicePhotos />
 
       {differentiation && <EditorialText block={differentiation} />}
+
+      {differentiation?.quote && (
+        <FixedBackdrop photo="coctel-citrico" tone="olive">
+          <BackdropQuote>«{differentiation.quote}»</BackdropQuote>
+        </FixedBackdrop>
+      )}
     </>
   );
 }
@@ -113,15 +138,11 @@ export default async function AboutPage() {
 function ServicePhotos() {
   return (
     <div className="container-site grid gap-4 overflow-x-clip pb-8 md:grid-cols-2 md:gap-6">
-      {[OPENING.moza, OPENING.equipo].map(({ image, alt }, i) => (
-        <Reveal key={alt} variant={i === 0 ? "left" : "right"}>
-          <MediaImage
-            fallback={image}
-            alt={alt}
-            placeholderLabel="El servicio"
-            sizes="(min-width: 768px) 45vw, 100vw"
-            className="aspect-[3/2] rounded-2xl"
-          />
+      {(["moza-mesa", "dos-en-la-barra"] as const).map((id, i) => (
+        <Reveal key={id} variant={i === 0 ? "left" : "right"}>
+          <div className="parallax-inner relative aspect-[3/2] overflow-hidden rounded-2xl">
+            <Photo id={id} fill sizes="(min-width: 768px) 45vw, 100vw" />
+          </div>
         </Reveal>
       ))}
     </div>
@@ -129,7 +150,15 @@ function ServicePhotos() {
 }
 
 /** Bloque de 3 ítems numerados (identidad del nombre, experiencia del cliente). */
-function ItemsTrio({ block, eyebrow }: { block: SiteContentBlock; eyebrow: string }) {
+function ItemsTrio({
+  block,
+  eyebrow,
+  photo,
+}: {
+  block: SiteContentBlock;
+  eyebrow: string;
+  photo?: PhotoId;
+}) {
   if (!block.items?.length) return null;
   return (
     <section aria-label={block.title ?? eyebrow} className="py-16 md:py-24">
@@ -139,7 +168,14 @@ function ItemsTrio({ block, eyebrow }: { block: SiteContentBlock; eyebrow: strin
           <h2 className="text-h2">{block.title}</h2>
           {block.content && <p className="mt-5 text-lead text-muted-foreground">{block.content}</p>}
         </Reveal>
-        <ol className="mt-12 grid gap-4 md:grid-cols-3 md:gap-6">
+        {photo && (
+          <Reveal variant="clip" className="mt-12">
+            <div className="parallax-inner relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[21/9]">
+              <Photo id={photo} fill sizes="(min-width: 1344px) 1248px, 100vw" />
+            </div>
+          </Reveal>
+        )}
+        <ol className="mt-6 grid gap-4 md:mt-8 md:grid-cols-3 md:gap-6">
           {block.items.map((item, i) => (
             <Reveal
               as="li"
@@ -160,26 +196,80 @@ function ItemsTrio({ block, eyebrow }: { block: SiteContentBlock; eyebrow: strin
   );
 }
 
-/** Texto editorial largo + cita destacada (+ imagen de identidad opcional). */
-function EditorialText({
-  block,
-  imageFallback = false,
-}: {
-  block: SiteContentBlock;
-  imageFallback?: boolean;
-}) {
+/**
+ * La historia: el texto en una columna y, en la otra, fotos del lugar que entran desde el
+ * costado mientras se lee (en mobile, una columna). Abajo, el merchandising de la marca
+ * (a pedido del cliente, aunque la bajada diga "Vermú"). La cita va en un fondo fijo.
+ */
+function History({ block }: { block: SiteContentBlock }) {
   const paragraphs = toParagraphs(block.content);
-  const isHistory = block.section === "history";
+  const photos: PhotoId[] = ["patio-barra-hiedra", "flores", "macarons-invitada"];
+  return (
+    <section aria-label={block.title ?? "Nuestra historia"} className="py-16 md:py-24">
+      <div className="container-site grid gap-12 md:grid-cols-12 md:gap-16">
+        <div className="flex flex-col gap-6 text-lead md:col-span-6">
+          {paragraphs.map((paragraph, i) => (
+            <Reveal
+              as="p"
+              key={i}
+              delay={staggerDelay(i)}
+              className={i === 0 ? "text-foreground" : "text-muted-foreground"}
+            >
+              {paragraph}
+            </Reveal>
+          ))}
+        </div>
+        <div className="flex flex-col gap-6 overflow-x-clip md:col-span-5 md:col-start-8 md:gap-10 md:pt-24">
+          {photos.map((id, i) => (
+            <Reveal key={id} variant={i % 2 ? "left" : "right"}>
+              <div
+                className={cn(
+                  "parallax-inner relative overflow-hidden rounded-2xl",
+                  i === 1 ? "aspect-[4/5] md:ml-[18%]" : "aspect-[4/3]",
+                )}
+              >
+                <Photo id={id} fill sizes="(min-width: 768px) 38vw, 100vw" />
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+      <div className="container-site">
+        <Reveal variant="scale" className="mt-14 md:mt-20">
+          {block.image_path ? (
+            <MediaImage
+              path={block.image_path}
+              alt={block.title ?? "Nuestra historia"}
+              placeholderLabel={block.title ?? "Nuestra historia"}
+              sizes="(min-width: 1344px) 1248px, 100vw"
+              className="aspect-[4/3] rounded-2xl sm:aspect-[1580/672]"
+            />
+          ) : (
+            <MediaImage
+              fallback={BRAND_IMAGES.merchandising}
+              alt="Merchandising de En Compañía: delantal, taza, carta, tarjeta, vaso, bolsa y café para llevar"
+              placeholderLabel="Nuestra marca"
+              sizes="(min-width: 1344px) 1248px, 100vw"
+              className="aspect-[1580/672] rounded-2xl"
+            />
+          )}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
 
+/** Texto editorial largo (la cita va aparte, en un fondo fijo). */
+function EditorialText({ block }: { block: SiteContentBlock }) {
+  const paragraphs = toParagraphs(block.content);
   return (
     <section aria-label={block.title ?? undefined} className="py-16 md:py-24">
       <div className="container-site">
-        {!isHistory && block.title && (
+        {block.title && (
           <Reveal className="mx-auto mb-10 max-w-3xl">
             <h2 className="text-h2">{block.title}</h2>
           </Reveal>
         )}
-
         <div className="mx-auto flex max-w-3xl flex-col gap-6 text-lead">
           {paragraphs.map((paragraph, i) => (
             <Reveal
@@ -192,40 +282,6 @@ function EditorialText({
             </Reveal>
           ))}
         </div>
-
-        {block.quote && (
-          <Reveal as="figure" className="mx-auto mt-14 max-w-4xl text-center md:mt-20">
-            <blockquote className="font-serif text-h2 text-olive italic">
-              «{block.quote}»
-            </blockquote>
-          </Reveal>
-        )}
-
-        {block.image_path ? (
-          <Reveal variant="scale" className="mt-14 md:mt-20">
-            <MediaImage
-              path={block.image_path}
-              alt={block.title ?? "Nuestra historia"}
-              placeholderLabel={block.title ?? "Nuestra historia"}
-              sizes="(min-width: 1344px) 1248px, 100vw"
-              className="aspect-[4/3] rounded-2xl sm:aspect-[1580/672]"
-            />
-          </Reveal>
-        ) : (
-          // Merchandising de la marca (a pedido del cliente, aunque la bajada diga "Vermú").
-          // Proporción completa también en mobile: recortada se pierden piezas.
-          imageFallback && (
-            <Reveal variant="scale" className="mt-14 md:mt-20">
-              <MediaImage
-                fallback={BRAND_IMAGES.merchandising}
-                alt="Merchandising de En Compañía: delantal, taza, carta, tarjeta, vaso, bolsa y café para llevar"
-                placeholderLabel="Nuestra marca"
-                sizes="(min-width: 1344px) 1248px, 100vw"
-                className="aspect-[1580/672] rounded-2xl"
-              />
-            </Reveal>
-          )
-        )}
       </div>
     </section>
   );

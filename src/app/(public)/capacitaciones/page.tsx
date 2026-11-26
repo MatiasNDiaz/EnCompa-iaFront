@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { OPENING } from "@/assets/inauguracion";
 import { FORMATION_PHOTOS, type SessionPhoto } from "@/assets/sesion";
 import { Reveal } from "@/components/motion/reveal";
-import { PageHeader } from "@/components/public/page-header";
+import { BackdropQuote, FixedBackdrop } from "@/components/public/fixed-backdrop";
+import { PageBanner } from "@/components/public/page-banner";
+import { TEXTS } from "@/content/texts";
 import { BrandIcon } from "@/components/shared/brand-icon";
 import { LightboxGallery, type LightboxItem } from "@/components/shared/lightbox-gallery";
 import { MediaImage } from "@/components/shared/media-image";
@@ -84,13 +86,20 @@ export default async function TrainingsPage() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="Formación y experiencia"
+      <PageBanner
+        photo="barra-en-accion"
+        eyebrow="05 · Formación y experiencia"
         title="Detrás de cada experiencia, hay conocimiento"
-        intro={<p>{introFrom(content)}</p>}
       />
 
-      <div className="pb-24 md:pb-32">
+      <Reveal
+        as="p"
+        className="container-site mx-auto max-w-3xl pt-14 text-center text-lead text-muted-foreground md:pt-20"
+      >
+        {introFrom(content)}
+      </Reveal>
+
+      <div>
         {/* Las fotos alternan de lado en toda la página: izquierda, derecha, izquierda… */}
         {value("conocimiento", false)}
         {first && <TrainingModule training={first} reversed />}
@@ -105,6 +114,11 @@ export default async function TrainingsPage() {
         {value("hospitalidad", false)}
         {value("identidad", true)}
       </div>
+
+      {/* Cierre: el compromiso del equipo. */}
+      <FixedBackdrop photo="espumante-copas" className="mt-12 md:mt-20">
+        <BackdropQuote cite="Nuestro compromiso">{TEXTS.commitment}</BackdropQuote>
+      </FixedBackdrop>
     </>
   );
 }
@@ -186,6 +200,13 @@ function TrainingModule({ training, reversed }: { training: Training; reversed: 
     alt: image.alt_text,
   }));
   const certificateUrl = getMediaUrl(training.certificate_image_path);
+  // Qué se aprende (presentación interna, sin fechas ni nombres).
+  const learn =
+    training.slug === "cafe"
+      ? TEXTS.learn.cafe
+      : training.slug === "cocteleria"
+        ? TEXTS.learn.cocteleria
+        : null;
   // Portada del CMS si existe; si no, una foto real del equipo (no una textura vacía).
   const cover = training.slug === "cocteleria" ? OPENING.bartender : OPENING.cafe;
 
@@ -229,6 +250,22 @@ function TrainingModule({ training, reversed }: { training: Training; reversed: 
               </Reveal>
             ))}
           </div>
+
+          {learn && (
+            <Reveal className="mt-8">
+              <p className="eyebrow text-olive">{learn.title}</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {learn.items.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-full border border-olive/30 px-3 py-1 text-sm text-foreground"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
 
           {details.length > 0 && (
             <Reveal as="dl" className="mt-8 grid gap-4 border-t border-border pt-6 sm:grid-cols-2">

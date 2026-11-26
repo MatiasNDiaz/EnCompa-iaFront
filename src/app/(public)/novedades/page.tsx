@@ -2,7 +2,7 @@ import { Newspaper } from "lucide-react";
 import type { Metadata } from "next";
 
 import { Reveal } from "@/components/motion/reveal";
-import { PageHeader } from "@/components/public/page-header";
+import { PageBanner } from "@/components/public/page-banner";
 import { LinkButton } from "@/components/shared/link-button";
 import { staggerDelay } from "@/config/motion";
 import { SITE } from "@/config/site";
@@ -21,13 +21,14 @@ export default async function NewsPage() {
 
   return (
     <>
-      <PageHeader
+      <PageBanner
+        photo="patio-gente"
         eyebrow="Novedades"
         title="Lo que pasa en En Compañía"
         intro="Eventos, promociones y propuestas especiales."
       />
 
-      <div className="container-site pb-24 md:pb-32">
+      <div className="container-site pt-14 pb-24 md:pt-20 md:pb-32">
         {news.length > 0 ? (
           // Una por fila: cada tarjeta usa su propio diseño (elegido en el panel).
           <ul className="mx-auto flex max-w-6xl flex-col gap-8 md:gap-12">

@@ -394,7 +394,7 @@ test.describe("Web pública · contenido y accesibilidad", () => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
     await page.goto("/nosotros");
-    const quote = page.getByText(/De nuestras raíces, nuestros viajes/);
+    const quote = page.getByText(/Hay historias que comienzan con un viaje/);
     await quote.scrollIntoViewIfNeeded();
     await expect(quote).toBeVisible();
     expect(

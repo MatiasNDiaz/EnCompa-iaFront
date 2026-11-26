@@ -5,7 +5,9 @@ import type { ReactNode } from "react";
 
 import { Reveal } from "@/components/motion/reveal";
 import { MapEmbed } from "@/components/public/map-embed";
-import { PageHeader } from "@/components/public/page-header";
+import { BackdropQuote, FixedBackdrop } from "@/components/public/fixed-backdrop";
+import { PageBanner } from "@/components/public/page-banner";
+import { TEXTS } from "@/content/texts";
 import { LinkButton } from "@/components/shared/link-button";
 import { SocialIcon } from "@/components/shared/social-icon";
 import { SITE } from "@/config/site";
@@ -35,9 +37,9 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Ubicación" title={SITE.locality} />
+      <PageBanner photo="cartel-toldos" eyebrow="09 · Ubicación" title={SITE.locality} />
 
-      <div className="container-site grid gap-10 pb-24 md:grid-cols-12 md:gap-16 md:pb-32">
+      <div className="container-site grid gap-10 pt-14 pb-24 md:grid-cols-12 md:gap-16 md:pt-20 md:pb-32">
         <div className="flex flex-col gap-10 md:col-span-5">
           <Block eager icon={<MapPin aria-hidden />} title="Dirección">
             {settings?.address ? (
@@ -152,6 +154,11 @@ export default async function ContactPage() {
           )}
         </Reveal>
       </div>
+
+      {/* Cierre: el cartel de noche, con el concepto de la web. */}
+      <FixedBackdrop photo="cartel-noche" short>
+        <BackdropQuote>{TEXTS.concept}</BackdropQuote>
+      </FixedBackdrop>
     </>
   );
 }

@@ -471,6 +471,51 @@ html:has([data-sticky-save]) {
   }
 }
 
+/* Banner de página: zoom muy lento de la foto (de 1,06 a 1). */
+@media (prefers-reduced-motion: no-preference) {
+  .banner-media {
+    animation: hero-zoom 1500ms var(--ease-soft) both;
+    --hero-zoom-from: scale(1.06);
+  }
+}
+
+/* Fondo fijo (FixedBackdrop): la sección recorta la capa fija, así la foto se queda
+   quieta mientras la página avanza. Con reduced-motion, la foto queda dentro de la
+   sección, sin efecto. */
+.fixed-backdrop {
+  clip-path: inset(0);
+}
+.fixed-backdrop-layer {
+  position: fixed;
+  inset: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fixed-backdrop-layer {
+    position: absolute;
+  }
+}
+
+/* Parallax interno: la foto se desplaza un poco dentro de su marco al hacer scroll.
+   Solo donde hay scroll-driven animations; en el resto queda quieta. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax-inner > img {
+      height: 116%;
+      top: -8%;
+      animation: parallax-inner linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes parallax-inner {
+  from {
+    transform: translate3d(0, -6%, 0);
+  }
+  to {
+    transform: translate3d(0, 6%, 0);
+  }
+}
+
 @keyframes hero-zoom {
   from {
     transform: var(--hero-zoom-from);

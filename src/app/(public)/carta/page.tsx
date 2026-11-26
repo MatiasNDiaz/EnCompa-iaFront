@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 
 import { Reveal } from "@/components/motion/reveal";
+import { BackdropQuote, FixedBackdrop } from "@/components/public/fixed-backdrop";
+import { PageBanner } from "@/components/public/page-banner";
 import { PageHeader } from "@/components/public/page-header";
 import { staggerDelay } from "@/config/motion";
 import { SITE } from "@/config/site";
@@ -65,32 +68,42 @@ export default async function MenuPage({ searchParams }: PageProps<"/carta">) {
   const sections = filterMenuByMoment(menu, moment);
   const tagline = moment ? momentTagline(content.moments?.items, moment) : null;
 
+  const full = !showSpecials && !moment;
+  const cocktailsTagline = content.offer_cocktails?.subtitle;
+
   return (
     <>
-      <PageHeader
-        eyebrow={SITE.descriptor}
-        title={
-          showSpecials ? "Platos del día" : moment ? `Carta · ${moment.label}` : "Nuestra carta"
-        }
-        // Debajo de la cinta: menos aire arriba que el resto de las páginas.
-        className="pt-8 pb-6 md:pt-12 md:pb-8"
-        intro={
-          moment ? (
-            <>
-              {tagline && (
-                <p className="font-serif text-2xl text-foreground italic md:text-3xl">{tagline}</p>
-              )}
-              <Link
-                href="/carta"
-                scroll={false}
-                className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold tracking-wide text-olive underline decoration-olive/40 underline-offset-4 transition-colors hover:decoration-olive"
-              >
-                Ver carta completa
-              </Link>
-            </>
-          ) : undefined
-        }
-      />
+      {full ? (
+        <PageBanner photo="copas-bandeja" eyebrow="07 · Nuestra carta" title="Nuestra carta" low />
+      ) : null}
+      {!full && (
+        <PageHeader
+          eyebrow={SITE.descriptor}
+          title={
+            showSpecials ? "Platos del día" : moment ? `Carta · ${moment.label}` : "Nuestra carta"
+          }
+          // Debajo de la cinta: menos aire arriba que el resto de las páginas.
+          className="pt-8 pb-6 md:pt-12 md:pb-8"
+          intro={
+            moment ? (
+              <>
+                {tagline && (
+                  <p className="font-serif text-2xl text-foreground italic md:text-3xl">
+                    {tagline}
+                  </p>
+                )}
+                <Link
+                  href="/carta"
+                  scroll={false}
+                  className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold tracking-wide text-olive underline decoration-olive/40 underline-offset-4 transition-colors hover:decoration-olive"
+                >
+                  Ver carta completa
+                </Link>
+              </>
+            ) : undefined
+          }
+        />
+      )}
 
       {menu.length === 0 ? (
         <p className="container-site pb-24 text-center text-muted-foreground">
@@ -104,13 +117,15 @@ export default async function MenuPage({ searchParams }: PageProps<"/carta">) {
             specials={
               specials.length > 0 ? { href: SPECIALS_HREF, active: showSpecials } : undefined
             }
-            className="container-site pb-10 md:pb-14"
+            className={
+              full ? "container-site pt-8 pb-10 md:pt-12 md:pb-14" : "container-site pb-10 md:pb-14"
+            }
           />
 
           {/* `key`: al cambiar de momento la lista se vuelve a montar y entra con un fundido. */}
           <div
             key={showSpecials ? SPECIALS_VIEW : (moment?.param ?? "todo")}
-            className="motion-safe:animate-in motion-safe:duration-500 motion-safe:ease-out motion-safe:fade-in motion-safe:slide-in-from-bottom-4"
+            className="motion-safe:animate-in motion-safe:duration-500 motion-safe:ease-out motion-safe:fade-in"
           >
             {showSpecials ? (
               <section
@@ -132,28 +147,35 @@ export default async function MenuPage({ searchParams }: PageProps<"/carta">) {
                 <ul className="mx-auto flex max-w-5xl flex-col gap-4 md:gap-5">
                   {sections.map((category, index) => (
                     // Los dos primeros banners son la primera pantalla: visibles sin esperar al JS.
-                    <Reveal
-                      as="li"
-                      key={category.id}
-                      delay={staggerDelay(index)}
-                      eager={index < 2}
-                    >
-                      <Link
-                        href={cartaHref(category.slug, moment)}
-                        className="block rounded-2xl transition-shadow duration-500 hover:shadow-[0_18px_40px_-20px_rgb(72_54_41/0.6)] focus-visible:outline-offset-4"
-                      >
-                        <CategoryBanner
-                          // Índice en la carta COMPLETA: cada sección conserva su imagen al filtrar.
-                          image={getCategoryImage(
-                            category,
-                            menu.findIndex((c) => c.id === category.id),
-                          )}
-                          title={category.name}
-                          subtitle={category.description}
-                          priority={index < 2}
-                        />
-                      </Link>
-                    </Reveal>
+                    <Fragment key={category.id}>
+                      {/* El paso del día a la noche: antes de Coctelería, en la carta completa. */}
+                      {full && category.slug === "cocteleria" && (
+                        <li>
+                          <FixedBackdrop photo="botellero" short className="rounded-2xl">
+                            <BackdropQuote>
+                              {cocktailsTagline ?? category.description}
+                            </BackdropQuote>
+                          </FixedBackdrop>
+                        </li>
+                      )}
+                      <Reveal as="li" delay={staggerDelay(index)} eager={index < 2}>
+                        <Link
+                          href={cartaHref(category.slug, moment)}
+                          className="block rounded-2xl transition-shadow duration-500 hover:shadow-[0_18px_40px_-20px_rgb(72_54_41/0.6)] focus-visible:outline-offset-4"
+                        >
+                          <CategoryBanner
+                            // Índice en la carta COMPLETA: cada sección conserva su imagen al filtrar.
+                            image={getCategoryImage(
+                              category,
+                              menu.findIndex((c) => c.id === category.id),
+                            )}
+                            title={category.name}
+                            subtitle={category.description}
+                            priority={index < 2}
+                          />
+                        </Link>
+                      </Reveal>
+                    </Fragment>
                   ))}
                 </ul>
               </nav>

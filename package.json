@@ -16,7 +16,8 @@
     "manual:imagenes": "node scripts/manual-imagenes.mjs",
     "fotos:sesion": "node scripts/fotos-sesion.mjs",
     "fotos:inauguracion": "node scripts/fotos-inauguracion.mjs",
-    "fotos": "node scripts/optimize-photos.mjs"
+    "fotos": "node scripts/optimize-photos.mjs",
+    "fotos:check": "node scripts/check-photos.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

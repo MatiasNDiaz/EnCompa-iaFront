@@ -1,7 +1,7 @@
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import type { CSSProperties } from "react";
 
-import { OPENING } from "@/assets/inauguracion";
+import { Photo } from "@/components/shared/photo";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { LinkButton } from "@/components/shared/link-button";
 import { SITE } from "@/config/site";
@@ -130,34 +130,10 @@ function HeroMedia({ heroUrl, heroPath }: { heroUrl: string | null; heroPath: st
     );
   }
 
-  // Calidad 60: es fondo bajo overlay oscuro; la diferencia no se percibe y pesa menos (LCP).
-  const common = { alt: "", priority: true, quality: 75 as const, fill: true };
-  // Desktop y mobile: la fachada real, de día. Si se carga una foto desde
+  // La fachada real, de día, con los tamaños del catálogo (el optimizador de Vercel está
+  // apagado): el celular baja la de 828 px. Si se carga una foto desde
   // site_settings.hero_media_path, se reemplaza sola.
-  const desktop = getImageProps({ ...common, src: OPENING.fachada.image, sizes: "58vw" }).props;
-  const mobile = getImageProps({ ...common, src: OPENING.fachada.image, sizes: "100vw" }).props;
-
   return (
-    <>
-      <picture>
-        <source media="(min-width: 768px)" srcSet={desktop.srcSet} sizes={desktop.sizes} />
-        {/* <img> dentro de <picture> es el patrón oficial de art direction (getImageProps). */}
-        <img
-          {...mobile}
-          // Es el LCP: se pide antes que scripts y logos (getImageProps no lo agrega en <picture>).
-          fetchPriority="high"
-          loading="eager"
-          alt=""
-          className="h-full w-full object-cover object-center"
-          // Se conserva el estilo de `fill` (position absolute): si no, la proporción de la
-          // imagen define el alto de la sección.
-          style={{
-            ...mobile.style,
-            backgroundImage: `url(${OPENING.fachada.image.blurDataURL})`,
-            backgroundSize: "cover",
-          }}
-        />
-      </picture>
-    </>
+    <Photo id="fachada-calle" fill priority decorative sizes="(min-width: 768px) 58vw, 100vw" />
   );
 }

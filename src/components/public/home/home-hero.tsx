@@ -1,4 +1,6 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties } from "react";
 
 import { Photo } from "@/components/shared/photo";
@@ -38,6 +40,8 @@ export function HomeHero({
   return (
     <section
       aria-label="Bienvenida"
+      data-hero
+      data-surface="espresso"
       className="relative isolate flex flex-col overflow-hidden bg-espresso md:grid md:min-h-[min(88svh,52rem)] md:grid-cols-12 md:items-stretch"
     >
       {/* Mobile: la foto arriba, ENTERA (la fachada con su cartel no se pisa con el texto) y el
@@ -83,16 +87,26 @@ export function HomeHero({
             {claim}
           </h1>
 
+          {/* Mobile: un solo botón principal ("Ver carta") y el recorrido como link de
+              texto. La píldora fija "Ver carta" aparece recién cuando el hero sale de
+              pantalla (MobileMenuCta). Desde md, los dos botones. */}
           <div
-            className="hero-rise mt-10 flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row"
+            className="hero-rise mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center md:flex-col md:items-start lg:flex-row lg:items-center"
             style={delay(300)}
           >
-            <LinkButton href="/galeria" variant="light" arrow>
-              Recorré el espacio
-            </LinkButton>
-            <LinkButton href="/carta" variant="accent">
+            <LinkButton href="/carta" variant="accent" className="md:order-2">
               Ver carta
             </LinkButton>
+            <LinkButton href="/recorrido" variant="light" arrow className="hidden md:order-1 md:inline-flex">
+              Recorré el espacio
+            </LinkButton>
+            <Link
+              href="/recorrido"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold tracking-wide text-cream underline decoration-caramel/70 underline-offset-[6px] md:hidden"
+            >
+              Recorré el espacio
+              <ArrowRight aria-hidden className="size-4" />
+            </Link>
           </div>
         </div>
       </div>

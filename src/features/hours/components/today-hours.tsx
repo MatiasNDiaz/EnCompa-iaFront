@@ -31,7 +31,7 @@ export function TodayHours({
       {info ? (
         <>
           <span className="font-semibold">Hoy:</span> {info.value.toLowerCase()}
-          {info.note && <span className="block text-cream/85 italic">{info.note}</span>}
+          {info.note && <span className="block italic opacity-85">{info.note}</span>}
         </>
       ) : (
         "Ver horarios"

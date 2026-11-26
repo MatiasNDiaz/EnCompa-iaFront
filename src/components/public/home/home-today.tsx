@@ -1,0 +1,87 @@
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+
+import { Pic, type PicSource } from "@/components/editorial/pic";
+import { Section } from "@/components/editorial/section";
+import { Reveal } from "@/components/motion/reveal";
+import { SPECIALS_NAV_HREF } from "@/config/specials";
+import type { NewsPost } from "@/features/news/types";
+import { momentLabel, type DailySpecial } from "@/features/specials/moments";
+
+type Card = { href: string; label: string; title: string; text?: string | null; photo?: PicSource };
+
+/**
+ * "Hoy en En Compañía": el plato del día y la última novedad, lado a lado. Cada una
+ * aparece solo si hay algo publicado; si no hay ninguna, la sección no se muestra. Es lo
+ * que da motivo para volver a entrar a la web.
+ */
+export function HomeToday({ special, news }: { special?: DailySpecial; news?: NewsPost }) {
+  const cards: Card[] = [];
+  if (special)
+    cards.push({
+      href: SPECIALS_NAV_HREF,
+      label: `Plato del día · ${momentLabel(special.moment)}`,
+      title: special.title,
+      text: special.subtitle,
+      photo: special.imageUrl ? { url: special.imageUrl, alt: special.title } : undefined,
+    });
+  if (news) {
+    const url = news.media.type === "video" ? news.media.posterUrl : news.media.url;
+    cards.push({
+      href: "/novedades",
+      label: "Novedades",
+      title: news.title,
+      photo: url ? { url, alt: news.title } : undefined,
+    });
+  }
+  if (cards.length === 0) return null;
+
+  return (
+    <Section surface="cream" aria-labelledby="hoy">
+      <div className="container-site">
+        <Reveal>
+          <h2 id="hoy" className="text-h2">
+            Hoy en En Compañía
+          </h2>
+        </Reveal>
+        <ul className="mt-8 grid gap-5 md:mt-10 md:grid-cols-2 md:gap-8">
+          {cards.map((card, i) => (
+            <li
+              key={card.href}
+              data-reveal={i ? "right" : "left"}
+              style={{ "--reveal-delay": `${i * 120}ms` } as CSSProperties}
+            >
+              <Link
+                href={card.href}
+                className="group grid h-full grid-cols-[38%_1fr] overflow-hidden rounded-2xl border border-border bg-card transition-shadow duration-500 hover:shadow-[0_18px_40px_-24px_rgb(72_54_41/0.6)] focus-visible:outline-offset-4"
+              >
+                <div className="relative min-h-40 overflow-hidden bg-secondary">
+                  {card.photo && (
+                    <Pic
+                      source={card.photo}
+                      sizes="(min-width: 768px) 18vw, 38vw"
+                      className="transition-transform duration-700 ease-soft group-hover:scale-[1.04]"
+                    />
+                  )}
+                </div>
+                <div className="flex flex-col gap-2 p-5 md:p-7">
+                  <p className="text-sm font-semibold tracking-wide text-olive">{card.label}</p>
+                  <h3 className="font-serif text-h3 leading-tight">{card.title}</h3>
+                  {card.text && <p className="text-muted-foreground">{card.text}</p>}
+                  <span className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold tracking-wide">
+                    Ver más
+                    <ArrowRight
+                      aria-hidden
+                      className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                    />
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+  );
+}

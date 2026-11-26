@@ -342,7 +342,7 @@ export const PHOTOS = {
   }),
   flores: P({
     id: "flores",
-    alt: "Dos personas sonriendo con un ramo de flores en el salón",
+    alt: "Los dueños de En Compañía, sonriendo con un ramo de flores el día de la inauguración",
     theme: "momentos",
     focal: "50% 35%",
     hasPeople: true,

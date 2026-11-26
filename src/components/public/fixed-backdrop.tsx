@@ -64,7 +64,7 @@ export function FixedBackdrop({
       data-surface="photo"
       className={cn(
         "fixed-backdrop relative isolate flex items-center justify-center overflow-clip bg-espresso text-cream",
-        short ? "min-h-[45svh] md:min-h-[50svh]" : "min-h-[60svh] md:min-h-[80svh]",
+        short ? "min-h-[45svh] md:min-h-[50svh]" : "min-h-[55svh] md:min-h-[64svh]",
         className,
       )}
     >

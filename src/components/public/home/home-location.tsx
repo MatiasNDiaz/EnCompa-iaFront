@@ -1,58 +1,83 @@
 import { MapPin } from "lucide-react";
-import Image from "next/image";
 
-import { OPENING } from "@/assets/inauguracion";
+import { Pic } from "@/components/editorial/pic";
+import { Section } from "@/components/editorial/section";
 import { Reveal } from "@/components/motion/reveal";
 import { LinkButton } from "@/components/shared/link-button";
+import { SocialIcon } from "@/components/shared/social-icon";
 import { SITE } from "@/config/site";
+import { TodayHours } from "@/features/hours/components/today-hours";
+import type { OpeningException } from "@/features/hours/schemas";
+import { getSocialLinks } from "@/features/settings/format";
 import type { SiteSettings } from "@/features/settings/queries";
 
-/** Ubicación: dirección y "Cómo llegar" solo si están cargados; si no, estado "Muy pronto". */
-export function HomeLocation({ settings }: { settings: SiteSettings | null }) {
+/**
+ * Ubicación: dirección, horario de hoy, "Cómo llegar" y redes, con la fachada de frente.
+ * Todo sale de site_settings; sin datos, "Muy pronto".
+ */
+export function HomeLocation({
+  settings,
+  exceptions,
+}: {
+  settings: SiteSettings | null;
+  exceptions: OpeningException[];
+}) {
   const directions = settings?.google_maps_directions_url;
+  const socials = settings ? getSocialLinks(settings) : [];
 
   return (
-    <section aria-labelledby="ubicacion" className="pb-20 md:pb-32">
-      <div className="container-site">
-        <div className="grid items-center gap-10 overflow-hidden rounded-3xl bg-secondary md:grid-cols-12">
-          <Reveal className="px-6 pt-10 md:col-span-6 md:py-16 md:pl-14">
-            <p className="eyebrow mb-4 text-olive">Ubicación</p>
-            <h2 id="ubicacion" className="text-h2">
-              {SITE.locality}
-            </h2>
-            <p className="mt-5 flex items-start gap-2 text-lead text-muted-foreground">
-              <MapPin className="mt-1.5 size-5 shrink-0 text-olive" aria-hidden />
-              {settings?.address ?? "Muy pronto vas a encontrar acá la dirección y los horarios."}
+    <Section surface="cream-deep" aria-labelledby="ubicacion" className="overflow-x-clip">
+      <div className="container-site grid items-center gap-10 md:grid-cols-12 md:gap-16">
+        <Reveal variant="left" className="md:col-span-5">
+          <h2 id="ubicacion" className="text-h2">
+            {SITE.locality}
+          </h2>
+          <p className="mt-5 flex items-start gap-2 text-lead">
+            <MapPin className="mt-1.5 size-5 shrink-0 text-olive" aria-hidden />
+            {settings?.address ?? "Muy pronto vas a encontrar acá la dirección y los horarios."}
+          </p>
+          {settings?.opening_hours && (
+            <p className="mt-3 pl-7 text-muted-foreground">
+              <TodayHours hours={settings.opening_hours} exceptions={exceptions} />
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              {directions ? (
-                <LinkButton href={directions} target="_blank" rel="noopener noreferrer" arrow>
-                  Cómo llegar
-                </LinkButton>
-              ) : (
-                <LinkButton href="/contacto" variant="outline" arrow>
-                  Ubicación y contacto
-                </LinkButton>
-              )}
-            </div>
-          </Reveal>
+          )}
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            {directions ? (
+              <LinkButton href={directions} target="_blank" rel="noopener noreferrer" arrow>
+                Cómo llegar
+              </LinkButton>
+            ) : (
+              <LinkButton href="/contacto" variant="outline" arrow>
+                Ubicación y contacto
+              </LinkButton>
+            )}
+            {socials.length > 0 && (
+              <ul className="flex gap-1" aria-label="Redes sociales">
+                {socials.map((social) => (
+                  <li key={social.label}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${social.label} de ${SITE.name} (se abre en otra pestaña)`}
+                      title={social.label}
+                      className="inline-flex size-11 items-center justify-center rounded-full text-olive transition-colors hover:bg-olive hover:text-cream"
+                    >
+                      <SocialIcon name={social.icon} className="size-[1.1rem]" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </Reveal>
 
-          {/* Fachada de frente (foto del local). */}
-          <Reveal
-            variant="clip"
-            className="relative mx-4 mb-4 aspect-[3/2] overflow-hidden rounded-2xl md:col-span-6 md:mx-0 md:my-4 md:mr-4"
-          >
-            <Image
-              src={OPENING.fachadaFrente.image}
-              alt={OPENING.fachadaFrente.alt}
-              fill
-              sizes="(min-width: 768px) 45vw, 100vw"
-              placeholder="blur"
-              className="object-cover"
-            />
-          </Reveal>
-        </div>
+        <Reveal variant="right" className="md:col-span-7">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-[5px]">
+            <Pic source="fachada-frente" sizes="(min-width: 768px) 55vw, 100vw" />
+          </div>
+        </Reveal>
       </div>
-    </section>
+    </Section>
   );
 }

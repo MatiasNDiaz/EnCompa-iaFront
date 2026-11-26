@@ -1,34 +1,41 @@
-import type { StaticImageData } from "next/image";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import type { CSSProperties } from "react";
 
-import { OPENING } from "@/assets/inauguracion";
 import { SESSION_PHOTOS } from "@/assets/sesion";
+import { Pic, type PicSource } from "@/components/editorial/pic";
+import { Section } from "@/components/editorial/section";
 import { Reveal } from "@/components/motion/reveal";
 import { BrandIcon, type BrandIconName } from "@/components/shared/brand-icon";
-import { TextLink } from "@/components/shared/link-button";
-import { MENU_CATEGORY_IMAGES } from "@/assets/menu";
-import { MediaImage } from "@/components/shared/media-image";
-import { SectionHeading } from "@/components/shared/section-heading";
 import { SITE } from "@/config/site";
-import type { SiteContentMap, SiteContentBlock } from "@/features/institutional/queries";
-import { cn } from "@/lib/utils";
+import type { SiteContentBlock, SiteContentMap } from "@/features/institutional/queries";
+import { getMediaUrl } from "@/lib/storage/media";
 
 const OFFERS: {
   key: "offer_coffee" | "offer_tapas" | "offer_cocktails";
   icon: BrandIconName;
   anchor: string;
+  /** Foto real de cada propuesta (si el panel no cargó otra). */
+  photo: PicSource;
 }[] = [
-  { key: "offer_coffee", icon: "taza", anchor: "cafeteria" },
-  { key: "offer_tapas", icon: "plato", anchor: "tapeo-y-para-compartir" },
-  { key: "offer_cocktails", icon: "copa", anchor: "cocteleria" },
+  {
+    key: "offer_coffee",
+    icon: "taza",
+    anchor: "cafeteria",
+    photo: {
+      image: SESSION_PHOTOS.cafeCappuccinoCroissants,
+      alt: "Cappuccino con latte art y croissants",
+    },
+  },
+  { key: "offer_tapas", icon: "plato", anchor: "tapeo-y-para-compartir", photo: "bocados-bandeja" },
+  { key: "offer_cocktails", icon: "copa", anchor: "cocteleria", photo: "coctel-mano" },
 ];
 
-/** Fotos reales del local por bloque (sin rótulo). El resto usa la foto de banco de la carta. */
-const REAL_PHOTOS: Partial<Record<(typeof OFFERS)[number]["key"], StaticImageData>> = {
-  offer_coffee: SESSION_PHOTOS.cafeCappuccinoCroissants,
-  offer_cocktails: OPENING.coctelBarra.image,
-};
-
-/** "Nuestra propuesta": Café / Tapeo / Cocktails, alternando imagen y texto. */
+/**
+ * "Nuestra propuesta": Café · Tapeo · Cocktails en 3 tarjetas verticales de foto alta
+ * (3:4), en una fila. Va ANTES de los momentos (primero qué ofrecemos, después cuándo).
+ * Mobile: carrusel con imán. Hover/foco: zoom leve de la foto.
+ */
 export function HomeOffer({ content }: { content: SiteContentMap }) {
   const blocks = OFFERS.map((offer) => ({ ...offer, block: content[offer.key] })).filter(
     (o): o is typeof o & { block: SiteContentBlock } => Boolean(o.block),
@@ -36,61 +43,59 @@ export function HomeOffer({ content }: { content: SiteContentMap }) {
   if (blocks.length === 0) return null;
 
   return (
-    <section
-      aria-labelledby="propuesta"
-      className="bg-[color-mix(in_oklab,var(--color-olive)_9%,var(--color-cream))] py-20 md:py-32"
-    >
+    <Section surface="cream-deep" aria-labelledby="propuesta" className="overflow-x-clip">
       <div className="container-site">
-        <SectionHeading
-          eyebrow="Nuestra propuesta"
-          title={<span id="propuesta">{SITE.descriptor}</span>}
-          align="center"
-        />
+        <Reveal className="mb-10 flex flex-col gap-3 md:mb-14 md:flex-row md:items-end md:justify-between">
+          <h2 id="propuesta" className="text-h2">
+            Nuestra propuesta
+          </h2>
+          <p className="font-serif text-xl text-olive italic md:text-2xl">{SITE.descriptor}</p>
+        </Reveal>
 
-        <div className="mt-16 flex flex-col gap-20 md:mt-24 md:gap-28">
-          {blocks.map(({ key, icon, anchor, block }, index) => {
-            const reversed = index % 2 === 1;
+        <ul className="snap-row -mx-5 flex gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 md:pb-0">
+          {blocks.map(({ key, icon, anchor, photo, block }, i) => {
+            const custom = getMediaUrl(block.image_path);
             return (
-              <article key={key} className="grid items-center gap-8 md:grid-cols-12 md:gap-16">
-                <Reveal
-                  variant={reversed ? "right" : "left"}
-                  className={cn("md:col-span-7", reversed && "md:order-2 md:col-start-6")}
+              <li
+                key={key}
+                data-reveal="up"
+                style={{ "--reveal-delay": `${i * 140}ms` } as CSSProperties}
+                className="w-[80%] shrink-0 sm:w-[46%] md:w-auto"
+              >
+                <Link
+                  href={`/carta/${anchor}`}
+                  className="group flex h-full flex-col rounded-2xl focus-visible:outline-offset-4"
                 >
-                  <MediaImage
-                    path={block.image_path}
-                    fallback={REAL_PHOTOS[key] ?? MENU_CATEGORY_IMAGES[anchor]}
-                    fallbackIsIllustrative={!REAL_PHOTOS[key]}
-                    alt={block.title ?? ""}
-                    placeholderLabel={block.title ?? "Propuesta"}
-                    sizes="(min-width: 768px) 55vw, 100vw"
-                    className="group aspect-[4/3] rounded-2xl"
-                    imageClassName="transition-transform duration-700 ease-soft group-hover:scale-[1.03]"
-                  />
-                </Reveal>
-
-                <Reveal
-                  variant={reversed ? "left" : "right"}
-                  delay={120}
-                  className={cn(
-                    "md:col-span-4",
-                    reversed ? "md:order-1 md:col-start-1" : "md:col-start-9",
-                  )}
-                >
-                  <BrandIcon name={icon} className="mb-6 h-14 w-20 text-terracotta" />
-                  <h3 className="text-h2">{block.title}</h3>
-                  {block.subtitle && (
-                    <p className="mt-3 font-serif text-xl text-olive italic">{block.subtitle}</p>
-                  )}
-                  {block.content && <p className="mt-5 text-muted-foreground">{block.content}</p>}
-                  <TextLink href={`/carta/${anchor}`} className="mt-7">
-                    Ver en la carta
-                  </TextLink>
-                </Reveal>
-              </article>
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-[5px]">
+                    <Pic
+                      source={custom ? { url: custom, alt: block.title ?? "" } : photo}
+                      sizes="(min-width: 768px) 30vw, 80vw"
+                      className="transition-transform duration-700 ease-soft group-hover:scale-[1.04] group-focus-visible:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col pt-6">
+                    <BrandIcon name={icon} className="mb-4 h-10 w-14 text-terracotta" />
+                    <h3 className="font-serif text-h3">{block.title}</h3>
+                    {block.subtitle && (
+                      <p className="mt-2 font-serif text-lg text-olive italic">{block.subtitle}</p>
+                    )}
+                    {block.content && (
+                      <p className="mt-3 text-muted-foreground">{block.content}</p>
+                    )}
+                    <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold tracking-wide">
+                      Ver en la carta
+                      <ArrowRight
+                        aria-hidden
+                        className="size-4 transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1"
+                      />
+                    </span>
+                  </div>
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
-    </section>
+    </Section>
   );
 }

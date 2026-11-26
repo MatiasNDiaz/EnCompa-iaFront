@@ -8,7 +8,11 @@ import { cn } from "@/lib/utils";
  * Una foto para las composiciones editoriales: del catálogo (`PhotoId`, con sus 3 tamaños)
  * o una importada estática (las de la sesión del 16-11 y los platos del local).
  */
-export type PicSource = PhotoId | { image: StaticImageData; alt: string; focal?: string };
+export type PicSource =
+  | PhotoId
+  | { image: StaticImageData; alt: string; focal?: string }
+  /** Foto cargada desde el panel (URL pública de Storage). */
+  | { url: string; alt: string; focal?: string };
 
 export const picAlt = (source: PicSource) =>
   typeof source === "string" ? photo(source).alt : source.alt;
@@ -36,6 +40,19 @@ export function Pic({
         priority={priority}
         decorative={decorative}
         className={className}
+      />
+    );
+  }
+  if ("url" in source) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- foto del panel (Storage)
+      <img
+        src={source.url}
+        alt={decorative ? "" : source.alt}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        className={cn("absolute inset-0 size-full object-cover", className)}
+        style={{ objectPosition: source.focal ?? "50% 50%" }}
       />
     );
   }

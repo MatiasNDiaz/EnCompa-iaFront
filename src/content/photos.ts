@@ -101,6 +101,12 @@ export const PHOTOS = {
     theme: "cafe",
     focal: "60% 45%",
   }),
+  "cafe-medialunas": P({
+    id: "cafe-medialunas",
+    alt: "Café con latte art y dos medialunas sobre la mesa de madera",
+    theme: "cafe",
+    focal: "50% 62%",
+  }),
   "bocados-bandeja": P({
     id: "bocados-bandeja",
     alt: "Manos tomando bocados de una bandeja",
@@ -248,6 +254,13 @@ export const PHOTOS = {
     alt: "Un invitado con su copa conversa con la bartender en el patio",
     theme: "equipo",
     focal: "45% 40%",
+    hasPeople: true,
+  }),
+  "bartender-patio": P({
+    id: "bartender-patio",
+    alt: "Bartender sonriendo mientras sirve hielo en la barra del patio",
+    theme: "equipo",
+    focal: "45% 35%",
     hasPeople: true,
   }),
   "midiendo-gin": P({

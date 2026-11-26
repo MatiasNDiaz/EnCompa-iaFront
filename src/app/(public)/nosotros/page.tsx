@@ -30,7 +30,7 @@ export default async function AboutPage() {
     <>
       <PageBanner
         photo="grupo-barra"
-        eyebrow="04 · Nuestra historia"
+        format="split"
         title={history?.title ?? "Nuestra historia"}
         intro={TEXTS.historyLead}
       />

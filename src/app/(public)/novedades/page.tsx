@@ -23,7 +23,7 @@ export default async function NewsPage() {
     <>
       <PageBanner
         photo="patio-gente"
-        eyebrow="Novedades"
+        format="low"
         title="Lo que pasa en En Compañía"
         intro="Eventos, promociones y propuestas especiales."
       />

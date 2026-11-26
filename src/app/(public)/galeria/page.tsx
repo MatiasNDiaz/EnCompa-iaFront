@@ -210,7 +210,6 @@ export default async function GalleryPage() {
     <>
       <PageBanner
         photo="patio-barra-hiedra"
-        eyebrow="06 · Galería"
         title="Galería"
         intro="Espacio · Café · Tapeo · Cocktails · Equipo"
       />

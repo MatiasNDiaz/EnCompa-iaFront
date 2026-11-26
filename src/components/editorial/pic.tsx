@@ -1,0 +1,62 @@
+import type { StaticImageData } from "next/image";
+
+import { Photo } from "@/components/shared/photo";
+import { photo, type PhotoId } from "@/content/photos";
+import { cn } from "@/lib/utils";
+
+/**
+ * Una foto para las composiciones editoriales: del catálogo (`PhotoId`, con sus 3 tamaños)
+ * o una importada estática (las de la sesión del 16-11 y los platos del local).
+ */
+export type PicSource = PhotoId | { image: StaticImageData; alt: string; focal?: string };
+
+export const picAlt = (source: PicSource) =>
+  typeof source === "string" ? photo(source).alt : source.alt;
+
+export function Pic({
+  source,
+  sizes,
+  className,
+  priority = false,
+  decorative = false,
+}: {
+  source: PicSource;
+  sizes: string;
+  /** Clases de la <img>; siempre llena su contenedor (que debe ser relative con tamaño). */
+  className?: string;
+  priority?: boolean;
+  decorative?: boolean;
+}) {
+  if (typeof source === "string") {
+    return (
+      <Photo
+        id={source}
+        fill
+        sizes={sizes}
+        priority={priority}
+        decorative={decorative}
+        className={className}
+      />
+    );
+  }
+  const { image, alt, focal = "50% 50%" } = source;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- archivo ya optimizado
+    <img
+      src={image.src}
+      width={image.width}
+      height={image.height}
+      alt={decorative ? "" : alt}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
+      className={cn("absolute inset-0 size-full object-cover", className)}
+      style={{
+        objectPosition: focal,
+        ...(image.blurDataURL && {
+          backgroundImage: `url(${image.blurDataURL})`,
+          backgroundSize: "cover",
+        }),
+      }}
+    />
+  );
+}

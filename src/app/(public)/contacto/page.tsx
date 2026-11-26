@@ -37,7 +37,7 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageBanner photo="cartel-toldos" eyebrow="09 · Ubicación" title={SITE.locality} />
+      <PageBanner photo="cartel-toldos" title={SITE.locality} />
 
       <div className="container-site grid gap-10 pt-14 pb-24 md:grid-cols-12 md:gap-16 md:pt-20 md:pb-32">
         <div className="flex flex-col gap-10 md:col-span-5">

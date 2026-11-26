@@ -88,7 +88,7 @@ export default async function TrainingsPage() {
     <>
       <PageBanner
         photo="barra-en-accion"
-        eyebrow="05 · Formación y experiencia"
+        format="split"
         title="Detrás de cada experiencia, hay conocimiento"
       />
 

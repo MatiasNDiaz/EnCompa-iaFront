@@ -516,6 +516,246 @@ html:has([data-sticky-save]) {
   }
 }
 
+/* =============================================================================
+   Superficies (Prompt 14): cada sección dice su fondo con <Section surface>, que
+   escribe data-surface. Regla: nunca dos secciones seguidas con la misma superficie
+   (lo verifica tests/e2e/layout-rules.spec.ts).
+   - cream / cream-deep: texto espresso.
+   - espresso / olive / terracotta: texto crema (contraste en docs/DESIGN.md).
+   El olive es el mismo verde del footer (#536B50).
+   ============================================================================= */
+.surface-cream {
+  --surface-bg: var(--color-cream);
+  background-color: var(--surface-bg);
+  color: var(--color-espresso);
+}
+.surface-cream-deep {
+  --surface-bg: color-mix(in oklab, var(--color-cream) 88%, var(--color-caramel));
+  background-color: var(--surface-bg);
+  color: var(--color-espresso);
+  /* El texto atenuado necesita un poco más de tinta sobre este crema. */
+  --muted-foreground: color-mix(in oklab, var(--color-espresso) 90%, var(--color-cream));
+}
+/* Espresso con la textura de papel marrón del manual, al ~18 %. */
+.surface-espresso {
+  background-color: var(--color-espresso);
+  background-image:
+    linear-gradient(rgb(72 54 41 / 0.82), rgb(72 54 41 / 0.82)),
+    url("/images/brand/textura-espresso.webp");
+  background-size: auto, 640px auto;
+  color: var(--color-cream);
+}
+/* Oliva con rayas verticales irregulares, muy sutiles (las del manual). */
+.surface-olive {
+  background-color: var(--color-olive);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(254 249 237 / 0.035) 0 2px,
+    transparent 2px 22px,
+    rgb(254 249 237 / 0.025) 22px 23px,
+    transparent 23px 41px,
+    rgb(40 52 38 / 0.06) 41px 44px,
+    transparent 44px 67px
+  );
+  color: var(--color-cream);
+}
+/* Terracota con su textura. El fondo base va un poco oscurecido con espresso para que el
+   texto crema llegue a 4,8:1 (con el terracota puro da 4:1 y solo sirve para títulos). */
+.surface-terracotta {
+  background-color: rgb(147 100 71);
+  background-image:
+    linear-gradient(rgb(147 100 71 / 0.86), rgb(147 100 71 / 0.86)),
+    url("/images/brand/textura-terracota.webp");
+  background-size: auto, 600px auto;
+  color: var(--color-cream);
+}
+.surface-espresso {
+  --surface-bg: var(--color-espresso);
+}
+.surface-olive {
+  --surface-bg: var(--color-olive);
+}
+.surface-terracotta {
+  --surface-bg: rgb(147 100 71);
+}
+.surface-espresso,
+.surface-olive,
+.surface-terracotta {
+  --muted-foreground: color-mix(in oklab, var(--color-cream) 86%, transparent);
+  --border: color-mix(in oklab, var(--color-cream) 22%, transparent);
+  --ring: var(--color-cream);
+}
+.surface-espresso :focus-visible,
+.surface-olive :focus-visible,
+.surface-terracotta :focus-visible {
+  outline-color: var(--color-cream);
+}
+
+/* Borde de papel rasgado: solo entre crema y una superficie oscura (lo dibuja <Section
+   edge="torn">, con el color de la sección anterior). */
+.edge-torn {
+  position: absolute;
+  inset-inline: 0;
+  top: -1px;
+  height: 14px;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* Letra capital: Cormorant, 3 líneas, terracota. */
+.drop-cap::first-letter {
+  float: left;
+  margin: 0.06em 0.12em 0 0;
+  font-family: var(--font-serif);
+  font-size: 3.6em;
+  line-height: 0.82;
+  color: var(--color-terracotta);
+}
+
+/* Carrusel de mobile (tríptico, tarjetas): scroll horizontal con imán, sin barra. */
+.snap-row {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.snap-row::-webkit-scrollbar {
+  display: none;
+}
+.snap-row > * {
+  scroll-snap-align: center;
+}
+
+/* Polaroids de la historia: entran rotadas de más y se acomodan a su ángulo. */
+.js [data-reveal="polaroid"]:not([data-revealed]) {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) rotate(calc(var(--tilt, 0deg) * 3));
+}
+[data-reveal="polaroid"] {
+  transform: rotate(var(--tilt, 0deg));
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal="polaroid"]:not([data-revealed]) {
+    transform: rotate(var(--tilt, 0deg));
+  }
+}
+
+/* =============================================================================
+   Claim manuscrito que se escribe solo (efecto 8.3). Es el SVG original del logo
+   (recortado, sin la bajada vieja) usado como máscara: se pinta con currentColor y se
+   revela de izquierda a derecha, primero la línea 1 y después la 2; al final, la copa.
+   Una sola vez; sin JS o con reduced-motion se ve completo.
+   ============================================================================= */
+.claim-script {
+  position: relative;
+  aspect-ratio: 569.98 / 119;
+}
+.claim-script > span {
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  mask: url("/images/brand/claim-manuscrito.svg") center / contain no-repeat;
+}
+.claim-script > span:first-child {
+  clip-path: inset(0 0 56% 0);
+}
+.claim-script > span:last-child {
+  clip-path: inset(44% 0 0 0);
+}
+.claim-copa {
+  aspect-ratio: 69 / 95;
+  background-color: currentColor;
+  mask: url("/images/brand/claim-copa.svg") center / contain no-repeat;
+}
+/* El bloque no se desvanece: lo que "aparece" es el trazo. */
+.js [data-claim]:not([data-revealed]) {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-claim]:not([data-revealed]) .claim-script > span:first-child {
+    clip-path: inset(0 100% 56% 0);
+  }
+  .js [data-claim]:not([data-revealed]) .claim-script > span:last-child {
+    clip-path: inset(44% 81% 0 19%);
+  }
+  .js [data-claim]:not([data-revealed]) .claim-copa {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.92);
+  }
+  .js [data-claim] .claim-script > span:first-child {
+    transition: clip-path 900ms cubic-bezier(0.45, 0, 0.3, 1) 150ms;
+  }
+  .js [data-claim] .claim-script > span:last-child {
+    transition: clip-path 650ms cubic-bezier(0.45, 0, 0.3, 1) 1000ms;
+  }
+  .js [data-claim] .claim-copa {
+    transition:
+      opacity 500ms var(--ease-soft) 1650ms,
+      transform 700ms var(--ease-soft) 1650ms;
+  }
+}
+
+/* =============================================================================
+   "Del día a la noche" (efecto 8.1): la sección de los momentos cambia de fondo
+   mientras se baja (crema → caramelo → terracota → espresso) y el texto pasa a crema
+   antes de que deje de leerse. Sin soporte o con reduced-motion: cada tarjeta tiene su
+   propio fondo, sin transición (ver HomeMoments).
+   ============================================================================= */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .day-to-night {
+      animation: day-to-night linear both;
+      animation-timeline: view();
+      animation-range: entry 30% exit 60%;
+    }
+    .day-to-night .dtn-ink {
+      animation: dtn-ink linear both;
+      animation-timeline: view();
+      animation-range: entry 30% exit 60%;
+    }
+  }
+}
+/* Entre el caramelo claro y el terracota oscurecido hay un tramo donde ni el espresso ni
+   el crema llegan a 4,5:1. Por eso ahí el fondo SALTA (52 %) junto con el texto: la
+   mañana se dora de a poco (crema → caramelo, texto espresso ≥ 8:1) y la tarde se
+   oscurece de a poco (terracota → espresso, texto crema ≥ 4,8:1). */
+@keyframes day-to-night {
+  0%,
+  18% {
+    background-color: var(--color-cream);
+  }
+  51.9% {
+    background-color: color-mix(in oklab, var(--color-cream) 58%, var(--color-caramel));
+  }
+  52% {
+    background-color: rgb(147 100 71);
+  }
+  85%,
+  100% {
+    background-color: var(--color-espresso);
+  }
+}
+@keyframes dtn-ink {
+  0%,
+  51.9% {
+    color: var(--color-espresso);
+  }
+  52%,
+  100% {
+    color: var(--color-cream);
+  }
+}
+
+/* Vista previa flotante de la carta (efecto 8.2): solo con mouse. */
+.hover-preview {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hover-preview {
+    display: block;
+  }
+}
+
 @keyframes hero-zoom {
   from {
     transform: var(--hero-zoom-from);

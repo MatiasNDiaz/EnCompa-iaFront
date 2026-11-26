@@ -74,7 +74,7 @@ export default async function MenuPage({ searchParams }: PageProps<"/carta">) {
   return (
     <>
       {full ? (
-        <PageBanner photo="copas-bandeja" eyebrow="07 · Nuestra carta" title="Nuestra carta" low />
+        <PageBanner photo="cafe-medialunas" title="Nuestra carta" format="low" />
       ) : null}
       {!full && (
         <PageHeader

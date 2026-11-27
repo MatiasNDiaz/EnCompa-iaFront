@@ -571,7 +571,8 @@ html:has([data-sticky-save]) {
    y con el borde en arco, abierto hacia la foto: a media altura (la casa azul) entra más
    hacia la izquierda; arriba y abajo se extiende más hacia la derecha. La transición es
    ancha y suave. Es una máscara radial elíptica con centro en la foto (81 % del ancho,
-   42 % del alto; 150 % de alto: el arco de arriba no avanza tanto, a pedido de Mati).
+   30 % del alto; 220 % de alto: arriba el degradé casi no avanza, a pedido de Mati, y
+   abajo se curva un poco).
    Se mide sobre el área de contenido (84 rem centrados, la misma que alinea el texto), no
    sobre todo el ancho: en pantallas anchas el costado queda marrón pleno y el texto
    siempre sobre marrón. Dos capas de máscara: un bloque pleno para el costado y la "C"
@@ -584,15 +585,15 @@ html:has([data-sticky-save]) {
   /* El marrón arranca más oscuro a la izquierda y se aclara hacia la derecha. */
   background: linear-gradient(
     90deg,
-    rgb(54 39 29) 0,
-    rgb(64 47 36) calc(var(--hero-pad) + 9rem),
-    rgb(76 57 43) calc(var(--hero-pad) + 0.27 * var(--hero-box)),
-    rgb(100 74 56) calc(var(--hero-pad) + 0.42 * var(--hero-box))
+    rgb(66 49 37) 0,
+    rgb(72 54 41) calc(var(--hero-pad) + 9rem),
+    rgb(80 60 45) calc(var(--hero-pad) + 0.27 * var(--hero-box)),
+    rgb(102 76 57) calc(var(--hero-pad) + 0.42 * var(--hero-box))
   );
   -webkit-mask-image:
     linear-gradient(#000, #000),
     radial-gradient(
-      ellipse 52% 150% at 81% 42%,
+      ellipse 52% 220% at 81% 30%,
       transparent 0%,
       transparent 74%,
       rgb(0 0 0 / 0.3) 82%,
@@ -602,7 +603,7 @@ html:has([data-sticky-save]) {
   mask-image:
     linear-gradient(#000, #000),
     radial-gradient(
-      ellipse 52% 150% at 81% 42%,
+      ellipse 52% 220% at 81% 30%,
       transparent 0%,
       transparent 74%,
       rgb(0 0 0 / 0.3) 82%,

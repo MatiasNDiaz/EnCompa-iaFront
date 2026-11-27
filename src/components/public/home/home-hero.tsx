@@ -60,23 +60,17 @@ export function HomeHero({
         />
       </div>
 
-      {/* Desktop: fundido en CURVA (pedido de Mati: translúcido, en forma de parábola que
-          decrece hacia la foto). Atado a la columna del texto, para que el logo, el claim y
-          los botones queden siempre sobre marrón pleno:
-          1. espresso pleno hasta el borde del texto (inicio de la columna + 23 rem);
-          2. a continuación (16 rem), un cuarto de elipse con centro arriba a la derecha:
-             adentro se ve la foto, afuera el marrón. El borde cae rápido junto al texto y se
-             estira en una cola fina hacia la foto (más lejos abajo que arriba), con una
-             banda ancha translúcida. Nunca pasa la mitad del hero (1440 y 1900 px).
-             La máscara desvanece el borde derecho de la caja (abajo la elipse llega justo
-             hasta ahí y sin ella quedaba un corte vertical). */}
+      {/* Desktop: panel marrón con borde en CURVA AMPLIA (referencia de Mati, medida sobre
+          su imagen): arranca arriba en ~1/5 del ancho, baja curvándose hacia el centro y
+          termina abajo cerca de la mitad. Es el borde de una elipse grande (81 rem × 130 %
+          del alto) con centro arriba a la derecha, fuera del hero: adentro se ve la foto,
+          afuera el marrón, con un borde suave. Una sola capa sobre todo el hero:
+          - fondo: espresso levemente más claro arriba y más oscuro abajo (como la referencia);
+          - máscara: la elipse, ubicada respecto del inicio de la columna del texto (--tl):
+            mismas proporciones en 1024, 1440 y 1900 px, y el texto queda sobre el marrón. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-0 hidden w-[26rem] bg-espresso md:block lg:w-[calc(max(3rem,(100vw-84rem)/2+3rem)+23rem)]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-[calc(26rem-1px)] hidden w-[calc(16rem+1px)] bg-[radial-gradient(ellipse_100%_100%_at_100%_0%,rgb(72_54_41/0)_0%,rgb(72_54_41/0)_38%,rgb(72_54_41/0.12)_52%,rgb(72_54_41/0.3)_65%,rgb(72_54_41/0.52)_77%,rgb(72_54_41/0.75)_88%,rgb(72_54_41/0.92)_95%,rgb(72_54_41)_100%)] [mask-image:linear-gradient(90deg,black_50%,transparent_100%)] md:block lg:left-[calc(max(3rem,(100vw-84rem)/2+3rem)+23rem-1px)]"
+        className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(172deg,rgb(92_66_48)_0%,rgb(72_54_41)_48%,rgb(56_41_31)_100%)] [mask-image:radial-gradient(ellipse_81rem_130%_at_calc(var(--tl)+96rem)_0%,transparent_0%,transparent_95.5%,rgb(0_0_0/0.5)_98%,black_100%)] [--tl:3rem] md:block lg:[--tl:max(3rem,calc((100vw-84rem)/2+3rem))]"
       />
 
       <div className="relative w-full px-5 pt-6 pb-16 text-cream sm:px-8 md:col-span-5 md:col-start-1 md:row-start-1 md:flex md:items-center md:py-20 md:pr-6 md:pl-12 lg:pl-[max(3rem,calc((100vw-84rem)/2+3rem))]">

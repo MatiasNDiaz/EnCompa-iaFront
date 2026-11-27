@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 import { FORMATION_PHOTOS, SESSION_SPACE } from "@/assets/sesion";
-import { DetailStrip } from "@/components/editorial/detail-strip";
 import { Pic, type PicSource } from "@/components/editorial/pic";
+import { RotatingPhoto } from "@/components/editorial/rotating-photo";
 import { Section, type Surface } from "@/components/editorial/section";
 import { Reveal } from "@/components/motion/reveal";
 import { FixedBackdrop } from "@/components/public/fixed-backdrop";
@@ -71,7 +71,7 @@ const toItem = (entry: PhotoId | LightboxItem): LightboxItem =>
     : entry;
 
 /**
- * Formación (Prompt 14): banner → intro (verde) → Café (crema) → fondo fijo (el único) →
+ * Formación (Prompt 14): banner → intro + Café (crema) → fondo fijo (el único) →
  * Coctelería (espresso, espejado) → el equipo (crema). Los valores ya no se repiten acá
  * (viven en Nosotros). Textos oficiales: la intro sale de "Nuestra esencia", las
  * capacitaciones de `trainings`.
@@ -87,16 +87,15 @@ export default async function TrainingsPage() {
     <>
       <PageBanner photo="barra-en-accion" title="Detrás de cada experiencia, hay conocimiento" />
 
-      <Section surface="olive" pad="sm" aria-label="Nuestra formación">
-        <Reveal
-          as="p"
-          className="container-site mx-auto max-w-[60ch] text-center font-serif text-[clamp(1.3rem,1.1rem+0.7vw,1.7rem)] leading-snug"
-        >
-          {introFrom(content)}
-        </Reveal>
-      </Section>
-
-      {cafe && <TrainingModule training={cafe} surface="cream" reversed={false} />}
+      {/* La intro abre la sección de Café (sin bloque de color pegado al banner). */}
+      {cafe && (
+        <TrainingModule
+          training={cafe}
+          surface="cream"
+          reversed={false}
+          intro={introFrom(content)}
+        />
+      )}
 
       {rest.length > 0 && <FixedBackdrop photo="preparando-copas" short />}
 
@@ -114,7 +113,8 @@ export default async function TrainingsPage() {
   );
 }
 
-/** El equipo: la foto grupal con el compromiso oficial como pie, y el equipo en acción. */
+/** El equipo: la foto grupal con el compromiso oficial como pie. (La tira de fotos del
+ * servicio va solo en Nosotros, a pedido: no repetir la misma sección en dos páginas.) */
 function Team() {
   return (
     <Section surface="cream" aria-labelledby="equipo" className="overflow-x-clip">
@@ -140,25 +140,6 @@ function Team() {
             </figcaption>
           </figure>
         </Reveal>
-        <div className="mt-12 md:mt-16">
-          <h3 className="mb-5 text-sm font-semibold tracking-[0.14em] text-olive uppercase">
-            El equipo en acción
-          </h3>
-          <DetailStrip
-            label="El equipo en acción"
-            items={[
-              { image: FORMATION_PHOTOS.detalle.image, alt: FORMATION_PHOTOS.detalle.alt },
-              "sonrisa-barra",
-              "cuchara-bartender",
-              "mozo-ventanas",
-              "camisa-salon",
-              {
-                image: FORMATION_PHOTOS.hospitalidad.image,
-                alt: FORMATION_PHOTOS.hospitalidad.alt,
-              },
-            ]}
-          />
-        </div>
       </div>
     </Section>
   );
@@ -168,10 +149,13 @@ function TrainingModule({
   training,
   surface,
   reversed,
+  intro,
 }: {
   training: Training;
   surface: Surface;
   reversed: boolean;
+  /** Texto que abre la sección (la intro de la página, arriba de Café). */
+  intro?: string;
 }) {
   const details = [
     { label: "Institución", value: training.organization },
@@ -200,6 +184,18 @@ function TrainingModule({
         ? TEXTS.learn.cocteleria
         : null;
   const dark = surface === "espresso";
+  // Coctelería: la foto grande va rotando entre la portada y las de abajo (cada 3 s).
+  const rotation: PicSource[] | null =
+    training.slug === "cocteleria" && cover
+      ? [
+          cover,
+          ...(cmsPhotos.length > 0
+            ? cmsPhotos.map((p) => ({ url: p.src, alt: p.alt }))
+            : (own?.gallery ?? []).map((g) =>
+                typeof g === "string" ? g : { url: g.src, alt: g.alt },
+              )),
+        ]
+      : null;
 
   return (
     <Section
@@ -207,15 +203,31 @@ function TrainingModule({
       aria-labelledby={`${training.slug}-title`}
       className="overflow-x-clip"
     >
+      {intro && (
+        <Reveal
+          as="p"
+          className="container-site mx-auto mb-12 max-w-[60ch] text-center font-serif text-[clamp(1.3rem,1.1rem+0.7vw,1.7rem)] leading-snug md:mb-16"
+        >
+          {intro}
+        </Reveal>
+      )}
       <div className="container-site grid items-start gap-10 md:grid-cols-12 md:gap-16">
         {cover && (
           <Reveal
             variant={reversed ? "right" : "left"}
             className={cn("md:col-span-5", reversed && "md:order-2 md:col-start-8")}
           >
-            <div className="parallax-inner relative aspect-[4/3] overflow-hidden rounded-[5px] md:aspect-square">
-              <Pic source={cover} sizes="(min-width: 768px) 40vw, 100vw" />
-            </div>
+            {rotation ? (
+              <RotatingPhoto
+                items={rotation}
+                sizes="(min-width: 768px) 40vw, 100vw"
+                className="aspect-[4/3] rounded-[5px] md:aspect-square"
+              />
+            ) : (
+              <div className="parallax-inner relative aspect-[4/3] overflow-hidden rounded-[5px] md:aspect-square">
+                <Pic source={cover} sizes="(min-width: 768px) 40vw, 100vw" />
+              </div>
+            )}
             {gallery.length > 0 && (
               <LightboxGallery
                 label={`Fotos de ${training.title}`}

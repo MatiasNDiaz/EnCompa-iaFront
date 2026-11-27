@@ -11,6 +11,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: item.href === "/" ? 1 : item.href === "/carta" ? 0.9 : 0.7,
   }));
 
+  // Recorré el espacio: no está en la navbar (se llega desde el hero), pero se indexa.
+  pages.push({
+    url: new URL("/recorrido", SITE.url).toString(),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  });
+
   // Una URL por sección de la carta.
   const categories: MetadataRoute.Sitemap = (await getMenu()).map((category) => ({
     url: new URL(`/carta/${category.slug}`, SITE.url).toString(),

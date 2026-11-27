@@ -14,10 +14,11 @@ test.beforeEach(async ({ page }) => {
 const PAGES = [
   { path: "/", h1: /Donde los encuentros saben mejor/ },
   { path: "/carta", h1: "Nuestra carta" },
-  { path: "/nosotros", h1: "Una historia que nació alrededor de una mesa" },
+  { path: "/nosotros", h1: "Nosotros" },
   { path: "/capacitaciones", h1: "Detrás de cada experiencia, hay conocimiento" },
   { path: "/galeria", h1: "Galería" },
   { path: "/contacto", h1: "La Cumbre, Córdoba" },
+  { path: "/recorrido", h1: "Recorré el espacio" },
 ];
 
 test.describe("Web pública · páginas", () => {
@@ -59,42 +60,39 @@ const CATEGORIES = [
 ];
 
 test.describe("Web pública · carta", () => {
-  test("las 8 secciones son banners con foto que enlazan a su detalle", async ({ page }) => {
+  test("las 8 secciones son tarjetas con foto que enlazan a su detalle", async ({ page }) => {
     await page.goto("/carta");
-    const links = page.getByRole("navigation", { name: "Secciones de la carta" }).getByRole("link");
-    await expect(links).toHaveCount(8);
-    for (const [i, { slug, name }] of CATEGORIES.entries()) {
-      await expect(links.nth(i)).toHaveAttribute("href", `/carta/${slug}`);
-      await expect(links.nth(i).getByRole("heading")).toHaveText(name);
-      await expect(links.nth(i).locator("img")).toHaveCount(1);
+    for (const { slug, name } of CATEGORIES) {
+      const card = page.locator(`main ul.grid a[href="/carta/${slug}"]`);
+      await expect(card).toHaveCount(1);
+      await expect(card.getByRole("heading")).toHaveText(name);
+      await expect(card.locator("img")).toHaveCount(1);
     }
+    // Cocktails: la foto real de la botella azul y los Fernet.
+    await expect(page.locator('main ul.grid a[href="/carta/cocteleria"] img')).toHaveAttribute(
+      "src",
+      /patio-botellas/,
+    );
   });
 
-  test("la cinta muestra las secciones reales con la taza, en movimiento", async ({ page }) => {
+  test("la barra fija de secciones lleva a cada una y marca la abierta", async ({ page }) => {
     await page.goto("/carta");
-    const marquee = page.locator(".marquee");
-    await expect(marquee).toHaveAttribute("aria-hidden", "true");
-    for (const { name } of CATEGORIES)
-      await expect(marquee).toContainText(name.toUpperCase(), { ignoreCase: true });
-    await expect(marquee.locator("svg").first()).toBeVisible();
-    // Se mueve de derecha a izquierda: la posición X de la pista disminuye con el tiempo.
-    const track = marquee.locator(".marquee-track");
-    const x1 = (await track.boundingBox())!.x;
-    await page.waitForTimeout(700);
-    const x2 = (await track.boundingBox())!.x;
-    expect(x2).toBeLessThan(x1);
+    const bar = page.getByRole("navigation", { name: "Secciones de la carta", exact: true });
+    await expect(bar.getByRole("link")).toHaveCount(CATEGORIES.length + 1);
+    await expect(bar.getByRole("link", { name: "Toda la carta" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await bar.getByRole("link", { name: "Pastelería" }).click();
+    await expect(page).toHaveURL(/\/carta\/pasteleria$/);
+    await expect(bar.getByRole("link", { name: "Pastelería" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    // Sigue a la vista al bajar.
+    await page.mouse.wheel(0, 2500);
+    await expect(bar).toBeInViewport();
   });
-
-  test("con prefers-reduced-motion la cinta queda quieta", async ({ browser }) => {
-    const context = await browser.newContext({ reducedMotion: "reduce" });
-    const page = await context.newPage();
-    await page.goto("/carta");
-    expect(
-      await page.locator(".marquee-track").evaluate((el) => getComputedStyle(el).animationName),
-    ).toBe("none");
-    await context.close();
-  });
-
   test("entre los 8 detalles están todas las tarjetas visibles, con su foto, texto, ingredientes y precio", async ({
     page,
   }) => {
@@ -153,7 +151,7 @@ test.describe("Web pública · carta", () => {
     page,
   }) => {
     await page.goto("/carta");
-    await page.getByRole("link", { name: "Sandwiches" }).click();
+    await page.locator('main ul.grid a[href="/carta/sandwiches"]').click();
     await expect(page).toHaveURL(/\/carta\/sandwiches$/);
     await expect(page.locator("#contenido article h3")).toHaveText(["Jamón y queso", "Pastrami"]);
 
@@ -285,7 +283,7 @@ test.describe("Web pública · navegación", () => {
     await expect(page).toHaveURL(/\/carta$/);
   });
 
-  test("ir a la carta desde abajo de otra página la muestra desde arriba (cinta visible)", async ({
+  test("ir a la carta desde abajo de otra página la muestra desde arriba (barra visible)", async ({
     page,
     isMobile,
   }) => {
@@ -301,10 +299,12 @@ test.describe("Web pública · navegación", () => {
     await toMenu.click();
     await expect(page).toHaveURL(/\/carta$/);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-    // La cinta queda completa por debajo del header (no tapada).
+    // La barra de secciones queda completa por debajo del header (no tapada).
     const header = (await page.getByRole("banner").boundingBox())!;
-    const marquee = (await page.locator(".marquee").boundingBox())!;
-    expect(marquee.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
+    const bar = (await page
+      .getByRole("navigation", { name: "Secciones de la carta", exact: true })
+      .boundingBox())!;
+    expect(bar.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
   });
 
   test("desktop: navegación principal y 'Nuestra carta' en el header", async ({
@@ -415,34 +415,31 @@ test.describe("Web pública · contenido y accesibilidad", () => {
   });
 });
 
-test.describe("Web pública · galería", () => {
-  test("una sola galería: /recorrido redirige a /galeria, con capítulos en orden y un índice", async ({
-    page,
-  }) => {
-    await page.goto("/recorrido");
-    await expect(page).toHaveURL(/\/galeria$/);
+test.describe("Web pública · galería y recorrido", () => {
+  test("galería en mosaico con filtros en la URL, sin filtros de color", async ({ page }) => {
+    await page.goto("/galeria");
     await expect(page.locator("h1")).toHaveText("Galería");
-
-    const chapters = page.locator("[data-chapter] h2");
-    await expect(chapters).toHaveText([
-      "El espacio",
+    const filters = page.getByRole("toolbar", { name: "Filtrar la galería" });
+    await expect(filters.getByRole("button")).toHaveText([
+      "Todo",
       "Café y tapeo",
       "Cocktails",
-      "El equipo",
+      "Equipo",
       "Momentos",
     ]);
-    const index = page.getByRole("navigation", { name: "Capítulos de la galería" });
-    await expect(index.getByRole("link")).toHaveCount(5);
+    const thumbs = page.getByRole("list", { name: "Fotos de la galería" }).getByRole("listitem");
+    await expect(thumbs).toHaveCount(18);
 
-    // El índice lleva al capítulo y lo marca como actual.
-    await index.getByRole("link", { name: /Cocktails/ }).click();
-    await expect(page).toHaveURL(/#capitulo-cocktails$/);
-    await expect(index.getByRole("link", { name: /Cocktails/ })).toHaveAttribute(
-      "aria-current",
-      "location",
+    await filters.getByRole("button", { name: "Equipo" }).click();
+    await expect(page).toHaveURL(/\?filtro=equipo$/);
+    await expect(filters.getByRole("button", { name: "Equipo" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
     );
+    await expect(thumbs).toHaveCount(10);
 
-    // Sin filtros de color sobre las fotos.
+    // Sin bandas de capítulo con fondo fijo ni filtros de color sobre las fotos.
+    await expect(page.locator("[data-fixed-backdrop]")).toHaveCount(0);
     const filtered = await page.evaluate(
       () =>
         [...document.querySelectorAll("main img")].filter(
@@ -460,13 +457,36 @@ test.describe("Web pública · galería", () => {
 
     const viewer = page.getByRole("dialog");
     await expect(viewer).toBeVisible();
-    await expect(viewer.getByText(/^1 \/ \d+ · El espacio$/)).toBeVisible();
+    await expect(viewer.getByText(/^1 \/ \d+$/)).toBeVisible();
 
     await page.keyboard.press("ArrowRight");
-    await expect(page.getByRole("dialog").getByText(/^2 \/ \d+ · El espacio$/)).toBeVisible();
+    await expect(page.getByRole("dialog").getByText(/^2 \/ \d+$/)).toBeVisible();
 
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toBeHidden();
     await expect(trigger).toBeFocused(); // el foco vuelve al disparador
+  });
+
+  test("recorrido: los 4 ambientes, con chips que llevan a cada uno", async ({ page }) => {
+    await page.goto("/recorrido");
+    await expect(page.locator("main h2")).toHaveText([
+      "El salón",
+      "La barra",
+      "Nuestros rincones",
+      "Los detalles",
+    ]);
+    const chips = page.getByRole("navigation", { name: "Ambientes" });
+    await chips.getByRole("link", { name: "Los detalles" }).click();
+    await expect(page).toHaveURL(/#detalles$/);
+    await expect(chips.getByRole("link", { name: "Los detalles" })).toHaveAttribute(
+      "aria-current",
+      "location",
+    );
+    // No está en la navbar (a pedido); se llega desde el hero.
+    await page.goto("/");
+    await expect(
+      page.getByRole("banner").getByRole("link", { name: "Recorré el espacio" }),
+    ).toHaveCount(0);
+    await expect(page.locator('[data-hero] a[href="/recorrido"]').first()).toBeAttached();
   });
 });

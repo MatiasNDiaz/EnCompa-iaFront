@@ -78,8 +78,8 @@ export default async function MenuCategoryPage({
 
   return (
     <>
-      {/* "Volver" arriba a la izquierda (la barra fija de secciones queda encima). */}
-      <div className="border-b border-border/60 bg-background">
+      {/* "Volver" siempre visible arriba a la izquierda, fijo debajo de la barra de secciones. */}
+      <div className="sticky top-[calc(var(--header-height)+3.5rem)] z-20 border-b border-border/60 bg-background/90 backdrop-blur-md">
         <div className="container-site flex h-12 items-center justify-between gap-3">
           <Link
             href={cartaHref(undefined, moment)}

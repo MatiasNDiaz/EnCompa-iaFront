@@ -18,6 +18,7 @@ import {
   parseMoment,
 } from "@/features/menu/moments";
 import { getMenu } from "@/features/menu/queries";
+import { realCategoryImage } from "@/features/menu/real-photos";
 
 /** Ícono de marca para las tarjetas sin foto. */
 const CATEGORY_ICONS: Record<string, BrandIconName> = {
@@ -77,8 +78,8 @@ export default async function MenuCategoryPage({
 
   return (
     <>
-      {/* "Volver" siempre visible arriba a la izquierda (fijo bajo el header). */}
-      <div className="sticky top-(--header-height) z-20 border-b border-border/60 bg-background/90 backdrop-blur-md">
+      {/* "Volver" arriba a la izquierda (la barra fija de secciones queda encima). */}
+      <div className="border-b border-border/60 bg-background">
         <div className="container-site flex h-12 items-center justify-between gap-3">
           <Link
             href={cartaHref(undefined, moment)}
@@ -105,7 +106,7 @@ export default async function MenuCategoryPage({
       </div>
 
       <CategoryBanner
-        image={getCategoryImage(category, index)}
+        image={realCategoryImage(category.slug) ?? getCategoryImage(category, index)}
         title={category.name}
         subtitle={category.description}
         as="h1"

@@ -1,20 +1,17 @@
 import type { CSSProperties, ReactNode } from "react";
 
 import { Pic, type PicSource } from "@/components/editorial/pic";
-import { SplitBleed } from "@/components/editorial/split-bleed";
-import type { Surface } from "@/components/editorial/section";
 import { cn } from "@/lib/utils";
 
 const delay = (ms: number) => ({ "--hero-delay": `${ms}ms` }) as CSSProperties;
 
 /**
- * Banner de página (Prompt 14 · opción A): el formato cambia según la página para que no
- * sean todos iguales. Sin números ni antetítulos: la foto, el título en Cormorant y, si
- * existe, una bajada oficial corta.
- * - `full`: foto a todo el ancho con un velo mínimo abajo (solo lo necesario para leer el
- *   título). Galería, Recorrido, Ubicación. 62 svh en desktop, 50 en mobile.
+ * Banner de página: foto a todo el ancho con el título encima. Sin números ni
+ * antetítulos: la foto, el título en Cormorant y, si existe, una bajada oficial corta.
+ * - `full`: velo mínimo abajo (solo lo necesario para leer el título). 62 svh en
+ *   desktop, 50 en mobile.
  * - `low`: igual, más bajo (40 svh). Carta y Novedades.
- * - `split`: foto a sangre + panel de color (SplitBleed). Nosotros y Formación.
+ * (El formato dividido —panel de color + foto— se sacó a pedido de Mati: no va.)
  * La foto es el LCP: prioridad y solo un zoom lento (CSS).
  */
 export function PageBanner({
@@ -22,17 +19,12 @@ export function PageBanner({
   title,
   intro,
   format = "full",
-  surface = "espresso",
-  photoSide = "right",
   children,
 }: {
   photo: PicSource;
   title: string;
   intro?: ReactNode;
-  format?: "full" | "low" | "split";
-  /** Color del panel (solo `split`). */
-  surface?: Exclude<Surface, "photo">;
-  photoSide?: "left" | "right";
+  format?: "full" | "low";
   children?: ReactNode;
 }) {
   const text = (
@@ -58,14 +50,6 @@ export function PageBanner({
       )}
     </>
   );
-
-  if (format === "split") {
-    return (
-      <SplitBleed source={photo} surface={surface} photoSide={photoSide} banner>
-        {text}
-      </SplitBleed>
-    );
-  }
 
   return (
     <header

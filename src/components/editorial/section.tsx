@@ -80,7 +80,7 @@ export function Section({
 /** Contorno de papel rasgado: pseudoaleatorio pero fijo (igual en servidor y cliente). */
 const TORN_PATH = (() => {
   let seed = 7;
-  const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  const rand = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const points: string[] = [];
   for (let x = 0; x <= 1200; x += 14 + Math.round(rand() * 22)) {
     points.push(`${x} ${(3 + rand() * 9).toFixed(1)}`);

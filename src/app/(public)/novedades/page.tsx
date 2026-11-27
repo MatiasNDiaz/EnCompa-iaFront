@@ -22,7 +22,7 @@ export default async function NewsPage() {
   return (
     <>
       <PageBanner
-        photo="patio-gente"
+        photo="brindis-foto"
         format="low"
         title="Lo que pasa en En Compañía"
         intro="Eventos, promociones y propuestas especiales."

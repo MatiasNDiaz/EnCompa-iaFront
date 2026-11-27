@@ -68,8 +68,19 @@ export function MobileMenu({ extras }: { extras: NavExtras }) {
             </button>
           </div>
 
-          <nav aria-label="Principal" className="mt-6 flex flex-col">
-            {withExtras(ALL_NAV, extras).map((item) => {
+          {/* "Ver carta" arriba de todo, grande: es lo que más se busca. */}
+          <Link
+            href="/carta"
+            onClick={close}
+            className="mt-4 inline-flex min-h-14 items-center justify-center rounded-full bg-accent px-6 text-base font-semibold tracking-wide text-accent-foreground"
+          >
+            Ver carta
+          </Link>
+
+          <nav aria-label="Principal" className="mt-4 flex flex-col">
+            {withExtras(ALL_NAV, extras)
+              .filter((item) => item.href !== "/carta")
+              .map((item) => {
               const active = isActivePath(pathname, item.href);
               return (
                 <Link
@@ -87,14 +98,6 @@ export function MobileMenu({ extras }: { extras: NavExtras }) {
               );
             })}
           </nav>
-
-          <Link
-            href="/carta"
-            onClick={close}
-            className="mt-auto inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 text-sm font-semibold tracking-wide text-accent-foreground"
-          >
-            Ver carta
-          </Link>
         </div>
       </dialog>
     </>

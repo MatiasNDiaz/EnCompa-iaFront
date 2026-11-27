@@ -4,7 +4,6 @@ import { HomeHero } from "@/components/public/home/home-hero";
 import { HomeLocation } from "@/components/public/home/home-location";
 import { HomeMoments } from "@/components/public/home/home-moments";
 import { HomeOffer } from "@/components/public/home/home-offer";
-import { HomeStory } from "@/components/public/home/home-story";
 import { HomeTeam } from "@/components/public/home/home-team";
 import { HomeToday } from "@/components/public/home/home-today";
 import { HomeWelcome } from "@/components/public/home/home-welcome";
@@ -18,7 +17,8 @@ import { getTrainings } from "@/features/trainings/queries";
 
 /**
  * Inicio (Prompt 14): hero → bienvenida → propuesta → momentos → fondo fijo con el claim
- * → hoy en En Compañía (si hay) → adelanto de la historia → equipo → ubicación.
+ * → hoy en En Compañía (si hay) → equipo → ubicación. (La foto de los dueños va solo en
+ * la historia de Nosotros, a pedido.)
  * Superficies alternadas (nunca dos iguales seguidas) y un solo fondo fijo.
  * Sin "Calidad en cada detalle" (vive en Nosotros) ni la galería (sacada a pedido).
  */
@@ -43,7 +43,6 @@ export default async function HomePage() {
         <ClaimScript write className="mx-auto max-w-3xl text-cream" />
       </FixedBackdrop>
       <HomeToday special={specials[0]} news={news[0]} />
-      <HomeStory history={content.history} />
       <HomeTeam trainings={trainings} />
       <HomeLocation settings={settings} exceptions={exceptions} />
     </>

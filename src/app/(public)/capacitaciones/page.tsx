@@ -85,12 +85,7 @@ export default async function TrainingsPage() {
 
   return (
     <>
-      <PageBanner
-        photo="barra-en-accion"
-        format="split"
-        surface="espresso"
-        title="Detrás de cada experiencia, hay conocimiento"
-      />
+      <PageBanner photo="barra-en-accion" title="Detrás de cada experiencia, hay conocimiento" />
 
       <Section surface="olive" pad="sm" aria-label="Nuestra formación">
         <Reveal

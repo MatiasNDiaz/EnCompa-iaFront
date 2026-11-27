@@ -23,9 +23,7 @@ export function PolaroidStack({ items, className }: { items: PicSource[]; classN
         <figure
           key={i}
           data-reveal="polaroid"
-          style={
-            { "--tilt": TILTS[i], "--reveal-delay": `${i * 220}ms` } as CSSProperties
-          }
+          style={{ "--tilt": TILTS[i], "--reveal-delay": `${i * 220}ms` } as CSSProperties}
           className={cn(
             "bg-[#fffdf6] p-2.5 pb-9 shadow-[0_22px_40px_-22px_rgb(40_30_22/0.65)] md:p-3 md:pb-11",
             PLACES[i],

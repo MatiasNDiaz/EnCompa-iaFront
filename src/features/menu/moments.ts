@@ -24,7 +24,12 @@ export type MomentDefinition = {
 export const MOMENTS: readonly MomentDefinition[] = [
   { value: "morning", param: "manana", label: "Mañana", ofLabel: "de la mañana" },
   { value: "midday", param: "mediodia", label: "Mediodía", ofLabel: "del mediodía" },
-  { value: "evening", param: "tarde-noche", label: "Tarde / Noche", ofLabel: "de la tarde / noche" },
+  {
+    value: "evening",
+    param: "tarde-noche",
+    label: "Tarde / Noche",
+    ofLabel: "de la tarde / noche",
+  },
 ];
 
 export const MOMENT_PARAM = "momento";

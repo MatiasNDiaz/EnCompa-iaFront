@@ -12,15 +12,25 @@ export function PhotoDuo({
   main,
   accent,
   flip = false,
+  landscape = false,
   className,
 }: {
   main: PicSource;
-  accent: PicSource;
+  /** Foto grande horizontal (4:3) en vez de vertical: para fotos que no se pueden recortar. */
+  landscape?: boolean;
+  /** Sin `accent`: una sola foto con el marco desplazado. */
+  accent?: PicSource;
   flip?: boolean;
   className?: string;
 }) {
   return (
-    <div className={cn("relative pb-12 md:pb-16", flip ? "pl-10 md:pl-14" : "pr-10 md:pr-14", className)}>
+    <div
+      className={cn(
+        "relative pb-12 md:pb-16",
+        flip ? "pl-10 md:pl-14" : "pr-10 md:pr-14",
+        className,
+      )}
+    >
       {/* Marco desplazado: misma caja que la foto grande, corrida 1rem. */}
       <span
         aria-hidden
@@ -30,19 +40,26 @@ export function PhotoDuo({
         )}
       />
       <Reveal variant={flip ? "right" : "left"}>
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[5px]">
+        <div
+          className={cn(
+            "relative overflow-hidden rounded-[5px]",
+            landscape ? "aspect-[4/3]" : "aspect-[4/5]",
+          )}
+        >
           <Pic source={main} sizes="(min-width: 768px) 36vw, 82vw" />
         </div>
       </Reveal>
-      <Reveal
-        variant="up"
-        delay={300}
-        className={cn("absolute bottom-0 w-[46%]", flip ? "left-0" : "right-0")}
-      >
-        <div className="relative aspect-square overflow-hidden rounded-[5px] border-[6px] border-(--surface-bg,var(--color-cream)) shadow-[0_24px_48px_-24px_rgb(40_30_22/0.6)]">
-          <Pic source={accent} sizes="(min-width: 768px) 17vw, 40vw" />
-        </div>
-      </Reveal>
+      {accent && (
+        <Reveal
+          variant="up"
+          delay={300}
+          className={cn("absolute bottom-0 w-[46%]", flip ? "left-0" : "right-0")}
+        >
+          <div className="relative aspect-square overflow-hidden rounded-[5px] border-[6px] border-(--surface-bg,var(--color-cream)) shadow-[0_24px_48px_-24px_rgb(40_30_22/0.6)]">
+            <Pic source={accent} sizes="(min-width: 768px) 17vw, 40vw" />
+          </div>
+        </Reveal>
+      )}
     </div>
   );
 }

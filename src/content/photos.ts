@@ -31,6 +31,8 @@ export type Photo = {
   hasPeople?: boolean;
   /** Editada con IA por el cliente (se borró una moto de la calle). */
   edited?: boolean;
+  /** false: queda en el catálogo pero no se publica (casi duplicada de otra). */
+  published?: false;
 };
 
 const P = (photo: Photo) => photo;
@@ -113,7 +115,7 @@ export const PHOTOS = {
     id: "cafe-medialunas",
     alt: "Café con latte art y dos medialunas sobre la mesa de madera",
     theme: "cafe",
-    focal: "50% 62%",
+    focal: "50% 60%",
   }),
   "bocados-bandeja": P({
     id: "bocados-bandeja",
@@ -240,7 +242,7 @@ export const PHOTOS = {
     id: "barra-en-accion",
     alt: "El equipo sirviendo en la barra",
     theme: "equipo",
-    focal: "55% 40%",
+    focal: "62% 6%",
     hasPeople: true,
   }),
   "revolviendo-gin": P({
@@ -296,6 +298,7 @@ export const PHOTOS = {
     id: "moza-perfil",
     alt: "Una moza de perfil en el salón",
     theme: "equipo",
+    published: false,
     focal: "45% 35%",
     hasPeople: true,
   }),
@@ -331,6 +334,7 @@ export const PHOTOS = {
     id: "bartender-noche",
     alt: "Bartender de perfil preparando tragos de noche",
     theme: "equipo",
+    published: false,
     focal: "55% 35%",
     hasPeople: true,
   }),

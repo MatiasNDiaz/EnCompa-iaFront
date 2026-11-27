@@ -3,11 +3,10 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 
+import { Section } from "@/components/editorial/section";
 import { Reveal } from "@/components/motion/reveal";
 import { MapEmbed } from "@/components/public/map-embed";
-import { BackdropQuote, FixedBackdrop } from "@/components/public/fixed-backdrop";
 import { PageBanner } from "@/components/public/page-banner";
-import { TEXTS } from "@/content/texts";
 import { LinkButton } from "@/components/shared/link-button";
 import { SocialIcon } from "@/components/shared/social-icon";
 import { SITE } from "@/config/site";
@@ -39,126 +38,123 @@ export default async function ContactPage() {
     <>
       <PageBanner photo="cartel-toldos" title={SITE.locality} />
 
-      <div className="container-site grid gap-10 pt-14 pb-24 md:grid-cols-12 md:gap-16 md:pt-20 md:pb-32">
-        <div className="flex flex-col gap-10 md:col-span-5">
-          <Block eager icon={<MapPin aria-hidden />} title="Dirección">
-            {settings?.address ? (
-              <address className="not-italic">{settings.address}</address>
-            ) : (
-              <Soon>Muy pronto vas a encontrar acá la dirección.</Soon>
-            )}
-            {settings?.google_maps_directions_url && (
-              <LinkButton
-                href={settings.google_maps_directions_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                arrow
-                className="mt-5"
-              >
-                Cómo llegar
-              </LinkButton>
-            )}
-          </Block>
+      <Section surface="cream" pad="none" aria-label="Dirección, horarios y contacto">
+        <div className="container-site grid gap-10 pt-12 pb-20 md:grid-cols-12 md:gap-16 md:pt-16 md:pb-24">
+          <div className="flex flex-col gap-10 md:col-span-5">
+            <Block eager icon={<MapPin aria-hidden />} title="Dirección">
+              {settings?.address ? (
+                <address className="not-italic">{settings.address}</address>
+              ) : (
+                <Soon>Muy pronto vas a encontrar acá la dirección.</Soon>
+              )}
+              {settings?.google_maps_directions_url && (
+                <LinkButton
+                  href={settings.google_maps_directions_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  arrow
+                  className="mt-5"
+                >
+                  Cómo llegar
+                </LinkButton>
+              )}
+            </Block>
 
-          {hours && (
-            <Block eager id="horarios" icon={<Clock aria-hidden />} title="Horarios">
-              <OpeningHoursBlock
-                hours={hours}
-                exceptions={exceptions}
-                today={barToday()}
-                fallback={null}
+            {hours && (
+              <Block eager id="horarios" icon={<Clock aria-hidden />} title="Horarios">
+                <OpeningHoursBlock
+                  hours={hours}
+                  exceptions={exceptions}
+                  today={barToday()}
+                  fallback={null}
+                />
+              </Block>
+            )}
+
+            {hasAnyContact && (
+              <Block icon={<MessageCircle aria-hidden />} title="Contacto">
+                <ul className="flex flex-col gap-2">
+                  {settings?.whatsapp && (
+                    <li className="flex items-center gap-2">
+                      <SocialIcon name="whatsapp" className="size-4 text-olive" />
+                      <a
+                        href={whatsappHref(settings.whatsapp)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium underline-offset-4 hover:underline"
+                      >
+                        Escribinos por WhatsApp
+                      </a>
+                    </li>
+                  )}
+                  {settings?.phone && (
+                    <li className="flex items-center gap-2">
+                      <Phone className="size-4 text-olive" aria-hidden />
+                      <a
+                        href={phoneHref(settings.phone)}
+                        className="font-medium underline-offset-4 hover:underline"
+                      >
+                        {settings.phone}
+                      </a>
+                    </li>
+                  )}
+                  {settings?.email && (
+                    <li className="flex items-center gap-2">
+                      <Mail className="size-4 text-olive" aria-hidden />
+                      <a
+                        href={mailHref(settings.email)}
+                        className="font-medium break-all underline-offset-4 hover:underline"
+                      >
+                        {settings.email}
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              </Block>
+            )}
+
+            {socials.length > 0 && (
+              <Block icon={<ArrowUpRight aria-hidden />} title="Redes">
+                <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                  {socials.map((social) => (
+                    <li key={social.label}>
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 font-medium underline-offset-4 hover:underline"
+                      >
+                        <SocialIcon name={social.icon} className="size-[1.1rem] text-olive" />
+                        {social.label}
+                        <ArrowUpRight className="size-4" aria-hidden />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </Block>
+            )}
+          </div>
+
+          <Reveal variant="fade" className="md:col-span-7">
+            {settings?.google_maps_embed_url ? (
+              <MapEmbed
+                src={settings.google_maps_embed_url}
+                title={`Mapa de ubicación de ${SITE.name}`}
+                address={settings.address}
+                className="aspect-[4/3] md:aspect-auto md:h-full md:min-h-[28rem]"
               />
-            </Block>
-          )}
-
-          {hasAnyContact && (
-            <Block icon={<MessageCircle aria-hidden />} title="Contacto">
-              <ul className="flex flex-col gap-2">
-                {settings?.whatsapp && (
-                  <li className="flex items-center gap-2">
-                    <SocialIcon name="whatsapp" className="size-4 text-olive" />
-                    <a
-                      href={whatsappHref(settings.whatsapp)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium underline-offset-4 hover:underline"
-                    >
-                      Escribinos por WhatsApp
-                    </a>
-                  </li>
-                )}
-                {settings?.phone && (
-                  <li className="flex items-center gap-2">
-                    <Phone className="size-4 text-olive" aria-hidden />
-                    <a
-                      href={phoneHref(settings.phone)}
-                      className="font-medium underline-offset-4 hover:underline"
-                    >
-                      {settings.phone}
-                    </a>
-                  </li>
-                )}
-                {settings?.email && (
-                  <li className="flex items-center gap-2">
-                    <Mail className="size-4 text-olive" aria-hidden />
-                    <a
-                      href={mailHref(settings.email)}
-                      className="font-medium break-all underline-offset-4 hover:underline"
-                    >
-                      {settings.email}
-                    </a>
-                  </li>
-                )}
-              </ul>
-            </Block>
-          )}
-
-          {socials.length > 0 && (
-            <Block icon={<ArrowUpRight aria-hidden />} title="Redes">
-              <ul className="flex flex-wrap gap-x-6 gap-y-2">
-                {socials.map((social) => (
-                  <li key={social.label}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-medium underline-offset-4 hover:underline"
-                    >
-                      <SocialIcon name={social.icon} className="size-[1.1rem] text-olive" />
-                      {social.label}
-                      <ArrowUpRight className="size-4" aria-hidden />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </Block>
-          )}
+            ) : (
+              <div className="flex aspect-[4/3] h-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-secondary/60 p-8 text-center md:min-h-[28rem]">
+                <MapPin className="size-8 text-olive" aria-hidden />
+                <p className="font-serif text-h3">Mapa muy pronto</p>
+                <p className="max-w-xs text-sm text-muted-foreground">
+                  Cuando esté cargada la ubicación, vas a ver el mapa acá.
+                </p>
+              </div>
+            )}
+          </Reveal>
         </div>
-
-        <Reveal variant="fade" className="md:col-span-7">
-          {settings?.google_maps_embed_url ? (
-            <MapEmbed
-              src={settings.google_maps_embed_url}
-              title={`Mapa de ubicación de ${SITE.name}`}
-              address={settings.address}
-              className="aspect-[4/3] md:aspect-auto md:h-full md:min-h-[28rem]"
-            />
-          ) : (
-            <div className="flex aspect-[4/3] h-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-secondary/60 p-8 text-center md:min-h-[28rem]">
-              <MapPin className="size-8 text-olive" aria-hidden />
-              <p className="font-serif text-h3">Mapa muy pronto</p>
-              <p className="max-w-xs text-sm text-muted-foreground">
-                Cuando esté cargada la ubicación, vas a ver el mapa acá.
-              </p>
-            </div>
-          )}
-        </Reveal>
-      </div>
-
-      {/* Cierre: el cartel de noche, con el concepto de la web. */}
-      <FixedBackdrop photo="cartel-noche" short>
-        <BackdropQuote>{TEXTS.concept}</BackdropQuote>
-      </FixedBackdrop>
+      </Section>
     </>
   );
 }

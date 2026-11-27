@@ -16,7 +16,12 @@ const code = walk("src")
   .map((f) => readFileSync(f, "utf8"))
   .join("\n");
 
-const unused = ids.filter((id) => !code.includes(`"${id}"`));
+// Las marcadas `published: false` en photos.ts no cuentan como "sin usar".
+const catalog = readFileSync("src/content/photos.ts", "utf8");
+const unpublished = new Set(
+  [...catalog.matchAll(/id: "([a-z0-9-]+)",[^}]*?published: false/g)].map((m) => m[1]),
+);
+const unused = ids.filter((id) => !unpublished.has(id) && !code.includes(`"${id}"`));
 
 const expected = new Set(
   [
@@ -37,6 +42,7 @@ const repeated = heroes.filter((id, i) => heroes.indexOf(id) !== i);
 
 console.log(`Catálogo: ${ids.length} fotos · banners y fondos fijos: ${heroes.length}`);
 console.log(`Sin usar (${unused.length}): ${unused.join(", ") || "ninguna"}`);
+console.log(`No publicadas (${unpublished.size}): ${[...unpublished].join(", ") || "ninguna"}`);
 console.log(`Archivos huérfanos: ${orphans.join(", ") || "ninguno"}`);
 console.log(`Archivos faltantes: ${missing.join(", ") || "ninguno"}`);
 console.log(`Banners o fondos repetidos: ${[...new Set(repeated)].join(", ") || "ninguno"}`);

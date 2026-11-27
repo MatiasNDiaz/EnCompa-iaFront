@@ -20,7 +20,6 @@ export const MAIN_NAV: NavItem[] = [
   { href: "/nosotros", label: "Nosotros" },
   // Formación y equipo en una sola página.
   { href: "/capacitaciones", label: "Formación" },
-  // Galería única (reúne lo que antes era "El espacio": /recorrido redirige acá).
   { href: "/galeria", label: "Galería" },
   { href: "/contacto", label: "Ubicación" },
 ];
@@ -30,7 +29,7 @@ export const SECONDARY_NAV: NavItem[] = [];
 
 export const ALL_NAV: NavItem[] = [...MAIN_NAV, ...SECONDARY_NAV];
 
-/** Ítem "Novedades": va después de "Inicio" y solo si hay alguna publicada. */
+/** Ítem "Novedades": va después de "Galería" y solo si hay alguna publicada. */
 export const NEWS_NAV_ITEM: NavItem = { href: "/novedades", label: "Novedades" };
 
 /** Qué ítems condicionales se muestran (según haya contenido publicado). */
@@ -38,6 +37,7 @@ export type NavExtras = { news: boolean };
 
 export function withExtras(items: NavItem[], extras: NavExtras): NavItem[] {
   const added = extras.news ? [NEWS_NAV_ITEM] : [];
-  const home = items.findIndex((item) => item.href === "/");
-  return [...items.slice(0, home + 1), ...added, ...items.slice(home + 1)];
+  const gallery = items.findIndex((item) => item.href === "/galeria");
+  const at = gallery === -1 ? items.length : gallery + 1;
+  return [...items.slice(0, at), ...added, ...items.slice(at)];
 }

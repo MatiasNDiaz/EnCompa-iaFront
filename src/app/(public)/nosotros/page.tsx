@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { LOCAL_PHOTOS } from "@/assets/local";
 import { Pic, type PicSource } from "@/components/editorial/pic";
+import { DetailStrip } from "@/components/editorial/detail-strip";
 import { PhotoDuo } from "@/components/editorial/photo-duo";
 import { PhotoTriptych } from "@/components/editorial/photo-triptych";
 import { PolaroidStack } from "@/components/editorial/polaroid-stack";
@@ -11,7 +12,6 @@ import { Reveal } from "@/components/motion/reveal";
 import { BackdropQuote, FixedBackdrop } from "@/components/public/fixed-backdrop";
 import { PageBanner } from "@/components/public/page-banner";
 import { BrandLogo } from "@/components/shared/brand-logo";
-import { LinkButton } from "@/components/shared/link-button";
 import { staggerDelay } from "@/config/motion";
 import { TEXTS } from "@/content/texts";
 import { getSiteContent, type SiteContentBlock } from "@/features/institutional/queries";
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 /**
  * Nosotros (Prompt 14): banner → historia en 3 capítulos → fondo fijo con la cita (el
  * único de la página) → qué significa En Compañía → esencia (su único lugar en el sitio)
- * → misión y visión → valores (su único lugar) → la experiencia → la diferencia → cierre.
+ * → misión y visión → valores (su único lugar) → la experiencia → la diferencia.
  * Superficies alternadas: nunca dos iguales seguidas. Textos oficiales sin cambios.
  */
 export default async function AboutPage() {
@@ -38,13 +38,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageBanner
-        photo="grupo-barra"
-        format="split"
-        surface="espresso"
-        title="Nosotros"
-        intro={TEXTS.historyLead}
-      />
+      <PageBanner photo="grupo-barra" title="Nosotros" intro={TEXTS.historyLead} />
 
       {history && <History block={history} />}
 
@@ -141,17 +135,6 @@ export default async function AboutPage() {
       {experience && <Experience block={experience} />}
 
       {differentiation && <Differentiation block={differentiation} />}
-
-      <Section surface="espresso" pad="sm" aria-label="Seguí recorriendo">
-        <div className="container-site flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-center">
-          <LinkButton href="/capacitaciones" variant="light" arrow>
-            Conocé nuestra formación
-          </LinkButton>
-          <LinkButton href="/carta" variant="accent">
-            Ver la carta
-          </LinkButton>
-        </div>
-      </Section>
     </>
   );
 }
@@ -195,7 +178,7 @@ function History({ block }: { block: SiteContentBlock }) {
                   {/* Contador del capítulo, solo decorativo. */}
                   <span
                     aria-hidden
-                    className="absolute -top-2 left-0 font-serif text-sm tracking-[0.3em] text-caramel md:-left-10 md:top-1"
+                    className="absolute -top-2 left-0 font-serif text-sm tracking-[0.3em] text-caramel md:top-1 md:-left-10"
                   >
                     {["I", "II", "III"][i]}
                   </span>
@@ -222,13 +205,18 @@ function History({ block }: { block: SiteContentBlock }) {
                   )}
                 >
                   {Array.isArray(chapter.photo) ? (
-                    <PolaroidStack items={chapter.photo} className="mx-auto max-w-[19rem] md:max-w-sm" />
+                    <PolaroidStack
+                      items={chapter.photo}
+                      className="mx-auto max-w-[19rem] md:max-w-sm"
+                    />
                   ) : (
                     <Reveal variant={photoRight ? "right" : "left"}>
                       <div
                         className={cn(
                           "parallax-inner relative overflow-hidden rounded-[5px]",
-                          chapter.photo === "flores" ? "aspect-[3/2] md:aspect-[5/4]" : "aspect-[3/2] md:aspect-[4/3]",
+                          chapter.photo === "flores"
+                            ? "aspect-[3/2] md:aspect-[5/4]"
+                            : "aspect-[3/2] md:aspect-[4/3]",
                         )}
                       >
                         <Pic source={chapter.photo} sizes="(min-width: 768px) 38vw, 100vw" />
@@ -261,7 +249,9 @@ function NameMeaning({ block }: { block: SiteContentBlock }) {
             <h2 id="significado" className="text-h2">
               {block.title}
             </h2>
-            {block.content && <p className="mt-5 text-lead text-muted-foreground">{block.content}</p>}
+            {block.content && (
+              <p className="mt-5 text-lead text-muted-foreground">{block.content}</p>
+            )}
           </Reveal>
         </div>
         <ol className="mt-12 grid gap-8 md:mt-16 md:grid-cols-3 md:gap-0 md:divide-x md:divide-caramel/70">
@@ -287,7 +277,7 @@ function NameMeaning({ block }: { block: SiteContentBlock }) {
 /** La experiencia: cada momento (Bienvenido · A gusto · Con ganas de volver) con su foto. */
 function Experience({ block }: { block: SiteContentBlock }) {
   if (!block.items?.length) return null;
-  const photos: PicSource[] = ["moza-ofreciendo", "moza-mesa", "dos-en-la-barra"];
+  const photos: PicSource[] = ["moza-ofreciendo", "ofreciendo-bocados", "dos-en-la-barra"];
   return (
     <Section surface="cream" aria-labelledby="experiencia" className="overflow-x-clip">
       <div className="container-site">
@@ -309,6 +299,19 @@ function Experience({ block }: { block: SiteContentBlock }) {
                 </>
               ),
             }))}
+          />
+        </div>
+        {/* Más del servicio en el salón: mozos y mozas trabajando. */}
+        <div className="mt-10 md:mt-14">
+          <DetailStrip
+            label="El servicio en el salón"
+            items={[
+              "mozo-bandeja",
+              "bandeja-aperitivos",
+              "sirviendo-aperitivo",
+              "mozo-ventanas",
+              "camisa-salon",
+            ]}
           />
         </div>
       </div>

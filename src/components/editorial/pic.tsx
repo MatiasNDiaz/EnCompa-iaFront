@@ -1,7 +1,7 @@
 import type { StaticImageData } from "next/image";
 
 import { Photo } from "@/components/shared/photo";
-import { photo, type PhotoId } from "@/content/photos";
+import { photo, src, srcSet, type PhotoId } from "@/content/photos";
 import { cn } from "@/lib/utils";
 
 /**
@@ -16,6 +16,34 @@ export type PicSource =
 
 export const picAlt = (source: PicSource) =>
   typeof source === "string" ? photo(source).alt : source.alt;
+
+/** Para los visores (ZoomGrid): URL, srcset y foco de cualquier PicSource. */
+export function toZoomItem(source: PicSource, id: string, caption?: string | null) {
+  if (typeof source === "string") {
+    const p = photo(source);
+    return {
+      id,
+      src: src(p),
+      srcSet: srcSet(p),
+      alt: p.alt,
+      focal: p.focal,
+      blur: p.blur,
+      ratio: p.width / p.height,
+      caption,
+    };
+  }
+  if ("url" in source)
+    return { id, src: source.url, alt: source.alt, focal: source.focal, caption };
+  return {
+    id,
+    src: source.image.src,
+    alt: source.alt,
+    focal: source.focal,
+    blur: source.image.blurDataURL,
+    ratio: source.image.width / source.image.height,
+    caption,
+  };
+}
 
 export function Pic({
   source,

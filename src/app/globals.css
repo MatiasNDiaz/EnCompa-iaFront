@@ -590,37 +590,54 @@ html:has([data-sticky-save]) {
     rgb(80 60 45) calc(var(--hero-pad) + 0.27 * var(--hero-box)),
     rgb(102 76 57) calc(var(--hero-pad) + 0.42 * var(--hero-box))
   );
+  /* Cuatro capas de máscara (resultado: 1 ∪ 2 ∪ (3 ∩ 4)):
+     1. el costado, pleno;
+     2. la "C" con borde CORTO: en todo el alto, el marrón pleno termina con un borde suave
+        y breve;
+     3. la "C" con transición ANCHA y translúcida (deja ver la casa azul)…
+     4. …solo de la mitad para abajo: arriba se desvanece, así sobre el cielo claro el
+        paso a la foto es limpio e imperceptible (pedido de Mati). */
+  --hero-c-short: radial-gradient(
+    ellipse 52% 220% at 81% 30%,
+    transparent 0%,
+    transparent 93%,
+    rgb(0 0 0 / 0.55) 97%,
+    #000 100%
+  );
+  --hero-c-wide: radial-gradient(
+    ellipse 52% 220% at 81% 30%,
+    transparent 0%,
+    transparent 74%,
+    rgb(0 0 0 / 0.3) 82%,
+    rgb(0 0 0 / 0.68) 91%,
+    #000 100%
+  );
+  --hero-c-lower: linear-gradient(180deg, transparent 0%, transparent 20%, #000 48%);
   -webkit-mask-image:
-    linear-gradient(#000, #000),
-    radial-gradient(
-      ellipse 52% 220% at 81% 30%,
-      transparent 0%,
-      transparent 74%,
-      rgb(0 0 0 / 0.3) 82%,
-      rgb(0 0 0 / 0.68) 91%,
-      #000 100%
-    );
+    linear-gradient(#000, #000), var(--hero-c-short), var(--hero-c-wide), var(--hero-c-lower);
   mask-image:
-    linear-gradient(#000, #000),
-    radial-gradient(
-      ellipse 52% 220% at 81% 30%,
-      transparent 0%,
-      transparent 74%,
-      rgb(0 0 0 / 0.3) 82%,
-      rgb(0 0 0 / 0.68) 91%,
-      #000 100%
-    );
+    linear-gradient(#000, #000), var(--hero-c-short), var(--hero-c-wide), var(--hero-c-lower);
+  -webkit-mask-composite: source-over, source-over, source-in, source-over;
+  mask-composite: add, add, intersect, add;
   -webkit-mask-size:
     calc(var(--hero-pad) + 1px) 100%,
+    var(--hero-box) 100%,
+    var(--hero-box) 100%,
     var(--hero-box) 100%;
   mask-size:
     calc(var(--hero-pad) + 1px) 100%,
+    var(--hero-box) 100%,
+    var(--hero-box) 100%,
     var(--hero-box) 100%;
   -webkit-mask-position:
     0 0,
+    var(--hero-pad) 0,
+    var(--hero-pad) 0,
     var(--hero-pad) 0;
   mask-position:
     0 0,
+    var(--hero-pad) 0,
+    var(--hero-pad) 0,
     var(--hero-pad) 0;
 }
 .hero-curve-mobile {

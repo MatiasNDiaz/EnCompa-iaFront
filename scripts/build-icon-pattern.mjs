@@ -1,8 +1,6 @@
-// Genera los azulejos de íconos del manual (trazados sin modificar, de public/brand/icons)
+// Genera el azulejo de íconos del manual (trazados sin modificar, de public/brand/icons)
 // para dar textura a los fondos de color (pedido de Mati: que no se vean lisos y planos):
 // - patron-cafe-tragos.svg: tazas y copas en marrón oscuro, sobre espresso (el equipo).
-// - patron-platos-tragos.svg: platos y copas en blanco translúcido, sobre oliva (la
-//   propuesta del inicio).
 // Uso: node scripts/build-icon-pattern.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -43,6 +41,4 @@ const tile = (wide, narrow, file) => {
 };
 
 const BROWN = "#33251b";
-const WHITE = "#ffffff";
 tile(icon("taza", BROWN), icon("copa", BROWN), "patron-cafe-tragos.svg");
-tile(icon("plato", WHITE, 0.13), icon("copa", WHITE, 0.13), "patron-platos-tragos.svg");

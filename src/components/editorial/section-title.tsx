@@ -24,6 +24,7 @@ export function SectionTitle({
   children,
   intro,
   as: Heading = "h2",
+  large = false,
   className,
 }: {
   id?: string;
@@ -31,6 +32,8 @@ export function SectionTitle({
   children: ReactNode;
   intro?: ReactNode;
   as?: "h2" | "h3";
+  /** Más grande y con la bajada sin atenuar (sobre una foto de fondo). */
+  large?: boolean;
   className?: string;
 }) {
   return (
@@ -41,7 +44,11 @@ export function SectionTitle({
           id={id}
           className={cn(
             "min-w-0 text-balance",
-            Heading === "h2" ? "text-h2" : "font-serif text-h3",
+            large
+              ? "font-serif text-[clamp(2.6rem,1.5rem+3.4vw,4.6rem)] leading-[1.05]"
+              : Heading === "h2"
+                ? "text-h2"
+                : "font-serif text-h3",
           )}
           style={{ maxWidth: twoLineWidth(children) }}
         >
@@ -51,7 +58,14 @@ export function SectionTitle({
       </div>
       <span aria-hidden className="mx-auto mt-5 block h-px w-16 bg-current opacity-55 md:w-24" />
       {intro && (
-        <div className="mx-auto mt-5 max-w-2xl text-lead text-balance opacity-85">{intro}</div>
+        <div
+          className={cn(
+            "mx-auto mt-5 max-w-2xl text-lead text-balance",
+            large ? "opacity-100" : "opacity-85",
+          )}
+        >
+          {intro}
+        </div>
       )}
     </Reveal>
   );

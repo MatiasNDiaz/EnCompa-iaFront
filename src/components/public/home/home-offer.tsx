@@ -45,23 +45,32 @@ export function HomeOffer({ content }: { content: SiteContentMap }) {
   if (blocks.length === 0) return null;
 
   return (
-    // Más baja que el resto del inicio y lisa, con platos y copas blancos (pedido de Mati).
-    <Section
-      surface="olive"
-      pad="md"
-      aria-labelledby="propuesta"
-      className="pattern-platos overflow-x-clip"
-    >
+    // Foto grande de fondo (la barra de noche: café, botellero y gente) con un velo, y las
+    // tres propuestas en tarjetas blancas (pedido de Mati). Cuenta como "color" en el ritmo.
+    <Section surface="photo" pad="lg" aria-labelledby="propuesta" className="overflow-x-clip">
+      <div aria-hidden className="absolute inset-0 -z-20">
+        <Pic source="barra-noche" decorative sizes="100vw" />
+      </div>
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(40_30_22/0.72)_0%,rgb(40_30_22/0.5)_45%,rgb(40_30_22/0.62)_100%)]"
+      />
       <div className="container-site">
+        {/* Letras en blanco pleno y grandes, con una sombra suave (pedido de Mati). */}
         <SectionTitle
           id="propuesta"
-          intro={<span className="font-serif text-2xl italic">{SITE.descriptor}</span>}
-          className="mb-10 md:mb-12"
+          large
+          intro={
+            <span className="font-serif text-[clamp(1.6rem,1.2rem+1.2vw,2.3rem)] italic">
+              {SITE.descriptor}
+            </span>
+          }
+          className="mb-10 text-white [--title-icon:#fff] [text-shadow:0_2px_18px_rgb(30_20_14/0.75)] md:mb-14"
         >
           Nuestra propuesta
         </SectionTitle>
 
-        <ul className="snap-row -mx-5 flex gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 md:pb-0">
+        <ul className="snap-row -mx-5 flex gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:gap-7 md:overflow-visible md:px-0 md:pb-0">
           {blocks.map(({ key, icon, anchor, photo, block }, i) => {
             const custom = getMediaUrl(block.image_path);
             return (
@@ -71,25 +80,30 @@ export function HomeOffer({ content }: { content: SiteContentMap }) {
                 style={{ "--reveal-delay": `${i * 140}ms` } as CSSProperties}
                 className="w-[80%] shrink-0 sm:w-[46%] md:w-auto"
               >
+                {/* Tarjeta blanca: la foto arriba y la información abajo. */}
                 <Link
                   href={`/carta/${anchor}`}
-                  className="group flex h-full flex-col rounded-2xl focus-visible:outline-offset-4"
+                  // Blanca (inline: la clase de superficie le pondría el crema).
+                  style={{ backgroundColor: "#ffffff" }}
+                  className="surface-cream group flex h-full flex-col overflow-hidden rounded-[6px] shadow-[0_24px_48px_-24px_rgb(20_12_8/0.7)] transition-[transform,box-shadow] duration-500 ease-soft hover:-translate-y-1 hover:shadow-[0_32px_60px_-24px_rgb(20_12_8/0.8)] focus-visible:-translate-y-1 focus-visible:outline-offset-4 motion-reduce:hover:translate-y-0"
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-[5px]">
+                  <div className="relative aspect-[4/3] overflow-hidden">
                     <Pic
                       source={custom ? { url: custom, alt: block.title ?? "" } : photo}
-                      sizes="(min-width: 768px) 30vw, 80vw"
+                      sizes="(min-width: 1344px) 400px, (min-width: 768px) 30vw, 80vw"
                       className="transition-transform duration-700 ease-soft group-hover:scale-[1.04] group-focus-visible:scale-[1.04]"
                     />
                   </div>
-                  <div className="flex flex-1 flex-col pt-6">
-                    <BrandIcon name={icon} className="mb-4 h-10 w-14 text-caramel" />
+                  <div className="flex flex-1 flex-col px-6 pt-5 pb-6 md:px-7 md:pb-7">
+                    <BrandIcon name={icon} className="mb-3 h-9 w-12 text-terracotta" />
                     <h3 className="font-serif text-h3">{block.title}</h3>
                     {block.subtitle && (
-                      <p className="mt-2 font-serif text-lg italic">{block.subtitle}</p>
+                      <p className="mt-1.5 font-serif text-lg text-olive italic">
+                        {block.subtitle}
+                      </p>
                     )}
                     {block.content && <p className="mt-3 text-muted-foreground">{block.content}</p>}
-                    <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold tracking-wide">
+                    <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold tracking-wide text-olive">
                       Ver en la carta
                       <ArrowRight
                         aria-hidden

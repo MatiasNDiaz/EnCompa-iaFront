@@ -3,15 +3,14 @@ import type { Metadata } from "next";
 import { SESSION_SPACE } from "@/assets/sesion";
 import { AnchorChips } from "@/components/editorial/anchor-chips";
 import { toZoomItem, type PicSource } from "@/components/editorial/pic";
-import { Section, type Surface } from "@/components/editorial/section";
+import { Section } from "@/components/editorial/section";
+import { SectionTitle } from "@/components/editorial/section-title";
 import { ZoomGrid } from "@/components/editorial/zoom-grid";
-import { Reveal } from "@/components/motion/reveal";
 import { FixedBackdrop } from "@/components/public/fixed-backdrop";
 import { PageBanner } from "@/components/public/page-banner";
 import { TEXTS } from "@/content/texts";
 import { getTour, type TourAreaKey } from "@/features/tour/queries";
 import { getMediaUrl } from "@/lib/storage/media";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Recorré el espacio",
@@ -39,38 +38,39 @@ const PHOTOS: Record<TourAreaKey, PicSource[]> = {
  */
 const LOOK: Record<
   TourAreaKey,
-  { surface: Surface; grid: string; item: string[]; photoFirst: boolean }
+  { surface: "cream" | "olive"; icon: "plato" | "copa"; grid: string; item: string[] }
 > = {
   salon: {
     surface: "cream",
-    grid: "grid grid-cols-2 auto-rows-[8.5rem] gap-2 sm:auto-rows-[11rem] md:gap-3",
+    icon: "plato",
+    grid: "grid grid-cols-2 auto-rows-[8.5rem] gap-2 sm:auto-rows-[11rem] md:grid-cols-3 md:auto-rows-[13rem] md:gap-3",
     item: ["col-span-2 row-span-2"],
-    photoFirst: false,
   },
   barra: {
     surface: "olive",
+    icon: "copa",
     grid: "grid grid-cols-2 auto-rows-[9rem] gap-2 sm:auto-rows-[12rem] md:grid-cols-3 md:gap-3",
     item: ["col-span-2 row-span-2", "", "", "col-span-2 md:col-span-3"],
-    photoFirst: true,
   },
   rincones: {
-    surface: "espresso",
-    grid: "grid grid-cols-3 auto-rows-[13rem] gap-2 sm:auto-rows-[18rem] md:gap-3",
+    surface: "cream",
+    icon: "plato",
+    grid: "grid grid-cols-3 auto-rows-[13rem] gap-2 sm:auto-rows-[20rem] md:gap-3",
     item: ["", "sm:-translate-y-6"],
-    photoFirst: false,
   },
   detalles: {
-    surface: "cream-deep",
+    surface: "cream",
+    icon: "plato",
     grid: "grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3",
     item: Array(6).fill("aspect-square"),
-    photoFirst: true,
   },
 };
 
 /**
  * Recorré el espacio (CLAUDE.md §4 · 02): los 4 ambientes del cliente, cada uno con su
- * descripción oficial y 3–6 fotos reales ampliables. Un fondo fijo entre La barra y
- * Nuestros rincones.
+ * descripción oficial y 3–6 fotos reales ampliables.
+ * Patrón de fondos (Prompt 15): el salón (crema) · la barra (verde) · nuestros rincones
+ * (crema) · fondo fijo · los detalles (crema).
  */
 export default async function TourPage() {
   const tour = await getTour();
@@ -94,35 +94,28 @@ export default async function TourPage() {
           }),
         ].slice(0, 6);
         return (
-          <FragmentWithBackdrop key={area.key} after={area.key === "barra"}>
+          <FragmentWithBackdrop key={area.key} after={area.key === "rincones"}>
             <Section
               surface={look.surface}
               id={area.key}
               aria-labelledby={`${area.key}-title`}
               className="scroll-mt-[calc(var(--header-height)+3.5rem)] overflow-x-clip"
             >
-              <div className="container-site grid items-center gap-8 md:grid-cols-12 md:gap-14">
-                <Reveal
-                  variant={look.photoFirst ? "right" : "left"}
-                  className={cn("md:col-span-4", look.photoFirst && "md:order-2 md:col-start-9")}
+              <div className="container-site">
+                <SectionTitle
+                  id={`${area.key}-title`}
+                  icon={look.icon}
+                  intro={<span className="font-serif text-xl italic">{area.description}</span>}
                 >
-                  <h2 id={`${area.key}-title`} className="text-h2">
-                    {area.title}
-                  </h2>
-                  <p className="mt-3 font-serif text-xl italic opacity-90">{area.description}</p>
-                </Reveal>
-                <div
-                  className={cn(
-                    "md:col-span-8",
-                    look.photoFirst ? "md:order-1 md:col-start-1" : "md:col-start-5",
-                  )}
-                >
+                  {area.title}
+                </SectionTitle>
+                <div className="mx-auto mt-10 max-w-5xl md:mt-12">
                   <ZoomGrid
                     label={`Fotos de ${area.title}`}
                     items={items}
                     className={look.grid}
                     itemClassName={look.item}
-                    sizes="(min-width: 768px) 30vw, 50vw"
+                    sizes="(min-width: 1100px) 340px, (min-width: 768px) 33vw, 50vw"
                   />
                 </div>
               </div>
@@ -134,7 +127,7 @@ export default async function TourPage() {
   );
 }
 
-/** El fondo fijo de la página va después de "La barra". */
+/** El fondo fijo de la página va después de "Nuestros rincones" (entre dos cremas). */
 function FragmentWithBackdrop({ after, children }: { after: boolean; children: React.ReactNode }) {
   return (
     <>

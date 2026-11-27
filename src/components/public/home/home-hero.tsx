@@ -66,12 +66,10 @@ export function HomeHero({
         />
       </div>
 
-      {/* Desktop: el marrón con silueta CURVA (referencia de Mati en Paint): un triángulo
-          rectángulo con la hipotenusa curva. Arriba llega al 24 % del ancho, a media altura
-          a ~32 % y abajo al 50 %; el borde es corto y suave y sigue la curva. Máscara SVG con
-          una Bézier (public/images/brand/hero-mascara.svg), medida sobre el área de
-          contenido (ver .hero-curve-desktop en globals.css). La foto queda limpia a la
-          derecha. */}
+      {/* Desktop: el marrón en forma de "C" degradada (referencia de Mati): pleno a la
+          izquierda, más oscuro en el borde y más claro hacia la foto, con el borde en arco
+          abierto hacia la fachada y una transición ancha (se ve la casa azul). Máscara
+          radial medida sobre el área de contenido: ver .hero-curve-desktop en globals.css. */}
       <div
         aria-hidden
         className="hero-curve hero-curve-desktop pointer-events-none absolute inset-0 hidden md:block"

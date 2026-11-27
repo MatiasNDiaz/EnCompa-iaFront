@@ -480,11 +480,10 @@ test.describe("Web pública · galería y recorrido", () => {
       "aria-current",
       "location",
     );
-    // No está en la navbar (a pedido); se llega desde el hero.
+    // No está en la navbar (a pedido).
     await page.goto("/");
     await expect(
       page.getByRole("banner").getByRole("link", { name: "Recorré el espacio" }),
     ).toHaveCount(0);
-    await expect(page.locator('[data-hero] a[href="/recorrido"]').first()).toBeAttached();
   });
 });

@@ -10,29 +10,26 @@ import { cn } from "@/lib/utils";
 /**
  * "Ver carta" siempre visible en mobile (CLAUDE.md §3.1): botón fijo inferior.
  * El layout reserva espacio abajo para que no tape contenido. En /carta no hace falta.
- * En el inicio aparece recién cuando el hero (que ya tiene su "Ver carta") sale de
- * pantalla: así nunca hay dos "Ver carta" a la vista a la vez.
+ * En el inicio el hero es solo la foto (sin botones), así que se ve desde el principio.
+ * Si en algún momento un hero vuelve a tener su propio "Ver carta" (marcado con
+ * data-hero-cta), la píldora espera a que salga de pantalla: nunca dos a la vez.
  */
 export function MobileMenuCta() {
   const pathname = usePathname();
   const onHome = pathname === "/";
-  const [heroVisible, setHeroVisible] = useState(true);
+  const [heroCtaVisible, setHeroCtaVisible] = useState(false);
 
   useEffect(() => {
     if (!onHome) return;
-    const hero = document.querySelector("[data-hero]");
-    if (!hero) return;
-    const io = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting), {
-      // El hero "sale" cuando su botón ya no se ve (último tercio).
-      rootMargin: "0px 0px -15% 0px",
-      threshold: 0.12,
-    });
-    io.observe(hero);
+    const heroCta = document.querySelector("[data-hero-cta]");
+    if (!heroCta) return;
+    const io = new IntersectionObserver(([entry]) => setHeroCtaVisible(entry.isIntersecting));
+    io.observe(heroCta);
     return () => io.disconnect();
   }, [onHome]);
 
   if (pathname.startsWith("/carta")) return null;
-  const hidden = onHome && heroVisible;
+  const hidden = onHome && heroCtaVisible;
 
   return (
     <div

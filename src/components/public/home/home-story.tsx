@@ -6,13 +6,13 @@ import type { SiteContentBlock } from "@/features/institutional/queries";
 
 /**
  * Adelanto de la historia (reemplaza a la Esencia, que vive solo en Nosotros): los
- * dueños el día de la inauguración + la cita oficial de la historia, sobre el verde.
+ * dueños el día de la inauguración + la cita oficial de la historia, sobre terracota.
  */
 export function HomeStory({ history }: { history?: SiteContentBlock }) {
   if (!history?.quote) return null;
 
   return (
-    <SplitBleed source="flores" surface="olive" aria-labelledby="historia">
+    <SplitBleed source="flores" surface="terracotta" aria-labelledby="historia">
       <Reveal variant="right">
         <h2 id="historia" className="text-h2">
           Nuestra historia

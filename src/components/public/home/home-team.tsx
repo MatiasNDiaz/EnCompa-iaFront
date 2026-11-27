@@ -19,7 +19,10 @@ export function HomeTeam({ trainings }: { trainings: Training[] }) {
         <Reveal variant="left" className="md:col-span-6">
           <div className="parallax-inner relative aspect-[4/3] overflow-hidden rounded-[5px]">
             <Pic
-              source={{ image: FORMATION_PHOTOS.completo.image, alt: FORMATION_PHOTOS.completo.alt }}
+              source={{
+                image: FORMATION_PHOTOS.completo.image,
+                alt: FORMATION_PHOTOS.completo.alt,
+              }}
               sizes="(min-width: 768px) 46vw, 100vw"
             />
           </div>
@@ -48,7 +51,9 @@ export function HomeTeam({ trainings }: { trainings: Training[] }) {
                   <h3 className="font-serif text-[1.45rem] leading-tight">{training.title}</h3>
                   {(training.organization || training.certificate_name) && (
                     <p className="mt-1 text-sm text-muted-foreground">
-                      {[training.organization, training.certificate_name].filter(Boolean).join(" · ")}
+                      {[training.organization, training.certificate_name]
+                        .filter(Boolean)
+                        .join(" · ")}
                     </p>
                   )}
                 </div>

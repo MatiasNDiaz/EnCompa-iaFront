@@ -2,7 +2,6 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
-import { SESSION_PHOTOS } from "@/assets/sesion";
 import { Pic, type PicSource } from "@/components/editorial/pic";
 import { Section } from "@/components/editorial/section";
 import { Reveal } from "@/components/motion/reveal";
@@ -22,13 +21,10 @@ const OFFERS: {
     key: "offer_coffee",
     icon: "taza",
     anchor: "cafeteria",
-    photo: {
-      image: SESSION_PHOTOS.cafeCappuccinoCroissants,
-      alt: "Cappuccino con latte art y croissants",
-    },
+    photo: "latte-taza",
   },
-  { key: "offer_tapas", icon: "plato", anchor: "tapeo-y-para-compartir", photo: "bocados-bandeja" },
-  { key: "offer_cocktails", icon: "copa", anchor: "cocteleria", photo: "coctel-mano" },
+  { key: "offer_tapas", icon: "plato", anchor: "tapeo-y-para-compartir", photo: "croquetas" },
+  { key: "offer_cocktails", icon: "copa", anchor: "cocteleria", photo: "coctel-twist" },
 ];
 
 /**
@@ -43,13 +39,13 @@ export function HomeOffer({ content }: { content: SiteContentMap }) {
   if (blocks.length === 0) return null;
 
   return (
-    <Section surface="cream-deep" aria-labelledby="propuesta" className="overflow-x-clip">
+    <Section surface="olive" aria-labelledby="propuesta" className="overflow-x-clip">
       <div className="container-site">
         <Reveal className="mb-10 flex flex-col gap-3 md:mb-14 md:flex-row md:items-end md:justify-between">
           <h2 id="propuesta" className="text-h2">
             Nuestra propuesta
           </h2>
-          <p className="font-serif text-xl text-olive italic md:text-2xl">{SITE.descriptor}</p>
+          <p className="font-serif text-xl italic opacity-85 md:text-2xl">{SITE.descriptor}</p>
         </Reveal>
 
         <ul className="snap-row -mx-5 flex gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 md:pb-0">
@@ -74,14 +70,12 @@ export function HomeOffer({ content }: { content: SiteContentMap }) {
                     />
                   </div>
                   <div className="flex flex-1 flex-col pt-6">
-                    <BrandIcon name={icon} className="mb-4 h-10 w-14 text-terracotta" />
+                    <BrandIcon name={icon} className="mb-4 h-10 w-14 text-caramel" />
                     <h3 className="font-serif text-h3">{block.title}</h3>
                     {block.subtitle && (
-                      <p className="mt-2 font-serif text-lg text-olive italic">{block.subtitle}</p>
+                      <p className="mt-2 font-serif text-lg italic">{block.subtitle}</p>
                     )}
-                    {block.content && (
-                      <p className="mt-3 text-muted-foreground">{block.content}</p>
-                    )}
+                    {block.content && <p className="mt-3 text-muted-foreground">{block.content}</p>}
                     <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold tracking-wide">
                       Ver en la carta
                       <ArrowRight

@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 
-import { OPENING } from "@/assets/inauguracion";
-import { FORMATION_PHOTOS, type SessionPhoto } from "@/assets/sesion";
+import { FORMATION_PHOTOS, SESSION_SPACE } from "@/assets/sesion";
+import { DetailStrip } from "@/components/editorial/detail-strip";
+import { Pic, type PicSource } from "@/components/editorial/pic";
+import { Section, type Surface } from "@/components/editorial/section";
 import { Reveal } from "@/components/motion/reveal";
-import { BackdropQuote, FixedBackdrop } from "@/components/public/fixed-backdrop";
+import { FixedBackdrop } from "@/components/public/fixed-backdrop";
 import { PageBanner } from "@/components/public/page-banner";
-import { TEXTS } from "@/content/texts";
 import { BrandIcon } from "@/components/shared/brand-icon";
 import { LightboxGallery, type LightboxItem } from "@/components/shared/lightbox-gallery";
-import { MediaImage } from "@/components/shared/media-image";
 import { staggerDelay } from "@/config/motion";
 import { SITE } from "@/config/site";
+import { photo, src as photoSrc, type PhotoId } from "@/content/photos";
+import { TEXTS } from "@/content/texts";
 import { getSiteContent, type SiteContentMap } from "@/features/institutional/queries";
 import { getTrainings, type Training } from "@/features/trainings/queries";
 import { getMediaUrl } from "@/lib/storage/media";
@@ -24,44 +26,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/capacitaciones" },
 };
 
-/**
- * Formación y equipo en una sola página: bloques de foto + texto que alternan de lado
- * (frase, foto del equipo, frase, foto…) y, en el medio, una foto grande de todo el
- * equipo. Sin grillas de fotos.
- * Los textos son OFICIALES del cliente (nada inventado): la intro sale de "Nuestra
- * esencia", las capacitaciones de `trainings` y los demás bloques de "Nuestros valores"
- * (site_content, editables desde la base). Si faltan, se usan los mismos textos oficiales.
- */
-const VALUES = {
-  conocimiento: {
-    value: "CONOCIMIENTO Y FORMACIÓN",
-    fallback: "Aprender, perfeccionar técnicas y crecer para ofrecer siempre lo mejor.",
-  },
-  detalle: {
-    value: "EXCELENCIA EN CADA DETALLE",
-    fallback:
-      "Cuidamos la preparación, la presentación y el servicio, porque todo forma parte de la experiencia.",
-  },
-  hospitalidad: {
-    value: "HOSPITALIDAD",
-    fallback:
-      "Recibir bien, atender con calidez y hacer que cada persona se sienta cómoda y bienvenida.",
-  },
-  identidad: {
-    value: "CREATIVIDAD E IDENTIDAD",
-    fallback:
-      "Una propuesta que combina sabores, técnicas y tradiciones para ofrecer algo propio y diferente.",
-  },
-} as const;
-
-type ValueKey = keyof typeof VALUES;
-
 const INTRO_FALLBACK =
   "Invertimos especialmente en la formación y capacitación de nuestro equipo. Creemos que el conocimiento se refleja en el resultado y que las personas son una parte esencial de la experiencia. Queremos que cada integrante conozca su oficio, perfeccione sus técnicas y pueda brindar una atención cálida, profesional y cercana.";
-
-/** "CONOCIMIENTO Y FORMACIÓN" → "Conocimiento y formación". */
-const sentenceCase = (text: string) =>
-  text.charAt(0).toLocaleUpperCase("es") + text.slice(1).toLocaleLowerCase("es");
 
 /** El párrafo de "Nuestra esencia" sobre el equipo, sin el "Por eso," que lo une al anterior. */
 function introFrom(content: SiteContentMap) {
@@ -71,194 +37,249 @@ function introFrom(content: SiteContentMap) {
   return text.charAt(0).toLocaleUpperCase("es") + text.slice(1);
 }
 
-function valueFrom(content: SiteContentMap, key: ValueKey) {
-  const { value, fallback } = VALUES[key];
-  const item = content.values?.items?.find((i) => i.title.toLocaleUpperCase("es") === value);
-  return { title: sentenceCase(value), text: item?.description ?? fallback };
-}
+const barraCafe = SESSION_SPACE.find((s) => s.id === "barra-cafe")!;
 
+/** Fotos de cada capacitación (si el panel no cargó las suyas). */
+const MODULE_PHOTOS: Record<string, { cover: PicSource; gallery: (PhotoId | LightboxItem)[] }> = {
+  cafe: {
+    cover: "cafe-filtrado",
+    gallery: [
+      {
+        id: "cafe-sillon",
+        type: "image",
+        src: FORMATION_PHOTOS.cafe.image.src,
+        alt: FORMATION_PHOTOS.cafe.alt,
+      },
+      {
+        id: "cafe-cuadernos",
+        type: "image",
+        src: FORMATION_PHOTOS.conocimiento.image.src,
+        alt: FORMATION_PHOTOS.conocimiento.alt,
+      },
+      { id: "cafe-barra", type: "image", src: barraCafe.image.src, alt: barraCafe.alt },
+    ],
+  },
+  cocteleria: {
+    cover: "bartender-patio",
+    gallery: ["revolviendo-gin", "midiendo-gin", "bartender-tonica"],
+  },
+};
+
+const toItem = (entry: PhotoId | LightboxItem): LightboxItem =>
+  typeof entry === "string"
+    ? { id: entry, type: "image", src: photoSrc(photo(entry)), alt: photo(entry).alt }
+    : entry;
+
+/**
+ * Formación (Prompt 14): banner → intro (verde) → Café (crema) → fondo fijo (el único) →
+ * Coctelería (espresso, espejado) → el equipo (crema). Los valores ya no se repiten acá
+ * (viven en Nosotros). Textos oficiales: la intro sale de "Nuestra esencia", las
+ * capacitaciones de `trainings`.
+ */
 export default async function TrainingsPage() {
   const [content, trainings] = await Promise.all([getSiteContent(), getTrainings()]);
-  const value = (key: ValueKey, reversed: boolean) => (
-    <ValueBlock {...valueFrom(content, key)} photo={FORMATION_PHOTOS[key]} reversed={reversed} />
-  );
-  const [first, second, ...others] = trainings;
+  const cafe = trainings.find((t) => t.slug === "cafe") ?? trainings[0];
+  const rest = trainings.filter((t) => t !== cafe);
+  // Superficies de los módulos que siguen a coctelería: alternan para no repetir.
+  const tail: Surface[] = ["espresso", "cream-deep"];
 
   return (
     <>
       <PageBanner
         photo="barra-en-accion"
         format="split"
+        surface="espresso"
         title="Detrás de cada experiencia, hay conocimiento"
       />
 
-      <Reveal
-        as="p"
-        className="container-site mx-auto max-w-3xl pt-14 text-center text-lead text-muted-foreground md:pt-20"
-      >
-        {introFrom(content)}
-      </Reveal>
+      <Section surface="olive" pad="sm" aria-label="Nuestra formación">
+        <Reveal
+          as="p"
+          className="container-site mx-auto max-w-[60ch] text-center font-serif text-[clamp(1.3rem,1.1rem+0.7vw,1.7rem)] leading-snug"
+        >
+          {introFrom(content)}
+        </Reveal>
+      </Section>
 
-      <div>
-        {/* Las fotos alternan de lado en toda la página: izquierda, derecha, izquierda… */}
-        {value("conocimiento", false)}
-        {first && <TrainingModule training={first} reversed />}
+      {cafe && <TrainingModule training={cafe} surface="cream" reversed={false} />}
 
-        <TeamPhoto />
+      {rest.length > 0 && <FixedBackdrop photo="preparando-copas" short />}
 
-        {second && <TrainingModule training={second} reversed={false} />}
-        {others.map((training, i) => (
-          <TrainingModule key={training.id} training={training} reversed={i % 2 === 0} />
-        ))}
-        {value("detalle", true)}
-        {value("hospitalidad", false)}
-        {value("identidad", true)}
-      </div>
+      {rest.map((training, i) => (
+        <TrainingModule
+          key={training.id}
+          training={training}
+          surface={tail[i % tail.length]}
+          reversed={i % 2 === 0}
+        />
+      ))}
 
-      {/* Cierre: el compromiso del equipo. */}
-      <FixedBackdrop photo="espumante-copas" className="mt-12 md:mt-20">
-        <BackdropQuote cite="Nuestro compromiso">{TEXTS.commitment}</BackdropQuote>
-      </FixedBackdrop>
+      <Team />
     </>
   );
 }
 
-/** Todo el equipo, en grande, en el medio de la página. */
-function TeamPhoto() {
+/** El equipo: la foto grupal con el compromiso oficial como pie, y el equipo en acción. */
+function Team() {
   return (
-    <section aria-label="Nuestro equipo" className="py-12 md:py-20">
-      <Reveal variant="scale" className="container-site">
-        <figure>
-          <MediaImage
-            fallback={FORMATION_PHOTOS.completo.image}
-            alt={FORMATION_PHOTOS.completo.alt}
-            placeholderLabel="Nuestro equipo"
-            sizes="(min-width: 1344px) 1248px, 100vw"
-            className="aspect-[4/3] rounded-2xl md:aspect-[2000/1455]"
+    <Section surface="cream" aria-labelledby="equipo" className="overflow-x-clip">
+      <div className="container-site">
+        <Reveal className="max-w-3xl">
+          <h2 id="equipo" className="text-h2">
+            {TEXTS.welcome}
+          </h2>
+        </Reveal>
+        <Reveal variant="clip" className="mt-10">
+          <figure>
+            <div className="parallax-inner relative aspect-[4/3] overflow-hidden rounded-[5px] md:aspect-[21/9]">
+              <Pic
+                source={{
+                  image: FORMATION_PHOTOS.completo.image,
+                  alt: FORMATION_PHOTOS.completo.alt,
+                }}
+                sizes="(min-width: 1344px) 1248px, 100vw"
+              />
+            </div>
+            <figcaption className="mt-6 max-w-3xl font-serif text-[clamp(1.35rem,1.1rem+0.9vw,1.85rem)] leading-snug italic">
+              {TEXTS.commitment}
+            </figcaption>
+          </figure>
+        </Reveal>
+        <div className="mt-12 md:mt-16">
+          <h3 className="mb-5 text-sm font-semibold tracking-[0.14em] text-olive uppercase">
+            El equipo en acción
+          </h3>
+          <DetailStrip
+            label="El equipo en acción"
+            items={[
+              { image: FORMATION_PHOTOS.detalle.image, alt: FORMATION_PHOTOS.detalle.alt },
+              "sonrisa-barra",
+              "cuchara-bartender",
+              "mozo-ventanas",
+              "camisa-salon",
+              {
+                image: FORMATION_PHOTOS.hospitalidad.image,
+                alt: FORMATION_PHOTOS.hospitalidad.alt,
+              },
+            ]}
           />
-          <figcaption className="mt-8 text-center">
-            <span className="eyebrow block text-olive">Nuestro equipo</span>
-            <span className="mt-3 block font-serif text-h2 text-olive italic">{SITE.claim}</span>
-          </figcaption>
-        </figure>
-      </Reveal>
-    </section>
+        </div>
+      </div>
+    </Section>
   );
 }
 
-/** Un valor de la marca: foto del equipo y texto, en dos columnas (`reversed`: foto a la derecha). */
-function ValueBlock({
-  title,
-  text,
-  photo,
+function TrainingModule({
+  training,
+  surface,
   reversed,
 }: {
-  title: string;
-  text: string;
-  photo: SessionPhoto;
+  training: Training;
+  surface: Surface;
   reversed: boolean;
 }) {
-  return (
-    <section aria-label={title} className="py-12 md:py-20">
-      <div className="container-site grid items-center gap-8 md:grid-cols-12 md:gap-16">
-        <Reveal
-          variant={reversed ? "right" : "left"}
-          className={cn("md:col-span-7", reversed && "md:order-2 md:col-start-6")}
-        >
-          <MediaImage
-            fallback={photo.image}
-            alt={photo.alt}
-            placeholderLabel={title}
-            sizes="(min-width: 768px) 55vw, 100vw"
-            className="aspect-[3/2] rounded-2xl"
-          />
-        </Reveal>
-        <Reveal
-          delay={100}
-          className={cn("md:col-span-4", reversed ? "md:order-1 md:col-start-1" : "md:col-start-9")}
-        >
-          <p className="eyebrow mb-4 text-olive">Nuestros valores</p>
-          <h2 className="text-h2">{title}</h2>
-          <p className="mt-5 text-lead text-muted-foreground">{text}</p>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function TrainingModule({ training, reversed }: { training: Training; reversed: boolean }) {
   const details = [
     { label: "Institución", value: training.organization },
     { label: "Instructor/a", value: training.instructor },
+    // Solo si está cargada (la de coctelería no está confirmada: no se muestra).
     { label: "Certificación", value: training.certificate_name },
   ].filter((d): d is { label: string; value: string } => Boolean(d.value));
 
-  const photos: LightboxItem[] = training.training_images.map((image) => ({
+  const own = MODULE_PHOTOS[training.slug];
+  const cmsPhotos: LightboxItem[] = training.training_images.map((image) => ({
     id: image.id,
     type: "image",
     src: getMediaUrl(image.image_path)!,
     alt: image.alt_text,
   }));
+  const gallery = cmsPhotos.length > 0 ? cmsPhotos : (own?.gallery ?? []).map(toItem);
   const certificateUrl = getMediaUrl(training.certificate_image_path);
-  // Qué se aprende (presentación interna, sin fechas ni nombres).
+  const coverUrl = getMediaUrl(training.cover_image_path);
+  const cover: PicSource | null = coverUrl
+    ? { url: coverUrl, alt: training.title }
+    : (own?.cover ?? null);
   const learn =
     training.slug === "cafe"
       ? TEXTS.learn.cafe
       : training.slug === "cocteleria"
         ? TEXTS.learn.cocteleria
         : null;
-  // Portada del CMS si existe; si no, una foto real del equipo (no una textura vacía).
-  const cover = training.slug === "cocteleria" ? OPENING.bartender : OPENING.cafe;
+  const dark = surface === "espresso";
 
   return (
-    <section aria-labelledby={`${training.slug}-title`} className="py-12 md:py-20">
-      <div className="container-site grid items-center gap-10 md:grid-cols-12 md:gap-16">
-        <Reveal
-          variant={reversed ? "right" : "left"}
-          className={cn("md:col-span-5", reversed && "md:order-2 md:col-start-8")}
-        >
-          <MediaImage
-            path={training.cover_image_path}
-            fallback={cover.image}
-            alt={training.cover_image_path ? training.title : cover.alt}
-            placeholderLabel={training.slug === "cocteleria" ? "Coctelería" : "Café"}
-            sizes="(min-width: 768px) 40vw, 100vw"
-            className="aspect-[4/5] rounded-2xl"
-          />
-        </Reveal>
+    <Section
+      surface={surface}
+      aria-labelledby={`${training.slug}-title`}
+      className="overflow-x-clip"
+    >
+      <div className="container-site grid items-start gap-10 md:grid-cols-12 md:gap-16">
+        {cover && (
+          <Reveal
+            variant={reversed ? "right" : "left"}
+            className={cn("md:col-span-5", reversed && "md:order-2 md:col-start-8")}
+          >
+            <div className="parallax-inner relative aspect-[4/3] overflow-hidden rounded-[5px] md:aspect-square">
+              <Pic source={cover} sizes="(min-width: 768px) 40vw, 100vw" />
+            </div>
+            {gallery.length > 0 && (
+              <LightboxGallery
+                label={`Fotos de ${training.title}`}
+                items={gallery}
+                className="mt-2 grid grid-cols-3 gap-2 md:mt-3 md:gap-3"
+                thumbClassName="aspect-[4/3] rounded-[4px]"
+                sizes="(min-width: 768px) 13vw, 33vw"
+              />
+            )}
+          </Reveal>
+        )}
 
         <div
           className={cn("md:col-span-6", reversed ? "md:order-1 md:col-start-1" : "md:col-start-7")}
         >
-          <Reveal>
+          <Reveal variant={reversed ? "left" : "right"}>
             <BrandIcon
               name={training.slug === "cocteleria" ? "copa" : "taza"}
-              className="mb-6 h-14 w-20 text-terracotta"
+              className={cn("mb-5 h-12 w-16", dark ? "text-caramel" : "text-terracotta")}
             />
             <h2 id={`${training.slug}-title`} className="text-h2">
               {training.title}
             </h2>
             {training.subtitle && (
-              <p className="mt-4 font-serif text-xl text-olive italic">{training.subtitle}</p>
+              <p className={cn("mt-3 font-serif text-xl italic", !dark && "text-olive")}>
+                {training.subtitle}
+              </p>
             )}
           </Reveal>
 
           <div className="mt-6 flex flex-col gap-4 text-muted-foreground">
-            {toParagraphs(training.description).map((paragraph, i) => (
-              <Reveal as="p" key={i} delay={staggerDelay(i)}>
-                {paragraph}
-              </Reveal>
-            ))}
+            {toParagraphs(training.description)
+              // El claim ya está en el hero, el fondo fijo del inicio y el footer.
+              .filter((paragraph) => !paragraph.includes(SITE.claim))
+              .map((paragraph, i) => (
+                <Reveal
+                  as="p"
+                  key={i}
+                  variant={reversed ? "left" : "right"}
+                  delay={staggerDelay(i)}
+                >
+                  {paragraph}
+                </Reveal>
+              ))}
           </div>
 
           {learn && (
-            <Reveal className="mt-8">
-              <p className="eyebrow text-olive">{learn.title}</p>
+            <Reveal className="mt-7">
+              <p className={cn("text-sm font-semibold tracking-wide", !dark && "text-olive")}>
+                {learn.title}
+              </p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {learn.items.map((item) => (
                   <li
                     key={item}
-                    className="rounded-full border border-olive/30 px-3 py-1 text-sm text-foreground"
+                    className={cn(
+                      "rounded-full border px-3 py-1 text-sm",
+                      dark ? "border-cream/35" : "border-olive/30",
+                    )}
                   >
                     {item}
                   </li>
@@ -268,49 +289,46 @@ function TrainingModule({ training, reversed }: { training: Training; reversed: 
           )}
 
           {details.length > 0 && (
-            <Reveal as="dl" className="mt-8 grid gap-4 border-t border-border pt-6 sm:grid-cols-2">
+            <Reveal as="dl" className="mt-7 grid gap-4 border-t border-border pt-6 sm:grid-cols-2">
               {details.map((detail) => (
                 <div key={detail.label}>
-                  <dt className="eyebrow text-olive">{detail.label}</dt>
-                  <dd className="mt-1 font-medium">{detail.value}</dd>
+                  <dt className={cn("text-sm font-semibold tracking-wide", !dark && "text-olive")}>
+                    {detail.label}
+                  </dt>
+                  <dd className="mt-1">{detail.value}</dd>
                 </div>
               ))}
             </Reveal>
           )}
 
-          {certificateUrl && (
-            <Reveal className="mt-8">
-              <p className="eyebrow mb-3 text-olive">Certificado</p>
-              <LightboxGallery
-                label={`Certificado de ${training.title}`}
-                items={[
-                  {
-                    id: `${training.id}-cert`,
-                    type: "image",
-                    src: certificateUrl,
-                    alt: `Certificado: ${training.certificate_name ?? training.title}`,
-                  },
-                ]}
-                className="max-w-56"
-                thumbClassName="aspect-[4/3] border border-border"
-                sizes="14rem"
-              />
+          {/* Certificado ampliable. Solo en el módulo que tiene certificación cargada; si
+              todavía no hay foto, un lugar prolijo (sin inventar datos). */}
+          {training.certificate_name && (
+            <Reveal className="mt-7">
+              {certificateUrl ? (
+                <LightboxGallery
+                  label={`Certificado de ${training.title}`}
+                  items={[
+                    {
+                      id: `${training.id}-cert`,
+                      type: "image",
+                      src: certificateUrl,
+                      alt: `Certificado: ${training.certificate_name}`,
+                    },
+                  ]}
+                  className="max-w-56"
+                  thumbClassName="aspect-[4/3] border border-border"
+                  sizes="14rem"
+                />
+              ) : (
+                <p className="flex aspect-[4/3] max-w-56 items-center justify-center rounded-[5px] border border-dashed border-current/35 px-4 text-center text-sm opacity-80">
+                  Certificado — foto pendiente
+                </p>
+              )}
             </Reveal>
           )}
         </div>
       </div>
-
-      {photos.length > 0 && (
-        <Reveal variant="fade" className="container-site mt-12">
-          <LightboxGallery
-            label={`Fotos del equipo: ${training.title}`}
-            items={photos}
-            className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4"
-            thumbClassName="aspect-square"
-            sizes="(min-width: 768px) 25vw, 50vw"
-          />
-        </Reveal>
-      )}
-    </section>
+    </Section>
   );
 }

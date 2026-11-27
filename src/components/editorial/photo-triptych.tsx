@@ -50,7 +50,7 @@ export function PhotoTriptych({ items, label }: { items: TriptychItem[]; label: 
             <div
               className={cn(
                 "relative overflow-hidden rounded-[5px]",
-                i === 1 ? "aspect-[3/4] md:aspect-[5/7]" : "aspect-[3/4]",
+                i === 1 ? "aspect-[4/5] md:aspect-[3/4]" : "aspect-[4/5]",
               )}
             >
               <Pic source={item.source} sizes="(min-width: 768px) 30vw, 78vw" />

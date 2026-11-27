@@ -18,6 +18,8 @@ const LARGE = [828, 1280, 2560];
 const NORMAL = [640, 1080, 1600];
 
 const shot = (n) => `EN COMPAÑIA INAUGURACION-${n}.jpg`;
+/** Sesión profesional del 16-11 (otra carpeta de assets-fuente). */
+const session = (n) => `../OneDrive_2026-11-19/EN COMPAÑIA 16-11/EN COMPAÑIA SESIÓN 1-${n}.jpg`;
 
 /** [archivo original, tema/nombre, es banner o fondo fijo] */
 const PHOTOS = [
@@ -68,6 +70,14 @@ const PHOTOS = [
   [shot(160), "equipo/bartender-noche", false],
   [shot(242), "equipo/sonrisa-barra", false],
   [shot(310), "equipo/cocina-retrato", false],
+  [session(78), "cafe/latte-taza", false],
+  [session(79), "cafe/latte-cerca", false],
+  [session(115), "espacio/salon-dia", true],
+  [session(122), "fachada/cartel-hiedra", true],
+  [session(127), "pasteleria/french-toast-frutas", false],
+  [session(168), "platos/plato-mediodia", false],
+  [session(194), "tapeo/alitas", false],
+  [session(204), "tapeo/croquetas", false],
   [shot(17), "momentos/flores", false],
   [shot(43), "momentos/brindis-foto", true],
   [shot(103), "momentos/patio-gente", true],

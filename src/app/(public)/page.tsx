@@ -39,7 +39,7 @@ export default async function HomePage() {
       <HomeWelcome text={content.home_hero?.content} />
       <HomeOffer content={content} />
       <HomeMoments block={content.moments} />
-      <FixedBackdrop photo="barra-noche">
+      <FixedBackdrop photo="cartel-hiedra">
         <ClaimScript write className="mx-auto max-w-3xl text-cream" />
       </FixedBackdrop>
       <HomeToday special={specials[0]} news={news[0]} />

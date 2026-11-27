@@ -8,7 +8,15 @@ import { PHOTO_FILES } from "./photos.generated";
 
 export type PhotoId = keyof typeof PHOTO_FILES;
 export type PhotoTheme =
-  "fachada" | "espacio" | "cafe" | "tapeo" | "pasteleria" | "cocktails" | "equipo" | "momentos";
+  | "fachada"
+  | "espacio"
+  | "cafe"
+  | "tapeo"
+  | "platos"
+  | "pasteleria"
+  | "cocktails"
+  | "equipo"
+  | "momentos";
 
 export type Photo = {
   id: PhotoId;
@@ -339,6 +347,55 @@ export const PHOTOS = {
     theme: "equipo",
     focal: "50% 30%",
     hasPeople: true,
+  }),
+  // Sesión profesional del 16-11.
+  "latte-taza": P({
+    id: "latte-taza",
+    alt: "Café con latte art en una taza de cerámica artesanal",
+    theme: "cafe",
+    focal: "50% 50%",
+  }),
+  "latte-cerca": P({
+    id: "latte-cerca",
+    alt: "El latte art de un café, de cerca",
+    theme: "cafe",
+    focal: "45% 45%",
+  }),
+  "salon-dia": P({
+    id: "salon-dia",
+    alt: "El salón con la banqueta verde, las mesas de madera y la ventana, de día",
+    theme: "espacio",
+    focal: "45% 50%",
+  }),
+  "cartel-hiedra": P({
+    id: "cartel-hiedra",
+    alt: "El cartel iluminado de En Compañía entre la hiedra del patio",
+    theme: "fachada",
+    focal: "50% 50%",
+  }),
+  "french-toast-frutas": P({
+    id: "french-toast-frutas",
+    alt: "French toast con crema, frutas de estación y flores",
+    theme: "pasteleria",
+    focal: "52% 52%",
+  }),
+  "plato-mediodia": P({
+    id: "plato-mediodia",
+    alt: "Plato del mediodía con puré, cebolla encurtida y hojas verdes, visto desde arriba",
+    theme: "platos",
+    focal: "50% 50%",
+  }),
+  alitas: P({
+    id: "alitas",
+    alt: "Alitas glaseadas con sésamo y verdeo, para compartir",
+    theme: "tapeo",
+    focal: "50% 55%",
+  }),
+  croquetas: P({
+    id: "croquetas",
+    alt: "Tres croquetas con flores comestibles sobre una tabla",
+    theme: "tapeo",
+    focal: "50% 60%",
   }),
   flores: P({
     id: "flores",

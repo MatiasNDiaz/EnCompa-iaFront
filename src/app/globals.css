@@ -696,57 +696,6 @@ html:has([data-sticky-save]) {
   }
 }
 
-/* =============================================================================
-   "Del día a la noche" (efecto 8.1): la sección de los momentos cambia de fondo
-   mientras se baja (crema → caramelo → terracota → espresso) y el texto pasa a crema
-   antes de que deje de leerse. Sin soporte o con reduced-motion: cada tarjeta tiene su
-   propio fondo, sin transición (ver HomeMoments).
-   ============================================================================= */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .day-to-night {
-      animation: day-to-night linear both;
-      animation-timeline: view();
-      animation-range: entry 30% exit 60%;
-    }
-    .day-to-night .dtn-ink {
-      animation: dtn-ink linear both;
-      animation-timeline: view();
-      animation-range: entry 30% exit 60%;
-    }
-  }
-}
-/* Entre el caramelo claro y el terracota oscurecido hay un tramo donde ni el espresso ni
-   el crema llegan a 4,5:1. Por eso ahí el fondo SALTA (52 %) junto con el texto: la
-   mañana se dora de a poco (crema → caramelo, texto espresso ≥ 8:1) y la tarde se
-   oscurece de a poco (terracota → espresso, texto crema ≥ 4,8:1). */
-@keyframes day-to-night {
-  0%,
-  18% {
-    background-color: var(--color-cream);
-  }
-  51.9% {
-    background-color: color-mix(in oklab, var(--color-cream) 58%, var(--color-caramel));
-  }
-  52% {
-    background-color: rgb(147 100 71);
-  }
-  85%,
-  100% {
-    background-color: var(--color-espresso);
-  }
-}
-@keyframes dtn-ink {
-  0%,
-  51.9% {
-    color: var(--color-espresso);
-  }
-  52%,
-  100% {
-    color: var(--color-cream);
-  }
-}
-
 /* Vista previa flotante de la carta (efecto 8.2): solo con mouse. */
 .hover-preview {
   display: none;

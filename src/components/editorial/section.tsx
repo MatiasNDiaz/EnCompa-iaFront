@@ -29,8 +29,8 @@ const EDGE_FILL = {
 /** Padding vertical estándar: aire, no huecos. */
 const PAD = {
   none: "",
-  sm: "py-12 md:py-16",
-  md: "py-16 md:py-24",
+  sm: "py-10 md:py-16",
+  md: "py-12 md:py-20",
 } as const;
 
 export function Section({

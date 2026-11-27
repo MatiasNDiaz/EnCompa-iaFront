@@ -516,6 +516,94 @@ export const PHOTO_FILES = {
     "height": 1601,
     "blur": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAABwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdL1ArgPeSbe01O0Or3klxQAD97QLFIekGO3a1gbcxo+AWH3dzIwcGHYqynkCw+Q47y9ypOco/Jf4WAybfC0je4zxG9UkVv6FZvtcmion5FkxVO9fzfU788PChpb9KR99LbFDGhvaTQ3F6X0S13l1VyCX88OVNpvANXfRj+ckqnW0IP4ZaMpWLPJKraOfJG3X+4itQAAAA"
   },
+  "latte-taza": {
+    "path": "/images/fotos/cafe/latte-taza",
+    "widths": [
+      640,
+      1080,
+      1600
+    ],
+    "width": 1600,
+    "height": 1067,
+    "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQAgCdASoQAAsAA4BaJbACdADRpBJvNFJgAPa7Exg1MN5BSU8dM1xxHt1MbYTZQv3W33B9IT8WdErmMViMqNOMDuj6GU4nl4vWC2OAIRTg6S8Keeg9t+hFI5Q1+iOKthdJ+tMWAAA="
+  },
+  "latte-cerca": {
+    "path": "/images/fotos/cafe/latte-cerca",
+    "widths": [
+      640,
+      1080,
+      1600
+    ],
+    "width": 1600,
+    "height": 1067,
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQAgCdASoQAAsAA4BaJbACdAEfxH3zzLTK44AA4h+V/lYmwa3t2MCXoz5O1gPvunxK6cYwdrWDq2b1s7U5+qp+YyxHSQcyUGgg+wCKx9Zc614vyO36qkj/AAA="
+  },
+  "salon-dia": {
+    "path": "/images/fotos/espacio/salon-dia",
+    "widths": [
+      828,
+      1280,
+      2560
+    ],
+    "width": 2560,
+    "height": 1707,
+    "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAsAA4BaJYgCsAEIlg15R5jQAP6Ei9Hv2exNcturQyv17yZXb+Y95WSPtoLceq8bC2LurD4IGzmd/HcMlPl6rYrU++o3TY12ZbIDZA6LK6TGSIHEfEyvcAA="
+  },
+  "cartel-hiedra": {
+    "path": "/images/fotos/fachada/cartel-hiedra",
+    "widths": [
+      828,
+      1280,
+      2560
+    ],
+    "width": 2560,
+    "height": 1707,
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoQAAsAA4BaJZgCdADphL4WUAD+8t/Xoz2JlzEyobIZDcBFjQHlZnDVwShCWLS7BLxT8yVepNaBu169ydorcmkYSEV0fcoAAAA="
+  },
+  "french-toast-frutas": {
+    "path": "/images/fotos/pasteleria/french-toast-frutas",
+    "widths": [
+      640,
+      1080,
+      1600
+    ],
+    "width": 1600,
+    "height": 1067,
+    "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAsAA4BaJaACdAC6NHMGAAD+wdkuN2YlCAqEXik5XJWOW4B+89VCNz1AKv9UfrG5JqpcTqPNKoOTt4w6Zc8wtxpnWU7b8oM6wUmjtLS5AYDgqtR+hdA3lm9rvHxYoUAAAA=="
+  },
+  "plato-mediodia": {
+    "path": "/images/fotos/platos/plato-mediodia",
+    "widths": [
+      640,
+      1080,
+      1600
+    ],
+    "width": 1600,
+    "height": 1067,
+    "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwAgCdASoQAAsAA4BaJZACdAYv1UhRZsQAkAD+xGadtxtO2CyH3UorN0XdH6776WBSqQycZdj4Hab64D8hX2UL9dcNiQKQ8OgNIeO+qmxlZtJxAjyRVIUTnUotQkqWcMIAAA=="
+  },
+  "alitas": {
+    "path": "/images/fotos/tapeo/alitas",
+    "widths": [
+      640,
+      1080,
+      1600
+    ],
+    "width": 1600,
+    "height": 1067,
+    "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwAgCdASoQAAsAA4BaJQBOgMXDwFuP9tBGiAD+6EpQftaLpC1/UOul5mQJDUIHG1yOlY4Pdfvtx3Ww03ECEd4CBbhvtC8MxGXbmVdoGV9dPpSsz7czEvlXBSpcwuqCxYnwxo6BJAAAAA=="
+  },
+  "croquetas": {
+    "path": "/images/fotos/tapeo/croquetas",
+    "widths": [
+      640,
+      1080,
+      1600
+    ],
+    "width": 1600,
+    "height": 1067,
+    "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQAgCdASoQAAsAA4BaJbACdEf/ggW2X56rUwAA/vSfF3zuD6FZSqX1bPIvhLDS/hwF1z0afdszk7WDcGMceXCgA6qEFk6n8tTgiDFXUIYt8Tz3xl9w9gG/Rc3NjJA5TG2OyhgAAAA="
+  },
   "flores": {
     "path": "/images/fotos/momentos/flores",
     "widths": [

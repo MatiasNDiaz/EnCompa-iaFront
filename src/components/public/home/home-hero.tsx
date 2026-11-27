@@ -97,7 +97,12 @@ export function HomeHero({
             <LinkButton href="/carta" variant="accent" className="md:order-2">
               Ver carta
             </LinkButton>
-            <LinkButton href="/recorrido" variant="light" arrow className="hidden md:order-1 md:inline-flex">
+            <LinkButton
+              href="/recorrido"
+              variant="light"
+              arrow
+              className="hidden md:order-1 md:inline-flex"
+            >
               Recorré el espacio
             </LinkButton>
             <Link

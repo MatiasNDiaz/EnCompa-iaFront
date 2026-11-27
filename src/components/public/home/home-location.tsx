@@ -26,7 +26,7 @@ export function HomeLocation({
   const socials = settings ? getSocialLinks(settings) : [];
 
   return (
-    <Section surface="cream-deep" aria-labelledby="ubicacion" className="overflow-x-clip">
+    <Section surface="cream" aria-labelledby="ubicacion" className="overflow-x-clip">
       <div className="container-site grid items-center gap-10 md:grid-cols-12 md:gap-16">
         <Reveal variant="left" className="md:col-span-5">
           <h2 id="ubicacion" className="text-h2">

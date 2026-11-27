@@ -2,7 +2,6 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
-import { LOCAL_PHOTOS } from "@/assets/local";
 import { Pic, type PicSource } from "@/components/editorial/pic";
 import { Section } from "@/components/editorial/section";
 import { Reveal } from "@/components/motion/reveal";
@@ -12,18 +11,13 @@ import { cn } from "@/lib/utils";
 
 /** La foto de cada momento: lo que se sirve en ese momento. */
 const PHOTOS: Record<DayMoment, PicSource> = {
-  morning: {
-    image: LOCAL_PHOTOS.platoTostadaFrutosRojos,
-    alt: "Tostada con crema y frutos rojos",
-  },
-  midday: { image: LOCAL_PHOTOS.platoEnsalada, alt: "Ensalada de hojas verdes, cítricos y rabanitos" },
-  evening: "bandeja-aperitivos",
+  morning: "french-toast-frutas",
+  midday: "plato-mediodia",
+  evening: "alitas",
 };
 
 /**
- * Panel de cada momento: el color cuenta el día (crema → caramelo → espresso). Es
- * también el respaldo del efecto "del día a la noche" cuando el navegador no lo soporta
- * o con prefers-reduced-motion.
+ * Panel de cada momento: el color cuenta el día (crema → caramelo → espresso).
  */
 const PANEL: Record<DayMoment, string> = {
   morning: "bg-cream text-espresso",
@@ -33,8 +27,6 @@ const PANEL: Record<DayMoment, string> = {
 
 /**
  * "Un mismo lugar, diferentes momentos": mañana, mediodía y tarde/noche.
- * - Fondo "del día a la noche" (efecto 8.1, globals.css): mientras se baja, crema →
- *   caramelo → terracota → espresso; el texto pasa a crema a tiempo.
  * - Tarjetas "foto primero" (opción A): la foto con el nombre del momento encima; con
  *   hover o foco, la foto hace un zoom leve y sube el panel con el texto. En pantallas
  *   táctiles (sin hover) se ven la foto y el texto juntos desde el principio.
@@ -44,13 +36,13 @@ export function HomeMoments({ block }: { block?: SiteContentBlock }) {
   if (!block?.items?.length) return null;
 
   return (
-    <Section surface="cream" aria-labelledby="momentos" className="day-to-night overflow-x-clip">
+    <Section surface="cream" aria-labelledby="momentos" className="overflow-x-clip">
       <div className="container-site">
-        <Reveal className="dtn-ink mx-auto max-w-2xl text-center">
+        <Reveal className="mx-auto max-w-2xl text-center">
           <h2 id="momentos" className="text-h2">
             {block.title}
           </h2>
-          {block.content && <p className="mt-4 text-lead opacity-85">{block.content}</p>}
+          {block.content && <p className="mt-4 text-lead text-muted-foreground">{block.content}</p>}
         </Reveal>
 
         <ol className="mt-10 grid gap-5 md:mt-14 md:grid-cols-3 md:gap-6">

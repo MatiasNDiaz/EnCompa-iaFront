@@ -1,9 +1,11 @@
 import { ClaimScript } from "@/components/editorial/claim-script";
+import { rhythm } from "@/components/editorial/rhythm";
 import { FixedBackdrop } from "@/components/public/fixed-backdrop";
+import { HomeBand } from "@/components/public/home/home-band";
 import { HomeHero } from "@/components/public/home/home-hero";
 import { HomeLocation } from "@/components/public/home/home-location";
 import { HomeMoments } from "@/components/public/home/home-moments";
-import { HomeOffer } from "@/components/public/home/home-offer";
+import { hasOffer, HomeOffer } from "@/components/public/home/home-offer";
 import { HomeTeam } from "@/components/public/home/home-team";
 import { HomeToday } from "@/components/public/home/home-today";
 import { HomeWelcome } from "@/components/public/home/home-welcome";
@@ -16,11 +18,15 @@ import { getPublishedSpecials } from "@/features/specials/queries";
 import { getTrainings } from "@/features/trainings/queries";
 
 /**
- * Inicio (Prompt 14): hero → bienvenida → propuesta → momentos → fondo fijo con el claim
- * → hoy en En Compañía (si hay) → equipo → ubicación. (La foto de los dueños va solo en
- * la historia de Nosotros, a pedido.)
- * Superficies alternadas (nunca dos iguales seguidas) y un solo fondo fijo.
- * Sin "Calidad en cada detalle" (vive en Nosotros) ni la galería (sacada a pedido).
+ * Inicio (Prompt 15). Patrón de fondos: hero → BLANCO → color → BLANCO → … → BLANCO:
+ *
+ *   bienvenida (crema) · propuesta (verde) · momentos (crema) · foto fija con el claim ·
+ *   hoy en En Compañía (crema, si hay) · equipo (marrón o crema) · [banda de foto] ·
+ *   ubicación (crema)
+ *
+ * "Hoy" solo aparece si hay plato del día o novedad. `rhythm()` calcula el resto: con
+ * "Hoy", el equipo va en marrón; sin "Hoy", el equipo va en crema y entra la banda de foto
+ * para que nunca queden dos secciones blancas seguidas.
  */
 export default async function HomePage() {
   const [settings, content, trainings, specials, news, exceptions] = await Promise.all([
@@ -30,6 +36,19 @@ export default async function HomePage() {
     getPublishedSpecials(),
     getPublishedNews(),
     getOpeningExceptions(),
+  ]);
+  const special = specials[0];
+  const latest = news[0];
+
+  const surfaces = rhythm([
+    { id: "welcome", kind: "cream", show: Boolean(content.home_hero?.content) },
+    { id: "offer", kind: "color", show: hasOffer(content) },
+    { id: "moments", kind: "cream", show: Boolean(content.moments?.items?.length) },
+    { id: "claim", kind: "color" },
+    { id: "today", kind: "cream", show: Boolean(special || latest) },
+    { id: "team", kind: "flex", show: trainings.length > 0 },
+    { id: "band", kind: "filler" },
+    { id: "location", kind: "cream" },
   ]);
 
   return (
@@ -42,8 +61,9 @@ export default async function HomePage() {
       <FixedBackdrop photo="cartel-hiedra">
         <ClaimScript write className="mx-auto max-w-3xl text-cream" />
       </FixedBackdrop>
-      <HomeToday special={specials[0]} news={news[0]} />
-      <HomeTeam trainings={trainings} />
+      <HomeToday special={special} news={latest} />
+      <HomeTeam trainings={trainings} surface={surfaces.team === "color" ? "espresso" : "cream"} />
+      {surfaces.band && <HomeBand />}
       <HomeLocation settings={settings} exceptions={exceptions} />
     </>
   );

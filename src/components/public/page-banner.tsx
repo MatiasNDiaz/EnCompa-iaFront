@@ -53,7 +53,8 @@ export function PageBanner({
 
   return (
     <header
-      data-surface="photo"
+      data-surface="color"
+      data-tone="photo"
       data-banner
       className={cn(
         "relative isolate flex items-end overflow-hidden bg-espresso text-cream",

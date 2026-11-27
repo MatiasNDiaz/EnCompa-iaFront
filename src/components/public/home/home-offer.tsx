@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { Pic, type PicSource } from "@/components/editorial/pic";
 import { Section } from "@/components/editorial/section";
-import { Reveal } from "@/components/motion/reveal";
+import { SectionTitle } from "@/components/editorial/section-title";
 import { BrandIcon, type BrandIconName } from "@/components/shared/brand-icon";
 import { SITE } from "@/config/site";
 import type { SiteContentBlock, SiteContentMap } from "@/features/institutional/queries";
@@ -32,21 +32,28 @@ const OFFERS: {
  * (3:4), en una fila. Va ANTES de los momentos (primero qué ofrecemos, después cuándo).
  * Mobile: carrusel con imán. Hover/foco: zoom leve de la foto.
  */
-export function HomeOffer({ content }: { content: SiteContentMap }) {
-  const blocks = OFFERS.map((offer) => ({ ...offer, block: content[offer.key] })).filter(
+const offerBlocks = (content: SiteContentMap) =>
+  OFFERS.map((offer) => ({ ...offer, block: content[offer.key] })).filter(
     (o): o is typeof o & { block: SiteContentBlock } => Boolean(o.block),
   );
+
+/** Si la sección se muestra (para el ritmo de fondos del inicio). */
+export const hasOffer = (content: SiteContentMap) => offerBlocks(content).length > 0;
+
+export function HomeOffer({ content }: { content: SiteContentMap }) {
+  const blocks = offerBlocks(content);
   if (blocks.length === 0) return null;
 
   return (
-    <Section surface="olive" aria-labelledby="propuesta" className="overflow-x-clip">
+    <Section surface="olive" pad="lg" aria-labelledby="propuesta" className="overflow-x-clip">
       <div className="container-site">
-        <Reveal className="mb-10 flex flex-col gap-3 md:mb-14 md:flex-row md:items-end md:justify-between">
-          <h2 id="propuesta" className="text-h2">
-            Nuestra propuesta
-          </h2>
-          <p className="font-serif text-xl italic opacity-85 md:text-2xl">{SITE.descriptor}</p>
-        </Reveal>
+        <SectionTitle
+          id="propuesta"
+          intro={<span className="font-serif text-2xl italic">{SITE.descriptor}</span>}
+          className="mb-12 md:mb-16"
+        >
+          Nuestra propuesta
+        </SectionTitle>
 
         <ul className="snap-row -mx-5 flex gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 md:pb-0">
           {blocks.map(({ key, icon, anchor, photo, block }, i) => {

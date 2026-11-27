@@ -17,13 +17,13 @@ import { cn } from "@/lib/utils";
  * - Con prefers-reduced-motion la foto queda quieta dentro de la sección (globals.css).
  * La foto es decorativa: el texto real va en el HTML, sobre un velo con contraste ≥ 4,5:1.
  *
- * REGLA DE USO (Prompts 13 y 14; lo verifica tests/e2e/layout-rules.spec.ts):
- * - Como MÁXIMO UNO por página, en el medio (≥ 2 secciones de contenido antes y después).
- * - Nunca como última sección ni justo antes del footer, ni pegado al banner.
- * - Nunca en Ubicación (/contacto), la Carta, la Galería ni Novedades.
+ * REGLA DE USO (Prompts 13 a 15; lo verifica tests/e2e/layout-rules.spec.ts):
+ * - Como MÁXIMO UNO por página, en el medio. Cuenta como "color": siempre entre dos
+ *   secciones crema (nunca pegado al banner, a otra sección de color ni al footer).
+ * - Nunca en Ubicación (/contacto), la Galería ni Novedades. (La carta conserva el suyo
+ *   entre las secciones, a pedido de Mati.)
  * Hoy está en: Inicio (claim), Nosotros (cita de la historia), Recorré el espacio (entre
- * La barra y Nuestros rincones) y Formación (entre Café y Coctelería). Para dar color sin
- * efecto, usar una sección con superficie `photo` o un SplitBleed.
+ * Nuestros rincones y Los detalles) y Formación (entre Café y Coctelería).
  */
 export function FixedBackdrop({
   photo,
@@ -61,7 +61,8 @@ export function FixedBackdrop({
     <section
       ref={ref}
       data-fixed-backdrop
-      data-surface="photo"
+      data-surface="color"
+      data-tone="photo"
       className={cn(
         "fixed-backdrop relative isolate flex items-center justify-center overflow-clip bg-espresso text-cream",
         short ? "min-h-[45svh] md:min-h-[50svh]" : "min-h-[55svh] md:min-h-[64svh]",

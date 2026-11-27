@@ -35,13 +35,13 @@ export function HomeHero({
 }) {
   const heroUrl = getMediaUrl(heroPath);
   const claim = content?.title ?? SITE.claim;
-  const descriptor = content?.subtitle ?? SITE.descriptor;
 
   return (
     <section
       aria-label="Bienvenida"
       data-hero
-      data-surface="espresso"
+      data-surface="color"
+      data-tone="espresso"
       className="relative isolate flex flex-col overflow-hidden bg-espresso md:grid md:min-h-[min(88svh,52rem)] md:grid-cols-12 md:items-stretch"
     >
       {/* Mobile: la foto arriba, ENTERA (la fachada con su cartel no se pisa con el texto) y el
@@ -53,15 +53,16 @@ export function HomeHero({
         </div>
         {/* Velo de entrada: se retira al cargar. */}
         <div aria-hidden className="hero-veil pointer-events-none absolute inset-0 bg-espresso" />
-        {/* Desktop: fundido suave entre la columna de texto y la foto. */}
+        {/* Desktop: fundido LARGO entre la columna de texto y la foto (≈ 1/3 del ancho de la
+            foto, varias paradas con easing): el marrón se funde sin línea visible. */}
         <div
           aria-hidden
-          className="absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-espresso to-transparent md:block"
+          className="absolute inset-y-0 left-0 hidden w-[34%] bg-[linear-gradient(90deg,rgb(72_54_41)_0%,rgb(72_54_41/0.92)_14%,rgb(72_54_41/0.72)_32%,rgb(72_54_41/0.42)_56%,rgb(72_54_41/0.16)_80%,rgb(72_54_41/0)_100%)] md:block"
         />
-        {/* Mobile: fundido de la foto hacia el espresso del texto. */}
+        {/* Mobile: el mismo fundido, de abajo hacia arriba (≈ 38 % del alto de la foto). */}
         <div
           aria-hidden
-          className="absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-espresso to-transparent md:hidden"
+          className="absolute inset-x-0 bottom-0 h-[38%] bg-[linear-gradient(0deg,rgb(72_54_41)_0%,rgb(72_54_41/0.9)_16%,rgb(72_54_41/0.62)_38%,rgb(72_54_41/0.3)_64%,rgb(72_54_41/0.08)_86%,rgb(72_54_41/0)_100%)] md:hidden"
         />
       </div>
 
@@ -77,12 +78,10 @@ export function HomeHero({
               className="w-[min(72vw,20rem)] md:w-64 lg:w-72"
             />
           </div>
-          <p className="hero-rise eyebrow text-caramel md:mt-7" style={delay(140)}>
-            {descriptor}
-          </p>
+          {/* Sin la bajada "Café · Tapeo · Cocktails": ya está dentro del logo. */}
           <h1
-            className="hero-rise mt-4 font-serif text-display italic md:text-[clamp(2.75rem,1rem+3.4vw,4.75rem)]"
-            style={delay(220)}
+            className="hero-rise font-serif text-display italic md:mt-8 md:text-[clamp(2.75rem,1rem+3.4vw,4.75rem)]"
+            style={delay(180)}
           >
             {claim}
           </h1>

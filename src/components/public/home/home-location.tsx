@@ -2,6 +2,7 @@ import { MapPin } from "lucide-react";
 
 import { Pic } from "@/components/editorial/pic";
 import { Section } from "@/components/editorial/section";
+import { SectionTitle } from "@/components/editorial/section-title";
 import { Reveal } from "@/components/motion/reveal";
 import { LinkButton } from "@/components/shared/link-button";
 import { SocialIcon } from "@/components/shared/social-icon";
@@ -26,13 +27,13 @@ export function HomeLocation({
   const socials = settings ? getSocialLinks(settings) : [];
 
   return (
-    <Section surface="cream" aria-labelledby="ubicacion" className="overflow-x-clip">
+    <Section surface="cream" pad="lg" aria-labelledby="ubicacion" className="overflow-x-clip">
+      <SectionTitle id="ubicacion" className="container-site mb-12 md:mb-16">
+        {SITE.locality}
+      </SectionTitle>
       <div className="container-site grid items-center gap-10 md:grid-cols-12 md:gap-16">
         <Reveal variant="left" className="md:col-span-5">
-          <h2 id="ubicacion" className="text-h2">
-            {SITE.locality}
-          </h2>
-          <p className="mt-5 flex items-start gap-2 text-lead">
+          <p className="flex items-start gap-2 text-lead">
             <MapPin className="mt-1.5 size-5 shrink-0 text-olive" aria-hidden />
             {settings?.address ?? "Muy pronto vas a encontrar acá la dirección y los horarios."}
           </p>

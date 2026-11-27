@@ -1,71 +1,94 @@
 import { FORMATION_PHOTOS } from "@/assets/sesion";
 import { Pic } from "@/components/editorial/pic";
 import { Section } from "@/components/editorial/section";
+import { SectionTitle } from "@/components/editorial/section-title";
 import { Reveal } from "@/components/motion/reveal";
 import { BrandIcon } from "@/components/shared/brand-icon";
 import { LinkButton } from "@/components/shared/link-button";
 import type { Training } from "@/features/trainings/queries";
+import { cn } from "@/lib/utils";
 
 /**
- * Equipo y formación: la foto grupal del equipo y, al lado, los dos cursos con su ícono.
+ * Equipo y formación: la foto grupal grande y, montada encima, una tarjeta con el título y
+ * los dos cursos (referencia de Mati: foto amplia + tarjeta superpuesta).
+ * Tiene dos versiones según el ritmo de la página (Prompt 15): `espresso` (si "Hoy en En
+ * Compañía" se muestra antes) con la tarjeta crema, o `cream` con la tarjeta espresso.
  * Solo datos publicados; nada inventado.
  */
-export function HomeTeam({ trainings }: { trainings: Training[] }) {
+export function HomeTeam({
+  trainings,
+  surface,
+}: {
+  trainings: Training[];
+  surface: "cream" | "espresso";
+}) {
   if (trainings.length === 0) return null;
+  const card = surface === "espresso" ? "surface-cream" : "surface-espresso";
 
   return (
-    <Section surface="espresso" aria-labelledby="equipo" className="overflow-x-clip">
-      <div className="container-site grid items-center gap-10 md:grid-cols-12 md:gap-16">
-        <Reveal variant="left" className="md:col-span-6">
-          <div className="parallax-inner relative aspect-[4/3] overflow-hidden rounded-[5px]">
+    <Section
+      surface={surface}
+      pad="lg"
+      aria-labelledby="equipo"
+      className={cn("overflow-x-clip", surface === "espresso" && "pattern-cafe")}
+    >
+      <div className="container-site grid items-center md:grid-cols-12">
+        <Reveal variant="left" className="md:col-span-8 md:col-start-1 md:row-start-1">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[5px] md:aspect-[3/2]">
             <Pic
               source={{
                 image: FORMATION_PHOTOS.completo.image,
                 alt: FORMATION_PHOTOS.completo.alt,
               }}
-              sizes="(min-width: 768px) 46vw, 100vw"
+              sizes="(min-width: 1344px) 860px, (min-width: 768px) 64vw, 100vw"
             />
           </div>
         </Reveal>
 
-        <div className="md:col-span-5 md:col-start-8">
-          <Reveal variant="right">
-            <h2 id="equipo" className="text-h2">
-              Detrás de cada experiencia, hay conocimiento
-            </h2>
-          </Reveal>
-          <ul className="mt-8 flex flex-col divide-y divide-border border-y border-border">
-            {trainings.map((training, index) => (
-              <Reveal
-                as="li"
-                key={training.id}
-                variant="right"
-                delay={120 + index * 120}
-                className="flex items-center gap-5 py-5"
-              >
+        <Reveal
+          variant="right"
+          delay={160}
+          className={cn(
+            card,
+            "relative z-10 mx-4 -mt-16 rounded-[5px] px-6 py-9 shadow-[0_30px_60px_-30px_rgb(30_22_16/0.65)] sm:mx-10 sm:px-10 md:col-span-6 md:col-start-7 md:row-start-1 md:mx-0 md:mt-0 md:px-12 md:py-14",
+          )}
+        >
+          <SectionTitle id="equipo" className="max-w-md">
+            Detrás de cada experiencia, hay conocimiento
+          </SectionTitle>
+          <ul className="mt-8 flex flex-col divide-y divide-current/15 border-y border-current/15">
+            {trainings.map((training) => (
+              <li key={training.id} className="flex items-center gap-5 py-5">
                 <BrandIcon
                   name={training.slug === "cocteleria" ? "copa" : "taza"}
-                  className="h-11 w-11 shrink-0 text-caramel"
+                  className="h-10 w-10 shrink-0 text-(--title-icon)"
                 />
                 <div>
-                  <h3 className="font-serif text-[1.45rem] leading-tight">{training.title}</h3>
+                  {/* Las dos en mayúsculas (pedido de Mati), sin tocar el dato cargado. */}
+                  <h3 className="font-serif text-[1.3rem] leading-tight tracking-[0.03em] uppercase">
+                    {training.title}
+                  </h3>
                   {(training.organization || training.certificate_name) && (
-                    <p className="mt-1 text-sm text-muted-foreground">
+                    <p className="mt-1 text-sm opacity-85">
                       {[training.organization, training.certificate_name]
                         .filter(Boolean)
                         .join(" · ")}
                     </p>
                   )}
                 </div>
-              </Reveal>
+              </li>
             ))}
           </ul>
-          <Reveal delay={360}>
-            <LinkButton href="/capacitaciones" variant="light" arrow className="mt-8">
+          <div className="mt-8 flex justify-center">
+            <LinkButton
+              href="/capacitaciones"
+              variant={surface === "espresso" ? "outline" : "light"}
+              arrow
+            >
               Formación y experiencia
             </LinkButton>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </Section>
   );

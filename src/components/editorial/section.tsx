@@ -3,13 +3,19 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Superficies del sitio (globals.css → .surface-*). Regla: nunca dos secciones seguidas
- * con la misma superficie; el test de layout lo verifica leyendo `data-surface`.
- * - cream: base · cream-deep: separa dos claros · espresso: noche, barra, coctelería ·
- *   olive: el verde del footer (marca, valores) · terracotta: misión/visión, acentos ·
- *   photo: foto estática con overlay (sin efecto fijo).
+ * Superficies del sitio (globals.css → .surface-*).
+ * PATRÓN (Prompt 15): banner → BLANCO → color/imagen → BLANCO → … → BLANCO → footer.
+ * - "Blanco" es solo `cream`. Todo lo demás (incluido `cream-deep`) cuenta como color.
+ * - `data-surface` vale "cream" | "color" (lo lee tests/e2e/layout-rules.spec.ts) y
+ *   `data-tone`, la superficie real.
+ * - Si una sección es condicional, calcular las superficies con `rhythm()` (./rhythm).
+ * - espresso: noche, barra, coctelería · olive: el verde del footer · terracotta:
+ *   misión/visión · photo: foto estática con velo (sin efecto fijo).
  */
 export type Surface = "cream" | "cream-deep" | "espresso" | "olive" | "terracotta" | "photo";
+
+/** "cream" o "color": lo único que importa para el patrón. */
+export const surfaceKind = (surface: Surface) => (surface === "cream" ? "cream" : "color");
 
 const TONE: Record<Surface, string> = {
   cream: "surface-cream",
@@ -30,7 +36,9 @@ const EDGE_FILL = {
 const PAD = {
   none: "",
   sm: "py-10 md:py-16",
-  md: "py-12 md:py-20",
+  md: "py-14 md:py-24",
+  /** El inicio: más aire entre bloques. */
+  lg: "py-16 md:py-28 lg:py-32",
 } as const;
 
 export function Section({
@@ -59,7 +67,8 @@ export function Section({
 }) {
   return (
     <Tag
-      data-surface={surface}
+      data-surface={surfaceKind(surface)}
+      data-tone={surface}
       className={cn(
         "relative isolate",
         TONE[surface],

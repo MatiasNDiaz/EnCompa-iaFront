@@ -11,7 +11,12 @@ export function HomeWelcome({ text }: { text?: string | null }) {
   if (!text) return null;
 
   return (
-    <Section surface="cream" aria-label="Bienvenida a En Compañía" className="overflow-x-clip">
+    <Section
+      surface="cream"
+      pad="lg"
+      aria-label="Bienvenida a En Compañía"
+      className="overflow-x-clip"
+    >
       <div className="container-site grid items-center gap-12 md:grid-cols-12 md:gap-16">
         <div className="md:order-2 md:col-span-6 md:col-start-7">
           <PhotoDuo main="cafe-medialunas" landscape />

@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { Pic, type PicSource } from "@/components/editorial/pic";
 import { Section } from "@/components/editorial/section";
-import { Reveal } from "@/components/motion/reveal";
+import { SectionTitle } from "@/components/editorial/section-title";
 import { SPECIALS_NAV_HREF } from "@/config/specials";
 import type { NewsPost } from "@/features/news/types";
 import { momentLabel, type DailySpecial } from "@/features/specials/moments";
@@ -38,14 +38,10 @@ export function HomeToday({ special, news }: { special?: DailySpecial; news?: Ne
   if (cards.length === 0) return null;
 
   return (
-    <Section surface="cream" aria-labelledby="hoy">
+    <Section surface="cream" pad="lg" aria-labelledby="hoy">
       <div className="container-site">
-        <Reveal>
-          <h2 id="hoy" className="text-h2">
-            Hoy en En Compañía
-          </h2>
-        </Reveal>
-        <ul className="mt-8 grid gap-5 md:mt-10 md:grid-cols-2 md:gap-8">
+        <SectionTitle id="hoy">Hoy en En Compañía</SectionTitle>
+        <ul className="mt-12 grid gap-5 md:mt-14 md:grid-cols-2 md:gap-8">
           {cards.map((card, i) => (
             <li
               key={card.href}

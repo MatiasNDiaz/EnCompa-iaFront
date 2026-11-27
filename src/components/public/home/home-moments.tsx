@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 import { Pic, type PicSource } from "@/components/editorial/pic";
 import { Section } from "@/components/editorial/section";
-import { Reveal } from "@/components/motion/reveal";
+import { SectionTitle } from "@/components/editorial/section-title";
 import type { SiteContentBlock } from "@/features/institutional/queries";
 import { cartaHref, momentFromTitle, type DayMoment } from "@/features/menu/moments";
 import { cn } from "@/lib/utils";
@@ -36,16 +36,13 @@ export function HomeMoments({ block }: { block?: SiteContentBlock }) {
   if (!block?.items?.length) return null;
 
   return (
-    <Section surface="cream" aria-labelledby="momentos" className="overflow-x-clip">
+    <Section surface="cream" pad="lg" aria-labelledby="momentos" className="overflow-x-clip">
       <div className="container-site">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <h2 id="momentos" className="text-h2">
-            {block.title}
-          </h2>
-          {block.content && <p className="mt-4 text-lead text-muted-foreground">{block.content}</p>}
-        </Reveal>
+        <SectionTitle id="momentos" intro={block.content}>
+          {block.title}
+        </SectionTitle>
 
-        <ol className="mt-10 grid gap-5 md:mt-14 md:grid-cols-3 md:gap-6">
+        <ol className="mt-12 grid gap-5 md:mt-16 md:grid-cols-3 md:gap-6">
           {block.items.map((item, i) => {
             const [label, ...rest] = item.title.split("·");
             const moment = momentFromTitle(item.title, i);

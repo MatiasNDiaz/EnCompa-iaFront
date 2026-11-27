@@ -517,13 +517,22 @@ html:has([data-sticky-save]) {
 }
 
 /* =============================================================================
-   Superficies (Prompt 14): cada sección dice su fondo con <Section surface>, que
-   escribe data-surface. Regla: nunca dos secciones seguidas con la misma superficie
-   (lo verifica tests/e2e/layout-rules.spec.ts).
+   Superficies: cada sección dice su fondo con <Section surface>, que escribe
+   data-surface ("cream" | "color") y data-tone. Patrón (Prompt 15): banner → crema →
+   color → crema → … → crema → footer (lo verifica tests/e2e/layout-rules.spec.ts).
    - cream / cream-deep: texto espresso.
    - espresso / olive / terracotta: texto crema (contraste en docs/DESIGN.md).
    El olive es el mismo verde del footer (#536B50).
    ============================================================================= */
+/* Las claras repiten los tokens de :root: así una tarjeta crema DENTRO de una sección
+   oscura (p. ej. el equipo del inicio) no hereda el texto crema. */
+.surface-cream,
+.surface-cream-deep {
+  --foreground: var(--color-espresso);
+  --muted-foreground: color-mix(in oklab, var(--color-espresso) 82%, var(--color-cream));
+  --border: color-mix(in oklab, var(--color-caramel) 45%, transparent);
+  --ring: var(--color-olive);
+}
 .surface-cream {
   --surface-bg: var(--color-cream);
   background-color: var(--surface-bg);
@@ -542,8 +551,22 @@ html:has([data-sticky-save]) {
   background-image:
     linear-gradient(rgb(72 54 41 / 0.82), rgb(72 54 41 / 0.82)),
     url("/images/brand/textura-espresso.webp");
-  background-size: auto, 640px auto;
+  background-size:
+    auto,
+    640px auto;
   color: var(--color-cream);
+}
+/* Espresso con tazas y copas del manual en marrón más oscuro (pedido de Mati: que el
+   fondo no se vea liso). Azulejo: scripts/build-icon-pattern.mjs. */
+.surface-espresso.pattern-cafe {
+  background-image:
+    url("/images/brand/patron-cafe-tragos.svg"),
+    linear-gradient(rgb(72 54 41 / 0.82), rgb(72 54 41 / 0.82)),
+    url("/images/brand/textura-espresso.webp");
+  background-size:
+    280px 280px,
+    auto,
+    640px auto;
 }
 /* Oliva con rayas verticales irregulares, muy sutiles (las del manual). */
 .surface-olive {
@@ -566,7 +589,9 @@ html:has([data-sticky-save]) {
   background-image:
     linear-gradient(rgb(147 100 71 / 0.86), rgb(147 100 71 / 0.86)),
     url("/images/brand/textura-terracota.webp");
-  background-size: auto, 600px auto;
+  background-size:
+    auto,
+    600px auto;
   color: var(--color-cream);
 }
 .surface-espresso {
@@ -590,6 +615,21 @@ html:has([data-sticky-save]) {
 .surface-olive :focus-visible,
 .surface-terracotta :focus-visible {
   outline-color: var(--color-cream);
+}
+
+/* Íconos de los títulos de sección (<SectionTitle>): el color del texto al 70 % (el
+   caramelo de trazo fino casi no se ve sobre crema); sobre espresso, caramelo. */
+:root,
+.surface-cream,
+.surface-cream-deep {
+  --title-icon: color-mix(in oklab, var(--color-espresso) 80%, transparent);
+}
+.surface-olive,
+.surface-terracotta {
+  --title-icon: color-mix(in oklab, var(--color-cream) 75%, transparent);
+}
+.surface-espresso {
+  --title-icon: var(--color-caramel);
 }
 
 /* Borde de papel rasgado: solo entre crema y una superficie oscura (lo dibuja <Section

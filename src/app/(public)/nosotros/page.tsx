@@ -234,11 +234,13 @@ function EssenceAndDifference({
  */
 function History({ block }: { block: SiteContentBlock }) {
   const p = toParagraphs(block.content);
+  // photo: una foto · [varias]: polaroids.
   type Chapter = { paragraphs: string[]; photo: PicSource | PicSource[] };
   const chapters = (
     [
       { paragraphs: p.slice(0, 1), photo: ["patio-barra-hiedra", "macarons-invitada"] },
-      { paragraphs: p.slice(1, 3), photo: "cartel-toldos" },
+      // "Somos una familia que llegó desde Suiza…": los dueños y su hijo brindando.
+      { paragraphs: p.slice(1, 3), photo: "familia-brindis" },
       { paragraphs: p.slice(3), photo: "flores" },
     ] satisfies Chapter[]
   ).filter((c) => c.paragraphs.length > 0) as Chapter[];
@@ -300,10 +302,10 @@ function History({ block }: { block: SiteContentBlock }) {
                           "parallax-inner relative overflow-hidden rounded-[5px]",
                           chapter.photo === "flores"
                             ? "aspect-[3/2] md:aspect-[5/4]"
-                            : "aspect-[3/2] md:aspect-[4/3]",
+                            : "aspect-[3/2]",
                         )}
                       >
-                        <Pic source={chapter.photo} sizes="(min-width: 768px) 38vw, 100vw" />
+                        <Pic source={chapter.photo} sizes="(min-width: 768px) 42vw, 100vw" />
                       </div>
                     </Reveal>
                   )}

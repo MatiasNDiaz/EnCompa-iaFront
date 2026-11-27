@@ -409,6 +409,13 @@ export const PHOTOS = {
     focal: "50% 35%",
     hasPeople: true,
   }),
+  "familia-brindis": P({
+    id: "familia-brindis",
+    alt: "Los dueños de En Compañía y su hijo brindando bajo el cartel iluminado del patio",
+    theme: "momentos",
+    focal: "45% 40%",
+    hasPeople: true,
+  }),
   "brindis-foto": P({
     id: "brindis-foto",
     alt: "Una mano levanta un aperitivo mientras otra persona le saca una foto",

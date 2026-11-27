@@ -1,0 +1,218 @@
+{
+  "inicio": {
+    "mobile": {
+      "height": 7552,
+      "secs": [
+        {
+          "tag": "script",
+          "title": "{\"@context\":\"https://schema.org\",\"@type\":[\"CafeOrCoffeeShop\",\"BarOrPub",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 0,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Donde los encuentros saben mejor.",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 643,
+          "imgs": [
+            "fachada-calle",
+            "horizontal-crema_1200x476.3ueqy0yvwn4n2.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Bienvenida a En Compañía",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 623,
+          "imgs": [
+            "cafe-medialunas"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Nuestra propuesta",
+          "bg": "rgb(83, 107, 80)",
+          "ownBg": "rgb(83, 107, 80)",
+          "fixed": false,
+          "h": 935,
+          "imgs": [
+            "latte-taza",
+            "croquetas",
+            "coctel-twist"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Un mismo lugar, diferentes momentos",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1725,
+          "imgs": [
+            "french-toast-frutas",
+            "plato-mediodia",
+            "alitas"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Donde los encuentros saben mejor.",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 464,
+          "imgs": [
+            "cartel-hiedra"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Detrás de cada experiencia, hay conocimiento",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 917,
+          "imgs": [
+            "equipo-completo.01h0e9a35efbe.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Recorré el espacio",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 388,
+          "imgs": [
+            "patio-gente"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "La Cumbre, Córdoba",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 677,
+          "imgs": [
+            "fachada-frente"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "height": 7090,
+      "secs": [
+        {
+          "tag": "script",
+          "title": "{\"@context\":\"https://schema.org\",\"@type\":[\"CafeOrCoffeeShop\",\"BarOrPub",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 0,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Donde los encuentros saben mejor.",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 792,
+          "imgs": [
+            "fachada-calle",
+            "horizontal-crema_1200x476.3ueqy0yvwn4n2.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Bienvenida a En Compañía",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 722,
+          "imgs": [
+            "cafe-medialunas"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Nuestra propuesta",
+          "bg": "rgb(83, 107, 80)",
+          "ownBg": "rgb(83, 107, 80)",
+          "fixed": false,
+          "h": 1201,
+          "imgs": [
+            "latte-taza",
+            "croquetas",
+            "coctel-twist"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Un mismo lugar, diferentes momentos",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1066,
+          "imgs": [
+            "french-toast-frutas",
+            "plato-mediodia",
+            "alitas"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Donde los encuentros saben mejor.",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 576,
+          "imgs": [
+            "cartel-hiedra"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Detrás de cada experiencia, hay conocimiento",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 844,
+          "imgs": [
+            "equipo-completo.01h0e9a35efbe.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Recorré el espacio",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 486,
+          "imgs": [
+            "patio-gente"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "La Cumbre, Córdoba",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 861,
+          "imgs": [
+            "fachada-frente"
+          ]
+        }
+      ]
+    }
+  }
+}

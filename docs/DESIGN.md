@@ -111,6 +111,24 @@ public/images/menu/categorias/    8 fotos CC0 de categoría
 public/images/menu/productos/     52 fotos CC0 de producto (mapa generado: src/assets/menu/products.ts)
 ```
 
+## Ritmo de fondos y títulos de sección (Prompt 15)
+
+- **Patrón:** banner (imagen) → **crema** → color o imagen → **crema** → … → **crema** → footer.
+  "Blanco" es solo `cream` (#FEF9ED); `cream-deep`, espresso, oliva, terracota, el fondo fijo y
+  las bandas de foto cuentan como color. Nunca dos de color ni dos cremas seguidas.
+- `<Section surface>` escribe `data-surface="cream|color"` y `data-tone`. Con secciones que
+  dependen del contenido (p. ej. "Hoy en En Compañía"), las superficies se calculan con
+  `rhythm()` (`src/components/editorial/rhythm.ts`): `flex` toma lo que le toca y `filler`
+  (la banda "Entrá. Recorré. Descubrí.") aparece solo para separar dos cremas.
+- **`<SectionTitle>`:** título centrado entre dos íconos del manual (tazas: café · copas:
+  coctelería, barra · platos: el resto) y una línea fina debajo (color del texto). Íconos al
+  80 % del espresso sobre crema, caramelo sobre espresso, crema 75 % sobre oliva/terracota.
+  Las secciones sin título por diseño llevan `untitled`.
+- Espresso con **tazas y copas en marrón oscuro** (`.pattern-cafe`, azulejo generado por
+  `scripts/build-icon-pattern.mjs`): el equipo del inicio.
+- Lo verifica `tests/e2e/layout-rules.spec.ts` (todas las páginas menos Galería y Carta, que a
+  pedido del cliente quedan como están).
+
 ## Uso del verde oliva
 
 Oliva para: botones primarios, rótulos (eyebrows), footer, sección Valores, tarjetas "De la casa",

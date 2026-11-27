@@ -79,6 +79,8 @@ const PHOTOS = [
   [session(194), "tapeo/alitas", false],
   [session(204), "tapeo/croquetas", false],
   [shot(17), "momentos/flores", false],
+  // Los dueños y su hijo (en el medio) brindando bajo el cartel (agregada por Mati).
+  [shot(37), "momentos/familia-brindis", true],
   [shot(43), "momentos/brindis-foto", true],
   [shot(103), "momentos/patio-gente", true],
   [shot(296), "momentos/grupo-barra", true],

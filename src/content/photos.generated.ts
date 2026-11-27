@@ -614,6 +614,17 @@ export const PHOTO_FILES = {
     "height": 1601,
     "blur": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAABQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoR3AdCgpRJ9OeiaoV9YAPcZpCZ7PV8+61rGI1EfYwTbMWrw/q5wQdAzD5cMsbntN0pk8RCYQPsnHpwSlxhomTmvtIRb0oP0Kb3F9jk7RKY6t93u/NYVGFNgDXSqKJd6wl//jW/2ZsANgQc6yLo+Geeav0gfKeIxNwBCVZfSUZ6VY5OgSiix0dx06WgnI9whih6y3r7DfVvZRhSwAAA="
   },
+  "familia-brindis": {
+    "path": "/images/fotos/momentos/familia-brindis",
+    "widths": [
+      828,
+      1280,
+      2560
+    ],
+    "width": 2560,
+    "height": 1707,
+    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAsAA4BaJQBOgB4K/49SzwAA/vXaNhrJeFOOoKQiAvVRL3fejbZOLWr1OJOLW+sx6ZZGVg5dm/jBc6kq5vkSFqC4dUPvE2sWi4BVk7ymgAAA"
+  },
   "brindis-foto": {
     "path": "/images/fotos/momentos/brindis-foto",
     "widths": [

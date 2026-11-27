@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Fragment } from "react";
 
+import { Section } from "@/components/editorial/section";
 import { Reveal } from "@/components/motion/reveal";
-import { BackdropQuote, FixedBackdrop } from "@/components/public/fixed-backdrop";
 import { PageBanner } from "@/components/public/page-banner";
 import { PageHeader } from "@/components/public/page-header";
 import { staggerDelay } from "@/config/motion";
@@ -26,6 +25,7 @@ import {
   parseMoment,
 } from "@/features/menu/moments";
 import { getMenu } from "@/features/menu/queries";
+import { realCategoryImage } from "@/features/menu/real-photos";
 import { SpecialsList } from "@/features/specials/components/specials-list";
 import { getPublishedSpecials } from "@/features/specials/queries";
 
@@ -69,12 +69,12 @@ export default async function MenuPage({ searchParams }: PageProps<"/carta">) {
   const tagline = moment ? momentTagline(content.moments?.items, moment) : null;
 
   const full = !showSpecials && !moment;
-  const cocktailsTagline = content.offer_cocktails?.subtitle;
 
   return (
     <>
       {full ? (
-        <PageBanner photo="copas-bandeja" title="Nuestra carta" format="low" />
+        // El botellero iluminado (Prompt 15): antes era la foto quieta arriba de Cocktails.
+        <PageBanner photo="botellero" title="Nuestra carta" format="low" />
       ) : null}
       {!full && (
         <PageHeader
@@ -105,84 +105,86 @@ export default async function MenuPage({ searchParams }: PageProps<"/carta">) {
         />
       )}
 
-      {menu.length === 0 ? (
-        <p className="container-site pb-24 text-center text-muted-foreground">
-          Muy pronto vas a poder ver la carta completa.
-        </p>
-      ) : (
-        <>
-          <MomentFilter
-            active={moment}
-            hrefFor={(m) => cartaHref(undefined, m)}
-            specials={
-              specials.length > 0 ? { href: SPECIALS_HREF, active: showSpecials } : undefined
-            }
-            className={
-              full ? "container-site pt-8 pb-10 md:pt-12 md:pb-14" : "container-site pb-10 md:pb-14"
-            }
-          />
+      {/* Crema entre el banner y el footer (Prompt 15). Visualmente igual que antes. */}
+      <Section surface="cream" pad="none" untitled aria-label="La carta">
+        {menu.length === 0 ? (
+          <p className="container-site pb-24 text-center text-muted-foreground">
+            Muy pronto vas a poder ver la carta completa.
+          </p>
+        ) : (
+          <>
+            <MomentFilter
+              active={moment}
+              hrefFor={(m) => cartaHref(undefined, m)}
+              specials={
+                specials.length > 0 ? { href: SPECIALS_HREF, active: showSpecials } : undefined
+              }
+              className={
+                full
+                  ? "container-site pt-8 pb-10 md:pt-12 md:pb-14"
+                  : "container-site pb-10 md:pb-14"
+              }
+            />
 
-          {/* `key`: al cambiar de momento la lista se vuelve a montar y entra con un fundido. */}
-          <div
-            key={showSpecials ? SPECIALS_VIEW : (moment?.param ?? "todo")}
-            className="motion-safe:animate-in motion-safe:duration-500 motion-safe:ease-out motion-safe:fade-in"
-          >
-            {showSpecials ? (
-              <section
-                id={SPECIALS_LIST_ID}
-                aria-label="Platos del día"
-                className="container-site pb-24 md:pb-32"
-              >
-                <SpecialsList specials={specials} />
-              </section>
-            ) : sections.length === 0 ? (
-              <p className="container-site pb-24 text-center text-muted-foreground">
-                Todavía no hay secciones cargadas para este momento.{" "}
-                <Link href="/carta" scroll={false} className="font-semibold text-olive underline">
-                  Ver carta completa
-                </Link>
-              </p>
-            ) : (
-              <nav aria-label="Secciones de la carta" className="container-site pb-24 md:pb-32">
-                <ul className="mx-auto flex max-w-5xl flex-col gap-4 md:gap-5">
-                  {sections.map((category, index) => (
-                    // Los dos primeros banners son la primera pantalla: visibles sin esperar al JS.
-                    <Fragment key={category.id}>
-                      {/* El paso del día a la noche: antes de Coctelería, en la carta completa. */}
-                      {full && category.slug === "cocteleria" && (
-                        <li>
-                          <FixedBackdrop photo="botellero" short className="rounded-2xl">
-                            <BackdropQuote>
-                              {cocktailsTagline ?? category.description}
-                            </BackdropQuote>
-                          </FixedBackdrop>
-                        </li>
-                      )}
-                      <Reveal as="li" delay={staggerDelay(index)} eager={index < 2}>
+            {/* `key`: al cambiar de momento la lista se vuelve a montar y entra con un fundido. */}
+            <div
+              key={showSpecials ? SPECIALS_VIEW : (moment?.param ?? "todo")}
+              className="motion-safe:animate-in motion-safe:duration-500 motion-safe:ease-out motion-safe:fade-in"
+            >
+              {showSpecials ? (
+                <section
+                  id={SPECIALS_LIST_ID}
+                  aria-label="Platos del día"
+                  className="container-site pb-24 md:pb-32"
+                >
+                  <SpecialsList specials={specials} />
+                </section>
+              ) : sections.length === 0 ? (
+                <p className="container-site pb-24 text-center text-muted-foreground">
+                  Todavía no hay secciones cargadas para este momento.{" "}
+                  <Link href="/carta" scroll={false} className="font-semibold text-olive underline">
+                    Ver carta completa
+                  </Link>
+                </p>
+              ) : (
+                <nav aria-label="Secciones de la carta" className="container-site pb-24 md:pb-32">
+                  <ul className="mx-auto flex max-w-5xl flex-col gap-4 md:gap-5">
+                    {sections.map((category, index) => (
+                      // Los dos primeros banners son la primera pantalla: visibles sin esperar al JS.
+                      <Reveal
+                        as="li"
+                        key={category.id}
+                        delay={staggerDelay(index)}
+                        eager={index < 2}
+                      >
                         <Link
                           href={cartaHref(category.slug, moment)}
                           className="block rounded-2xl transition-shadow duration-500 hover:shadow-[0_18px_40px_-20px_rgb(72_54_41/0.6)] focus-visible:outline-offset-4"
                         >
                           <CategoryBanner
-                            // Índice en la carta COMPLETA: cada sección conserva su imagen al filtrar.
-                            image={getCategoryImage(
-                              category,
-                              menu.findIndex((c) => c.id === category.id),
-                            )}
+                            // Foto real de En Compañía; si no hay, la de la base. Índice en la
+                            // carta COMPLETA: cada sección conserva su imagen al filtrar.
+                            image={
+                              realCategoryImage(category.slug) ??
+                              getCategoryImage(
+                                category,
+                                menu.findIndex((c) => c.id === category.id),
+                              )
+                            }
                             title={category.name}
                             subtitle={category.description}
                             priority={index < 2}
                           />
                         </Link>
                       </Reveal>
-                    </Fragment>
-                  ))}
-                </ul>
-              </nav>
-            )}
-          </div>
-        </>
-      )}
+                    ))}
+                  </ul>
+                </nav>
+              )}
+            </div>
+          </>
+        )}
+      </Section>
     </>
   );
 }

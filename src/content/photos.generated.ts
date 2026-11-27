@@ -571,6 +571,17 @@ export const PHOTO_FILES = {
     "height": 1067,
     "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAsAA4BaJaACdAC6NHMGAAD+wdkuN2YlCAqEXik5XJWOW4B+89VCNz1AKv9UfrG5JqpcTqPNKoOTt4w6Zc8wtxpnWU7b8oM6wUmjtLS5AYDgqtR+hdA3lm9rvHxYoUAAAA=="
   },
+  "croissant": {
+    "path": "/images/fotos/pasteleria/croissant",
+    "widths": [
+      640,
+      1080,
+      1600
+    ],
+    "width": 1600,
+    "height": 1067,
+    "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQAgCdASoQAAsAA4BaJbACdAYtUzFgfQ5QAP67KHX4iP1jNWy3O2LZn44jyZ+nBUDxPZTJLPXamAqqo8rnH5K9wO13yxtpZfdQyOHKVyGDCFSC9s158o7uvLYFdTCYPflTRGptrfGcRHKflp36Z0720diOFq9VwEAAAA=="
+  },
   "plato-mediodia": {
     "path": "/images/fotos/platos/plato-mediodia",
     "widths": [

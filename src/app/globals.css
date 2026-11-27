@@ -256,8 +256,11 @@
   }
 }
 
+/* 100 s por vuelta (Prompt 15: antes 45 s, mareaba). La pista mide lo mismo en cualquier
+   pantalla (2 copias de las secciones), así que la velocidad en px/s es la misma en mobile
+   y desktop. */
 .marquee-track {
-  animation: marquee var(--marquee-duration, 45s) linear infinite;
+  animation: marquee var(--marquee-duration, 100s) linear infinite;
 }
 
 .marquee:hover .marquee-track,

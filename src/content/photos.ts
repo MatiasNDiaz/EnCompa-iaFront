@@ -384,6 +384,12 @@ export const PHOTOS = {
     theme: "pasteleria",
     focal: "52% 52%",
   }),
+  croissant: P({
+    id: "croissant",
+    alt: "Croissants recién horneados sobre platos de cerámica, al sol",
+    theme: "pasteleria",
+    focal: "55% 60%",
+  }),
   "plato-mediodia": P({
     id: "plato-mediodia",
     alt: "Plato del mediodía con puré, cebolla encurtida y hojas verdes, visto desde arriba",

@@ -17,7 +17,7 @@ Leída de `inventario.json` en desktop. El primer "marrón" es el banner o el he
 | Formación | crema · foto fija · **marrón** ❌ · crema | crema · foto fija · crema · marrón · crema |
 | Recorré el espacio | crema · **verde · foto fija · marrón** ❌ · crema profundo ❌ (última) | crema · verde · crema · foto fija · crema |
 | Ubicación | crema | crema |
-| Carta | sin cambios, a pedido de Mati | sin cambios |
+| Carta | (cinta) · crema con la foto fija en el medio | (cinta) · crema (sin fondo fijo) |
 
 ## Checklist
 
@@ -66,9 +66,28 @@ Leída de `inventario.json` en desktop. El primer "marrón" es el banner o el he
 
 ### Etapa 5 · Carta
 
-- ⏸️ **No se hizo, a pedido de Mati:** "la carta quedará igual a como está".
-  - Quedan pendientes: la cinta más lenta, sacar la foto quieta, `botellero` en el banner, fotos reales por categoría y la foto de Cocktails.
-  - Se hacen si Mati lo pide.
+Se hizo después, cuando Mati pidió seguir con lo pendiente. Su "la carta quedará igual" se refería a no aplicarle las referencias de diseño.
+
+- ✅ Cinta más lenta: 100 s por vuelta (antes 45 s).
+  - Mismo padding en mobile y desktop, así que la velocidad en px/s es la misma.
+  - Se sigue pausando con hover y foco, y queda quieta con `prefers-reduced-motion`.
+- ✅ Sin la foto quieta (`botellero` + "El momento de brindar…") arriba de Cocktails.
+- ✅ Banner de la carta: `botellero`. Revisado en 390, 768 y 1440.
+- ✅ Fotos reales por categoría (`src/features/menu/real-photos.ts`, `carta-fotos-por-categoria.jpg`):
+
+| Categoría | Foto | Tipo |
+| --- | --- | --- |
+| Cafetería | latte-taza (sesión 78) | real |
+| Sandwiches | grilled cheese CC0 de rawpixel (ya en `docs/CREDITOS-IMAGENES.md`) | ilustrativa, con rótulo |
+| Desayunos & Brunch | french-toast-frutas (sesión 127) | real |
+| Pastelería | croissant (sesión 69, nueva en el catálogo) | real |
+| Almuerzos | plato-mediodia (sesión 168) | real |
+| Tapeo & para compartir | croquetas (sesión 204) | real |
+| Postres | macarons (inauguración 234) | real |
+| Cocktails | brindis-foto (inauguración 43): la mano con el trago naranja en el patio | real |
+
+- En la sesión profesional no hay ninguna foto de sandwiches. Para Sandwiches queda la CC0 que ya estaba, con su crédito y el rótulo "Imagen ilustrativa".
+- Las fotos reales se eligen en el código, sin tocar la base remota. Si una sección vuelve a necesitar la foto que se carga desde el panel, se saca de `REAL_CATEGORY_PHOTOS`.
 
 ### Etapa 6 · Ubicación
 

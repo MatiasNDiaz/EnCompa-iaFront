@@ -9,6 +9,8 @@ export type CategoryImage = {
   isStock: boolean;
   /** Sin foto: textura de marca + rótulo "Foto pendiente". */
   isPending: boolean;
+  /** object-position (las fotos reales del catálogo traen su punto de interés). */
+  focal?: string;
 };
 
 /**

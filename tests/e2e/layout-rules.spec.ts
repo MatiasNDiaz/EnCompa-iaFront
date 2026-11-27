@@ -4,17 +4,25 @@ import { rhythm } from "../../src/components/editorial/rhythm";
 
 /**
  * Reglas de diseño (Prompts 13 a 15), en las páginas públicas menos la Galería (queda
- * como está) y la Carta (a pedido de Mati queda igual: cinta, banner y su fondo fijo):
+ * como está):
  * - Patrón de fondos: banner → crema → color → crema → … → crema → footer. Cada sección
  *   escribe data-surface="cream" | "color" (banner, hero y fondo fijo cuentan como color).
- * - Como máximo un fondo fijo por página; ninguno en Ubicación ni Novedades.
+ * - Como máximo un fondo fijo por página; ninguno en la Carta, Ubicación ni Novedades.
  * - Títulos de sección: <SectionTitle> (data-section-title), centrados, con dos íconos.
  *   Solo las secciones marcadas data-untitled van sin título.
  * - Ningún banner con número, nada que diga "VERMÚ", "Calidad en cada detalle" y
  *   "Nuestros valores" solo en /nosotros.
  */
-const PAGES = ["/", "/nosotros", "/capacitaciones", "/recorrido", "/contacto", "/novedades"];
-const NO_BACKDROP = ["/contacto", "/novedades"];
+const PAGES = [
+  "/",
+  "/carta",
+  "/nosotros",
+  "/capacitaciones",
+  "/recorrido",
+  "/contacto",
+  "/novedades",
+];
+const NO_BACKDROP = ["/carta", "/contacto", "/novedades"];
 
 test.describe("Reglas de diseño", () => {
   for (const path of PAGES) {
@@ -121,6 +129,26 @@ test.describe("Reglas de diseño", () => {
     expect(home(true).band).toBeUndefined();
     expect(home(false).team).toBe("cream");
     expect(home(false).band).toBe("color");
+  });
+
+  test("carta: fotos reales por sección (solo Sandwiches ilustrativa) y cinta lenta", async ({
+    page,
+  }) => {
+    await page.goto("/carta");
+    const nav = page.getByRole("navigation", { name: "Secciones de la carta" });
+    const srcs = await nav
+      .locator("img")
+      .evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).getAttribute("src") ?? ""));
+    // 7 de las 8 secciones usan fotos del catálogo propio (/images/fotos/…).
+    expect(srcs.filter((s) => s.startsWith("/images/fotos/")).length).toBeGreaterThanOrEqual(7);
+    expect(srcs.some((s) => s.includes("brindis-foto"))).toBe(true);
+    // Banner: el botellero.
+    expect(await page.locator("[data-banner] img").getAttribute("src")).toContain("botellero");
+    // Cinta: 100 s por vuelta.
+    const duration = await page
+      .locator(".marquee-track")
+      .evaluate((el) => getComputedStyle(el).animationDuration);
+    expect(duration).toBe("100s");
   });
 
   test("ubicación: el mapa se ve al cargar, sin clic", async ({ page }) => {

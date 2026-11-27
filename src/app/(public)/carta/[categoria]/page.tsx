@@ -18,6 +18,7 @@ import {
   parseMoment,
 } from "@/features/menu/moments";
 import { getMenu } from "@/features/menu/queries";
+import { realCategoryImage } from "@/features/menu/real-photos";
 
 /** Ícono de marca para las tarjetas sin foto. */
 const CATEGORY_ICONS: Record<string, BrandIconName> = {
@@ -105,7 +106,7 @@ export default async function MenuCategoryPage({
       </div>
 
       <CategoryBanner
-        image={getCategoryImage(category, index)}
+        image={realCategoryImage(category.slug) ?? getCategoryImage(category, index)}
         title={category.name}
         subtitle={category.description}
         as="h1"

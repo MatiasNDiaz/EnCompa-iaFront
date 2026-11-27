@@ -67,6 +67,7 @@ export function CategoryBanner({
           priority={priority}
           unoptimized={unoptimized}
           placeholder={typeof image.src === "string" ? "empty" : "blur"}
+          style={image.focal ? { objectPosition: image.focal } : undefined}
           className="origin-right object-cover transition-transform duration-1200 ease-soft group-hover:scale-[1.05]"
         />
         {/* Velo leve para que la foto no compita con el título (crema sobre espresso 10,9:1). */}

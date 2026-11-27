@@ -16,7 +16,9 @@ export function MenuMarquee({ items }: { items: string[] }) {
     <div className="flex shrink-0 items-center" key={copy}>
       {sequence.map((label, i) => (
         <Fragment key={`${copy}-${i}`}>
-          <span className="px-6 text-[0.8rem] font-semibold tracking-[0.26em] whitespace-nowrap uppercase sm:px-8">
+          {/* Mismo padding en todas las pantallas: la pista mide igual y la velocidad (px/s)
+              es la misma en mobile y desktop. */}
+          <span className="px-7 text-[0.8rem] font-semibold tracking-[0.26em] whitespace-nowrap uppercase">
             {label}
           </span>
           <SteamingCup className="size-[1.15rem] shrink-0 text-caramel" />

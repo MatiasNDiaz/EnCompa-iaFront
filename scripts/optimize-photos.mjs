@@ -75,6 +75,7 @@ const PHOTOS = [
   [session(115), "espacio/salon-dia", true],
   [session(122), "fachada/cartel-hiedra", true],
   [session(127), "pasteleria/french-toast-frutas", false],
+  [session(69), "pasteleria/croissant", false],
   [session(168), "platos/plato-mediodia", false],
   [session(194), "tapeo/alitas", false],
   [session(204), "tapeo/croquetas", false],

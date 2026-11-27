@@ -170,49 +170,59 @@ function EssenceAndDifference({
   ].filter((r): r is NonNullable<typeof r> => Boolean(r));
 
   return (
-    <Section surface="cream" pad="none" aria-label="Nuestra esencia" className="overflow-x-clip">
-      {rows.map((row, i) => {
-        const photoLeft = i % 2 === 1;
-        return (
-          <div
-            key={row.id}
-            className="grid md:min-h-[38rem] md:grid-cols-2"
-            aria-labelledby={row.id}
-            role="group"
-          >
+    // Compacto (pedido de Mati: cada fila tiene que entrar en una pantalla): foto dentro
+    // del contenedor, a lo sumo 30 rem de alto, y el texto un punto más chico.
+    <Section surface="cream" aria-label="Nuestra esencia" className="overflow-x-clip">
+      <div className="container-site flex flex-col gap-16 md:gap-20">
+        {rows.map((row, i) => {
+          const photoLeft = i % 2 === 1;
+          return (
             <div
-              className={cn(
-                "relative aspect-[4/3] overflow-hidden md:aspect-auto",
-                photoLeft ? "md:order-1" : "md:order-2",
-              )}
+              key={row.id}
+              className="grid items-center gap-8 md:grid-cols-12 md:gap-12 lg:gap-16"
+              aria-labelledby={row.id}
+              role="group"
             >
-              <Pic source={row.photo} sizes="(min-width: 768px) 50vw, 100vw" />
-            </div>
-            <div
-              className={cn(
-                "flex flex-col justify-center px-5 py-14 sm:px-10 md:px-14 md:py-20 lg:px-20",
-                photoLeft ? "md:order-2" : "md:order-1",
-              )}
-            >
-              <SectionTitle id={row.id} icon={row.icon}>
-                {row.block.title}
-              </SectionTitle>
-              <div className="mx-auto mt-8 flex max-w-[60ch] flex-col gap-4 text-muted-foreground">
-                {toParagraphs(row.block.content).map((paragraph, j) => (
-                  <Reveal as="p" key={j} delay={staggerDelay(j)}>
-                    {paragraph}
-                  </Reveal>
-                ))}
+              <Reveal
+                variant={photoLeft ? "left" : "right"}
+                className={cn(
+                  "md:col-span-5",
+                  photoLeft ? "md:order-1" : "md:order-2 md:col-start-8",
+                )}
+              >
+                <div className="relative aspect-[4/3] max-h-[30rem] overflow-hidden rounded-[5px] md:aspect-[4/5]">
+                  <Pic
+                    source={row.photo}
+                    sizes="(min-width: 1344px) 520px, (min-width: 768px) 40vw, 100vw"
+                  />
+                </div>
+              </Reveal>
+              <div
+                className={cn(
+                  "md:col-span-7",
+                  photoLeft ? "md:order-2" : "md:order-1 md:col-start-1",
+                )}
+              >
+                <SectionTitle id={row.id} icon={row.icon}>
+                  {row.block.title}
+                </SectionTitle>
+                <div className="mx-auto mt-6 flex max-w-[62ch] flex-col gap-3 text-[0.95rem] leading-relaxed text-muted-foreground">
+                  {toParagraphs(row.block.content).map((paragraph, j) => (
+                    <Reveal as="p" key={j} delay={staggerDelay(j)}>
+                      {paragraph}
+                    </Reveal>
+                  ))}
+                </div>
+                {row.block.quote && (
+                  <PullQuote size="md" className="mx-auto mt-8 max-w-[62ch]">
+                    {row.block.quote}
+                  </PullQuote>
+                )}
               </div>
-              {row.block.quote && (
-                <PullQuote size="md" className="mx-auto mt-10 max-w-[60ch]">
-                  {row.block.quote}
-                </PullQuote>
-              )}
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
     </Section>
   );
 }

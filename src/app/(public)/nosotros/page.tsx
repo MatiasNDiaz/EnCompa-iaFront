@@ -286,7 +286,8 @@ function History({ block }: { block: SiteContentBlock }) {
                 </div>
                 <div
                   className={cn(
-                    "md:col-span-5",
+                    // La familia, más grande: ocupa toda su mitad, hasta el texto (pedido de Mati).
+                    chapter.photo === "familia-brindis" ? "md:col-span-6" : "md:col-span-5",
                     photoRight ? "md:col-start-8" : "md:order-1 md:col-start-1",
                   )}
                 >
@@ -302,10 +303,12 @@ function History({ block }: { block: SiteContentBlock }) {
                           "parallax-inner relative overflow-hidden rounded-[5px]",
                           chapter.photo === "flores"
                             ? "aspect-[3/2] md:aspect-[5/4]"
-                            : "aspect-[3/2]",
+                            : chapter.photo === "familia-brindis"
+                              ? "aspect-[3/2] md:aspect-[4/3]"
+                              : "aspect-[3/2]",
                         )}
                       >
-                        <Pic source={chapter.photo} sizes="(min-width: 768px) 42vw, 100vw" />
+                        <Pic source={chapter.photo} sizes="(min-width: 768px) 50vw, 100vw" />
                       </div>
                     </Reveal>
                   )}

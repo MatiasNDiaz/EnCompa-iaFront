@@ -2,8 +2,9 @@ import { expect, test } from "@playwright/test";
 
 /**
  * Reglas de diseño (Prompts 13 y 14), en todas las páginas públicas:
- * - Como máximo un fondo fijo por página; ninguno en Ubicación, Carta, Galería ni
- *   Novedades; nunca como última sección.
+ * - Como máximo un fondo fijo por página; ninguno en Ubicación, Galería ni
+ *   Novedades (la carta volvió a su versión anterior, con su fondo fijo); nunca como
+ *   última sección.
  * - Nunca dos secciones seguidas con la misma superficie (data-surface).
  * - Ningún banner con número ("04 · …").
  * - "Calidad en cada detalle" y "Nuestros valores" solo en /nosotros.
@@ -19,7 +20,7 @@ const PAGES = [
   "/contacto",
   "/novedades",
 ];
-const NO_BACKDROP = ["/carta", "/galeria", "/contacto", "/novedades"];
+const NO_BACKDROP = ["/galeria", "/contacto", "/novedades"];
 
 test.describe("Reglas de diseño", () => {
   for (const path of PAGES) {
@@ -60,9 +61,9 @@ test.describe("Reglas de diseño", () => {
 
       // Nada con la bajada vieja.
       expect(await page.locator("body").innerText()).not.toMatch(/vermú/i);
-      const alts = await page.locator("img[alt]").evaluateAll((imgs) =>
-        imgs.map((i) => i.getAttribute("alt") ?? ""),
-      );
+      const alts = await page
+        .locator("img[alt]")
+        .evaluateAll((imgs) => imgs.map((i) => i.getAttribute("alt") ?? ""));
       expect(alts.join(" ")).not.toMatch(/vermú/i);
     });
   }
@@ -74,18 +75,19 @@ test.describe("Reglas de diseño", () => {
     test.skip(!isMobile, "Solo mobile");
     await page.goto("/");
     await page.waitForTimeout(600);
-    const visible = await page.getByRole("link", { name: /Ver carta/ }).evaluateAll((links) =>
-      links.filter((a) => {
-        const r = a.getBoundingClientRect();
-        const style = getComputedStyle(a.closest("[inert]") ?? a);
-        return (
-          r.width > 0 &&
-          r.bottom > 0 &&
-          r.top < window.innerHeight &&
-          !a.closest("[inert]") &&
-          style.visibility !== "hidden"
-        );
-      }).length,
+    const visible = await page.getByRole("link", { name: /Ver carta/ }).evaluateAll(
+      (links) =>
+        links.filter((a) => {
+          const r = a.getBoundingClientRect();
+          const style = getComputedStyle(a.closest("[inert]") ?? a);
+          return (
+            r.width > 0 &&
+            r.bottom > 0 &&
+            r.top < window.innerHeight &&
+            !a.closest("[inert]") &&
+            style.visibility !== "hidden"
+          );
+        }).length,
     );
     expect(visible).toBe(1);
   });

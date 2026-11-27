@@ -51,7 +51,10 @@ let releaseLock: (() => void) | undefined;
 test.beforeAll(async ({ browser }, testInfo) => {
   prefix = `E2E ${testInfo.project.name}`;
   releaseLock = acquireLock("opening_hours");
-  const [settings] = await select<{ opening_hours: unknown }>("site_settings", "select=opening_hours");
+  const [settings] = await select<{ opening_hours: unknown }>(
+    "site_settings",
+    "select=opening_hours",
+  );
   snapshot = settings.opening_hours;
   await remove("opening_exceptions", `note=like.${encodeURIComponent("E2E")}*`);
 
@@ -101,7 +104,9 @@ test("horario semanal: cerrar un día, turno cortado con cierre de madrugada y v
   await second.getByLabel(/Cierra al día siguiente/).check();
   await expect(second.getByText(/Termina antes de empezar/)).toHaveCount(0);
   await page.getByRole("button", { name: "Guardar horario" }).click();
-  await expect(page.getByRole("region", { name: "Notifications" })).toContainText("Horario guardado");
+  await expect(page.getByRole("region", { name: "Notifications" })).toContainText(
+    "Horario guardado",
+  );
   await expect(page.getByText("El horario está guardado.")).toBeVisible();
 
   const [settings] = await select<{ opening_hours: { day: string; ranges: unknown[] }[] }>(
@@ -123,7 +128,9 @@ test("horario semanal: cerrar un día, turno cortado con cierre de madrugada y v
   await expect(row("Lunes").locator("dd")).toHaveText(/^Cerrado/);
   await expect(row("Viernes").locator("dd")).toHaveText(/^9:00 a 15:00 y 19:00 a 1:00/);
   // Hoy (hora de Córdoba) resaltado.
-  await expect(hours.locator('[aria-current="date"] dt')).toContainText(LABELS[weekdayOf(barDate())]);
+  await expect(hours.locator('[aria-current="date"] dt')).toContainText(
+    LABELS[weekdayOf(barDate())],
+  );
   // El footer muestra el horario de hoy.
   await expect(page.locator("footer").getByRole("link", { name: /^Hoy:/ })).toBeVisible();
 });

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 
 import { Reveal } from "@/components/motion/reveal";
-import type { PicSource } from "@/components/editorial/pic";
+import { BackdropQuote, FixedBackdrop } from "@/components/public/fixed-backdrop";
 import { PageBanner } from "@/components/public/page-banner";
 import { PageHeader } from "@/components/public/page-header";
 import { staggerDelay } from "@/config/motion";
@@ -10,13 +11,12 @@ import { SITE } from "@/config/site";
 import {
   SPECIALS_HREF,
   SPECIALS_LIST_ID,
-  SPECIALS_NAV_HREF,
   SPECIALS_VIEW,
   SPECIALS_VIEW_PARAM,
 } from "@/config/specials";
 import { getSiteContent } from "@/features/institutional/queries";
 import { getCategoryImage } from "@/features/menu/category-image";
-import { CategoryCard } from "@/features/menu/components/category-card";
+import { CategoryBanner } from "@/features/menu/components/category-banner";
 import { MomentFilter } from "@/features/menu/components/moment-filter";
 import {
   cartaHref,
@@ -26,7 +26,6 @@ import {
   parseMoment,
 } from "@/features/menu/moments";
 import { getMenu } from "@/features/menu/queries";
-import { REAL_CATEGORY_PHOTOS } from "@/features/menu/real-photos";
 import { SpecialsList } from "@/features/specials/components/specials-list";
 import { getPublishedSpecials } from "@/features/specials/queries";
 
@@ -70,10 +69,13 @@ export default async function MenuPage({ searchParams }: PageProps<"/carta">) {
   const tagline = moment ? momentTagline(content.moments?.items, moment) : null;
 
   const full = !showSpecials && !moment;
+  const cocktailsTagline = content.offer_cocktails?.subtitle;
 
   return (
     <>
-      {full ? <PageBanner photo="cafe-medialunas" title="Nuestra carta" format="low" /> : null}
+      {full ? (
+        <PageBanner photo="copas-bandeja" title="Nuestra carta" format="low" />
+      ) : null}
       {!full && (
         <PageHeader
           eyebrow={SITE.descriptor}
@@ -141,59 +143,42 @@ export default async function MenuPage({ searchParams }: PageProps<"/carta">) {
                 </Link>
               </p>
             ) : (
-              <div className="container-site pb-24 md:pb-32">
-                <ul className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
-                  {/* El plato del día, si hay, primero y más grande. */}
-                  {full && specials[0] && (
-                    <Reveal as="li" eager className="sm:col-span-2">
-                      <CategoryCard
-                        href={SPECIALS_NAV_HREF}
-                        title="Platos del día"
-                        subtitle={specials[0].title}
-                        source={
-                          specials[0].imageUrl
-                            ? { url: specials[0].imageUrl, alt: specials[0].title }
-                            : null
-                        }
-                        wide
-                        priority
-                      />
-                    </Reveal>
-                  )}
-                  {sections.map((category, index) => {
-                    const real = REAL_CATEGORY_PHOTOS[category.slug];
-                    // Índice en la carta COMPLETA: cada sección conserva su imagen al filtrar.
-                    const image = getCategoryImage(
-                      category,
-                      menu.findIndex((c) => c.id === category.id),
-                    );
-                    const source: PicSource | null = real
-                      ? real
-                      : image.isPending
-                        ? null
-                        : typeof image.src === "string"
-                          ? { url: image.src, alt: category.name }
-                          : { image: image.src, alt: category.name };
-                    return (
-                      <Reveal
-                        as="li"
-                        key={category.id}
-                        delay={staggerDelay(index % 3)}
-                        eager={index < 3}
-                      >
-                        <CategoryCard
+              <nav aria-label="Secciones de la carta" className="container-site pb-24 md:pb-32">
+                <ul className="mx-auto flex max-w-5xl flex-col gap-4 md:gap-5">
+                  {sections.map((category, index) => (
+                    // Los dos primeros banners son la primera pantalla: visibles sin esperar al JS.
+                    <Fragment key={category.id}>
+                      {/* El paso del día a la noche: antes de Coctelería, en la carta completa. */}
+                      {full && category.slug === "cocteleria" && (
+                        <li>
+                          <FixedBackdrop photo="botellero" short className="rounded-2xl">
+                            <BackdropQuote>
+                              {cocktailsTagline ?? category.description}
+                            </BackdropQuote>
+                          </FixedBackdrop>
+                        </li>
+                      )}
+                      <Reveal as="li" delay={staggerDelay(index)} eager={index < 2}>
+                        <Link
                           href={cartaHref(category.slug, moment)}
-                          title={category.name}
-                          subtitle={category.description}
-                          source={source}
-                          stock={!real && image.isStock}
-                          priority={index < 3}
-                        />
+                          className="block rounded-2xl transition-shadow duration-500 hover:shadow-[0_18px_40px_-20px_rgb(72_54_41/0.6)] focus-visible:outline-offset-4"
+                        >
+                          <CategoryBanner
+                            // Índice en la carta COMPLETA: cada sección conserva su imagen al filtrar.
+                            image={getCategoryImage(
+                              category,
+                              menu.findIndex((c) => c.id === category.id),
+                            )}
+                            title={category.name}
+                            subtitle={category.description}
+                            priority={index < 2}
+                          />
+                        </Link>
                       </Reveal>
-                    );
-                  })}
+                    </Fragment>
+                  ))}
                 </ul>
-              </div>
+              </nav>
             )}
           </div>
         </>

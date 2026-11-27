@@ -94,9 +94,14 @@ test.describe("Momentos · selector de la carta", () => {
   }) => {
     await page.goto("/carta");
     const filter = momentFilter(page);
-    await expect(filter.getByRole("link", { name: "Todo" })).toHaveAttribute("aria-current", "page");
+    await expect(filter.getByRole("link", { name: "Todo" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
     // Marca en window: si la página se recargara entera, desaparecería.
-    await page.evaluate(() => ((window as unknown as { __sinRecarga: boolean }).__sinRecarga = true));
+    await page.evaluate(
+      () => ((window as unknown as { __sinRecarga: boolean }).__sinRecarga = true),
+    );
 
     await filter.getByRole("link", { name: "Mañana" }).click();
     await expect(page).toHaveURL(/\/carta\?momento=manana$/);

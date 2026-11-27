@@ -1,19 +1,13 @@
-import { Suspense } from "react";
-
-import { CategoryBar } from "@/features/menu/components/category-bar";
+import { MenuMarquee } from "@/features/menu/components/menu-marquee";
 import { getMenu } from "@/features/menu/queries";
 
-/** Toda la carta (/carta y /carta/[categoria]) comparte la barra fija de secciones. */
+/** Toda la carta (/carta y /carta/[categoria]) comparte la cinta con las secciones reales. */
 export default async function MenuLayout({ children }: LayoutProps<"/carta">) {
   const menu = await getMenu();
-  const items = menu.map((category) => ({ slug: category.slug, name: category.name }));
 
   return (
     <>
-      {/* Suspense: la barra lee ?momento= en el cliente. */}
-      <Suspense fallback={<div className="h-14 bg-espresso" />}>
-        <CategoryBar items={items} />
-      </Suspense>
+      <MenuMarquee items={menu.map((category) => category.name)} />
       {children}
     </>
   );

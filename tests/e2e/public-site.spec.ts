@@ -60,39 +60,42 @@ const CATEGORIES = [
 ];
 
 test.describe("Web pública · carta", () => {
-  test("las 8 secciones son tarjetas con foto que enlazan a su detalle", async ({ page }) => {
+  test("las 8 secciones son banners con foto que enlazan a su detalle", async ({ page }) => {
     await page.goto("/carta");
-    for (const { slug, name } of CATEGORIES) {
-      const card = page.locator(`main ul.grid a[href="/carta/${slug}"]`);
-      await expect(card).toHaveCount(1);
-      await expect(card.getByRole("heading")).toHaveText(name);
-      await expect(card.locator("img")).toHaveCount(1);
+    const links = page.getByRole("navigation", { name: "Secciones de la carta" }).getByRole("link");
+    await expect(links).toHaveCount(8);
+    for (const [i, { slug, name }] of CATEGORIES.entries()) {
+      await expect(links.nth(i)).toHaveAttribute("href", `/carta/${slug}`);
+      await expect(links.nth(i).getByRole("heading")).toHaveText(name);
+      await expect(links.nth(i).locator("img")).toHaveCount(1);
     }
-    // Cocktails: la foto real de la botella azul y los Fernet.
-    await expect(page.locator('main ul.grid a[href="/carta/cocteleria"] img')).toHaveAttribute(
-      "src",
-      /patio-botellas/,
-    );
   });
 
-  test("la barra fija de secciones lleva a cada una y marca la abierta", async ({ page }) => {
+  test("la cinta muestra las secciones reales con la taza, en movimiento", async ({ page }) => {
     await page.goto("/carta");
-    const bar = page.getByRole("navigation", { name: "Secciones de la carta", exact: true });
-    await expect(bar.getByRole("link")).toHaveCount(CATEGORIES.length + 1);
-    await expect(bar.getByRole("link", { name: "Toda la carta" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
-    await bar.getByRole("link", { name: "Pastelería" }).click();
-    await expect(page).toHaveURL(/\/carta\/pasteleria$/);
-    await expect(bar.getByRole("link", { name: "Pastelería" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
-    // Sigue a la vista al bajar.
-    await page.mouse.wheel(0, 2500);
-    await expect(bar).toBeInViewport();
+    const marquee = page.locator(".marquee");
+    await expect(marquee).toHaveAttribute("aria-hidden", "true");
+    for (const { name } of CATEGORIES)
+      await expect(marquee).toContainText(name.toUpperCase(), { ignoreCase: true });
+    await expect(marquee.locator("svg").first()).toBeVisible();
+    // Se mueve de derecha a izquierda: la posición X de la pista disminuye con el tiempo.
+    const track = marquee.locator(".marquee-track");
+    const x1 = (await track.boundingBox())!.x;
+    await page.waitForTimeout(700);
+    const x2 = (await track.boundingBox())!.x;
+    expect(x2).toBeLessThan(x1);
   });
+
+  test("con prefers-reduced-motion la cinta queda quieta", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/carta");
+    expect(
+      await page.locator(".marquee-track").evaluate((el) => getComputedStyle(el).animationName),
+    ).toBe("none");
+    await context.close();
+  });
+
   test("entre los 8 detalles están todas las tarjetas visibles, con su foto, texto, ingredientes y precio", async ({
     page,
   }) => {
@@ -151,7 +154,7 @@ test.describe("Web pública · carta", () => {
     page,
   }) => {
     await page.goto("/carta");
-    await page.locator('main ul.grid a[href="/carta/sandwiches"]').click();
+    await page.getByRole("link", { name: "Sandwiches" }).click();
     await expect(page).toHaveURL(/\/carta\/sandwiches$/);
     await expect(page.locator("#contenido article h3")).toHaveText(["Jamón y queso", "Pastrami"]);
 
@@ -283,7 +286,7 @@ test.describe("Web pública · navegación", () => {
     await expect(page).toHaveURL(/\/carta$/);
   });
 
-  test("ir a la carta desde abajo de otra página la muestra desde arriba (barra visible)", async ({
+  test("ir a la carta desde abajo de otra página la muestra desde arriba (cinta visible)", async ({
     page,
     isMobile,
   }) => {
@@ -299,12 +302,10 @@ test.describe("Web pública · navegación", () => {
     await toMenu.click();
     await expect(page).toHaveURL(/\/carta$/);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-    // La barra de secciones queda completa por debajo del header (no tapada).
+    // La cinta queda completa por debajo del header (no tapada).
     const header = (await page.getByRole("banner").boundingBox())!;
-    const bar = (await page
-      .getByRole("navigation", { name: "Secciones de la carta", exact: true })
-      .boundingBox())!;
-    expect(bar.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
+    const marquee = (await page.locator(".marquee").boundingBox())!;
+    expect(marquee.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
   });
 
   test("desktop: navegación principal y 'Nuestra carta' en el header", async ({

@@ -42,7 +42,9 @@ async function cleanup() {
   const like = `like.${encodeURIComponent(prefix)}*`;
   const rows = await select<Row>("news_posts", `select=media_path,poster_path&title=${like}`);
   await remove("news_posts", `title=${like}`);
-  await storageRemove(rows.flatMap((r) => [r.media_path, r.poster_path].filter((p): p is string => Boolean(p))));
+  await storageRemove(
+    rows.flatMap((r) => [r.media_path, r.poster_path].filter((p): p is string => Boolean(p))),
+  );
 }
 
 /** ¿El ítem "Novedades" está en la navegación principal (header o menú mobile)? */
@@ -55,7 +57,10 @@ async function navHasNews(isMobile: boolean) {
     await page.keyboard.press("Escape");
     return count > 0;
   }
-  return (await page.getByRole("banner").getByRole("link", { name: "Novedades", exact: true }).count()) > 0;
+  return (
+    (await page.getByRole("banner").getByRole("link", { name: "Novedades", exact: true }).count()) >
+    0
+  );
 }
 
 const dialog = () => page.getByRole("dialog", { name: /novedad$/ });
@@ -65,7 +70,10 @@ test.beforeAll(async ({ browser }, testInfo) => {
   prefix = `E2E ${testInfo.project.name}`;
   titles = { image: `${prefix} Noche de chicas`, video: `${prefix} Clase de cocktails` };
   await cleanup();
-  const published = await select<{ title: string }>("news_posts", "select=title&is_published=is.true");
+  const published = await select<{ title: string }>(
+    "news_posts",
+    "select=title&is_published=is.true",
+  );
   othersPublished = published.some((p) => !p.title.startsWith("E2E "));
   page = await openAdmin(browser, testInfo.project.use);
 });
@@ -116,7 +124,9 @@ test("con imagen: vista previa, publicar y verla completa en su tarjeta; aparece
 
   await form.getByRole("button", { name: "Publicar" }).click();
   await expect(form).toBeHidden();
-  await expect(page.getByRole("region", { name: "Notifications" })).toContainText("Novedad publicada");
+  await expect(page.getByRole("region", { name: "Notifications" })).toContainText(
+    "Novedad publicada",
+  );
   await expect(row(titles.image)).toContainText("Publicada");
 
   const [saved] = await rowsFor(titles.image);
@@ -159,7 +169,9 @@ test("con video: pide portada, se guarda como borrador (no se ve) y se publica d
   await form.getByText("Video", { exact: true }).click();
   await form.locator('input[type="file"][accept*="video"]').setInputFiles(VIDEO);
   await form.getByLabel("Título").fill(titles.video);
-  await form.getByLabel("Descripción").fill("Aprendé a preparar tres clásicos con nuestro bartender.");
+  await form
+    .getByLabel("Descripción")
+    .fill("Aprendé a preparar tres clásicos con nuestro bartender.");
 
   // Sin portada no se puede guardar.
   await form.getByRole("button", { name: "Guardar borrador" }).click();

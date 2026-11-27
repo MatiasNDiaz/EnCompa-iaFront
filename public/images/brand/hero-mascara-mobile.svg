@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <!-- Máscara del marrón sobre la foto del hero en mobile (en % de la foto). La misma idea
+       que en desktop, girada al formato vertical: el marrón sube desde abajo a la izquierda
+       (hasta el 58 % del alto) y baja en curva hasta casi el borde inferior derecho, donde
+       se une con el bloque espresso del texto. -->
+  <defs>
+    <filter id="borde" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2" />
+    </filter>
+  </defs>
+  <path
+    filter="url(#borde)"
+    fill="#000"
+    d="M-12,58 L0,58 C30,62 62,78 100,94 L112,96 L112,112 L-12,112 Z"
+  />
+</svg>

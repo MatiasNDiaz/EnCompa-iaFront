@@ -47,36 +47,34 @@ export function HomeHero({
       {/* Mobile: la foto arriba, ENTERA (la fachada con su cartel no se pisa con el texto) y el
           texto debajo, sobre el espresso. Desktop: foto en la columna derecha.
           overflow-hidden: durante la entrada la foto está ampliada y no debe salirse. */}
-      {/* Desktop: la foto arranca en 1/6 del ancho; desde 1536 px, en 1/3 (justo después del
-          texto): en pantallas anchas el contenedor era mucho más ancho que alto y recortaba
-          el segundo piso, y la casa azul quedaba detrás del marrón pleno. El borde izquierdo
-          de la foto se funde con el espresso (máscara), así nunca se ve dónde empieza. */}
-      <div className="relative aspect-[5/4] w-full overflow-hidden md:z-0 md:col-span-10 md:col-start-3 md:row-start-1 md:aspect-auto md:[mask-image:linear-gradient(90deg,transparent_0,black_14%)] 2xl:col-span-8 2xl:col-start-5">
+      {/* La foto. Desktop: llega hasta el borde derecho y arranca 3 rem antes de donde empieza
+          la curva del marrón (24 % del área de contenido): su borde izquierdo queda siempre
+          bajo el marrón pleno (sin bordes rectos) y en pantallas anchas se recorta lo mínimo
+          (entran el segundo piso y la casa azul). Alineada arriba.
+          overflow-hidden: durante la entrada la foto está ampliada y no debe salirse. */}
+      <div className="relative aspect-[5/4] w-full overflow-hidden md:absolute md:inset-y-0 md:right-0 md:left-[calc(max(0px,(100vw-84rem)/2)+min(84rem,100vw)*0.24-3rem)] md:z-0 md:aspect-auto md:w-auto">
         <div className="hero-media absolute inset-0">
           <HeroMedia heroUrl={heroUrl} heroPath={heroPath} />
         </div>
         {/* Velo de entrada: se retira al cargar. */}
         <div aria-hidden className="hero-veil pointer-events-none absolute inset-0 bg-espresso" />
-        {/* Mobile: fundido de abajo hacia arriba (≈ 38 % del alto de la foto). */}
+        {/* Mobile: el marrón sube en curva desde abajo a la izquierda y se une con el bloque
+            del texto (public/images/brand/hero-mascara-mobile.svg). */}
         <div
           aria-hidden
-          className="absolute inset-x-0 bottom-0 h-[38%] bg-[linear-gradient(0deg,rgb(72_54_41)_0%,rgb(72_54_41/0.9)_16%,rgb(72_54_41/0.62)_38%,rgb(72_54_41/0.3)_64%,rgb(72_54_41/0.08)_86%,rgb(72_54_41/0)_100%)] md:hidden"
+          className="hero-curve hero-curve-mobile absolute inset-0 bg-espresso md:hidden"
         />
       </div>
 
-      {/* Desktop: panel marrón con borde en CURVA AMPLIA (referencia de Mati, medida sobre
-          su imagen): arranca arriba en ~1/5 del ancho, baja curvándose hacia el centro y
-          termina abajo cerca de la mitad. Es el borde de una elipse grande (81 rem × 130 %
-          del alto) con centro arriba a la derecha, fuera del hero: adentro se ve la foto,
-          afuera el marrón, con un borde suave. Una sola capa sobre todo el hero:
-          - fondo: espresso pleno detrás del texto (hasta su inicio + 22 rem) y cada vez más
-            translúcido hacia el centro (pedido de Mati: se ve la casa azul a través), con
-            un leve sombreado: más claro arriba, más oscuro abajo (como la referencia);
-          - máscara: la elipse, ubicada respecto del inicio de la columna del texto (--tl):
-            mismas proporciones en 1024, 1440 y 1900 px, y el texto queda sobre el marrón. */}
+      {/* Desktop: el marrón con silueta CURVA (referencia de Mati en Paint): un triángulo
+          rectángulo con la hipotenusa curva. Arriba llega al 24 % del ancho, a media altura
+          a ~32 % y abajo al 50 %; el borde es corto y suave y sigue la curva. Máscara SVG con
+          una Bézier (public/images/brand/hero-mascara.svg), medida sobre el área de
+          contenido (ver .hero-curve-desktop en globals.css). La foto queda limpia a la
+          derecha. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 hidden [mask-image:radial-gradient(ellipse_81rem_130%_at_calc(var(--tl)+96rem)_0%,transparent_0%,transparent_95.5%,rgb(0_0_0/0.5)_98%,black_100%)] [--tl:3rem] [background:linear-gradient(172deg,rgb(255_232_205/0.07)_0%,transparent_45%,rgb(20_12_8/0.16)_100%),linear-gradient(90deg,rgb(72_54_41)_0,rgb(72_54_41)_calc(var(--tl)+22rem),rgb(72_54_41/0.82)_calc(var(--tl)+27rem),rgb(72_54_41/0.64)_calc(var(--tl)+33rem),rgb(72_54_41/0.5)_calc(var(--tl)+42rem))] md:block lg:[--tl:max(3rem,calc((100vw-84rem)/2+3rem))]"
+        className="hero-curve hero-curve-desktop pointer-events-none absolute inset-0 hidden md:block"
       />
 
       <div className="relative w-full px-5 pt-6 pb-16 text-cream sm:px-8 md:col-span-5 md:col-start-1 md:row-start-1 md:flex md:items-center md:py-20 md:pr-6 md:pl-12 lg:pl-[max(3rem,calc((100vw-84rem)/2+3rem))]">
@@ -173,7 +171,8 @@ function HeroMedia({ heroUrl, heroPath }: { heroUrl: string | null; heroPath: st
       priority
       decorative
       sizes="(min-width: 768px) 80vw, 100vw"
-      className="md:!object-[50%_6%]"
+      // Encuadre corrido a la izquierda: entra más la casa azul (y el segundo piso, arriba).
+      className="md:!object-[18%_0%]"
     />
   );
 }

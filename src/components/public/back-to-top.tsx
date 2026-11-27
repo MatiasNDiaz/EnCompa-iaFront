@@ -51,9 +51,10 @@ export function BackToTop() {
         // Bordó vermut con borde caramelo y sombra cálida (Prompt 15).
         "group fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 inline-flex size-13 items-center justify-center rounded-full border border-caramel bg-vermouth text-cream shadow-[0_10px_24px_-10px_rgb(72_30_30/0.55),0_2px_6px_rgb(72_54_41/0.18)]",
         "transition-[opacity,transform,background-color,box-shadow] duration-[220ms] ease-soft",
-        // Hover y foco: sube 3 px, la sombra crece y el fondo pasa a espresso.
-        "hover:-translate-y-[3px] hover:bg-espresso hover:shadow-[0_18px_34px_-12px_rgb(48_36_27/0.65),0_4px_10px_rgb(72_54_41/0.2)]",
-        "focus-visible:-translate-y-[3px] focus-visible:bg-espresso focus-visible:shadow-[0_18px_34px_-12px_rgb(48_36_27/0.65),0_4px_10px_rgb(72_54_41/0.2)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-vermouth",
+        // Hover y foco: sube 3 px y la sombra crece.
+        // Hover y foco: sigue en bordó, un tono más profundo (pedido de Mati).
+        "hover:-translate-y-[3px] hover:bg-[color-mix(in_oklab,var(--color-vermouth),black_22%)] hover:shadow-[0_18px_34px_-12px_rgb(48_36_27/0.65),0_4px_10px_rgb(72_54_41/0.2)]",
+        "focus-visible:-translate-y-[3px] focus-visible:bg-[color-mix(in_oklab,var(--color-vermouth),black_22%)] focus-visible:shadow-[0_18px_34px_-12px_rgb(48_36_27/0.65),0_4px_10px_rgb(72_54_41/0.2)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-vermouth",
         "active:translate-y-0 active:scale-95",
         "motion-reduce:transition-[opacity,background-color] motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0",
         "md:right-8 md:bottom-8",

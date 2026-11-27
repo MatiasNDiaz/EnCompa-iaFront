@@ -294,7 +294,7 @@ function History({ block }: { block: SiteContentBlock }) {
                   {Array.isArray(chapter.photo) ? (
                     <PolaroidStack
                       items={chapter.photo}
-                      className="mx-auto max-w-[19rem] md:max-w-sm"
+                      className="mx-auto max-w-[21rem] md:max-w-[27rem] lg:max-w-[30rem]"
                     />
                   ) : (
                     <Reveal variant={photoRight ? "right" : "left"}>

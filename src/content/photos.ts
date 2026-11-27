@@ -225,6 +225,12 @@ export const PHOTOS = {
     theme: "cocktails",
     focal: "55% 60%",
   }),
+  "spritz-barra": P({
+    id: "spritz-barra",
+    alt: "Un spritz naranja con hielo en copa, sobre la barra",
+    theme: "cocktails",
+    focal: "48% 45%",
+  }),
   "sirviendo-aperitivo": P({
     id: "sirviendo-aperitivo",
     alt: "Integrante del equipo sirviendo un aperitivo en la barra",

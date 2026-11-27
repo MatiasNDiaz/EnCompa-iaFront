@@ -24,7 +24,8 @@ const OFFERS: {
     photo: "latte-taza",
   },
   { key: "offer_tapas", icon: "plato", anchor: "tapeo-y-para-compartir", photo: "croquetas" },
-  { key: "offer_cocktails", icon: "copa", anchor: "cocteleria", photo: "coctel-twist" },
+  // El spritz en la barra (elegida por Mati).
+  { key: "offer_cocktails", icon: "copa", anchor: "cocteleria", photo: "spritz-barra" },
 ];
 
 /**

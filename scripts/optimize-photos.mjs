@@ -52,6 +52,8 @@ const PHOTOS = [
   [shot(203), "cocktails/coctel-mano", false],
   [shot(213), "cocktails/coctel-twist", false],
   [shot(219), "cocktails/coctel-rojo", true],
+  // El spritz en la barra (agregada por Mati): fondo de "Nuestra propuesta".
+  [shot(347), "cocktails/spritz-barra", true],
   [shot(11), "equipo/sirviendo-aperitivo", false],
   [shot(12), "equipo/preparando-copas", false],
   [shot(13), "equipo/barra-en-accion", true],

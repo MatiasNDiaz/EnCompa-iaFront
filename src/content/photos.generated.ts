@@ -319,6 +319,17 @@ export const PHOTO_FILES = {
     "height": 1707,
     "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAsAA4BaJbACdADRr+XWgoCAAP7xrW+nZW+ay4ywVEqSDkh9fBn1vVfifz7pndri0Yrv+akcelCRIwDyQ7YwS+1++JAKeDDzbvy7Igjt9BZEvgAAAA=="
   },
+  "spritz-barra": {
+    "path": "/images/fotos/cocktails/spritz-barra",
+    "widths": [
+      828,
+      1280,
+      2560
+    ],
+    "width": 2560,
+    "height": 1707,
+    "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwAgCdASoQAAsAA4BaJbACdDiAByt4EldzosEAAP5tAC83HRFhBr73d4A5Wa/V4XXz6BdLTW12Ke7ozsNZSEUytthnxrTNX7lH1h4S+pc3TOZBv4Rx3hzdhc09rT72i6eyHpFufKOpJfsJXieXl5VW2W/Pphe+qikllFgA"
+  },
   "sirviendo-aperitivo": {
     "path": "/images/fotos/equipo/sirviendo-aperitivo",
     "widths": [

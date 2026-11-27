@@ -1,4 +1,3 @@
-import { UserRound } from "lucide-react";
 import Link from "next/link";
 
 import { BrandLogo } from "@/components/shared/brand-logo";
@@ -10,7 +9,7 @@ import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
 
 /**
- * Barra minimalista. Mobile: cuenta, logo centrado y menú. Desde md: logo a la izquierda,
+ * Barra minimalista. Mobile: logo centrado y menú. Desde md: logo a la izquierda,
  * navegación y "Nuestra carta" destacado.
  * `extras`: suma "Novedades" solo si hay alguna publicada.
  */
@@ -48,17 +47,8 @@ export function SiteHeader({ extras }: { extras: NavExtras }) {
           >
             Nuestra carta
           </Link>
-          {/* Acceso al panel. Sin prefetch: un visitante no pide rutas del panel al pasar. */}
-          <Link
-            href="/admin"
-            prefetch={false}
-            rel="nofollow"
-            aria-label="Ingresar al panel"
-            title="Ingresar al panel"
-            className="col-start-1 row-start-1 inline-flex size-11 items-center justify-center justify-self-start rounded-full text-espresso transition-colors hover:bg-foreground/5 md:ml-1"
-          >
-            <UserRound aria-hidden strokeWidth={1.6} className="size-[1.4rem]" />
-          </Link>
+          {/* Sin acceso visible al panel (Prompt 15): /admin y el login siguen funcionando
+              igual, se entra escribiendo la dirección. */}
           <div className="col-start-3 row-start-1 justify-self-end md:contents">
             <MobileMenu extras={extras} />
           </div>

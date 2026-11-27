@@ -1,30 +1,24 @@
 import { expect, test } from "@playwright/test";
 
+import { rhythm } from "../../src/components/editorial/rhythm";
+
 /**
- * Reglas de diseño (Prompts 13 y 14), en todas las páginas públicas:
- * - Como máximo un fondo fijo por página; ninguno en Ubicación, Galería ni
- *   Novedades (la carta volvió a su versión anterior, con su fondo fijo); nunca como
- *   última sección.
- * - Nunca dos secciones seguidas con la misma superficie (data-surface).
- * - Ningún banner con número ("04 · …").
- * - "Calidad en cada detalle" y "Nuestros valores" solo en /nosotros.
- * - Nada que diga "VERMÚ" (texto ni alt).
+ * Reglas de diseño (Prompts 13 a 15), en las páginas públicas menos la Galería (queda
+ * como está) y la Carta (a pedido de Mati queda igual: cinta, banner y su fondo fijo):
+ * - Patrón de fondos: banner → crema → color → crema → … → crema → footer. Cada sección
+ *   escribe data-surface="cream" | "color" (banner, hero y fondo fijo cuentan como color).
+ * - Como máximo un fondo fijo por página; ninguno en Ubicación ni Novedades.
+ * - Títulos de sección: <SectionTitle> (data-section-title), centrados, con dos íconos.
+ *   Solo las secciones marcadas data-untitled van sin título.
+ * - Ningún banner con número, nada que diga "VERMÚ", "Calidad en cada detalle" y
+ *   "Nuestros valores" solo en /nosotros.
  */
-const PAGES = [
-  "/",
-  "/carta",
-  "/nosotros",
-  "/capacitaciones",
-  "/recorrido",
-  "/galeria",
-  "/contacto",
-  "/novedades",
-];
-const NO_BACKDROP = ["/galeria", "/contacto", "/novedades"];
+const PAGES = ["/", "/nosotros", "/capacitaciones", "/recorrido", "/contacto", "/novedades"];
+const NO_BACKDROP = ["/contacto", "/novedades"];
 
 test.describe("Reglas de diseño", () => {
   for (const path of PAGES) {
-    test(`${path}: fondos fijos, superficies, banner y textos`, async ({ page }) => {
+    test(`${path}: patrón blanco/color/blanco, títulos centrados y textos`, async ({ page }) => {
       await page.goto(path);
       const main = page.locator("main");
 
@@ -33,21 +27,54 @@ test.describe("Reglas de diseño", () => {
       expect(count).toBeLessThanOrEqual(1);
       if (NO_BACKDROP.includes(path)) expect(count).toBe(0);
 
+      // Secuencia de fondos (hijos directos de <main> con data-surface).
       const surfaces = await main.evaluate((el) =>
         [...el.children]
           .filter((c) => c instanceof HTMLElement && c.dataset.surface)
-          .map((c) => ({
-            surface: (c as HTMLElement).dataset.surface!,
-            fixed: c.hasAttribute("data-fixed-backdrop"),
-          })),
+          .map((c) => (c as HTMLElement).dataset.surface!),
       );
-      // Nunca dos superficies iguales seguidas.
-      for (let i = 1; i < surfaces.length; i++)
-        expect(surfaces[i].surface, `secciones ${i - 1} y ${i} de ${path}`).not.toBe(
-          surfaces[i - 1].surface,
+      // Arriba de todo, el banner (o el hero del inicio): imagen = color.
+      expect(surfaces[0], `${path}: arranca con el banner`).toBe("color");
+      const body = surfaces.slice(1);
+      expect(body.length).toBeGreaterThan(0);
+      // Crema, color, crema, color… y termina en crema (antes del footer verde).
+      body.forEach((surface, i) =>
+        expect(surface, `${path}: sección ${i + 1} de ${body.length}`).toBe(
+          i % 2 === 0 ? "cream" : "color",
+        ),
+      );
+      expect(body.at(-1), `${path}: la última antes del footer`).toBe("cream");
+
+      // Títulos de sección: cada sección con título usa <SectionTitle>, centrado y con
+      // sus dos íconos.
+      const sections = await main.evaluate((el) =>
+        [...el.querySelectorAll<HTMLElement>("[data-surface]")]
+          .filter((s) => !s.hasAttribute("data-banner") && !s.hasAttribute("data-fixed-backdrop"))
+          .filter((s) => !s.hasAttribute("data-hero"))
+          .map((s) => {
+            const titles = [...s.querySelectorAll<HTMLElement>("[data-section-title]")];
+            return {
+              label: s.getAttribute("aria-label") ?? s.getAttribute("aria-labelledby") ?? "",
+              untitled: s.hasAttribute("data-untitled"),
+              titles: titles.map((t) => ({
+                justify: getComputedStyle(t).justifyContent,
+                align: getComputedStyle(t.querySelector("h2,h3")!).textAlign,
+                icons: t.querySelectorAll("[aria-hidden]").length,
+              })),
+            };
+          }),
+      );
+      for (const section of sections) {
+        if (section.untitled) continue;
+        expect(section.titles.length, `${path}: ${section.label} sin SectionTitle`).toBeGreaterThan(
+          0,
         );
-      // El fondo fijo nunca es la última sección (antes del footer).
-      if (surfaces.length) expect(surfaces.at(-1)!.fixed).toBe(false);
+        for (const title of section.titles) {
+          expect(title.justify).toBe("center");
+          expect(title.align).toBe("center");
+          expect(title.icons).toBe(2);
+        }
+      }
 
       // Banners sin número.
       const banner = main.locator("[data-banner]");
@@ -67,6 +94,67 @@ test.describe("Reglas de diseño", () => {
       expect(alts.join(" ")).not.toMatch(/vermú/i);
     });
   }
+
+  test("inicio: el patrón se cumple con y sin 'Hoy en En Compañía'", () => {
+    // Las mismas secciones que declara src/app/(public)/page.tsx.
+    const home = (today: boolean) =>
+      rhythm([
+        { id: "welcome", kind: "cream" },
+        { id: "offer", kind: "color" },
+        { id: "moments", kind: "cream" },
+        { id: "claim", kind: "color" },
+        { id: "today", kind: "cream", show: today },
+        { id: "team", kind: "flex" },
+        { id: "band", kind: "filler" },
+        { id: "location", kind: "cream" },
+      ]);
+    const order = ["welcome", "offer", "moments", "claim", "today", "team", "band", "location"];
+    for (const today of [true, false]) {
+      const result = home(today);
+      const sequence = order.map((id) => result[id]).filter(Boolean);
+      // Alterna crema/color empezando y terminando en crema.
+      sequence.forEach((kind, i) => expect(kind).toBe(i % 2 === 0 ? "cream" : "color"));
+      expect(sequence.at(-1)).toBe("cream");
+    }
+    // Con "Hoy", el equipo va en marrón y no hace falta la banda; sin "Hoy", al revés.
+    expect(home(true).team).toBe("color");
+    expect(home(true).band).toBeUndefined();
+    expect(home(false).team).toBe("cream");
+    expect(home(false).band).toBe("color");
+  });
+
+  test("ubicación: el mapa se ve al cargar, sin clic", async ({ page }) => {
+    await page.goto("/contacto");
+    const main = page.locator("main");
+    await expect(main.getByRole("button", { name: /Ver mapa/ })).toHaveCount(0);
+    // Si hay mapa cargado en el panel, el iframe está desde el principio.
+    const placeholder = main.getByText("Mapa muy pronto");
+    if (!(await placeholder.count())) {
+      await expect(main.locator("iframe[title^='Mapa de ubicación']")).toHaveCount(1);
+    }
+  });
+
+  test("header sin acceso al panel; /admin sigue respondiendo y no se indexa", async ({
+    page,
+    request,
+  }) => {
+    await page.goto("/");
+    await expect(page.locator("header a[href^='/admin']")).toHaveCount(0);
+    const login = await request.get("/admin/login");
+    expect(login.status()).toBe(200);
+    expect(await login.text()).toMatch(/<meta name="robots" content="noindex/);
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    expect(sitemap).not.toContain("/admin");
+  });
+
+  test("footer: crédito con link al portfolio", async ({ page }) => {
+    await page.goto("/");
+    const link = page.locator("footer").getByRole("link", { name: "Matias Diaz" });
+    await expect(link).toHaveAttribute("href", "https://matias-diaz-portfolio.vercel.app/es");
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(page.locator("footer")).toContainText("Página realizada por Matias Diaz");
+  });
 
   test("mobile: un solo 'Ver carta' a la vista en la primera pantalla del inicio", async ({
     page,

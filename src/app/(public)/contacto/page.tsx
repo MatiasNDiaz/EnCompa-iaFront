@@ -40,7 +40,7 @@ export default async function ContactPage() {
           cerca, en el celular quedaba cortado y en desktop el título lo pisaba). */}
       <PageBanner photo="fachada-frente" title={SITE.locality} />
 
-      <Section surface="cream" pad="none" aria-label="Dirección, horarios y contacto">
+      <Section surface="cream" pad="none" untitled aria-label="Dirección, horarios y contacto">
         <div className="container-site grid gap-10 pt-12 pb-20 md:grid-cols-12 md:gap-16 md:pt-16 md:pb-24">
           <div className="flex flex-col gap-10 md:col-span-5">
             <Block eager icon={<MapPin aria-hidden />} title="Dirección">

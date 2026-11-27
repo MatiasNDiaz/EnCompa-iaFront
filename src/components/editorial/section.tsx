@@ -48,6 +48,7 @@ export function Section({
   as: Tag = "section",
   className,
   children,
+  untitled = false,
   ...attributes
 }: {
   surface: Surface;
@@ -64,11 +65,17 @@ export function Section({
   "aria-label"?: string;
   "aria-labelledby"?: string;
   "data-banner"?: string;
+  /**
+   * Sección sin título por diseño (una frase, una banda de foto, la continuación de la
+   * sección anterior). Las demás llevan <SectionTitle>: lo verifica el test de layout.
+   */
+  untitled?: boolean;
 }) {
   return (
     <Tag
       data-surface={surfaceKind(surface)}
       data-tone={surface}
+      data-untitled={untitled || undefined}
       className={cn(
         "relative isolate",
         TONE[surface],

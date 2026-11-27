@@ -140,9 +140,24 @@ export function SiteFooter({
       </div>
 
       <div className="border-t border-cream/25">
-        <p className="container-site py-6 text-xs text-cream/90">
-          © {year} {SITE.name} · {SITE.descriptor}
-        </p>
+        {/* Aire abajo (mobile) y a la derecha (desde sm) para que la píldora "Ver carta" y
+            el botón "Volver arriba", que flotan, no tapen esta línea. */}
+        <div className="container-site flex flex-col gap-2 pt-6 pb-28 text-xs text-cream/90 sm:flex-row sm:items-center sm:justify-between sm:pb-6">
+          <p>
+            © {year} {SITE.name} · {SITE.descriptor}
+          </p>
+          <p className="sm:mr-16 md:mr-20">
+            Página realizada por{" "}
+            <a
+              href="https://matias-diaz-portfolio.vercel.app/es"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-cream underline decoration-cream/35 underline-offset-4 transition-[text-decoration-color] duration-200 hover:decoration-cream focus-visible:decoration-cream"
+            >
+              Matias Diaz
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );

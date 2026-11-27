@@ -226,6 +226,7 @@ function TrainingModule({
   return (
     <Section
       surface={surface}
+      untitled={!titled}
       aria-labelledby={`${training.slug}-title`}
       className="overflow-x-clip"
     >

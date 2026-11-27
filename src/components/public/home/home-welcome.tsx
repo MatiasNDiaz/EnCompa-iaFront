@@ -14,6 +14,7 @@ export function HomeWelcome({ text }: { text?: string | null }) {
     <Section
       surface="cream"
       pad="lg"
+      untitled
       aria-label="Bienvenida a En Compañía"
       className="overflow-x-clip"
     >

@@ -210,12 +210,7 @@ test.describe("Web pública · seguridad", () => {
     for (const path of ["/", "/carta", "/carta/cafeteria", "/galeria", "/novedades", "/contacto"]) {
       await page.goto(path, { waitUntil: "networkidle" });
     }
-    // El mapa de Google (iframe permitido por frame-src), si está cargado.
-    const showMap = page.getByRole("button", { name: /Ver mapa/ });
-    if (await showMap.count()) {
-      await showMap.click();
-      await expect(page.locator("iframe")).toHaveCount(1);
-    }
+    // /contacto quedó última: su mapa de Google (iframe permitido por frame-src) ya cargó.
     expect(blocked).toEqual([]);
   });
 });
@@ -355,11 +350,13 @@ test.describe("Web pública · contenido y accesibilidad", () => {
     } else {
       await expect(hours).toHaveCount(0);
     }
-    // El mapa de Google se carga recién al tocarlo (no en cada visita).
-    await expect(page.locator("iframe")).toHaveCount(0);
+    // El mapa de Google se ve directo, sin portada ni clic (Prompt 15).
     if (settings.google_maps_embed_url) {
-      await main.getByRole("button", { name: /Ver mapa/ }).click();
-      await expect(main.locator("iframe")).toHaveAttribute("src", settings.google_maps_embed_url);
+      const map = main.locator("iframe");
+      await expect(map).toHaveAttribute("src", settings.google_maps_embed_url);
+      await expect(map).toHaveAttribute("title", /Mapa de ubicación/);
+      await expect(map).toHaveAttribute("loading", "lazy");
+      await expect(main.getByRole("button", { name: /Ver mapa/ })).toHaveCount(0);
     }
 
     const footer = page.locator("footer");

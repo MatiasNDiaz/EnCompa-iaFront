@@ -14,6 +14,7 @@ export function HomeBand() {
     <Section
       surface="photo"
       pad="none"
+      untitled
       aria-label="Recorré el espacio"
       className="flex min-h-[46svh] items-center overflow-hidden md:min-h-[54svh]"
     >

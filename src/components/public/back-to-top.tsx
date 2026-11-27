@@ -48,19 +48,25 @@ export function BackToTop() {
       aria-hidden={!visible || undefined}
       tabIndex={visible ? 0 : -1}
       className={cn(
-        "group fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 inline-flex size-13 items-center justify-center rounded-full border border-cream/20 bg-espresso text-cream shadow-[0_12px_30px_-10px_rgb(48_36_27/0.6)]",
-        "transition-[opacity,transform,background-color] duration-300 ease-soft hover:bg-olive focus-visible:bg-olive active:scale-95 motion-reduce:transition-none",
+        // Bordó vermut con borde caramelo y sombra cálida (Prompt 15).
+        "group fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 inline-flex size-13 items-center justify-center rounded-full border border-caramel bg-vermouth text-cream shadow-[0_10px_24px_-10px_rgb(72_30_30/0.55),0_2px_6px_rgb(72_54_41/0.18)]",
+        "transition-[opacity,transform,background-color,box-shadow] duration-[220ms] ease-soft",
+        // Hover y foco: sube 3 px, la sombra crece y el fondo pasa a espresso.
+        "hover:-translate-y-[3px] hover:bg-espresso hover:shadow-[0_18px_34px_-12px_rgb(48_36_27/0.65),0_4px_10px_rgb(72_54_41/0.2)]",
+        "focus-visible:-translate-y-[3px] focus-visible:bg-espresso focus-visible:shadow-[0_18px_34px_-12px_rgb(48_36_27/0.65),0_4px_10px_rgb(72_54_41/0.2)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-vermouth",
+        "active:translate-y-0 active:scale-95",
+        "motion-reduce:transition-[opacity,background-color] motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0",
         "md:right-8 md:bottom-8",
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0",
+        visible ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0",
       )}
     >
       {/* Flecha larga de trazo fino, en el estilo de línea de la marca (Cormorant y Montserrat
           no traen el carácter de flecha). translate-y: la punta pesa más que el trazo; así se
-          ve centrada a la vista. */}
+          ve centrada a la vista. Con hover, un pequeño salto hacia arriba. */}
       <MoveUp
         aria-hidden
-        strokeWidth={1.4}
-        className="size-6 translate-y-[0.5px] transition-transform duration-300 ease-soft group-hover:-translate-y-0.5 motion-reduce:transition-none"
+        strokeWidth={1.6}
+        className="size-6 translate-y-[0.5px] transition-transform duration-[220ms] ease-soft group-hover:-translate-y-[3px] group-focus-visible:-translate-y-[3px] motion-reduce:transition-none motion-reduce:group-hover:translate-y-[0.5px] motion-reduce:group-focus-visible:translate-y-[0.5px]"
       />
     </button>
   );

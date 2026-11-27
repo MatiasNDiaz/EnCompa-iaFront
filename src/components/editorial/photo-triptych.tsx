@@ -14,7 +14,16 @@ export type TriptychItem = { source: PicSource; content?: ReactNode };
  * marcan cuál se ve (los puntitos son decorativos: el contenido se recorre deslizando o
  * con Tab).
  */
-export function PhotoTriptych({ items, label }: { items: TriptychItem[]; label: string }) {
+export function PhotoTriptych({
+  items,
+  label,
+  equal = false,
+}: {
+  items: TriptychItem[];
+  label: string;
+  /** Las 3 fotos exactamente del mismo tamaño (4:5), alineadas arriba y abajo. */
+  equal?: boolean;
+}) {
   const row = useRef<HTMLOListElement>(null);
   const [active, setActive] = useState(0);
 
@@ -37,7 +46,10 @@ export function PhotoTriptych({ items, label }: { items: TriptychItem[]; label: 
       <ol
         ref={row}
         aria-label={label}
-        className="snap-row -mx-5 flex gap-4 overflow-x-auto px-5 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:items-end md:gap-8 md:overflow-visible md:px-0"
+        className={cn(
+          "snap-row -mx-5 flex gap-4 overflow-x-auto px-5 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0",
+          equal ? "md:items-start" : "md:items-end",
+        )}
       >
         {items.map((item, i) => (
           <li
@@ -50,10 +62,14 @@ export function PhotoTriptych({ items, label }: { items: TriptychItem[]; label: 
             <div
               className={cn(
                 "relative overflow-hidden rounded-[5px]",
-                i === 1 ? "aspect-[4/5] md:aspect-[3/4]" : "aspect-[4/5]",
+                i === 1 && !equal ? "aspect-[4/5] md:aspect-[3/4]" : "aspect-[4/5]",
               )}
             >
-              <Pic source={item.source} sizes="(min-width: 768px) 30vw, 78vw" />
+              {/* sizes generoso: en pantallas 2x pide la versión grande (nada pixelado). */}
+              <Pic
+                source={item.source}
+                sizes="(min-width: 1344px) 420px, (min-width: 768px) 32vw, 80vw"
+              />
             </div>
             {item.content && <div className="mt-5">{item.content}</div>}
           </li>

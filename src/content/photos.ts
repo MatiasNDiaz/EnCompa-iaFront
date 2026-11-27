@@ -127,7 +127,8 @@ export const PHOTOS = {
     id: "moza-mesa",
     alt: "Un invitado toma un bocado de la bandeja que ofrece la moza",
     theme: "tapeo",
-    focal: "70% 45%",
+    // La cara de la moza, la bandeja y la mano del invitado (también en 4:5).
+    focal: "58% 40%",
     hasPeople: true,
   }),
   "mozo-bandeja": P({

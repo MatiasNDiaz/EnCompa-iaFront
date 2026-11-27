@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 import { LOCAL_PHOTOS } from "@/assets/local";
 import { Pic, type PicSource } from "@/components/editorial/pic";
 import { DetailStrip } from "@/components/editorial/detail-strip";
-import { PhotoDuo } from "@/components/editorial/photo-duo";
 import { PhotoTriptych } from "@/components/editorial/photo-triptych";
 import { PolaroidStack } from "@/components/editorial/polaroid-stack";
 import { PullQuote } from "@/components/editorial/pull-quote";
 import { Section } from "@/components/editorial/section";
+import { SectionTitle } from "@/components/editorial/section-title";
 import { Reveal } from "@/components/motion/reveal";
 import { BackdropQuote, FixedBackdrop } from "@/components/public/fixed-backdrop";
 import { PageBanner } from "@/components/public/page-banner";
@@ -26,10 +26,13 @@ export const metadata: Metadata = {
 };
 
 /**
- * Nosotros (Prompt 14): banner → historia en 3 capítulos → fondo fijo con la cita (el
- * único de la página) → qué significa En Compañía → esencia (su único lugar en el sitio)
- * → misión y visión → valores (su único lugar) → la experiencia → la diferencia.
- * Superficies alternadas: nunca dos iguales seguidas. Textos oficiales sin cambios.
+ * Nosotros (Prompt 15). Patrón de fondos: banner → BLANCO → color → BLANCO → … → BLANCO:
+ *
+ *   historia (crema) · cita en el fondo fijo · qué significa En Compañía (crema) ·
+ *   misión y visión (terracota) · esencia + la diferencia (crema, filas foto/texto
+ *   alternadas) · valores (verde) · la experiencia (crema)
+ *
+ * Misión (terracota) y valores (verde) ya no van pegadas. Textos oficiales sin cambios.
  */
 export default async function AboutPage() {
   const content = await getSiteContent();
@@ -50,67 +53,17 @@ export default async function AboutPage() {
 
       {name_meaning && <NameMeaning block={name_meaning} />}
 
-      {essence && (
-        <Section surface="cream" aria-labelledby="esencia" className="overflow-x-clip">
-          <div className="container-site grid items-center gap-12 md:grid-cols-12 md:gap-16">
-            <div className="mx-auto w-full max-w-sm md:col-span-4 md:max-w-none">
-              <PhotoDuo
-                main={{
-                  image: LOCAL_PHOTOS.platoHuevosBenedictinos,
-                  alt: "Huevos benedictinos sobre pan tostado, con flores y brotes",
-                }}
-                accent="cafe-filtrado"
-              />
-            </div>
-            <div className="md:col-span-7 md:col-start-6">
-              <Reveal variant="right">
-                <h2 id="esencia" className="text-h2">
-                  {essence.title}
-                </h2>
-              </Reveal>
-              <div className="mt-6 flex flex-col gap-4 text-muted-foreground">
-                {toParagraphs(essence.content).map((paragraph, i) => (
-                  <Reveal as="p" key={i} variant="right" delay={staggerDelay(i)}>
-                    {paragraph}
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          </div>
-        </Section>
-      )}
+      {(mission || vision) && <MissionVision blocks={[mission, vision]} />}
 
-      {(mission || vision) && (
-        <Section surface="terracotta" aria-label="Misión y visión">
-          <div className="container-site grid gap-10 md:grid-cols-2 md:gap-20">
-            {[mission, vision].filter(Boolean).map((block, i) => (
-              <Reveal
-                key={block!.section}
-                variant={i ? "right" : "left"}
-                className="border-t border-cream/40 pt-6"
-              >
-                <h2 className="text-sm font-semibold tracking-[0.14em] uppercase">
-                  {block!.title}
-                </h2>
-                <p className="mt-4 font-serif text-[1.35rem] leading-snug md:text-[1.9rem]">
-                  {block!.content}
-                </p>
-              </Reveal>
-            ))}
-          </div>
-        </Section>
+      {(essence || differentiation) && (
+        <EssenceAndDifference essence={essence} differentiation={differentiation} />
       )}
 
       {values?.items && values.items.length > 0 && (
         <Section surface="olive" aria-labelledby="valores">
           <div className="container-site">
-            <Reveal className="flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
-              <h2 id="valores" className="text-h2">
-                {values.title}
-              </h2>
-              <BrandLogo variant="seal" decorative className="w-28 opacity-80 md:w-36" />
-            </Reveal>
-            <ol className="mt-8 grid gap-x-12 gap-y-6 sm:grid-cols-2 md:mt-10 md:gap-y-8 lg:grid-cols-3">
+            <SectionTitle id="valores">{values.title}</SectionTitle>
+            <ol className="mt-12 grid gap-x-12 gap-y-6 sm:grid-cols-2 md:mt-14 md:gap-y-8 lg:grid-cols-3">
               {values.items.map((item, i) => (
                 <Reveal
                   as="li"
@@ -128,14 +81,139 @@ export default async function AboutPage() {
                 </Reveal>
               ))}
             </ol>
+            <BrandLogo
+              variant="seal"
+              decorative
+              className="mx-auto mt-14 w-24 opacity-70 md:mt-16 md:w-28"
+            />
           </div>
         </Section>
       )}
 
       {experience && <Experience block={experience} />}
-
-      {differentiation && <Differentiation block={differentiation} />}
     </>
+  );
+}
+
+/**
+ * Misión y visión sobre terracota (referencia de Mati: foto · texto centrado · foto).
+ * En mobile, el texto y debajo las dos fotos lado a lado.
+ */
+function MissionVision({ blocks }: { blocks: (SiteContentBlock | undefined)[] }) {
+  const items = blocks.filter((b): b is SiteContentBlock => Boolean(b));
+  return (
+    <Section surface="terracotta" aria-label="Misión y visión" className="overflow-x-clip">
+      <div className="container-site grid items-center gap-10 md:grid-cols-12 md:gap-10">
+        <Reveal variant="left" className="hidden md:col-span-3 md:block">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-[5px]">
+            <Pic source="latte-cerca" sizes="(min-width: 1344px) 300px, 24vw" />
+          </div>
+        </Reveal>
+        <div className="flex flex-col gap-12 md:col-span-6 md:gap-14">
+          {items.map((block) => (
+            <div key={block.section}>
+              <SectionTitle id={block.section}>{block.title}</SectionTitle>
+              <Reveal
+                as="p"
+                className="mx-auto mt-6 max-w-xl text-center font-serif text-[1.35rem] leading-snug md:text-[1.7rem]"
+              >
+                {block.content}
+              </Reveal>
+            </div>
+          ))}
+        </div>
+        <Reveal variant="right" className="hidden md:col-span-3 md:block">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-[5px]">
+            <Pic source="copas-lampara" sizes="(min-width: 1344px) 300px, 24vw" />
+          </div>
+        </Reveal>
+        <div className="grid grid-cols-2 gap-3 md:hidden">
+          {(["latte-cerca", "copas-lampara"] as const).map((id) => (
+            <div key={id} className="relative aspect-[3/4] overflow-hidden rounded-[5px]">
+              <Pic source={id} sizes="48vw" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+/**
+ * La esencia ("Calidad en cada detalle") y "La diferencia está en los detalles", en filas
+ * alternadas (referencia de Mati): texto con el título centrado | foto a sangre, y
+ * después foto | texto. Las dos hablan del cuidado en los detalles.
+ */
+function EssenceAndDifference({
+  essence,
+  differentiation,
+}: {
+  essence?: SiteContentBlock;
+  differentiation?: SiteContentBlock;
+}) {
+  const rows = [
+    essence && {
+      id: "esencia",
+      block: essence,
+      photo: {
+        image: LOCAL_PHOTOS.platoHuevosBenedictinos,
+        alt: "Huevos benedictinos sobre pan tostado, con flores y brotes",
+      } as PicSource,
+      icon: "taza" as const,
+    },
+    differentiation && {
+      id: "diferencia",
+      block: differentiation,
+      photo: "coctel-citrico" as PicSource,
+      icon: "copa" as const,
+    },
+  ].filter((r): r is NonNullable<typeof r> => Boolean(r));
+
+  return (
+    <Section surface="cream" pad="none" aria-label="Nuestra esencia" className="overflow-x-clip">
+      {rows.map((row, i) => {
+        const photoLeft = i % 2 === 1;
+        return (
+          <div
+            key={row.id}
+            className="grid md:min-h-[38rem] md:grid-cols-2"
+            aria-labelledby={row.id}
+            role="group"
+          >
+            <div
+              className={cn(
+                "relative aspect-[4/3] overflow-hidden md:aspect-auto",
+                photoLeft ? "md:order-1" : "md:order-2",
+              )}
+            >
+              <Pic source={row.photo} sizes="(min-width: 768px) 50vw, 100vw" />
+            </div>
+            <div
+              className={cn(
+                "flex flex-col justify-center px-5 py-14 sm:px-10 md:px-14 md:py-20 lg:px-20",
+                photoLeft ? "md:order-2" : "md:order-1",
+              )}
+            >
+              <SectionTitle id={row.id} icon={row.icon}>
+                {row.block.title}
+              </SectionTitle>
+              <div className="mx-auto mt-8 flex max-w-[60ch] flex-col gap-4 text-muted-foreground">
+                {toParagraphs(row.block.content).map((paragraph, j) => (
+                  <Reveal as="p" key={j} delay={staggerDelay(j)}>
+                    {paragraph}
+                  </Reveal>
+                ))}
+              </div>
+              {row.block.quote && (
+                <PullQuote size="md" className="mx-auto mt-10 max-w-[60ch]">
+                  {row.block.quote}
+                </PullQuote>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </Section>
   );
 }
 
@@ -158,13 +236,9 @@ function History({ block }: { block: SiteContentBlock }) {
   return (
     <Section surface="cream" aria-labelledby="historia" className="overflow-x-clip">
       <div className="container-site">
-        <Reveal className="max-w-3xl">
-          <h2 id="historia" className="text-h2">
-            {block.title}
-          </h2>
-        </Reveal>
+        <SectionTitle id="historia">{block.title}</SectionTitle>
 
-        <div className="mt-10 flex flex-col gap-12 md:mt-12 md:gap-14">
+        <div className="mt-12 flex flex-col gap-12 md:mt-16 md:gap-14">
           {chapters.map((chapter, i) => {
             const photoRight = i % 2 === 0;
             return (
@@ -233,34 +307,27 @@ function History({ block }: { block: SiteContentBlock }) {
   );
 }
 
-/** ¿Qué significa En Compañía?: 3 palabras grandes, sin tarjetas (crema profundo: el fondo fijo de arriba ya es oscuro). */
+/** ¿Qué significa En Compañía?: título centrado, la foto de la barra y 3 palabras grandes. */
 function NameMeaning({ block }: { block: SiteContentBlock }) {
   if (!block.items?.length) return null;
   return (
-    <Section surface="cream-deep" aria-labelledby="significado" className="overflow-x-clip">
+    <Section surface="cream" aria-labelledby="significado" className="overflow-x-clip">
       <div className="container-site">
-        <div className="grid items-center gap-10 md:grid-cols-12 md:gap-16">
-          <Reveal variant="left" className="md:col-span-5">
-            <div className="parallax-inner relative aspect-[3/2] overflow-hidden rounded-[5px] md:aspect-[4/3]">
-              <Pic source="barra-ventana" sizes="(min-width: 768px) 38vw, 100vw" />
-            </div>
-          </Reveal>
-          <Reveal variant="right" className="md:col-span-6 md:col-start-7">
-            <h2 id="significado" className="text-h2">
-              {block.title}
-            </h2>
-            {block.content && (
-              <p className="mt-5 text-lead text-muted-foreground">{block.content}</p>
-            )}
-          </Reveal>
-        </div>
-        <ol className="mt-12 grid gap-8 md:mt-16 md:grid-cols-3 md:gap-0 md:divide-x md:divide-caramel/70">
+        <SectionTitle id="significado" intro={block.content}>
+          {block.title}
+        </SectionTitle>
+        <Reveal variant="clip" className="mx-auto mt-12 max-w-5xl md:mt-16">
+          <div className="parallax-inner relative aspect-[3/2] overflow-hidden rounded-[5px] md:aspect-[21/9]">
+            <Pic source="barra-ventana" sizes="(min-width: 1100px) 1024px, 100vw" />
+          </div>
+        </Reveal>
+        <ol className="mx-auto mt-12 grid max-w-5xl gap-8 text-center md:mt-14 md:grid-cols-3 md:gap-0 md:divide-x md:divide-caramel/70">
           {block.items.map((item, i) => (
             <Reveal
               as="li"
               key={item.title}
               delay={staggerDelay(i)}
-              className="border-t border-caramel/70 pt-6 md:border-t-0 md:px-8 md:pt-0 md:first:pl-0 md:last:pr-0"
+              className="border-t border-caramel/70 pt-6 md:border-t-0 md:px-8 md:pt-0"
             >
               <h3 className="font-serif text-[clamp(2rem,1.5rem+1.6vw,2.9rem)] leading-none italic">
                 {item.title}
@@ -277,18 +344,18 @@ function NameMeaning({ block }: { block: SiteContentBlock }) {
 /** La experiencia: cada momento (Bienvenido · A gusto · Con ganas de volver) con su foto. */
 function Experience({ block }: { block: SiteContentBlock }) {
   if (!block.items?.length) return null;
-  const photos: PicSource[] = ["moza-ofreciendo", "ofreciendo-bocados", "dos-en-la-barra"];
+  // Bienvenido: los dos chicos en la barra · A gusto: la moza sirviendo a la mesa · Con
+  // ganas de volver: la gente en el patio, bajo el cartel.
+  const photos: PicSource[] = ["dos-en-la-barra", "moza-mesa", "patio-gente"];
   return (
     <Section surface="cream" aria-labelledby="experiencia" className="overflow-x-clip">
       <div className="container-site">
-        <Reveal className="max-w-2xl">
-          <h2 id="experiencia" className="text-h2">
-            {block.title}
-          </h2>
-          {block.content && <p className="mt-4 text-lead text-muted-foreground">{block.content}</p>}
-        </Reveal>
-        <div className="mt-10 md:mt-14">
+        <SectionTitle id="experiencia" intro={block.content}>
+          {block.title}
+        </SectionTitle>
+        <div className="mt-12 md:mt-16">
           <PhotoTriptych
+            equal
             label={block.title ?? "La experiencia"}
             items={block.items.slice(0, 3).map((item, i) => ({
               source: photos[i],
@@ -314,41 +381,6 @@ function Experience({ block }: { block: SiteContentBlock }) {
             ]}
           />
         </div>
-      </div>
-    </Section>
-  );
-}
-
-/** La diferencia está en los detalles: texto + foto, con la cita oficial adentro. */
-function Differentiation({ block }: { block: SiteContentBlock }) {
-  const paragraphs = toParagraphs(block.content);
-  return (
-    <Section surface="cream-deep" aria-labelledby="diferencia" className="overflow-x-clip">
-      <div className="container-site grid gap-12 md:grid-cols-12 md:gap-16">
-        <div className="md:col-span-7">
-          <Reveal variant="left">
-            <h2 id="diferencia" className="text-h2">
-              {block.title}
-            </h2>
-          </Reveal>
-          <div className="mt-6 flex flex-col gap-4 text-muted-foreground">
-            {paragraphs.map((paragraph, i) => (
-              <Reveal as="p" key={i} variant="left" delay={staggerDelay(i)}>
-                {paragraph}
-              </Reveal>
-            ))}
-          </div>
-          {block.quote && (
-            <PullQuote size="md" className="mt-10">
-              {block.quote}
-            </PullQuote>
-          )}
-        </div>
-        <Reveal variant="right" className="md:col-span-4 md:col-start-9 md:pt-16">
-          <div className="parallax-inner relative aspect-[3/2] overflow-hidden rounded-[5px] md:aspect-[4/5]">
-            <Pic source="coctel-citrico" sizes="(min-width: 768px) 30vw, 100vw" />
-          </div>
-        </Reveal>
       </div>
     </Section>
   );

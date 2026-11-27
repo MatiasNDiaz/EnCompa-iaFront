@@ -64,8 +64,10 @@ export function SectionTitle({
  */
 function twoLineWidth(children: ReactNode) {
   if (typeof children !== "string" || children.length <= 24) return undefined;
-  // El "ch" de Cormorant es más ancho que una letra promedio: ~0,45 ch por carácter.
-  return `${Math.ceil(children.length * 0.45) + 1}ch`;
+  // El "ch" de Cormorant es más ancho que una minúscula promedio (~0,45 ch por carácter);
+  // las mayúsculas son bastante más anchas (~0,66).
+  const perChar = children === children.toLocaleUpperCase("es") ? 0.66 : 0.45;
+  return `${Math.ceil(children.length * perChar) + 1}ch`;
 }
 
 function TitleIcon({ name }: { name: BrandIconName }) {

@@ -45,12 +45,18 @@ export function HomeOffer({ content }: { content: SiteContentMap }) {
   if (blocks.length === 0) return null;
 
   return (
-    <Section surface="olive" pad="lg" aria-labelledby="propuesta" className="overflow-x-clip">
+    // Más baja que el resto del inicio y lisa, con platos y copas blancos (pedido de Mati).
+    <Section
+      surface="olive"
+      pad="md"
+      aria-labelledby="propuesta"
+      className="pattern-platos overflow-x-clip"
+    >
       <div className="container-site">
         <SectionTitle
           id="propuesta"
           intro={<span className="font-serif text-2xl italic">{SITE.descriptor}</span>}
-          className="mb-12 md:mb-16"
+          className="mb-10 md:mb-12"
         >
           Nuestra propuesta
         </SectionTitle>
@@ -69,7 +75,7 @@ export function HomeOffer({ content }: { content: SiteContentMap }) {
                   href={`/carta/${anchor}`}
                   className="group flex h-full flex-col rounded-2xl focus-visible:outline-offset-4"
                 >
-                  <div className="relative aspect-[3/4] overflow-hidden rounded-[5px]">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[5px]">
                     <Pic
                       source={custom ? { url: custom, alt: block.title ?? "" } : photo}
                       sizes="(min-width: 768px) 30vw, 80vw"

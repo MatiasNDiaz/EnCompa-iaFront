@@ -571,6 +571,12 @@ html:has([data-sticky-save]) {
     auto,
     640px auto;
 }
+/* Oliva liso (sin las rayas) con platos y copas del manual en blanco translúcido (pedido de
+   Mati): "Nuestra propuesta" del inicio. */
+.pattern-platos.surface-olive {
+  background-image: url("/images/brand/patron-platos-tragos.svg");
+  background-size: 280px 280px;
+}
 /* Oliva con rayas verticales irregulares, muy sutiles (las del manual). */
 .surface-olive {
   background-color: var(--color-olive);

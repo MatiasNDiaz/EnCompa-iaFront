@@ -47,27 +47,41 @@ export function HomeHero({
       {/* Mobile: la foto arriba, ENTERA (la fachada con su cartel no se pisa con el texto) y el
           texto debajo, sobre el espresso. Desktop: foto en la columna derecha.
           overflow-hidden: durante la entrada la foto está ampliada y no debe salirse. */}
-      <div className="relative aspect-[5/4] w-full overflow-hidden md:z-0 md:col-span-7 md:col-start-6 md:row-start-1 md:aspect-auto">
+      <div className="relative aspect-[5/4] w-full overflow-hidden md:z-0 md:col-span-10 md:col-start-3 md:row-start-1 md:aspect-auto">
         <div className="hero-media absolute inset-0">
           <HeroMedia heroUrl={heroUrl} heroPath={heroPath} />
         </div>
         {/* Velo de entrada: se retira al cargar. */}
         <div aria-hidden className="hero-veil pointer-events-none absolute inset-0 bg-espresso" />
-        {/* Desktop: fundido LARGO entre la columna de texto y la foto (≈ 1/3 del ancho de la
-            foto, varias paradas con easing): el marrón se funde sin línea visible. */}
-        <div
-          aria-hidden
-          className="absolute inset-y-0 left-0 hidden w-[34%] bg-[linear-gradient(90deg,rgb(72_54_41)_0%,rgb(72_54_41/0.92)_14%,rgb(72_54_41/0.72)_32%,rgb(72_54_41/0.42)_56%,rgb(72_54_41/0.16)_80%,rgb(72_54_41/0)_100%)] md:block"
-        />
-        {/* Mobile: el mismo fundido, de abajo hacia arriba (≈ 38 % del alto de la foto). */}
+        {/* Mobile: fundido de abajo hacia arriba (≈ 38 % del alto de la foto). */}
         <div
           aria-hidden
           className="absolute inset-x-0 bottom-0 h-[38%] bg-[linear-gradient(0deg,rgb(72_54_41)_0%,rgb(72_54_41/0.9)_16%,rgb(72_54_41/0.62)_38%,rgb(72_54_41/0.3)_64%,rgb(72_54_41/0.08)_86%,rgb(72_54_41/0)_100%)] md:hidden"
         />
       </div>
 
+      {/* Desktop: fundido en CURVA (pedido de Mati: translúcido, en forma de parábola que
+          decrece hacia la foto). Atado a la columna del texto, para que el logo, el claim y
+          los botones queden siempre sobre marrón pleno:
+          1. espresso pleno hasta el borde del texto (inicio de la columna + 23 rem);
+          2. a continuación (16 rem), un cuarto de elipse con centro arriba a la derecha:
+             adentro se ve la foto, afuera el marrón. El borde cae rápido junto al texto y se
+             estira en una cola fina hacia la foto (más lejos abajo que arriba), con una
+             banda ancha translúcida. Nunca pasa la mitad del hero (1440 y 1900 px).
+             La máscara desvanece el borde derecho de la caja (abajo la elipse llega justo
+             hasta ahí y sin ella quedaba un corte vertical). */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 left-0 hidden w-[26rem] bg-espresso md:block lg:w-[calc(max(3rem,(100vw-84rem)/2+3rem)+23rem)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 left-[calc(26rem-1px)] hidden w-[calc(16rem+1px)] bg-[radial-gradient(ellipse_100%_100%_at_100%_0%,rgb(72_54_41/0)_0%,rgb(72_54_41/0)_38%,rgb(72_54_41/0.12)_52%,rgb(72_54_41/0.3)_65%,rgb(72_54_41/0.52)_77%,rgb(72_54_41/0.75)_88%,rgb(72_54_41/0.92)_95%,rgb(72_54_41)_100%)] [mask-image:linear-gradient(90deg,black_50%,transparent_100%)] md:block lg:left-[calc(max(3rem,(100vw-84rem)/2+3rem)+23rem-1px)]"
+      />
+
       <div className="relative w-full px-5 pt-6 pb-16 text-cream sm:px-8 md:col-span-5 md:col-start-1 md:row-start-1 md:flex md:items-center md:py-20 md:pr-6 md:pl-12 lg:pl-[max(3rem,calc((100vw-84rem)/2+3rem))]">
-        <div className="max-w-xl">
+        {/* Desde md, angosto (≤ 22 rem): el texto queda siempre sobre el marrón pleno. */}
+        <div className="max-w-xl md:max-w-[20rem] lg:max-w-[22rem]">
           {/* Logo 2026 crema (incluye la bajada). Solo desde md: en mobile el cartel iluminado
               de la fachada ya es el logo (y el encabezado lo muestra centrado). */}
           <div className="hero-rise hidden md:block" style={delay(60)}>

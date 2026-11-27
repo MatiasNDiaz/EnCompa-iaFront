@@ -36,7 +36,9 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageBanner photo="cartel-toldos" title={SITE.locality} />
+      {/* La fachada completa: el cartel se lee entero de 390 a 1440 px (con el cartel de
+          cerca, en el celular quedaba cortado y en desktop el título lo pisaba). */}
+      <PageBanner photo="fachada-frente" title={SITE.locality} />
 
       <Section surface="cream" pad="none" aria-label="Dirección, horarios y contacto">
         <div className="container-site grid gap-10 pt-12 pb-20 md:grid-cols-12 md:gap-16 md:pt-16 md:pb-24">
@@ -140,7 +142,6 @@ export default async function ContactPage() {
               <MapEmbed
                 src={settings.google_maps_embed_url}
                 title={`Mapa de ubicación de ${SITE.name}`}
-                address={settings.address}
                 className="aspect-[4/3] md:aspect-auto md:h-full md:min-h-[28rem]"
               />
             ) : (

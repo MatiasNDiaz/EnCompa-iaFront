@@ -47,7 +47,11 @@ export function HomeHero({
       {/* Mobile: la foto arriba, ENTERA (la fachada con su cartel no se pisa con el texto) y el
           texto debajo, sobre el espresso. Desktop: foto en la columna derecha.
           overflow-hidden: durante la entrada la foto está ampliada y no debe salirse. */}
-      <div className="relative aspect-[5/4] w-full overflow-hidden md:z-0 md:col-span-10 md:col-start-3 md:row-start-1 md:aspect-auto">
+      {/* Desktop: la foto arranca en 1/6 del ancho; desde 1536 px, en 1/3 (justo después del
+          texto): en pantallas anchas el contenedor era mucho más ancho que alto y recortaba
+          el segundo piso, y la casa azul quedaba detrás del marrón pleno. El borde izquierdo
+          de la foto se funde con el espresso (máscara), así nunca se ve dónde empieza. */}
+      <div className="relative aspect-[5/4] w-full overflow-hidden md:z-0 md:col-span-10 md:col-start-3 md:row-start-1 md:aspect-auto md:[mask-image:linear-gradient(90deg,transparent_0,black_14%)] 2xl:col-span-8 2xl:col-start-5">
         <div className="hero-media absolute inset-0">
           <HeroMedia heroUrl={heroUrl} heroPath={heroPath} />
         </div>
@@ -65,12 +69,14 @@ export function HomeHero({
           termina abajo cerca de la mitad. Es el borde de una elipse grande (81 rem × 130 %
           del alto) con centro arriba a la derecha, fuera del hero: adentro se ve la foto,
           afuera el marrón, con un borde suave. Una sola capa sobre todo el hero:
-          - fondo: espresso levemente más claro arriba y más oscuro abajo (como la referencia);
+          - fondo: espresso pleno detrás del texto (hasta su inicio + 22 rem) y cada vez más
+            translúcido hacia el centro (pedido de Mati: se ve la casa azul a través), con
+            un leve sombreado: más claro arriba, más oscuro abajo (como la referencia);
           - máscara: la elipse, ubicada respecto del inicio de la columna del texto (--tl):
             mismas proporciones en 1024, 1440 y 1900 px, y el texto queda sobre el marrón. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(172deg,rgb(92_66_48)_0%,rgb(72_54_41)_48%,rgb(56_41_31)_100%)] [mask-image:radial-gradient(ellipse_81rem_130%_at_calc(var(--tl)+96rem)_0%,transparent_0%,transparent_95.5%,rgb(0_0_0/0.5)_98%,black_100%)] [--tl:3rem] md:block lg:[--tl:max(3rem,calc((100vw-84rem)/2+3rem))]"
+        className="pointer-events-none absolute inset-0 hidden [mask-image:radial-gradient(ellipse_81rem_130%_at_calc(var(--tl)+96rem)_0%,transparent_0%,transparent_95.5%,rgb(0_0_0/0.5)_98%,black_100%)] [--tl:3rem] [background:linear-gradient(172deg,rgb(255_232_205/0.07)_0%,transparent_45%,rgb(20_12_8/0.16)_100%),linear-gradient(90deg,rgb(72_54_41)_0,rgb(72_54_41)_calc(var(--tl)+22rem),rgb(72_54_41/0.82)_calc(var(--tl)+27rem),rgb(72_54_41/0.64)_calc(var(--tl)+33rem),rgb(72_54_41/0.5)_calc(var(--tl)+42rem))] md:block lg:[--tl:max(3rem,calc((100vw-84rem)/2+3rem))]"
       />
 
       <div className="relative w-full px-5 pt-6 pb-16 text-cream sm:px-8 md:col-span-5 md:col-start-1 md:row-start-1 md:flex md:items-center md:py-20 md:pr-6 md:pl-12 lg:pl-[max(3rem,calc((100vw-84rem)/2+3rem))]">
@@ -160,6 +166,14 @@ function HeroMedia({ heroUrl, heroPath }: { heroUrl: string | null; heroPath: st
   // apagado): el celular baja la de 828 px. Si se carga una foto desde
   // site_settings.hero_media_path, se reemplaza sola.
   return (
-    <Photo id="fachada-calle" fill priority decorative sizes="(min-width: 768px) 58vw, 100vw" />
+    // Desde md, alineada arriba: entra el segundo piso entero (se recorta la calle).
+    <Photo
+      id="fachada-calle"
+      fill
+      priority
+      decorative
+      sizes="(min-width: 768px) 80vw, 100vw"
+      className="md:!object-[50%_6%]"
+    />
   );
 }

@@ -13,6 +13,7 @@ export function SubsectionHeading({
   count,
   meta,
   reveal = true,
+  lang,
 }: {
   id?: string;
   name: string;
@@ -23,11 +24,13 @@ export function SubsectionHeading({
   meta?: string;
   /** false en la vista previa del panel (sin animación de entrada). */
   reveal?: boolean;
+  /** Idioma del nombre y la frase cuando vienen de la base (ver i18n/content-lang). */
+  lang?: string;
 }) {
   const aside = meta ?? (count !== undefined ? String(count) : null);
   const row = (
     <>
-      <h2 id={id} className="text-h3 text-olive">
+      <h2 id={id} lang={lang} className="text-h3 text-olive">
         {name}
       </h2>
       <span aria-hidden className="h-px flex-1 bg-olive/25" />
@@ -42,7 +45,11 @@ export function SubsectionHeading({
       ) : (
         <div className="mb-5 flex items-center gap-4">{row}</div>
       )}
-      {description && <p className="mb-4 text-sm text-muted-foreground">{description}</p>}
+      {description && (
+        <p lang={lang} className="mb-4 text-sm text-muted-foreground">
+          {description}
+        </p>
+      )}
     </>
   );
 }

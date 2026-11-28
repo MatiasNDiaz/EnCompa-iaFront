@@ -117,7 +117,7 @@
     "emptyMoment": "There are no sections for this time of day yet.",
     "sectionsLabel": "Menu sections",
     "removeFilter": "Remove the {moment} filter: see the full section",
-    "notInMoment": "{name} is not part of the menu {moment}.",
+    "notInMoment": "<db>{name}</db> is not part of the menu {moment}.",
     "otherSections": "Other menu sections",
     "filterLabel": "Filter the menu by time of day",
     "all": "All",

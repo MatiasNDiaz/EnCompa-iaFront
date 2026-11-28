@@ -9,6 +9,7 @@ import { SectionTitle } from "@/components/editorial/section-title";
 import { SPECIALS_NAV_HREF } from "@/config/specials";
 import type { NewsPost } from "@/features/news/types";
 import { type DailySpecial } from "@/features/specials/moments";
+import { useContentLang } from "@/i18n/content-lang";
 
 type Card = { href: string; label: string; title: string; text?: string | null; photo?: PicSource };
 
@@ -19,6 +20,7 @@ type Card = { href: string; label: string; title: string; text?: string | null; 
  */
 export function HomeToday({ special, news }: { special?: DailySpecial; news?: NewsPost }) {
   const t = useTranslations();
+  const contentLang = useContentLang();
   const cards: Card[] = [];
   if (special)
     cards.push({
@@ -65,8 +67,14 @@ export function HomeToday({ special, news }: { special?: DailySpecial; news?: Ne
                 </div>
                 <div className="flex flex-col gap-2 p-5 md:p-7">
                   <p className="text-sm font-semibold tracking-wide text-olive">{card.label}</p>
-                  <h3 className="font-serif text-h3 leading-tight">{card.title}</h3>
-                  {card.text && <p className="text-muted-foreground">{card.text}</p>}
+                  <h3 lang={contentLang} className="font-serif text-h3 leading-tight">
+                    {card.title}
+                  </h3>
+                  {card.text && (
+                    <p lang={contentLang} className="text-muted-foreground">
+                      {card.text}
+                    </p>
+                  )}
                   <span className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold tracking-wide">
                     {t("common.seeMore")}
                     <ArrowRight

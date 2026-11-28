@@ -1,6 +1,7 @@
 import { CalendarClock } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
+import { contentLangFor } from "@/i18n/content-lang";
 import { formatDayDate, weekdayOf } from "@/lib/time";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +26,7 @@ export function OpeningHoursBlock({
 }) {
   const t = useTranslations("hours");
   const locale = useLocale();
+  const contentLang = contentLangFor(locale);
   const words = { closed: t("closed"), to: t("to"), and: t("and") };
   const rows = weekRows(hours, words, locale);
   const upcoming = upcomingExceptions(exceptions, today);
@@ -43,12 +45,17 @@ export function OpeningHoursBlock({
               <li key={exception.id}>
                 <p>
                   <span className="font-semibold">
-                    {exception.date === today ? t("today") : formatDayDate(exception.date, false, locale)}
+                    {exception.date === today
+                      ? t("today")
+                      : formatDayDate(exception.date, false, locale)}
                   </span>
                   : {exceptionHours(exception, words).toLowerCase()}
                 </p>
                 {exception.note && (
-                  <p className="font-serif text-lg leading-snug text-olive italic">
+                  <p
+                    lang={contentLang}
+                    className="font-serif text-lg leading-snug text-olive italic"
+                  >
                     {exception.note}
                   </p>
                 )}

@@ -15,10 +15,13 @@ import { getOpeningExceptions } from "@/features/hours/queries";
 import { getSocialLinks, mailHref, phoneHref, whatsappHref } from "@/features/settings/format";
 import { getSiteSettings } from "@/features/settings/queries";
 import { barToday } from "@/lib/time";
+import { getContentLang } from "@/i18n/content-lang-server";
 import { pageMetadata } from "@/i18n/metadata";
 import { getTranslations } from "next-intl/server";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/contacto">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/contacto">): Promise<Metadata> {
   return pageMetadata((await params).locale, "/contacto", "location");
 }
 
@@ -29,7 +32,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/contacto
  */
 export default async function ContactPage() {
   await connection();
-  const t = await getTranslations();
+  const [t, contentLang] = await Promise.all([getTranslations(), getContentLang()]);
   const [settings, exceptions] = await Promise.all([getSiteSettings(), getOpeningExceptions()]);
   const hours = settings?.opening_hours ?? null;
   const socials = getSocialLinks(settings);
@@ -46,7 +49,9 @@ export default async function ContactPage() {
           <div className="flex flex-col gap-10 md:col-span-5">
             <Block eager icon={<MapPin aria-hidden />} title={t("location.address")}>
               {settings?.address ? (
-                <address className="not-italic">{settings.address}</address>
+                <address lang={contentLang} className="not-italic">
+                  {settings.address}
+                </address>
               ) : (
                 <Soon>{t("location.soonAddress")}</Soon>
               )}

@@ -5,9 +5,13 @@ import { defineRouting } from "next-intl/routing";
  * - es: idioma principal, SIN prefijo (/, /nosotros, /carta…): las URLs de siempre.
  * - en: con prefijo (/en, /en/nosotros…), mismas rutas.
  *
- * La web pública NO pasa por el proxy (se sirve prerenderizada): el ruteo lo hacen los
- * rewrites y redirects de next.config.ts (ver i18n/rewrites.ts). Sin detección por el idioma
- * del navegador; la elección del visitante queda en la cookie NEXT_LOCALE.
+ * El español sin prefijo se sirve como /es/... desde el proxy (src/proxy.ts); las páginas
+ * siguen prerenderizadas. Sin detección por el idioma del navegador: la elección del
+ * visitante queda en la cookie NEXT_LOCALE (redirects de next.config, i18n/redirects.ts).
+ *
+ * Lo que se carga desde el panel (carta, plato del día, novedades, horarios, textos
+ * institucionales, formaciones) NO se traduce: se muestra en español también en /en,
+ * marcado con lang="es-AR" (ver i18n/content-lang.ts).
  */
 export const routing = defineRouting({
   locales: ["es", "en"],

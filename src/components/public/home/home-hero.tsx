@@ -6,6 +6,7 @@ import { BrandLogo } from "@/components/shared/brand-logo";
 import { LinkButton } from "@/components/shared/link-button";
 import { Photo } from "@/components/shared/photo";
 import type { SiteContentBlock } from "@/features/institutional/queries";
+import { useContentLang } from "@/i18n/content-lang";
 import { getMediaUrl } from "@/lib/storage/media";
 
 const isVideo = (path: string) => /\.(mp4|webm)$/i.test(path);
@@ -29,8 +30,11 @@ export function HomeHero({
   content?: SiteContentBlock;
 }) {
   const t = useTranslations("common");
+  const contentLang = useContentLang();
   const heroUrl = getMediaUrl(heroPath);
   const claim = content?.title ?? t("brand.claim");
+  // El claim del panel queda en español; el de respaldo (messages) sí está traducido.
+  const claimLang = content?.title ? contentLang : undefined;
 
   return (
     <section
@@ -62,6 +66,7 @@ export function HomeHero({
           />
         </div>
         <h1
+          lang={claimLang}
           // Desde md, en un solo renglón (pedido de Mati); en el celular, en dos.
           className="hero-rise font-serif text-[clamp(1.85rem,1.3rem+2.4vw,2.6rem)] leading-tight text-balance italic md:mt-7 md:text-[clamp(2.4rem,0.6rem+3.4vw,4.4rem)] md:whitespace-nowrap"
           style={delay(180)}

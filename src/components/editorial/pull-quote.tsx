@@ -11,16 +11,20 @@ export function PullQuote({
   children,
   cite,
   size = "lg",
+  lang,
   className,
 }: {
   children: ReactNode;
   cite?: ReactNode;
   size?: "md" | "lg";
+  /** Idioma de la cita cuando viene de la base (ver i18n/content-lang). */
+  lang?: string;
   className?: string;
 }) {
   return (
     <Reveal as="figure" className={cn("border-t border-caramel/70 pt-6", className)}>
       <blockquote
+        lang={lang}
         className={cn(
           "relative font-serif leading-snug text-balance italic",
           size === "lg"

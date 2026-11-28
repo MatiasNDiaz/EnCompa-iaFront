@@ -27,9 +27,9 @@ import { getMenu } from "@/features/menu/queries";
 import { realCategoryImage } from "@/features/menu/real-photos";
 import { SpecialsList } from "@/features/specials/components/specials-list";
 import { getPublishedSpecials } from "@/features/specials/queries";
+import { getContentLang } from "@/i18n/content-lang-server";
 import { alternatesFor, toLocale } from "@/i18n/metadata";
 import { getTranslations } from "next-intl/server";
-
 
 /**
  * La URL canónica es siempre /carta: las variantes ?momento= no compiten en buscadores
@@ -60,7 +60,7 @@ export async function generateMetadata({
  * un valor inválido o ausente muestra la carta completa.
  */
 export default async function MenuPage({ searchParams }: PageProps<"/[locale]/carta">) {
-  const t = await getTranslations();
+  const [t, contentLang] = await Promise.all([getTranslations(), getContentLang()]);
   const [menu, content, specials, query] = await Promise.all([
     getMenu(),
     getSiteContent(),
@@ -97,7 +97,10 @@ export default async function MenuPage({ searchParams }: PageProps<"/[locale]/ca
             moment ? (
               <>
                 {tagline && (
-                  <p className="font-serif text-2xl text-foreground italic md:text-3xl">
+                  <p
+                    lang={contentLang}
+                    className="font-serif text-2xl text-foreground italic md:text-3xl"
+                  >
                     {tagline}
                   </p>
                 )}
@@ -117,9 +120,7 @@ export default async function MenuPage({ searchParams }: PageProps<"/[locale]/ca
       {/* Crema entre el banner y el footer (Prompt 15). Visualmente igual que antes. */}
       <Section surface="cream" pad="none" untitled aria-label={t("menu.label")}>
         {menu.length === 0 ? (
-          <p className="container-site pb-24 text-center text-muted-foreground">
-            {t("menu.soon")}
-          </p>
+          <p className="container-site pb-24 text-center text-muted-foreground">{t("menu.soon")}</p>
         ) : (
           <>
             <MomentFilter
@@ -183,6 +184,7 @@ export default async function MenuPage({ searchParams }: PageProps<"/[locale]/ca
                             title={category.name}
                             subtitle={category.description}
                             priority={index < 2}
+                            lang={contentLang}
                           />
                         </Link>
                       </Reveal>

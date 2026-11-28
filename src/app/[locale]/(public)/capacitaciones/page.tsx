@@ -18,19 +18,26 @@ import { getSiteContent, type SiteContentMap } from "@/features/institutional/qu
 import { getTrainings, type Training } from "@/features/trainings/queries";
 import { getMediaUrl } from "@/lib/storage/media";
 import { toParagraphs } from "@/lib/text";
+import { useContentLang } from "@/i18n/content-lang";
+import { getContentLang } from "@/i18n/content-lang-server";
 import { pageMetadata } from "@/i18n/metadata";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/capacitaciones">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/capacitaciones">): Promise<Metadata> {
   return pageMetadata((await params).locale, "/capacitaciones", "training");
 }
 
-/** El párrafo de "Nuestra esencia" sobre el equipo, sin el "Por eso," que lo une al anterior. */
-function introFrom(content: SiteContentMap, fallback: string) {
+/**
+ * El párrafo de "Nuestra esencia" sobre el equipo, sin el "Por eso," que lo une al anterior.
+ * null si no está cargado (se usa el texto de respaldo de messages).
+ */
+function introFrom(content: SiteContentMap) {
   const paragraph = toParagraphs(content.essence?.content).find((p) => p.includes("equipo"));
-  if (!paragraph) return fallback;
+  if (!paragraph) return null;
   const text = paragraph.replace(/^Por eso,\s*/i, "");
   return text.charAt(0).toLocaleUpperCase("es") + text.slice(1);
 }
@@ -89,8 +96,13 @@ const toItem = (entry: PhotoId | ModuleItem, tp: PhotoT): LightboxItem =>
  * Textos oficiales: la intro sale de "Nuestra esencia", las capacitaciones de `trainings`.
  */
 export default async function TrainingsPage() {
-  const t = await getTranslations("training");
-  const [content, trainings] = await Promise.all([getSiteContent(), getTrainings()]);
+  const [t, content, trainings, contentLang] = await Promise.all([
+    getTranslations("training"),
+    getSiteContent(),
+    getTrainings(),
+    getContentLang(),
+  ]);
+  const intro = introFrom(content);
   const cafe = trainings.find((t) => t.slug === "cafe") ?? trainings[0];
   const rest = trainings.filter((t) => t !== cafe);
 
@@ -99,7 +111,14 @@ export default async function TrainingsPage() {
       <PageBanner photo="barra-en-accion" title={t("bannerTitle")} />
 
       {/* La intro abre la sección de Café (sin bloque de color pegado al banner). */}
-      {cafe && <TrainingModule training={cafe} surface="cream" intro={introFrom(content, t("introFallback"))} />}
+      {cafe && (
+        <TrainingModule
+          training={cafe}
+          surface="cream"
+          intro={intro ?? t("introFallback")}
+          introLang={intro ? contentLang : undefined}
+        />
+      )}
 
       {rest.length > 0 && <FixedBackdrop photo="preparando-copas" short />}
 
@@ -121,6 +140,7 @@ export default async function TrainingsPage() {
 function TrainingOpening({ training }: { training: Training }) {
   const t = useTranslations("training");
   const tp = useTranslations("photos");
+  const contentLang = useContentLang();
   const gallery = galleryOf(training, tp as PhotoT);
   return (
     <Section surface="cream" aria-labelledby={`${training.slug}-title`} className="overflow-x-clip">
@@ -128,6 +148,8 @@ function TrainingOpening({ training }: { training: Training }) {
         <SectionTitle
           id={`${training.slug}-title`}
           icon={iconOf(training)}
+          lang={contentLang}
+          introLang={contentLang}
           intro={
             training.subtitle && (
               <span className="font-serif text-2xl text-olive italic">{training.subtitle}</span>
@@ -169,7 +191,9 @@ function galleryOf(training: Training, tp: PhotoT): LightboxItem[] {
     src: getMediaUrl(image.image_path)!,
     alt: image.alt_text,
   }));
-  return cms.length > 0 ? cms : (MODULE_PHOTOS[training.slug]?.gallery ?? []).map((g) => toItem(g, tp));
+  return cms.length > 0
+    ? cms
+    : (MODULE_PHOTOS[training.slug]?.gallery ?? []).map((g) => toItem(g, tp));
 }
 
 /** El equipo: la foto grupal con el compromiso oficial como pie. (La tira de fotos del
@@ -208,6 +232,7 @@ function TrainingModule({
   reversed = false,
   titled = true,
   intro,
+  introLang,
 }: {
   training: Training;
   surface: "cream" | "espresso";
@@ -219,9 +244,12 @@ function TrainingModule({
   titled?: boolean;
   /** Texto que abre la sección (la intro de la página, arriba de Café). */
   intro?: string;
+  /** Idioma de la intro: es-AR si viene de la base. */
+  introLang?: string;
 }) {
   const t = useTranslations("training");
   const tp = useTranslations("photos") as PhotoT;
+  const contentLang = useContentLang();
   const details = [
     { label: t("details.organization"), value: training.organization },
     { label: t("details.instructor"), value: training.instructor },
@@ -260,6 +288,7 @@ function TrainingModule({
       {intro && (
         <Reveal
           as="p"
+          lang={introLang}
           className="container-site mx-auto mb-12 max-w-[60ch] text-center font-serif text-[clamp(1.3rem,1.1rem+0.7vw,1.7rem)] leading-snug md:mb-16"
         >
           {intro}
@@ -269,6 +298,8 @@ function TrainingModule({
         <SectionTitle
           id={`${training.slug}-title`}
           icon={iconOf(training)}
+          lang={contentLang}
+          introLang={contentLang}
           intro={
             training.subtitle && (
               <span className={cn("font-serif text-2xl italic", !dark && "text-olive")}>
@@ -320,12 +351,15 @@ function TrainingModule({
           {!titled && (
             <Reveal className="mb-7 flex items-center gap-4">
               <BrandIcon name={iconOf(training)} className="h-9 w-12 shrink-0 text-caramel" />
-              <h3 className="font-serif text-[clamp(1.6rem,1.2rem+1.2vw,2.2rem)] leading-tight italic">
+              <h3
+                lang={contentLang}
+                className="font-serif text-[clamp(1.6rem,1.2rem+1.2vw,2.2rem)] leading-tight italic"
+              >
                 {smallTitle(training.title)}
               </h3>
             </Reveal>
           )}
-          <div className="flex flex-col gap-4 text-muted-foreground">
+          <div lang={contentLang} className="flex flex-col gap-4 text-muted-foreground">
             {toParagraphs(training.description)
               // El claim ya está en el hero, el fondo fijo del inicio y el footer.
               .filter((paragraph) => !paragraph.includes(SITE.claim))
@@ -369,7 +403,9 @@ function TrainingModule({
                   <dt className={cn("text-sm font-semibold tracking-wide", !dark && "text-olive")}>
                     {detail.label}
                   </dt>
-                  <dd className="mt-1">{detail.value}</dd>
+                  <dd lang={contentLang} className="mt-1">
+                    {detail.value}
+                  </dd>
                 </div>
               ))}
             </Reveal>

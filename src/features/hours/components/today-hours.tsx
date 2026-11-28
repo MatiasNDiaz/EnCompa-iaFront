@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { useSyncExternalStore } from "react";
 
+import { useContentLang } from "@/i18n/content-lang";
 import { barToday } from "@/lib/time";
 
 import { hoursFor } from "../format";
@@ -25,7 +26,12 @@ export function TodayHours({
   exceptions: OpeningException[];
 }) {
   const t = useTranslations("hours");
-  const today = useSyncExternalStore(noop, () => barToday(), () => null);
+  const contentLang = useContentLang();
+  const today = useSyncExternalStore(
+    noop,
+    () => barToday(),
+    () => null,
+  );
   const words = { closed: t("closed"), to: t("to"), and: t("and") };
   const info = today ? hoursFor(today, hours, exceptions, words) : null;
 
@@ -34,7 +40,11 @@ export function TodayHours({
       {info ? (
         <>
           <span className="font-semibold">{t("todayColon")}</span> {info.value.toLowerCase()}
-          {info.note && <span className="block italic opacity-85">{info.note}</span>}
+          {info.note && (
+            <span lang={contentLang} className="block italic opacity-85">
+              {info.note}
+            </span>
+          )}
         </>
       ) : (
         t("seeHours")

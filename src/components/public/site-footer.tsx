@@ -10,6 +10,7 @@ import { TodayHours } from "@/features/hours/components/today-hours";
 import type { OpeningException } from "@/features/hours/schemas";
 import { getSocialLinks, mailHref, phoneHref, whatsappHref } from "@/features/settings/format";
 import type { SiteSettings } from "@/features/settings/queries";
+import { useContentLang } from "@/i18n/content-lang";
 
 /** Footer institucional. Cada dato aparece solo si existe en site_settings. */
 export function SiteFooter({
@@ -27,6 +28,7 @@ export function SiteFooter({
       : []),
   ];
   const t = useTranslations("common");
+  const contentLang = useContentLang();
   const year = new Date().getFullYear();
   // Número para llamar: el teléfono cargado o, si no hay, el del WhatsApp.
   const phone = settings?.phone ?? (settings?.whatsapp ? `+${settings.whatsapp}` : null);
@@ -82,7 +84,7 @@ export function SiteFooter({
           <ul className="flex flex-col gap-4">
             <ContactItem icon={<MapPin aria-hidden className="size-5" strokeWidth={1.6} />}>
               {settings?.address ? (
-                <address className="leading-relaxed not-italic">
+                <address lang={contentLang} className="leading-relaxed not-italic">
                   {settings.google_maps_directions_url ? (
                     <a
                       href={settings.google_maps_directions_url}

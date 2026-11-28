@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { BRAND_IMAGES } from "@/assets/brand";
 import { BrandIcon } from "@/components/shared/brand-icon";
 import { MOMENT_ICONS } from "@/features/menu/components/moment-filter";
+import { useContentLang } from "@/i18n/content-lang";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -37,6 +38,7 @@ export function SpecialShowcase({
   priority?: boolean;
 }) {
   const t = useTranslations("specials");
+  const contentLang = useContentLang();
   const label = t(`moments.${special.moment}`);
 
   return (
@@ -95,6 +97,7 @@ export function SpecialShowcase({
           </p>
           <h3
             {...item(1)}
+            lang={contentLang}
             className="mt-4 font-serif text-[2.25rem] leading-[1.02] font-medium @3xl:text-[3.1rem]"
           >
             {special.title}
@@ -102,6 +105,7 @@ export function SpecialShowcase({
           {special.subtitle && (
             <p
               {...item(2)}
+              lang={contentLang}
               className="mt-3 font-serif text-[1.25rem] leading-snug text-white/95 italic @3xl:text-[1.45rem]"
             >
               {special.subtitle}
@@ -110,6 +114,7 @@ export function SpecialShowcase({
           {special.body && (
             <p
               {...item(3)}
+              lang={contentLang}
               className="mt-5 max-w-prose leading-relaxed whitespace-pre-line text-white/90"
             >
               {special.body}
@@ -118,7 +123,10 @@ export function SpecialShowcase({
           {special.ingredients && (
             <div {...item(4)} className="mt-6 border-t border-white/20 pt-5">
               <p className="eyebrow text-caramel">{t("ingredients")}</p>
-              <p className="mt-2.5 max-w-prose text-sm leading-relaxed whitespace-pre-line text-white/90">
+              <p
+                lang={contentLang}
+                className="mt-2.5 max-w-prose text-sm leading-relaxed whitespace-pre-line text-white/90"
+              >
                 {special.ingredients}
               </p>
             </div>

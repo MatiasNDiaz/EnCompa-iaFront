@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Reveal } from "@/components/motion/reveal";
 import { BrandIcon, type BrandIconName } from "@/components/shared/brand-icon";
 import { staggerDelay } from "@/config/motion";
+import { useContentLang } from "@/i18n/content-lang";
 import { formatPrice } from "@/lib/format";
 import { barToday } from "@/lib/time";
 import { cn } from "@/lib/utils";
@@ -30,6 +31,7 @@ export function ProductGrid({ products, icon }: { products: MenuProduct[]; icon:
 
 function ProductCard({ product, icon }: { product: MenuProduct; icon: BrandIconName }) {
   const t = useTranslations("menu");
+  const contentLang = useContentLang();
   const cardClass = cn(
     "group relative isolate flex h-full flex-col overflow-hidden rounded-3xl border border-caramel/35 bg-card",
     "transition-[transform,box-shadow,border-color] duration-500 ease-soft",
@@ -61,11 +63,14 @@ function ProductCard({ product, icon }: { product: MenuProduct; icon: BrandIconN
           )}
         </div>
 
-        <h3 className="relative font-serif text-[1.95rem] leading-[1.05] font-bold">
+        <h3
+          lang={contentLang}
+          className="relative font-serif text-[1.95rem] leading-[1.05] font-bold"
+        >
           {product.name}
         </h3>
         {product.description && (
-          <p className="relative mt-3 leading-relaxed text-muted-foreground">
+          <p lang={contentLang} className="relative mt-3 leading-relaxed text-muted-foreground">
             {product.description}
           </p>
         )}
@@ -77,7 +82,7 @@ function ProductCard({ product, icon }: { product: MenuProduct; icon: BrandIconN
               <LeafIcon className="size-5 shrink-0" />
               <span className="eyebrow text-olive">{t("ingredients")}</span>
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            <p lang={contentLang} className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {product.ingredients}
             </p>
           </div>

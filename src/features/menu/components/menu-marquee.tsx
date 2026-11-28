@@ -1,5 +1,7 @@
 import { Fragment } from "react";
 
+import { useContentLang } from "@/i18n/content-lang";
+
 import { SteamingCup } from "./steaming-cup";
 
 /**
@@ -8,6 +10,8 @@ import { SteamingCup } from "./steaming-cup";
  * los banners de categoría, así que se oculta a lectores de pantalla.
  */
 export function MenuMarquee({ items }: { items: string[] }) {
+  // Los nombres de las secciones vienen de la base: quedan en español también en /en.
+  const contentLang = useContentLang();
   if (items.length === 0) return null;
 
   // Se repite la lista para cubrir pantallas anchas; la pista lleva 2 copias idénticas.
@@ -30,6 +34,7 @@ export function MenuMarquee({ items }: { items: string[] }) {
   return (
     <div
       aria-hidden
+      lang={contentLang}
       className="marquee overflow-hidden border-y border-cream/10 bg-surface py-3 text-surface-foreground"
     >
       <div className="marquee-track flex w-max">{[group(0), group(1)]}</div>

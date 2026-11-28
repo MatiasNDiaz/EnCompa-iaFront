@@ -20,6 +20,8 @@ type CategoryBannerProps = {
   className?: string;
   /** Vista previa del panel con una foto local (blob:) que el optimizador no puede leer. */
   unoptimized?: boolean;
+  /** Idioma del título y el subtítulo (vienen de la base; ver i18n/content-lang). */
+  lang?: string;
 };
 
 /**
@@ -37,6 +39,7 @@ export function CategoryBanner({
   priority = false,
   className,
   unoptimized = false,
+  lang,
 }: CategoryBannerProps) {
   const t = useTranslations();
   const hero = size === "hero";
@@ -90,6 +93,7 @@ export function CategoryBanner({
         </div>
         {eyebrow && <p className="eyebrow mb-3 text-caramel">{eyebrow}</p>}
         <Heading
+          lang={lang}
           className={
             hero ? "font-serif text-display" : "font-serif text-[1.75rem] sm:text-[2rem] md:text-h2"
           }
@@ -98,6 +102,7 @@ export function CategoryBanner({
         </Heading>
         {subtitle && (
           <p
+            lang={lang}
             className={cn(
               "mt-1.5 max-w-[22ch] font-serif text-caramel italic sm:max-w-none",
               hero ? "text-xl md:text-2xl" : "text-base sm:text-lg",

@@ -15,12 +15,16 @@ import { BrandLogo } from "@/components/shared/brand-logo";
 import { staggerDelay } from "@/config/motion";
 import { getSiteContent, type SiteContentBlock } from "@/features/institutional/queries";
 import { toParagraphs } from "@/lib/text";
+import { useContentLang } from "@/i18n/content-lang";
+import { getContentLang } from "@/i18n/content-lang-server";
 import { pageMetadata } from "@/i18n/metadata";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/nosotros">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/nosotros">): Promise<Metadata> {
   return pageMetadata((await params).locale, "/nosotros", "about");
 }
 
@@ -34,8 +38,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/nosotros
  * Misión (terracota) y valores (verde) ya no van pegadas. Textos oficiales sin cambios.
  */
 export default async function AboutPage() {
-  const t = await getTranslations("about");
-  const content = await getSiteContent();
+  const [t, content, contentLang] = await Promise.all([
+    getTranslations("about"),
+    getSiteContent(),
+    getContentLang(),
+  ]);
   const { history, essence, mission, vision, values, differentiation, name_meaning, experience } =
     content;
 
@@ -47,7 +54,9 @@ export default async function AboutPage() {
 
       {history?.quote && (
         <FixedBackdrop photo="salon-lleno">
-          <BackdropQuote>«{history.quote}»</BackdropQuote>
+          <BackdropQuote>
+            <span lang={contentLang}>«{history.quote}»</span>
+          </BackdropQuote>
         </FixedBackdrop>
       )}
 
@@ -62,7 +71,9 @@ export default async function AboutPage() {
       {values?.items && values.items.length > 0 && (
         <Section surface="olive" aria-labelledby="valores">
           <div className="container-site">
-            <SectionTitle id="valores">{values.title}</SectionTitle>
+            <SectionTitle id="valores" lang={contentLang}>
+              {values.title}
+            </SectionTitle>
             <ol className="mt-12 grid gap-x-12 gap-y-6 sm:grid-cols-2 md:mt-14 md:gap-y-8 lg:grid-cols-3">
               {values.items.map((item, i) => (
                 <Reveal
@@ -74,10 +85,15 @@ export default async function AboutPage() {
                   <p className="font-serif text-lg tabular-nums">
                     {String(i + 1).padStart(2, "0")}
                   </p>
-                  <h3 className="mt-2 font-sans text-sm font-semibold tracking-[0.14em]">
+                  <h3
+                    lang={contentLang}
+                    className="mt-2 font-sans text-sm font-semibold tracking-[0.14em]"
+                  >
                     {item.title}
                   </h3>
-                  <p className="mt-3">{item.description}</p>
+                  <p lang={contentLang} className="mt-3">
+                    {item.description}
+                  </p>
                 </Reveal>
               ))}
             </ol>
@@ -101,6 +117,7 @@ export default async function AboutPage() {
  */
 function MissionVision({ blocks }: { blocks: (SiteContentBlock | undefined)[] }) {
   const t = useTranslations("about");
+  const contentLang = useContentLang();
   const items = blocks.filter((b): b is SiteContentBlock => Boolean(b));
   return (
     <Section surface="terracotta" aria-label={t("missionVisionLabel")} className="overflow-x-clip">
@@ -113,9 +130,12 @@ function MissionVision({ blocks }: { blocks: (SiteContentBlock | undefined)[] })
         <div className="flex flex-col gap-12 md:col-span-6 md:gap-14">
           {items.map((block) => (
             <div key={block.section}>
-              <SectionTitle id={block.section}>{block.title}</SectionTitle>
+              <SectionTitle id={block.section} lang={contentLang}>
+                {block.title}
+              </SectionTitle>
               <Reveal
                 as="p"
+                lang={contentLang}
                 className="mx-auto mt-6 max-w-xl text-center font-serif text-[1.35rem] leading-snug md:text-[1.7rem]"
               >
                 {block.content}
@@ -154,6 +174,7 @@ function EssenceAndDifference({
 }) {
   const t = useTranslations("about");
   const tp = useTranslations("photos");
+  const contentLang = useContentLang();
   const rows = [
     essence && {
       id: "esencia",
@@ -206,10 +227,13 @@ function EssenceAndDifference({
                   photoLeft ? "md:order-2" : "md:order-1 md:col-start-1",
                 )}
               >
-                <SectionTitle id={row.id} icon={row.icon}>
+                <SectionTitle id={row.id} icon={row.icon} lang={contentLang}>
                   {row.block.title}
                 </SectionTitle>
-                <div className="mx-auto mt-6 flex max-w-[62ch] flex-col gap-3 text-[0.95rem] leading-relaxed text-muted-foreground">
+                <div
+                  lang={contentLang}
+                  className="mx-auto mt-6 flex max-w-[62ch] flex-col gap-3 text-[0.95rem] leading-relaxed text-muted-foreground"
+                >
                   {toParagraphs(row.block.content).map((paragraph, j) => (
                     <Reveal as="p" key={j} delay={staggerDelay(j)}>
                       {paragraph}
@@ -217,7 +241,7 @@ function EssenceAndDifference({
                   ))}
                 </div>
                 {row.block.quote && (
-                  <PullQuote size="md" className="mx-auto mt-8 max-w-[62ch]">
+                  <PullQuote size="md" lang={contentLang} className="mx-auto mt-8 max-w-[62ch]">
                     {row.block.quote}
                   </PullQuote>
                 )}
@@ -236,6 +260,7 @@ function EssenceAndDifference({
  * Letra capital en el primer párrafo; un número romano fino acompaña cada capítulo.
  */
 function History({ block }: { block: SiteContentBlock }) {
+  const contentLang = useContentLang();
   const p = toParagraphs(block.content);
   // photo: una foto · [varias]: polaroids.
   type Chapter = { paragraphs: string[]; photo: PicSource | PicSource[] };
@@ -251,7 +276,9 @@ function History({ block }: { block: SiteContentBlock }) {
   return (
     <Section surface="cream" aria-labelledby="historia" className="overflow-x-clip">
       <div className="container-site">
-        <SectionTitle id="historia">{block.title}</SectionTitle>
+        <SectionTitle id="historia" lang={contentLang}>
+          {block.title}
+        </SectionTitle>
 
         <div className="mt-12 flex flex-col gap-12 md:mt-16 md:gap-14">
           {chapters.map((chapter, i) => {
@@ -271,7 +298,10 @@ function History({ block }: { block: SiteContentBlock }) {
                   >
                     {["I", "II", "III"][i]}
                   </span>
-                  <div className="flex flex-col gap-4 pt-6 md:gap-5 md:pt-0 md:text-lead">
+                  <div
+                    lang={contentLang}
+                    className="flex flex-col gap-4 pt-6 md:gap-5 md:pt-0 md:text-lead"
+                  >
                     {chapter.paragraphs.map((paragraph, j) => (
                       <Reveal
                         as="p"
@@ -327,11 +357,17 @@ function History({ block }: { block: SiteContentBlock }) {
 
 /** ¿Qué significa En Compañía?: título centrado, la foto de la barra y 3 palabras grandes. */
 function NameMeaning({ block }: { block: SiteContentBlock }) {
+  const contentLang = useContentLang();
   if (!block.items?.length) return null;
   return (
     <Section surface="cream" aria-labelledby="significado" className="overflow-x-clip">
       <div className="container-site">
-        <SectionTitle id="significado" intro={block.content}>
+        <SectionTitle
+          id="significado"
+          intro={block.content}
+          lang={contentLang}
+          introLang={contentLang}
+        >
           {block.title}
         </SectionTitle>
         <Reveal variant="clip" className="mx-auto mt-12 max-w-5xl md:mt-16">
@@ -347,10 +383,15 @@ function NameMeaning({ block }: { block: SiteContentBlock }) {
               delay={staggerDelay(i)}
               className="border-t border-caramel/70 pt-6 md:border-t-0 md:px-8 md:pt-0"
             >
-              <h3 className="font-serif text-[clamp(2rem,1.5rem+1.6vw,2.9rem)] leading-none italic">
+              <h3
+                lang={contentLang}
+                className="font-serif text-[clamp(2rem,1.5rem+1.6vw,2.9rem)] leading-none italic"
+              >
                 {item.title}
               </h3>
-              <p className="mt-4 text-muted-foreground">{item.description}</p>
+              <p lang={contentLang} className="mt-4 text-muted-foreground">
+                {item.description}
+              </p>
             </Reveal>
           ))}
         </ol>
@@ -362,6 +403,7 @@ function NameMeaning({ block }: { block: SiteContentBlock }) {
 /** La experiencia: cada momento (Bienvenido · A gusto · Con ganas de volver) con su foto. */
 function Experience({ block }: { block: SiteContentBlock }) {
   const t = useTranslations("about");
+  const contentLang = useContentLang();
   if (!block.items?.length) return null;
   // Bienvenido: los dos chicos en la barra · A gusto: la moza sirviendo a la mesa · Con
   // ganas de volver: la gente en el patio, bajo el cartel.
@@ -369,7 +411,12 @@ function Experience({ block }: { block: SiteContentBlock }) {
   return (
     <Section surface="cream" aria-labelledby="experiencia" className="overflow-x-clip">
       <div className="container-site">
-        <SectionTitle id="experiencia" intro={block.content}>
+        <SectionTitle
+          id="experiencia"
+          intro={block.content}
+          lang={contentLang}
+          introLang={contentLang}
+        >
           {block.title}
         </SectionTitle>
         <div className="mt-12 md:mt-16">
@@ -379,10 +426,10 @@ function Experience({ block }: { block: SiteContentBlock }) {
             items={block.items.slice(0, 3).map((item, i) => ({
               source: photos[i],
               content: (
-                <>
+                <div lang={contentLang}>
                   <h3 className="font-serif text-h3">{item.title}</h3>
                   <p className="mt-2 text-muted-foreground">{item.description}</p>
-                </>
+                </div>
               ),
             }))}
           />

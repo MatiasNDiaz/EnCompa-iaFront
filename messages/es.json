@@ -117,7 +117,7 @@
     "emptyMoment": "Todavía no hay secciones cargadas para este momento.",
     "sectionsLabel": "Secciones de la carta",
     "removeFilter": "Quitar el filtro {moment}: ver la sección completa",
-    "notInMoment": "{name} no forma parte de la carta {moment}.",
+    "notInMoment": "<db>{name}</db> no forma parte de la carta {moment}.",
     "otherSections": "Otras secciones de la carta",
     "filterLabel": "Filtrar la carta por momento del día",
     "all": "Todo",
@@ -185,7 +185,13 @@
     "learn": {
       "cafe": {
         "title": "Del grano a la taza",
-        "items": ["Espresso", "Molinos y calibración", "Leche", "Recetas", "Organización de la barra"]
+        "items": [
+          "Espresso",
+          "Molinos y calibración",
+          "Leche",
+          "Recetas",
+          "Organización de la barra"
+        ]
       }
     },
     "team": {

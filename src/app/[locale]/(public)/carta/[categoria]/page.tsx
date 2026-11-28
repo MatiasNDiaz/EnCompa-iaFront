@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 
 import { BrandIcon, type BrandIconName } from "@/components/shared/brand-icon";
 import { SITE } from "@/config/site";
@@ -18,6 +19,7 @@ import {
   parseMoment,
 } from "@/features/menu/moments";
 import { getMenu } from "@/features/menu/queries";
+import { getContentLang } from "@/i18n/content-lang-server";
 import { alternatesFor, toLocale } from "@/i18n/metadata";
 import { getTranslations } from "next-intl/server";
 import { realCategoryImage } from "@/features/menu/real-photos";
@@ -53,7 +55,7 @@ export default async function MenuCategoryPage({
   params,
   searchParams,
 }: PageProps<"/[locale]/carta/[categoria]">) {
-  const t = await getTranslations();
+  const [t, contentLang] = await Promise.all([getTranslations(), getContentLang()]);
   const [{ categoria }, query, menu] = await Promise.all([params, searchParams, getMenu()]);
   const index = menu.findIndex((c) => c.slug === categoria);
   if (index === -1) notFound();
@@ -94,7 +96,9 @@ export default async function MenuCategoryPage({
           {moment && (
             <Link
               href={cartaHref(category.slug)}
-              aria-label={t("menu.removeFilter", { moment: t(`menu.moments.${moment.value}.label`) })}
+              aria-label={t("menu.removeFilter", {
+                moment: t(`menu.moments.${moment.value}.label`),
+              })}
               className="-mr-1 inline-flex min-h-9 items-center gap-2 rounded-full border border-olive/30 bg-card py-1 pr-2.5 pl-3 text-xs font-semibold tracking-wide text-olive transition-colors hover:border-olive/60"
             >
               <BrandIcon name={MOMENT_ICONS[moment.value]} className="h-3.5 w-4" />
@@ -113,6 +117,7 @@ export default async function MenuCategoryPage({
         eyebrow={t("common.nav.menu")}
         size="hero"
         priority
+        lang={contentLang}
       />
 
       <div className="container-site pt-8 pb-16 md:pt-14 md:pb-24">
@@ -121,12 +126,19 @@ export default async function MenuCategoryPage({
             role="note"
             className="mb-8 rounded-2xl border border-olive/25 bg-card px-5 py-4 text-sm text-muted-foreground md:mb-12"
           >
-            {t("menu.notInMoment", { name: category.name, moment: t(`menu.moments.${requestedMoment.value}.of`) })}{" "}
+            {t.rich("menu.notInMoment", {
+              name: category.name,
+              moment: t(`menu.moments.${requestedMoment.value}.of`),
+              // El nombre de la sección viene de la base: queda en español.
+              db: (chunks: ReactNode) => <span lang={contentLang}>{chunks}</span>,
+            })}{" "}
             <Link
               href={cartaHref(undefined, requestedMoment)}
               className="font-semibold text-olive underline decoration-olive/40 underline-offset-4 hover:decoration-olive"
             >
-              {t("menu.moments.viewMenuOf", { moment: t(`menu.moments.${requestedMoment.value}.of`) })}
+              {t("menu.moments.viewMenuOf", {
+                moment: t(`menu.moments.${requestedMoment.value}.of`),
+              })}
             </Link>
           </p>
         )}
@@ -144,6 +156,7 @@ export default async function MenuCategoryPage({
                 name={sub.name}
                 description={sub.description}
                 count={sub.products.length}
+                lang={contentLang}
               />
               <ProductGrid products={sub.products} icon={icon} />
             </section>
@@ -162,7 +175,9 @@ export default async function MenuCategoryPage({
               <span className="eyebrow flex items-center gap-2 text-olive">
                 <ArrowLeft aria-hidden className="size-3.5" /> {t("common.previous")}
               </span>
-              <span className="mt-1 font-serif text-h3">{previous.name}</span>
+              <span lang={contentLang} className="mt-1 font-serif text-h3">
+                {previous.name}
+              </span>
             </Link>
           ) : (
             <span />
@@ -175,7 +190,9 @@ export default async function MenuCategoryPage({
               <span className="eyebrow flex items-center justify-end gap-2 text-olive">
                 {t("common.next")} <ArrowRight aria-hidden className="size-3.5" />
               </span>
-              <span className="mt-1 font-serif text-h3">{next.name}</span>
+              <span lang={contentLang} className="mt-1 font-serif text-h3">
+                {next.name}
+              </span>
             </Link>
           )}
         </div>

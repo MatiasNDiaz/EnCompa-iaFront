@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { PhotoDuo } from "@/components/editorial/photo-duo";
 import { Section } from "@/components/editorial/section";
 import { Reveal } from "@/components/motion/reveal";
+import { useContentLang } from "@/i18n/content-lang";
 
 /**
  * Bienvenida oficial ("Hay lugares a los que siempre dan ganas de volver…"): el texto a
@@ -11,6 +12,7 @@ import { Reveal } from "@/components/motion/reveal";
  */
 export function HomeWelcome({ text }: { text?: string | null }) {
   const t = useTranslations("home");
+  const contentLang = useContentLang();
   if (!text) return null;
 
   return (
@@ -26,7 +28,10 @@ export function HomeWelcome({ text }: { text?: string | null }) {
           <PhotoDuo main="cafe-medialunas" landscape />
         </div>
         <Reveal variant="left" className="md:order-1 md:col-span-6">
-          <p className="font-serif text-[clamp(1.6rem,1.2rem+1.6vw,2.5rem)] leading-[1.3] text-balance">
+          <p
+            lang={contentLang}
+            className="font-serif text-[clamp(1.6rem,1.2rem+1.6vw,2.5rem)] leading-[1.3] text-balance"
+          >
             {text}
           </p>
         </Reveal>

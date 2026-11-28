@@ -16,6 +16,8 @@ type RevealProps = {
    */
   eager?: boolean;
   id?: string;
+  /** Idioma del contenido cuando viene de la base (ver i18n/content-lang). */
+  lang?: string;
   "aria-label"?: string;
   "aria-labelledby"?: string;
 };

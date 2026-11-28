@@ -25,6 +25,8 @@ export function SectionTitle({
   intro,
   as: Heading = "h2",
   large = false,
+  lang,
+  introLang,
   className,
 }: {
   id?: string;
@@ -34,6 +36,9 @@ export function SectionTitle({
   as?: "h2" | "h3";
   /** Más grande y con la bajada sin atenuar (sobre una foto de fondo). */
   large?: boolean;
+  /** Idioma del título / de la bajada cuando vienen de la base (ver i18n/content-lang). */
+  lang?: string;
+  introLang?: string;
   className?: string;
 }) {
   return (
@@ -42,6 +47,7 @@ export function SectionTitle({
         <TitleIcon name={icon} />
         <Heading
           id={id}
+          lang={lang}
           className={cn(
             "min-w-0 text-balance",
             large
@@ -59,6 +65,7 @@ export function SectionTitle({
       <span aria-hidden className="mx-auto mt-5 block h-px w-16 bg-current opacity-55 md:w-24" />
       {intro && (
         <div
+          lang={introLang}
           className={cn(
             "mx-auto mt-5 max-w-2xl text-lead text-balance",
             large ? "opacity-100" : "opacity-85",

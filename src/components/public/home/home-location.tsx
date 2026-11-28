@@ -12,6 +12,7 @@ import { TodayHours } from "@/features/hours/components/today-hours";
 import type { OpeningException } from "@/features/hours/schemas";
 import { getSocialLinks } from "@/features/settings/format";
 import type { SiteSettings } from "@/features/settings/queries";
+import { useContentLang } from "@/i18n/content-lang";
 
 /**
  * Ubicación: dirección, horario de hoy, "Cómo llegar" y redes, con la fachada de frente.
@@ -25,6 +26,7 @@ export function HomeLocation({
   exceptions: OpeningException[];
 }) {
   const t = useTranslations("common");
+  const contentLang = useContentLang();
   const directions = settings?.google_maps_directions_url;
   const socials = settings ? getSocialLinks(settings) : [];
 
@@ -37,7 +39,11 @@ export function HomeLocation({
         <Reveal variant="left" className="md:col-span-5">
           <p className="flex items-start gap-2 text-lead">
             <MapPin className="mt-1.5 size-5 shrink-0 text-olive" aria-hidden />
-            {settings?.address ?? t("soon.address")}
+            {settings?.address ? (
+              <span lang={contentLang}>{settings.address}</span>
+            ) : (
+              t("soon.address")
+            )}
           </p>
           {settings?.opening_hours && (
             <p className="mt-3 pl-7 text-muted-foreground">

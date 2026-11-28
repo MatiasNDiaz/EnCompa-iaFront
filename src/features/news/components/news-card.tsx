@@ -3,6 +3,7 @@ import { CalendarDays, Megaphone } from "lucide-react";
 import Image from "next/image";
 import type { ElementType } from "react";
 
+import { contentLangFor } from "@/i18n/content-lang";
 import { toParagraphs } from "@/lib/text";
 import { cn } from "@/lib/utils";
 
@@ -46,6 +47,7 @@ export function NewsCard({
   const Heading: ElementType = preview ? "p" : "h2";
   const t = useTranslations("news");
   const locale = useLocale();
+  const contentLang = contentLangFor(locale);
   const date = newsShortDate(post, locale);
   const paragraphs = toParagraphs(post.description);
   const isVideo = post.media.type === "video";
@@ -84,6 +86,7 @@ export function NewsCard({
         </p>
       )}
       <Heading
+        lang={post.title ? contentLang : undefined}
         // El interlineado va DESPUÉS del tamaño: tailwind-merge descarta un leading-* que
         // queda antes de un text-* (el tamaño de Tailwind también fija el interlineado).
         className={cn(
@@ -98,6 +101,7 @@ export function NewsCard({
       </Heading>
       {layout !== "stacked" && <span aria-hidden className="block h-px w-16 bg-olive @3xl:w-20" />}
       <div
+        lang={paragraphs.length > 0 ? contentLang : undefined}
         className={cn(
           "flex flex-col gap-3 text-[1rem] leading-relaxed text-muted-foreground @3xl:text-[1.05rem]",
           layout === "stacked" ? "max-w-[40rem]" : "max-w-[32rem]",
@@ -114,7 +118,10 @@ export function NewsCard({
         )}
       </div>
       {post.closingMessage && (
-        <p className="mt-1 font-serif text-[1.45rem] leading-snug text-olive italic @3xl:text-[1.6rem]">
+        <p
+          lang={contentLang}
+          className="mt-1 font-serif text-[1.45rem] leading-snug text-olive italic @3xl:text-[1.6rem]"
+        >
           {post.closingMessage}
         </p>
       )}
@@ -192,7 +199,11 @@ export function NewsCard({
   })();
 
   return (
-    <article id={preview ? undefined : post.slug} aria-label={post.title} className="@container scroll-mt-28">
+    <article
+      id={preview ? undefined : post.slug}
+      aria-label={post.title}
+      className="@container scroll-mt-28"
+    >
       {card}
     </article>
   );

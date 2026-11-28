@@ -1,0 +1,1180 @@
+{
+  "inicio": {
+    "mobile": {
+      "height": 7867,
+      "secs": [
+        {
+          "tag": "script",
+          "title": "{\"@context\":\"https://schema.org\",\"@type\":[\"CafeOrCoffeeShop\",\"BarOrPub",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 0,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Where gatherings taste better.",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 658,
+          "imgs": [
+            "fachada-calle",
+            "horizontal-crema_1200x476.3ueqy0yvwn4n2.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Welcome to En Compañía",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 623,
+          "imgs": [
+            "cafe-medialunas"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "What we offer",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 802,
+          "imgs": [
+            "barra-noche",
+            "latte-taza",
+            "croquetas",
+            "spritz-barra"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "One place, different moments",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1779,
+          "imgs": [
+            "french-toast-frutas",
+            "plato-mediodia",
+            "alitas"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Where gatherings taste better.",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 464,
+          "imgs": [
+            "cartel-hiedra"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Today at En Compañía",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 733,
+          "imgs": [
+            "d9395363-912e-4b77-a111-b1852240621a.webp",
+            "5d0c67d5-4244-4b06-8e24-b0b56d9f002e.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Behind every experience, there is knowledge",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 951,
+          "imgs": [
+            "equipo-completo.01h0e9a35efbe.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "La Cumbre, Córdoba",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 677,
+          "imgs": [
+            "fachada-frente"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "height": 7087,
+      "secs": [
+        {
+          "tag": "script",
+          "title": "{\"@context\":\"https://schema.org\",\"@type\":[\"CafeOrCoffeeShop\",\"BarOrPub",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 0,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Where gatherings taste better.",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 792,
+          "imgs": [
+            "fachada-calle",
+            "horizontal-crema_1200x476.3ueqy0yvwn4n2.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Welcome to En Compañía",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 722,
+          "imgs": [
+            "cafe-medialunas"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "What we offer",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 1030,
+          "imgs": [
+            "barra-noche",
+            "latte-taza",
+            "croquetas",
+            "spritz-barra"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "One place, different moments",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1119,
+          "imgs": [
+            "french-toast-frutas",
+            "plato-mediodia",
+            "alitas"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Where gatherings taste better.",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 576,
+          "imgs": [
+            "cartel-hiedra"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Today at En Compañía",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 601,
+          "imgs": [
+            "d9395363-912e-4b77-a111-b1852240621a.webp",
+            "5d0c67d5-4244-4b06-8e24-b0b56d9f002e.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Behind every experience, there is knowledge",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 844,
+          "imgs": [
+            "equipo-completo.01h0e9a35efbe.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "La Cumbre, Córdoba",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 861,
+          "imgs": [
+            "fachada-frente"
+          ]
+        }
+      ]
+    }
+  },
+  "carta": {
+    "mobile": {
+      "height": 3150,
+      "secs": [
+        {
+          "tag": "div",
+          "title": "CafeteríaSandwichesDesayunos & BrunchPasteleríaTapeo & para compartirC",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 45,
+          "imgs": []
+        },
+        {
+          "tag": "header",
+          "title": "Our menu",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 338,
+          "imgs": [
+            "botellero"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Cafetería",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1588,
+          "imgs": [
+            "latte-taza",
+            "sandwiches.webp",
+            "french-toast-frutas",
+            "croissant",
+            "croquetas",
+            "brindis-foto",
+            "vasos-fila",
+            "patio-botellas"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "height": 2903,
+      "secs": [
+        {
+          "tag": "div",
+          "title": "CafeteríaSandwichesDesayunos & BrunchPasteleríaTapeo & para compartirC",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 45,
+          "imgs": []
+        },
+        {
+          "tag": "header",
+          "title": "Our menu",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 360,
+          "imgs": [
+            "botellero"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Cafetería",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1956,
+          "imgs": [
+            "latte-taza",
+            "sandwiches.webp",
+            "french-toast-frutas",
+            "croissant",
+            "croquetas",
+            "brindis-foto",
+            "vasos-fila",
+            "patio-botellas"
+          ]
+        }
+      ]
+    }
+  },
+  "nosotros": {
+    "mobile": {
+      "height": 10620,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "About us",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 422,
+          "imgs": [
+            "grupo-barra"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "A story born around a table",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 2204,
+          "imgs": [
+            "patio-barra-hiedra",
+            "macarons-invitada",
+            "familia-brindis",
+            "flores"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "«From our roots, our travels and the joy of sharing, a place to come t",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 464,
+          "imgs": [
+            "salon-lleno"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "What does En Compañía mean?",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1135,
+          "imgs": [
+            "barra-ventana"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Our mission",
+          "bg": "rgb(147, 100, 71)",
+          "ownBg": "rgb(147, 100, 71)",
+          "fixed": false,
+          "h": 851,
+          "imgs": [
+            "latte-cerca",
+            "copas-lampara"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Quality in every detail",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 2103,
+          "imgs": [
+            "plato-huevos-benedictinos.02inescuunle5.webp",
+            "coctel-citrico"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Our values",
+          "bg": "rgb(83, 107, 80)",
+          "ownBg": "rgb(83, 107, 80)",
+          "fixed": false,
+          "h": 1237,
+          "imgs": [
+            "sello-crema_1200x864.00y-v9gehyd6v.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "The experience",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1025,
+          "imgs": [
+            "dos-en-la-barra",
+            "moza-mesa",
+            "patio-gente",
+            "mozo-bandeja",
+            "bandeja-aperitivos",
+            "sirviendo-aperitivo",
+            "mozo-ventanas",
+            "camisa-salon"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "height": 8931,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "About us",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 558,
+          "imgs": [
+            "grupo-barra"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "A story born around a table",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1889,
+          "imgs": [
+            "patio-barra-hiedra",
+            "macarons-invitada",
+            "familia-brindis",
+            "flores"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "«From our roots, our travels and the joy of sharing, a place to come t",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 576,
+          "imgs": [
+            "salon-lleno"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "What does En Compañía mean?",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1170,
+          "imgs": [
+            "barra-ventana"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Our mission",
+          "bg": "rgb(147, 100, 71)",
+          "ownBg": "rgb(147, 100, 71)",
+          "fixed": false,
+          "h": 705,
+          "imgs": [
+            "latte-cerca",
+            "copas-lampara"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Quality in every detail",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1325,
+          "imgs": [
+            "plato-huevos-benedictinos.02inescuunle5.webp",
+            "coctel-citrico"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Our values",
+          "bg": "rgb(83, 107, 80)",
+          "ownBg": "rgb(83, 107, 80)",
+          "fixed": false,
+          "h": 828,
+          "imgs": [
+            "sello-crema_1200x864.00y-v9gehyd6v.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "The experience",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1338,
+          "imgs": [
+            "dos-en-la-barra",
+            "moza-mesa",
+            "patio-gente",
+            "mozo-bandeja",
+            "bandeja-aperitivos",
+            "sirviendo-aperitivo",
+            "mozo-ventanas",
+            "camisa-salon"
+          ]
+        }
+      ]
+    }
+  },
+  "formacion": {
+    "mobile": {
+      "height": 5904,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "Behind every experience, there is knowledge",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 422,
+          "imgs": [
+            "equipo-espalda-banner.1k8twwx0n7iku.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Coffee is also knowledge",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1737,
+          "imgs": [
+            "cafe-filtrado",
+            "equipo-sillon.0giotlgu_u9no.webp",
+            "equipo-ronda-cuadernos.18vvye7ntlo1e.webp",
+            "barra-cafe.0-akxwf2c_67f.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 380,
+          "imgs": [
+            "preparando-copas"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "COCKTAILS | TECHNIQUE, CREATIVITY AND PERSONALITY",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 541,
+          "imgs": [
+            "revolviendo-gin",
+            "midiendo-gin",
+            "bartender-tonica"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Technique, creativity and personalityCocktail-making is a world of pos",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 986,
+          "imgs": [
+            "bartender-patio",
+            "revolviendo-gin",
+            "midiendo-gin",
+            "bartender-tonica"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "More than a café or a bar, a place to come together.",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 659,
+          "imgs": [
+            "equipo-completo.01h0e9a35efbe.webp"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "height": 5229,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "Behind every experience, there is knowledge",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 558,
+          "imgs": [
+            "equipo-espalda-banner.1k8twwx0n7iku.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Coffee is also knowledge",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1262,
+          "imgs": [
+            "cafe-filtrado",
+            "equipo-sillon.0giotlgu_u9no.webp",
+            "equipo-ronda-cuadernos.18vvye7ntlo1e.webp",
+            "barra-cafe.0-akxwf2c_67f.webp"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 450,
+          "imgs": [
+            "preparando-copas"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "COCKTAILS | TECHNIQUE, CREATIVITY AND PERSONALITY",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 728,
+          "imgs": [
+            "revolviendo-gin",
+            "midiendo-gin",
+            "bartender-tonica"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Technique, creativity and personalityCocktail-making is a world of pos",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 675,
+          "imgs": [
+            "bartender-patio",
+            "revolviendo-gin",
+            "midiendo-gin",
+            "bartender-tonica"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "More than a café or a bar, a place to come together.",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1015,
+          "imgs": [
+            "equipo-completo.01h0e9a35efbe.webp"
+          ]
+        }
+      ]
+    }
+  },
+  "galeria": {
+    "mobile": {
+      "height": 2979,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "Gallery",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 422,
+          "imgs": [
+            "patio-barra-hiedra"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Photos and videos",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1378,
+          "imgs": [
+            "latte-taza",
+            "coctel-twist",
+            "barra-en-accion",
+            "salon-lleno",
+            "croquetas",
+            "espumante-copas",
+            "bartender-patio",
+            "grupo-barra",
+            "cafe-cappuccino-croissants.2uj-dpfq71584.webp",
+            "coctel-mano",
+            "bartender-tonica",
+            "brindis-foto"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "height": 3177,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "Gallery",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 558,
+          "imgs": [
+            "patio-barra-hiedra"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Photos and videos",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 2078,
+          "imgs": [
+            "latte-taza",
+            "coctel-twist",
+            "barra-en-accion",
+            "salon-lleno",
+            "croquetas",
+            "espumante-copas",
+            "bartender-patio",
+            "grupo-barra",
+            "cafe-cappuccino-croissants.2uj-dpfq71584.webp",
+            "coctel-mano",
+            "bartender-tonica",
+            "brindis-foto"
+          ]
+        }
+      ]
+    }
+  },
+  "ubicacion": {
+    "mobile": {
+      "height": 2998,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "La Cumbre, Córdoba",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 422,
+          "imgs": [
+            "fachada-frente"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Address",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1397,
+          "imgs": []
+        }
+      ]
+    },
+    "desktop": {
+      "height": 2214,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "La Cumbre, Córdoba",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 558,
+          "imgs": [
+            "fachada-frente"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Address",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1114,
+          "imgs": []
+        }
+      ]
+    }
+  },
+  "novedades": {
+    "mobile": {
+      "height": 2287,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "What's happening at En Compañía",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 338,
+          "imgs": [
+            "brindis-foto"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Gin tonic de frutos rojos",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 770,
+          "imgs": [
+            "5d0c67d5-4244-4b06-8e24-b0b56d9f002e.webp"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "height": 1558,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "What's happening at En Compañía",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 360,
+          "imgs": [
+            "brindis-foto"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Gin tonic de frutos rojos",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 657,
+          "imgs": [
+            "5d0c67d5-4244-4b06-8e24-b0b56d9f002e.webp"
+          ]
+        }
+      ]
+    }
+  },
+  "recorrido": {
+    "mobile": {
+      "height": 4644,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "Explore the space",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 422,
+          "imgs": [
+            "salon-dia"
+          ]
+        },
+        {
+          "tag": "nav",
+          "title": "Spaces",
+          "bg": "oklab(0.982718 0.000627965 0.0166873 / 0.92)",
+          "ownBg": "oklab(0.982718 0.000627965 0.0166873 / 0.92)",
+          "fixed": false,
+          "h": 61,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "The dining room",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 679,
+          "imgs": [
+            "salon-lleno",
+            "salon-mesas.1r2bje6quxtsf.webp",
+            "barra-ventana"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "The bar",
+          "bg": "rgb(83, 107, 80)",
+          "ownBg": "rgb(83, 107, 80)",
+          "fixed": false,
+          "h": 855,
+          "imgs": [
+            "barra-cafe.0-akxwf2c_67f.webp",
+            "botellero",
+            "patio-botellas",
+            "copas-lampara"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Our corners",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 463,
+          "imgs": [
+            "salon-rincon-ventana.360knjpz573qf.webp",
+            "patio-barra-hiedra",
+            "patio-gente"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 464,
+          "imgs": [
+            "barra-noche"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "The details",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 520,
+          "imgs": [
+            "cartel-toldos",
+            "cartel-noche",
+            "limones",
+            "vasos-fila"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "height": 4716,
+      "secs": [
+        {
+          "tag": "header",
+          "title": "Explore the space",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 558,
+          "imgs": [
+            "salon-dia"
+          ]
+        },
+        {
+          "tag": "nav",
+          "title": "Spaces",
+          "bg": "oklab(0.982718 0.000627965 0.0166873 / 0.92)",
+          "ownBg": "oklab(0.982718 0.000627965 0.0166873 / 0.92)",
+          "fixed": false,
+          "h": 61,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "The dining room",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 795,
+          "imgs": [
+            "salon-lleno",
+            "salon-mesas.1r2bje6quxtsf.webp",
+            "barra-ventana"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "The bar",
+          "bg": "rgb(83, 107, 80)",
+          "ownBg": "rgb(83, 107, 80)",
+          "fixed": false,
+          "h": 967,
+          "imgs": [
+            "barra-cafe.0-akxwf2c_67f.webp",
+            "botellero",
+            "patio-botellas",
+            "copas-lampara"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "Our corners",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 687,
+          "imgs": [
+            "salon-rincon-ventana.360knjpz573qf.webp",
+            "patio-barra-hiedra",
+            "patio-gente"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": true,
+          "h": 576,
+          "imgs": [
+            "barra-noche"
+          ]
+        },
+        {
+          "tag": "section",
+          "title": "The details",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 532,
+          "imgs": [
+            "cartel-toldos",
+            "cartel-noche",
+            "limones",
+            "vasos-fila"
+          ]
+        }
+      ]
+    }
+  },
+  "carta-cafeteria": {
+    "mobile": {
+      "height": 9005,
+      "secs": [
+        {
+          "tag": "div",
+          "title": "CafeteríaSandwichesDesayunos & BrunchPasteleríaTapeo & para compartirC",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 45,
+          "imgs": []
+        },
+        {
+          "tag": "div",
+          "title": "Cafetería",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 7781,
+          "imgs": [
+            "latte-taza"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "height": 4373,
+      "secs": [
+        {
+          "tag": "div",
+          "title": "CafeteríaSandwichesDesayunos & BrunchPasteleríaTapeo & para compartirC",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 45,
+          "imgs": []
+        },
+        {
+          "tag": "div",
+          "title": "Cafetería",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 3786,
+          "imgs": [
+            "latte-taza"
+          ]
+        }
+      ]
+    }
+  },
+  "carta-manana": {
+    "mobile": {
+      "height": 2539,
+      "secs": [
+        {
+          "tag": "div",
+          "title": "CafeteríaSandwichesDesayunos & BrunchPasteleríaTapeo & para compartirC",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 45,
+          "imgs": []
+        },
+        {
+          "tag": "header",
+          "title": "Menu · Morning",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 266,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Cafetería",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1048,
+          "imgs": [
+            "latte-taza",
+            "sandwiches.webp",
+            "french-toast-frutas",
+            "croissant",
+            "vasos-fila"
+          ]
+        }
+      ]
+    },
+    "desktop": {
+      "height": 2181,
+      "secs": [
+        {
+          "tag": "div",
+          "title": "CafeteríaSandwichesDesayunos & BrunchPasteleríaTapeo & para compartirC",
+          "bg": "rgb(72, 54, 41)",
+          "ownBg": "rgb(72, 54, 41)",
+          "fixed": false,
+          "h": 45,
+          "imgs": []
+        },
+        {
+          "tag": "header",
+          "title": "Menu · Morning",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgba(0, 0, 0, 0)",
+          "fixed": false,
+          "h": 322,
+          "imgs": []
+        },
+        {
+          "tag": "section",
+          "title": "Cafetería",
+          "bg": "rgb(254, 249, 237)",
+          "ownBg": "rgb(254, 249, 237)",
+          "fixed": false,
+          "h": 1272,
+          "imgs": [
+            "latte-taza",
+            "sandwiches.webp",
+            "french-toast-frutas",
+            "croissant",
+            "vasos-fila"
+          ]
+        }
+      ]
+    }
+  }
+}

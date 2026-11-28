@@ -192,6 +192,10 @@
     "team": {
       "title": "More than a café or a bar, a place to come together.",
       "commitment": "Caring for the details. Helping each other. Communicating. Making everyone feel they belong."
+    },
+    "kitchen": {
+      "title": "In the kitchen",
+      "photosLabel": "Kitchen photos"
     }
   },
   "tour": {
@@ -314,7 +318,7 @@
     "salon-lleno": "The full dining room, with the mountain painting and the green bench",
     "formation": {
       "completo": "The En Compañía team, in their branded shirts, gathered on the dining room sofa",
-      "banner": "The En Compañía team in the dining room; one of them, back to the camera, with the logo on the shirt",
+      "banner": "Team members laughing on the dining room sofa",
       "conocimiento": "The team in a circle, with notebooks, during a training talk",
       "cafe": "The team seated in the dining room, taking notes during a training session"
     },
@@ -323,6 +327,11 @@
       "salon-mesas": "Wooden tables in a row along the dining room bench",
       "salon-rincon-ventana": "A corner of the dining room by the window",
       "barra-cafe": "The coffee bar with the espresso machine and grinders",
+      "equipo-patio": "The team gathered in the patio; one of them, back to the camera, with the logo on the shirt",
+      "cocina-equipo": "The kitchen team at work",
+      "cocina-mesada": "Cooks preparing food at the kitchen counter",
+      "cocina-salsa": "Whisking a sauce in the kitchen",
+      "cocina-bandejas": "Kitchen team members preparing bites on trays",
       "cafeCappuccinoCroissants": "A cappuccino with latte art and croissants"
     },
     "local": {

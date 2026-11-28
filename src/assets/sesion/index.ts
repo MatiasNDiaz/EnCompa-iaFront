@@ -12,7 +12,12 @@ import cafeCappuccinoCroissants from "../../../public/images/sesion/cafe-cappucc
 import cocinaEquipoTrabajando from "../../../public/images/sesion/cocina-equipo-trabajando.webp";
 import equipoCamisa from "../../../public/images/sesion/equipo-camisa.webp";
 import equipoCompleto from "../../../public/images/sesion/equipo-completo.webp";
-import equipoEspaldaBanner from "../../../public/images/sesion/equipo-espalda-banner.webp";
+import cocinaBandejas from "../../../public/images/sesion/cocina-bandejas.webp";
+import cocinaEquipo from "../../../public/images/sesion/cocina-equipo.webp";
+import cocinaMesada from "../../../public/images/sesion/cocina-mesada.webp";
+import cocinaSalsa from "../../../public/images/sesion/cocina-salsa.webp";
+import equipoPatioBanner from "../../../public/images/sesion/equipo-patio-banner.webp";
+import equipoRiendoBanner from "../../../public/images/sesion/equipo-riendo-banner.webp";
 import equipoRondaCuadernos from "../../../public/images/sesion/equipo-ronda-cuadernos.webp";
 import equipoRondaPatio from "../../../public/images/sesion/equipo-ronda-patio.webp";
 import equipoSillonSonrisas from "../../../public/images/sesion/equipo-sillon-sonrisas.webp";
@@ -93,9 +98,31 @@ export const FORMATION_PHOTOS = {
     image: equipoCamisa,
     alt: "Camisa del equipo con el logo y la frase «Donde los encuentros saben mejor»",
   },
-  /** 2400×1600 · banner de Formación (foto 34): el equipo en el salón, uno de espaldas. */
+  /** 2400×1600 · banner de Formación (foto 30): los chicos riendo en el sillón. */
   banner: {
-    image: equipoEspaldaBanner,
-    alt: "El equipo de En Compañía en el salón; uno, de espaldas, con el logo en la camisa",
+    image: equipoRiendoBanner,
+    alt: "Integrantes del equipo riendo en el sillón del salón",
   },
 } satisfies Record<string, SessionPhoto>;
+
+/** 2000×1333 · banner de Nosotros (foto 35): todos reunidos en el patio, uno de espaldas. */
+export const ABOUT_BANNER: SessionPhoto = {
+  image: equipoPatioBanner,
+  alt: "El equipo reunido en el patio; uno, de espaldas, con el logo en la camisa",
+};
+
+/** Formación · "En la cocina" (fotos 1, 50, 54 y 55). `id` = clave del alt en messages. */
+export const KITCHEN_PHOTOS: (SessionPhoto & { id: string })[] = [
+  { id: "cocina-equipo", image: cocinaEquipo, alt: "El equipo de cocina trabajando" },
+  {
+    id: "cocina-mesada",
+    image: cocinaMesada,
+    alt: "Cocineras preparando en la mesada de la cocina",
+  },
+  { id: "cocina-salsa", image: cocinaSalsa, alt: "Batiendo una salsa en la cocina" },
+  {
+    id: "cocina-bandejas",
+    image: cocinaBandejas,
+    alt: "Integrantes de la cocina preparando bocados en bandejas",
+  },
+];

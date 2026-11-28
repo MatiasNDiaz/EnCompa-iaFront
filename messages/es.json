@@ -198,6 +198,10 @@
     "team": {
       "title": "Más que un café o un bar, un lugar para encontrarnos.",
       "commitment": "Cuidar los detalles. Ayudarnos. Comunicar. Hacer que cada persona sienta que pertenece."
+    },
+    "kitchen": {
+      "title": "En la cocina",
+      "photosLabel": "Fotos de la cocina"
     }
   },
   "tour": {
@@ -320,7 +324,7 @@
     "salon-lleno": "El salón lleno, con el cuadro de montañas y la banqueta verde",
     "formation": {
       "completo": "El equipo de En Compañía, con sus camisas de la marca, reunido en el sillón del salón",
-      "banner": "El equipo de En Compañía en el salón; uno, de espaldas, con el logo en la camisa",
+      "banner": "Integrantes del equipo riendo en el sillón del salón",
       "conocimiento": "El equipo en ronda, con cuadernos, durante una charla de formación",
       "cafe": "El equipo sentado en el salón, tomando notas durante una capacitación"
     },
@@ -329,6 +333,11 @@
       "salon-mesas": "Mesas de madera en fila junto a la banqueta del salón",
       "salon-rincon-ventana": "Rincón del salón junto a la ventana",
       "barra-cafe": "Barra de café con la máquina de espresso y los molinos",
+      "equipo-patio": "El equipo reunido en el patio; uno, de espaldas, con el logo en la camisa",
+      "cocina-equipo": "El equipo de cocina trabajando",
+      "cocina-mesada": "Cocineras preparando en la mesada de la cocina",
+      "cocina-salsa": "Batiendo una salsa en la cocina",
+      "cocina-bandejas": "Integrantes de la cocina preparando bocados en bandejas",
       "cafeCappuccinoCroissants": "Cappuccino con latte art y croissants"
     },
     "local": {

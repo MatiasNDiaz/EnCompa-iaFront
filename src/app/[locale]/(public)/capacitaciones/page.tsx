@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 
-import { FORMATION_PHOTOS, SESSION_SPACE } from "@/assets/sesion";
+import { FORMATION_PHOTOS, KITCHEN_PHOTOS, SESSION_SPACE } from "@/assets/sesion";
 import { Pic, type PicSource } from "@/components/editorial/pic";
 import { RotatingPhoto } from "@/components/editorial/rotating-photo";
 import { Section } from "@/components/editorial/section";
@@ -105,7 +105,7 @@ export default async function TrainingsPage() {
 
   return (
     <>
-      {/* El equipo en el salón, uno de espaldas con el logo (pedido de Mati). */}
+      {/* Los chicos riendo en el sillón (pedido de Mati). */}
       <PageBanner
         photo={{
           image: FORMATION_PHOTOS.banner.image,
@@ -226,6 +226,27 @@ function Team() {
             </figcaption>
           </figure>
         </Reveal>
+
+        {/* En la cocina (pedido de Mati): el equipo de cocina, con fotos ampliables. */}
+        <div className="mx-auto mt-16 max-w-5xl md:mt-20">
+          <SectionTitle as="h3" id="cocina">
+            {t("kitchen.title")}
+          </SectionTitle>
+          <Reveal className="mt-8 md:mt-10">
+            <LightboxGallery
+              label={t("kitchen.photosLabel")}
+              items={KITCHEN_PHOTOS.map((photo) => ({
+                id: photo.id,
+                type: "image" as const,
+                src: photo.image.src,
+                alt: (tp as unknown as PhotoT)(`sesion.${photo.id}`),
+              }))}
+              className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-4"
+              thumbClassName="aspect-[4/5] rounded-[5px]"
+              sizes="(min-width: 1100px) 250px, 50vw"
+            />
+          </Reveal>
+        </div>
       </div>
     </Section>
   );

@@ -33,8 +33,15 @@ const PHOTOS = [
   [11, "cocina-equipo-trabajando.webp", 1600],
   [30, "equipo-sillon-sonrisas.webp", 1600],
   [33, "equipo-camisa.webp", 1600],
-  // Banner de Formación (pedido de Mati): el equipo en el salón, uno de espaldas con el logo.
-  [34, "equipo-espalda-banner.webp", 2400],
+  // Banners (pedido de Mati, 28-11): Formación, los chicos riendo en el sillón; Nosotros,
+  // todos reunidos en el patio con uno de espaldas.
+  [30, "equipo-riendo-banner.webp", 2400],
+  [35, "equipo-patio-banner.webp", 2000],
+  // Formación · "En la cocina" (pedido de Mati, 28-11).
+  [1, "cocina-mesada.webp", 1600],
+  [50, "cocina-salsa.webp", 1600],
+  [54, "cocina-equipo.webp", 1600],
+  [55, "cocina-bandejas.webp", 1600],
 ];
 
 if (!existsSync(SOURCE)) {

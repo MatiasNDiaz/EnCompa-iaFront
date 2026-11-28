@@ -193,6 +193,8 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 | Espresso · Molinos y calibración · Leche · Recetas · Organización de la barra | Espresso · Grinders and calibration · Milk · Recipes · Organizing the bar | `training.learn.cafe.items` |
 | Más que un café o un bar, un lugar para encontrarnos. | More than a café or a bar, a place to come together. | `training.team.title` |
 | Cuidar los detalles. Ayudarnos. Comunicar. Hacer que cada persona sienta que pertenece. | Caring for the details. Helping each other. Communicating. Making everyone feel they belong. | `training.team.commitment` |
+| En la cocina | In the kitchen | `training.kitchen.title` |
+| Fotos de la cocina | Kitchen photos | `training.kitchen.photosLabel` |
 
 ## Recorré el espacio
 
@@ -322,13 +324,18 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 | Un grupo conversando y riendo delante de la barra | A group chatting and laughing in front of the bar | `photos.grupo-barra` |
 | El salón lleno, con el cuadro de montañas y la banqueta verde | The full dining room, with the mountain painting and the green bench | `photos.salon-lleno` |
 | El equipo de En Compañía, con sus camisas de la marca, reunido en el sillón del salón | The En Compañía team, in their branded shirts, gathered on the dining room sofa | `photos.formation.completo` |
-| El equipo de En Compañía en el salón; uno, de espaldas, con el logo en la camisa | The En Compañía team in the dining room; one of them, back to the camera, with the logo on the shirt | `photos.formation.banner` |
+| Integrantes del equipo riendo en el sillón del salón | Team members laughing on the dining room sofa | `photos.formation.banner` |
 | El equipo en ronda, con cuadernos, durante una charla de formación | The team in a circle, with notebooks, during a training talk | `photos.formation.conocimiento` |
 | El equipo sentado en el salón, tomando notas durante una capacitación | The team seated in the dining room, taking notes during a training session | `photos.formation.cafe` |
 | Salón con banqueta verde, mesas de madera y ventanas al jardín | Dining room with a green bench, wooden tables and windows onto the garden | `photos.sesion.salon-banqueta-ventana` |
 | Mesas de madera en fila junto a la banqueta del salón | Wooden tables in a row along the dining room bench | `photos.sesion.salon-mesas` |
 | Rincón del salón junto a la ventana | A corner of the dining room by the window | `photos.sesion.salon-rincon-ventana` |
 | Barra de café con la máquina de espresso y los molinos | The coffee bar with the espresso machine and grinders | `photos.sesion.barra-cafe` |
+| El equipo reunido en el patio; uno, de espaldas, con el logo en la camisa | The team gathered in the patio; one of them, back to the camera, with the logo on the shirt | `photos.sesion.equipo-patio` |
+| El equipo de cocina trabajando | The kitchen team at work | `photos.sesion.cocina-equipo` |
+| Cocineras preparando en la mesada de la cocina | Cooks preparing food at the kitchen counter | `photos.sesion.cocina-mesada` |
+| Batiendo una salsa en la cocina | Whisking a sauce in the kitchen | `photos.sesion.cocina-salsa` |
+| Integrantes de la cocina preparando bocados en bandejas | Kitchen team members preparing bites on trays | `photos.sesion.cocina-bandejas` |
 | Cappuccino con latte art y croissants | A cappuccino with latte art and croissants | `photos.sesion.cafeCappuccinoCroissants` |
 | Huevos benedictinos sobre pan tostado, con flores y brotes | Eggs Benedict on toast, with flowers and sprouts | `photos.local.platoHuevosBenedictinos` |
 

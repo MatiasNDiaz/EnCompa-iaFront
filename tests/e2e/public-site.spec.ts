@@ -148,8 +148,8 @@ test.describe("Web pública · carta", () => {
     expect(withPrice).toBe(expected.price);
     expect(withDescription).toBe(expected.description);
     expect(withIngredients).toBe(expected.ingredients);
-    // Foto propia o, en los del seed, la de respaldo: como mínimo, todas las propias.
-    expect(withImage).toBeGreaterThanOrEqual(expected.ownPhoto);
+    // Los productos se muestran sin foto (pedido de Mati, 27-11): solo los banners de sección.
+    expect(withImage).toBe(0);
   });
 
   test("clic en una sección abre su detalle y 'Volver' (siempre visible) regresa", async ({

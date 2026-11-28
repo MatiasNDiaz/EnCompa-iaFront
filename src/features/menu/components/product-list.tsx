@@ -1,34 +1,15 @@
-import Image, { type StaticImageData } from "next/image";
-
-import { LOCAL_PRODUCT_PHOTOS } from "@/assets/local";
 import { Reveal } from "@/components/motion/reveal";
 import { BrandIcon, type BrandIconName } from "@/components/shared/brand-icon";
 import { staggerDelay } from "@/config/motion";
 import { formatPrice } from "@/lib/format";
-import { getMediaUrl } from "@/lib/storage/media";
 import { barToday } from "@/lib/time";
 import { cn } from "@/lib/utils";
 
 import type { MenuProduct } from "../queries";
 import { StockCard } from "./stock-card";
 
-/**
- * Foto del CMS → foto real del local → ninguna (tarjeta tipográfica con ícono).
- * Las fotos de banco de internet de los productos se sacaron a pedido de Mati (27-11).
- */
-function productImage(
-  product: MenuProduct,
-): { src: string | StaticImageData; isStock: boolean } | null {
-  const url = getMediaUrl(product.image_path);
-  if (url) return { src: url, isStock: false };
-  const local = LOCAL_PRODUCT_PHOTOS[product.slug];
-  return local ? { src: local, isStock: false } : null;
-}
-
-/** ¿Alguna tarjeta muestra una foto de banco? (para el aviso "imágenes ilustrativas"). */
-export function usesStockImages(products: MenuProduct[]) {
-  return products.some((p) => productImage(p)?.isStock);
-}
+// Los productos de la carta se muestran SIN foto (pedido de Mati, 27-11-2026): ni de banco,
+// ni del local, ni la cargada en el panel. Las fotos quedan solo en los banners de sección.
 
 /**
  * Grilla de tarjetas de producto (referencia del cliente). Descripción, ingredientes y
@@ -47,7 +28,6 @@ export function ProductGrid({ products, icon }: { products: MenuProduct[]; icon:
 }
 
 function ProductCard({ product, icon }: { product: MenuProduct; icon: BrandIconName }) {
-  const image = productImage(product);
   const cardClass = cn(
     "group relative isolate flex h-full flex-col overflow-hidden rounded-3xl border border-caramel/35 bg-card",
     "transition-[transform,box-shadow,border-color] duration-500 ease-soft",
@@ -56,46 +36,9 @@ function ProductCard({ product, icon }: { product: MenuProduct; icon: BrandIconN
     "data-out-of-stock:border-caramel/25 data-out-of-stock:hover:translate-y-0 data-out-of-stock:hover:shadow-none",
   );
 
+  // Sin fotos (pedido de Mati, 27-11): tarjeta de texto con el ícono de la sección.
   const body = (
     <>
-      {/* Foto a sangre: ocupa todo el ancho de la tarjeta; las esquinas de arriba las recorta
-          la propia tarjeta y el zoom del hover queda adentro (overflow-hidden). */}
-      <div className="relative aspect-4/3 overflow-hidden bg-secondary group-data-out-of-stock:opacity-55 group-data-out-of-stock:grayscale-[0.65]">
-        {image ? (
-          <Image
-            src={image.src}
-            alt="" // el nombre del producto ya está escrito debajo
-            fill
-            sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
-            placeholder={typeof image.src === "string" ? "empty" : "blur"}
-            className="object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.05]"
-          />
-        ) : (
-          <div
-            aria-hidden
-            className={cn(
-              "flex h-full items-center justify-center",
-              product.is_featured
-                ? "bg-olive"
-                : "bg-[color-mix(in_oklab,var(--color-olive)_10%,var(--color-cream))]",
-            )}
-          >
-            <BrandIcon
-              name={icon}
-              className={cn(
-                "h-16 w-24 transition-transform duration-700 ease-soft group-hover:scale-110",
-                product.is_featured ? "text-cream" : "text-olive/70",
-              )}
-            />
-          </div>
-        )}
-        {product.is_featured && (
-          <span className="absolute top-4 left-4 rounded-full bg-cream/95 px-3 py-1 text-[0.65rem] font-semibold tracking-[0.14em] text-olive uppercase">
-            De la casa
-          </span>
-        )}
-      </div>
-
       {/* Etiqueta "Sin stock hoy": fuera del bloque atenuado para que se lea bien. */}
       {product.out_of_stock_on && (
         <span className="absolute top-4 right-4 z-10 hidden rounded-full bg-espresso px-3 py-1.5 text-[0.68rem] font-semibold tracking-[0.12em] text-cream uppercase shadow-sm group-data-out-of-stock:inline-flex">
@@ -106,6 +49,15 @@ function ProductCard({ product, icon }: { product: MenuProduct; icon: BrandIconN
       <div className="relative flex flex-1 flex-col px-6 pt-6 pb-6 group-data-out-of-stock:opacity-60 sm:px-7">
         {/* Ramito decorativo: entra desde la esquina inferior derecha, detrás del texto. */}
         <LeafSprig className="pointer-events-none absolute -right-9 -bottom-4 h-40 w-30 -scale-x-100 text-caramel/35" />
+
+        <div className="relative mb-4 flex items-center gap-3">
+          <BrandIcon name={icon} className="h-8 w-11 shrink-0 text-terracotta/80" />
+          {product.is_featured && (
+            <span className="rounded-full bg-olive px-3 py-1 text-[0.65rem] font-semibold tracking-[0.14em] text-cream uppercase">
+              De la casa
+            </span>
+          )}
+        </div>
 
         <h3 className="relative font-serif text-[1.95rem] leading-[1.05] font-bold">
           {product.name}

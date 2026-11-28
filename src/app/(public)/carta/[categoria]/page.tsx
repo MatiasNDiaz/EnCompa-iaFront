@@ -8,7 +8,7 @@ import { SITE } from "@/config/site";
 import { getCategoryImage } from "@/features/menu/category-image";
 import { CategoryBanner } from "@/features/menu/components/category-banner";
 import { MOMENT_ICONS } from "@/features/menu/components/moment-filter";
-import { ProductGrid, usesStockImages } from "@/features/menu/components/product-list";
+import { ProductGrid } from "@/features/menu/components/product-list";
 import { SubsectionHeading } from "@/features/menu/components/subsection-heading";
 import {
   cartaHref,
@@ -71,10 +71,6 @@ export default async function MenuCategoryPage({
   const next = sections[position + 1];
 
   const icon = CATEGORY_ICONS[category.slug] ?? "plato";
-  const hasStock = usesStockImages([
-    ...category.products,
-    ...category.subcategories.flatMap((s) => s.products),
-  ]);
 
   return (
     <>
@@ -148,12 +144,6 @@ export default async function MenuCategoryPage({
               <ProductGrid products={sub.products} icon={icon} />
             </section>
           ))}
-
-          {hasStock && (
-            <p className="mt-12 text-xs text-muted-foreground">
-              Las imágenes de los productos son ilustrativas.
-            </p>
-          )}
         </div>
       </div>
 

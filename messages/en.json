@@ -37,6 +37,7 @@
   "common": {
     "brand": {
       "claim": "Where gatherings taste better.",
+      "claimLines": ["Where gatherings", "taste better."],
       "descriptor": "Coffee · Tapas · Cocktails",
       "locality": "La Cumbre, Córdoba",
       "concept": "Come in. Look around. Discover."

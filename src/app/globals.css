@@ -715,6 +715,21 @@ html:has([data-sticky-save]) {
 .claim-script > span:last-child {
   clip-path: inset(44% 0 0 0);
 }
+/* En inglés (Prompt 16): "Where gatherings taste better." con una manuscrita parecida
+   (Meddon, fonts.ts); el tamaño sigue al ancho del bloque, como el dibujo del logo. */
+.claim-text {
+  container-type: inline-size;
+  font-family: var(--font-script), cursive;
+  text-align: center;
+  line-height: 1.18;
+}
+.claim-text > span {
+  display: block;
+  font-size: 7.6cqi;
+  letter-spacing: 0.05em;
+  /* Margen para los rulos que salen de la caja (g, h, b). */
+  clip-path: inset(-30% -4% -40% -4%);
+}
 .claim-copa {
   aspect-ratio: 69 / 95;
   background-color: currentColor;
@@ -746,6 +761,16 @@ html:has([data-sticky-save]) {
     transition:
       opacity 500ms var(--ease-soft) 1650ms,
       transform 700ms var(--ease-soft) 1650ms;
+  }
+  /* Inglés: la misma escritura de izquierda a derecha, línea por línea. */
+  .js [data-claim]:not([data-revealed]) .claim-text > span {
+    clip-path: inset(-30% 104% -40% -4%);
+  }
+  .js [data-claim] .claim-text > span:first-child {
+    transition: clip-path 900ms cubic-bezier(0.45, 0, 0.3, 1) 150ms;
+  }
+  .js [data-claim] .claim-text > span:last-child {
+    transition: clip-path 650ms cubic-bezier(0.45, 0, 0.3, 1) 1000ms;
   }
 }
 

@@ -39,6 +39,7 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 | Español | Inglés | Clave |
 |---|---|---|
 | Donde los encuentros saben mejor. | Where gatherings taste better. | `common.brand.claim` |
+| Donde los encuentros · saben mejor. | Where gatherings · taste better. | `common.brand.claimLines` |
 | Café · Tapeo · Cocktails | Coffee · Tapas · Cocktails | `common.brand.descriptor` |
 | La Cumbre, Córdoba | La Cumbre, Córdoba | `common.brand.locality` |
 | Entrá. Recorré. Descubrí. | Come in. Look around. Discover. | `common.brand.concept` |

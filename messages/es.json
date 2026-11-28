@@ -37,6 +37,7 @@
   "common": {
     "brand": {
       "claim": "Donde los encuentros saben mejor.",
+      "claimLines": ["Donde los encuentros", "saben mejor."],
       "descriptor": "Café · Tapeo · Cocktails",
       "locality": "La Cumbre, Córdoba",
       "concept": "Entrá. Recorré. Descubrí."

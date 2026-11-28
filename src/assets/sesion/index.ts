@@ -99,7 +99,7 @@ export const FORMATION_PHOTOS = {
     image: equipoCamisa,
     alt: "Camisa del equipo con el logo y la frase «Donde los encuentros saben mejor»",
   },
-  /** 2400×1600 · banner de Formación (foto 30): los chicos riendo en el sillón. */
+  /** 2400×1600 · banner de NOSOTROS (foto 30): los chicos riendo en el sillón (se intercambió con Formación). */
   banner: {
     image: equipoRiendoBanner,
     alt: "Integrantes del equipo riendo en el sillón del salón",
@@ -112,7 +112,7 @@ export const GALLERY_BANNER: SessionPhoto = {
   alt: "Mesas de madera junto a la banqueta verde del salón, con la ventana al fondo",
 };
 
-/** 2000×1333 · banner de Nosotros (foto 35): todos reunidos en el patio, uno de espaldas. */
+/** 2000×1333 · banner de FORMACIÓN (foto 35): todos reunidos en el patio, uno de espaldas (se intercambió con Nosotros). */
 export const ABOUT_BANNER: SessionPhoto = {
   image: equipoPatioBanner,
   alt: "El equipo reunido en el patio; uno, de espaldas, con el logo en la camisa",

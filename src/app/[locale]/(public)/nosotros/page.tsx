@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { LOCAL_PHOTOS } from "@/assets/local";
-import { ABOUT_BANNER } from "@/assets/sesion";
+import { FORMATION_PHOTOS } from "@/assets/sesion";
 import { Pic, type PicSource } from "@/components/editorial/pic";
 import { DetailStrip } from "@/components/editorial/detail-strip";
 import { PhotoTriptych } from "@/components/editorial/photo-triptych";
@@ -43,9 +43,13 @@ export default async function AboutPage() {
 
   return (
     <>
-      {/* Todos reunidos en el patio, uno de espaldas con el logo (pedido de Mati). */}
+      {/* Los chicos riendo en el sillón (pedido de Mati: intercambiada con Formación). */}
       <PageBanner
-        photo={{ image: ABOUT_BANNER.image, alt: ABOUT_BANNER.alt, altKey: "sesion.equipo-patio" }}
+        photo={{
+          image: FORMATION_PHOTOS.banner.image,
+          alt: FORMATION_PHOTOS.banner.alt,
+          altKey: "formation.banner",
+        }}
         title={t("bannerTitle")}
         intro={t("historyLead")}
       />

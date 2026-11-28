@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 
-import { FORMATION_PHOTOS, KITCHEN_PHOTOS, SESSION_SPACE } from "@/assets/sesion";
+import { ABOUT_BANNER, FORMATION_PHOTOS, KITCHEN_PHOTOS, SESSION_SPACE } from "@/assets/sesion";
 import { Pic, type PicSource } from "@/components/editorial/pic";
 import { RotatingPhoto } from "@/components/editorial/rotating-photo";
 import { Section } from "@/components/editorial/section";
@@ -105,13 +105,10 @@ export default async function TrainingsPage() {
 
   return (
     <>
-      {/* Los chicos riendo en el sillón (pedido de Mati). */}
+      {/* Todos reunidos en el patio, uno de espaldas con el logo (pedido de Mati:
+          intercambiada con Nosotros). */}
       <PageBanner
-        photo={{
-          image: FORMATION_PHOTOS.banner.image,
-          alt: FORMATION_PHOTOS.banner.alt,
-          altKey: "formation.banner",
-        }}
+        photo={{ image: ABOUT_BANNER.image, alt: ABOUT_BANNER.alt, altKey: "sesion.equipo-patio" }}
         title={t("bannerTitle")}
       />
 

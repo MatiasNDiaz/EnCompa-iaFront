@@ -2,6 +2,20 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* `hover:` (y group-hover, peer-hover…) solo con mouse o trackpad. Tailwind lo limita a
+   (hover: hover), pero hay celulares y tablets que dicen tener hover con el dedo: ahí el
+   primer toque solo "pasaba el mouse" (y en Safari, si el hover cambia algo, se come el
+   click) y había que tocar dos veces. Con (pointer: fine) el toque va directo al click. */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+/* Cambios de diseño que dependen de tener hover de verdad (tarjetas de los momentos). */
+@custom-variant can-hover (@media (hover: hover) and (pointer: fine));
+
 /* =============================================================================
    EN COMPAÑÍA — Sistema de diseño
    Paleta institucional (CLAUDE.md §8.1). Los componentes usan SOLO tokens
@@ -263,7 +277,11 @@
   animation: marquee var(--marquee-duration, 100s) linear infinite;
 }
 
-.marquee:hover .marquee-track,
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
 .marquee:focus-within .marquee-track {
   animation-play-state: paused;
 }

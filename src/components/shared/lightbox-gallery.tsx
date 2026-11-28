@@ -2,10 +2,11 @@
 
 import { useTranslations } from "next-intl";
 
-import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
-import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { Play } from "lucide-react";
+import Image, { getImageProps } from "next/image";
+import { useMemo, useState } from "react";
 
+import { Lightbox, type LightboxSlide } from "@/components/shared/lightbox";
 import { cn } from "@/lib/utils";
 
 export type LightboxItem = {
@@ -29,10 +30,28 @@ type LightboxGalleryProps = {
   label: string;
 };
 
+function toSlide(item: LightboxItem): LightboxSlide {
+  if (item.type === "video")
+    return {
+      id: item.id,
+      src: item.poster ?? "",
+      video: item.src,
+      alt: item.alt,
+      caption: item.caption,
+    };
+  const { props } = getImageProps({ src: item.src, alt: item.alt, fill: true, sizes: "100vw" });
+  return {
+    id: item.id,
+    src: props.src,
+    srcSet: props.srcSet,
+    alt: item.alt,
+    caption: item.caption,
+  };
+}
+
 /**
- * Grilla de miniaturas + visor a pantalla completa accesible:
- * <dialog> nativo (foco atrapado, Esc, foco devuelto al disparador), flechas del
- * teclado, swipe en mobile, contador y botones con nombre accesible.
+ * Grilla de miniaturas + el visor de toda la web (Lightbox): cierra con la X, Escape o
+ * tocando fuera de la foto; deslizar, flechas en pantalla y del teclado.
  */
 export function LightboxGallery({
   items,
@@ -42,44 +61,9 @@ export function LightboxGallery({
   label,
 }: LightboxGalleryProps) {
   const t = useTranslations("common");
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
-  const touchStartX = useRef<number | null>(null);
-
-  const open = (i: number) => {
-    setIndex(i);
-    dialogRef.current?.showModal();
-  };
-  const close = () => dialogRef.current?.close();
-
-  const go = useCallback(
-    (delta: number) =>
-      setIndex((i) => (i === null ? i : (i + delta + items.length) % items.length)),
-    [items.length],
-  );
-
-  useEffect(() => {
-    if (index === null) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "ArrowRight") go(1);
-      if (event.key === "ArrowLeft") go(-1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [index, go]);
-
-  const onPointerDown = (event: PointerEvent) => {
-    touchStartX.current = event.clientX;
-  };
-  const onPointerUp = (event: PointerEvent) => {
-    if (touchStartX.current === null) return;
-    const dx = event.clientX - touchStartX.current;
-    touchStartX.current = null;
-    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
-  };
-
-  const current = index === null ? null : items[index];
-  const many = items.length > 1;
+  // Para el visor, la versión optimizada por Next a pantalla completa (srcset 640–3840).
+  const slides = useMemo(() => items.map(toSlide), [items]);
 
   return (
     <>
@@ -88,10 +72,10 @@ export function LightboxGallery({
           <li key={item.id}>
             <button
               type="button"
-              onClick={() => open(i)}
+              onClick={() => setIndex(i)}
               aria-label={t("a11y.enlarge", { alt: item.alt })}
               className={cn(
-                "group relative block w-full overflow-hidden rounded-xl bg-secondary focus-visible:outline-offset-4",
+                "group relative block w-full cursor-zoom-in overflow-hidden rounded-xl bg-secondary focus-visible:outline-offset-4",
                 thumbClassName,
               )}
             >
@@ -121,86 +105,7 @@ export function LightboxGallery({
         ))}
       </ul>
 
-      <dialog
-        ref={dialogRef}
-        aria-label={current ? current.alt : label}
-        onClose={() => setIndex(null)}
-        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-espresso/95 p-0 text-cream backdrop:bg-espresso/80"
-      >
-        {current && (
-          <div
-            className="relative flex h-full flex-col"
-            onPointerDown={onPointerDown}
-            onPointerUp={onPointerUp}
-          >
-            <div className="flex items-center justify-between px-4 py-3 sm:px-6">
-              <p className="text-sm tabular-nums" aria-live="polite">
-                {index! + 1} / {items.length}
-              </p>
-              <button
-                type="button"
-                onClick={close}
-                aria-label={t("a11y.close")}
-                autoFocus
-                className="inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-cream/10"
-              >
-                <X className="size-6" aria-hidden />
-              </button>
-            </div>
-
-            <figure className="relative flex min-h-0 flex-1 flex-col items-center justify-center px-2 sm:px-16">
-              <div className="relative h-full w-full">
-                {current.type === "video" ? (
-                  <video
-                    key={current.id}
-                    src={current.src}
-                    poster={current.poster ?? undefined}
-                    controls
-                    playsInline
-                    preload="none"
-                    className="h-full w-full object-contain"
-                  />
-                ) : (
-                  <Image
-                    key={current.id}
-                    src={current.src}
-                    alt={current.alt}
-                    fill
-                    sizes="100vw"
-                    className="object-contain"
-                  />
-                )}
-              </div>
-              {current.caption && (
-                <figcaption className="px-4 py-4 text-center text-sm text-cream/85">
-                  {current.caption}
-                </figcaption>
-              )}
-            </figure>
-
-            {many && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => go(-1)}
-                  aria-label={t("previous")}
-                  className="absolute top-1/2 left-2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-cream/10 transition-colors hover:bg-cream/20 sm:inline-flex"
-                >
-                  <ChevronLeft className="size-6" aria-hidden />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => go(1)}
-                  aria-label={t("next")}
-                  className="absolute top-1/2 right-2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-cream/10 transition-colors hover:bg-cream/20 sm:inline-flex"
-                >
-                  <ChevronRight className="size-6" aria-hidden />
-                </button>
-              </>
-            )}
-          </div>
-        )}
-      </dialog>
+      <Lightbox slides={slides} index={index} onIndexChange={setIndex} label={label} />
     </>
   );
 }

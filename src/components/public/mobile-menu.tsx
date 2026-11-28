@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { ALL_NAV, withExtras, type NavExtras } from "@/config/site";
+import { useInstantTap } from "@/hooks/use-instant-tap";
 import { cn } from "@/lib/utils";
 
 import { LocaleSwitcher } from "./locale-switcher";
@@ -24,6 +25,12 @@ export function MobileMenu({ extras }: { extras: NavExtras }) {
   const t = useTranslations("common");
 
   const close = () => dialogRef.current?.close();
+  const openMenu = () => {
+    dialogRef.current?.showModal();
+    setOpen(true);
+  };
+  // El botón está en la barra sticky: un solo toque aunque la página siga deslizándose.
+  const tap = useInstantTap<HTMLButtonElement>(openMenu);
 
   // Al cambiar de página, cerrar el menú.
   useEffect(() => {
@@ -37,10 +44,8 @@ export function MobileMenu({ extras }: { extras: NavExtras }) {
         aria-label={t("a11y.openMenu")}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        onClick={() => {
-          dialogRef.current?.showModal();
-          setOpen(true);
-        }}
+        onClick={openMenu}
+        {...tap}
         className="-mr-2 inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-foreground/5 xl:hidden"
       >
         <Menu className="size-6" aria-hidden />

@@ -1,10 +1,10 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useState } from "react";
 
 import { Reveal } from "@/components/motion/reveal";
 import { BackdropQuote, FixedBackdrop } from "@/components/public/fixed-backdrop";
+import { Lightbox, type LightboxSlide } from "@/components/shared/lightbox";
 import type { PhotoId } from "@/content/photos";
 import { cn } from "@/lib/utils";
 
@@ -79,9 +79,15 @@ export function EditorialGallery({ chapters }: { chapters: Chapter[] }) {
 
   const [active, setActive] = useState(chapters[0]?.slug);
   const [index, setIndex] = useState<number | null>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const trigger = useRef<HTMLElement | null>(null);
-  const touchX = useRef<number | null>(null);
+  // El visor de toda la web recorre todo en orden (al final de un capítulo, el próximo).
+  const slides: LightboxSlide[] = flat.map(({ photo, chapter }) => ({
+    id: photo.id,
+    src: photo.type === "video" ? (photo.poster ?? "") : photo.src,
+    srcSet: photo.type === "video" ? undefined : photo.srcSet,
+    video: photo.type === "video" ? photo.src : undefined,
+    alt: photo.alt,
+    caption: `${photo.caption ?? photo.alt} · ${chapter.title}`,
+  }));
 
   // Índice: marca el capítulo que ocupa la parte de arriba de la pantalla.
   useEffect(() => {
@@ -96,45 +102,12 @@ export function EditorialGallery({ chapters }: { chapters: Chapter[] }) {
     return () => io.disconnect();
   }, []);
 
-  const open = (n: number, el: HTMLElement) => {
-    trigger.current = el;
-    setIndex(n);
-    dialogRef.current?.showModal();
-  };
-  const go = useCallback(
-    (d: number) => setIndex((i) => (i === null ? i : (i + d + flat.length) % flat.length)),
-    [flat.length],
-  );
-  useEffect(() => {
-    if (index === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") go(1);
-      if (e.key === "ArrowLeft") go(-1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [index, go]);
-
-  const onDown = (e: PointerEvent) => (touchX.current = e.clientX);
-  const onUp = (e: PointerEvent) => {
-    if (touchX.current === null) return;
-    const dx = e.clientX - touchX.current;
-    touchX.current = null;
-    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
-  };
-
-  const current = index === null ? null : flat[index];
-  const neighbours =
-    index === null
-      ? []
-      : [flat[(index + 1) % flat.length], flat[(index - 1 + flat.length) % flat.length]];
-
   const tile = (n: number, className: string, sizes: string) => {
     const { photo } = flat[n];
     return (
       <button
         type="button"
-        onClick={(e) => open(n, e.currentTarget)}
+        onClick={() => setIndex(n)}
         aria-label={`Ampliar: ${photo.alt}`}
         className={cn(
           "group relative block w-full overflow-hidden rounded-2xl bg-secondary",
@@ -300,95 +273,7 @@ export function EditorialGallery({ chapters }: { chapters: Chapter[] }) {
         </section>
       ))}
 
-      <dialog
-        ref={dialogRef}
-        aria-label={current ? current.photo.alt : "Galería"}
-        onClose={() => {
-          setIndex(null);
-          trigger.current?.focus();
-        }}
-        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-espresso/95 p-0 text-cream backdrop:bg-espresso/80"
-      >
-        {current && (
-          <div className="relative flex h-full flex-col" onPointerDown={onDown} onPointerUp={onUp}>
-            <div className="flex items-center justify-between px-4 py-3 sm:px-6">
-              <p className="text-sm tabular-nums" aria-live="polite">
-                {current.i + 1} / {current.chapter.photos.length} · {current.chapter.title}
-              </p>
-              <button
-                type="button"
-                onClick={() => dialogRef.current?.close()}
-                aria-label="Cerrar"
-                autoFocus
-                className="inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-cream/10"
-              >
-                <X className="size-6" aria-hidden />
-              </button>
-            </div>
-            <figure className="relative flex min-h-0 flex-1 flex-col items-center justify-center px-2 sm:px-16">
-              <div className="relative h-full w-full">
-                {current.photo.type === "video" ? (
-                  <video
-                    key={current.photo.id}
-                    src={current.photo.src}
-                    poster={current.photo.poster ?? undefined}
-                    controls
-                    playsInline
-                    preload="none"
-                    className="h-full w-full object-contain"
-                  />
-                ) : (
-                  // eslint-disable-next-line @next/next/no-img-element -- srcset propio
-                  <img
-                    key={current.photo.id}
-                    src={current.photo.src}
-                    srcSet={current.photo.srcSet}
-                    sizes="100vw"
-                    alt={current.photo.alt}
-                    className="absolute inset-0 size-full object-contain"
-                  />
-                )}
-              </div>
-              {(current.photo.caption ?? current.photo.alt) && (
-                <figcaption className="px-4 py-4 text-center text-sm text-cream/85">
-                  {current.photo.caption ?? current.photo.alt}
-                </figcaption>
-              )}
-            </figure>
-            {/* Precarga la anterior y la siguiente. */}
-            <div hidden>
-              {neighbours.map((n) =>
-                n.photo.type === "image" ? (
-                  // eslint-disable-next-line @next/next/no-img-element -- precarga
-                  <img
-                    key={n.photo.id}
-                    src={n.photo.src}
-                    srcSet={n.photo.srcSet}
-                    sizes="100vw"
-                    alt=""
-                  />
-                ) : null,
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              aria-label="Anterior"
-              className="absolute top-1/2 left-2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-cream/10 transition-colors hover:bg-cream/20 sm:inline-flex"
-            >
-              <ChevronLeft className="size-6" aria-hidden />
-            </button>
-            <button
-              type="button"
-              onClick={() => go(1)}
-              aria-label="Siguiente"
-              className="absolute top-1/2 right-2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-cream/10 transition-colors hover:bg-cream/20 sm:inline-flex"
-            >
-              <ChevronRight className="size-6" aria-hidden />
-            </button>
-          </div>
-        )}
-      </dialog>
+      <Lightbox slides={slides} index={index} onIndexChange={setIndex} label="Galería" />
     </>
   );
 }

@@ -4,6 +4,7 @@ import { MoveUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
+import { useInstantTap } from "@/hooks/use-instant-tap";
 import { cn } from "@/lib/utils";
 
 /** A partir de cuántos píxeles de scroll aparece el botón. */
@@ -40,11 +41,14 @@ export function BackToTop() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
   };
+  // Un solo toque aunque la página siga deslizándose (ver useInstantTap).
+  const tap = useInstantTap<HTMLButtonElement>(toTop);
 
   return (
     <button
       type="button"
       onClick={toTop}
+      {...tap}
       aria-label={t("a11y.backToTop")}
       title={t("a11y.backToTop")}
       aria-hidden={!visible || undefined}

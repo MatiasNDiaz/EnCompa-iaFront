@@ -471,6 +471,29 @@ test.describe("Web pública · galería y recorrido", () => {
     await expect(trigger).toBeFocused(); // el foco vuelve al disparador
   });
 
+  test("el visor es uno solo en toda la web y cierra tocando fuera de la foto", async ({
+    page,
+  }) => {
+    // Galería, recorrido, formación y nosotros usan el mismo visor (Lightbox).
+    for (const path of ["/galeria", "/recorrido", "/capacitaciones", "/nosotros"]) {
+      await page.goto(path);
+      await page
+        .getByRole("button", { name: /^Ampliar:/ })
+        .first()
+        .click();
+      const viewer = page.getByRole("dialog");
+      await expect(viewer).toBeVisible();
+      const photo = viewer.locator("figure img");
+      await expect(photo).toBeVisible();
+      await photo.click(); // sobre la foto no cierra
+      await expect(viewer).toBeVisible();
+      // Afuera de la foto (debajo de la barra de arriba, a la izquierda): cierra.
+      const box = (await photo.boundingBox())!;
+      await page.mouse.click(Math.max(2, box.x / 2), box.y + box.height / 2 + 60);
+      await expect(page.getByRole("dialog")).toBeHidden();
+    }
+  });
+
   test("recorrido: los 4 ambientes, con chips que llevan a cada uno", async ({ page }) => {
     await page.goto("/recorrido");
     await expect(page.locator("main h2")).toHaveText([

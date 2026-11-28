@@ -30,7 +30,7 @@ const PANEL: Record<DayMoment, string> = {
  * "Un mismo lugar, diferentes momentos": mañana, mediodía y tarde/noche.
  * - Tarjetas "foto primero" (opción A): la foto con el nombre del momento encima; con
  *   hover o foco, la foto hace un zoom leve y sube el panel con el texto. En pantallas
- *   táctiles (sin hover) se ven la foto y el texto juntos desde el principio.
+ *   táctiles (sin mouse: can-hover, globals.css) se ven la foto y el texto juntos desde el principio.
  * - Cada tarjeta es un único link a la carta filtrada (/carta?momento=…).
  */
 export function HomeMoments({ block }: { block?: SiteContentBlock }) {
@@ -57,9 +57,9 @@ export function HomeMoments({ block }: { block?: SiteContentBlock }) {
               >
                 <Link
                   href={cartaHref(undefined, moment)}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl shadow-[0_24px_44px_-30px_rgb(40_30_22/0.7)] focus-visible:outline-offset-4 [@media(hover:hover)]:aspect-[3/4]"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl shadow-[0_24px_44px_-30px_rgb(40_30_22/0.7)] focus-visible:outline-offset-4 can-hover:aspect-[3/4]"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden [@media(hover:hover)]:absolute [@media(hover:hover)]:inset-0 [@media(hover:hover)]:aspect-auto">
+                  <div className="relative aspect-[4/3] overflow-hidden can-hover:absolute can-hover:inset-0 can-hover:aspect-auto">
                     <Pic
                       source={PHOTOS[value]}
                       sizes="(min-width: 768px) 30vw, 100vw"
@@ -82,10 +82,10 @@ export function HomeMoments({ block }: { block?: SiteContentBlock }) {
                     className={cn(
                       "flex flex-1 flex-col gap-2 p-6",
                       PANEL[value],
-                      "[@media(hover:hover)]:absolute [@media(hover:hover)]:inset-x-0 [@media(hover:hover)]:bottom-0 [@media(hover:hover)]:translate-y-[calc(100%-4.25rem)] [@media(hover:hover)]:transition-transform [@media(hover:hover)]:duration-500 [@media(hover:hover)]:ease-soft",
-                      "[@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-focus-visible:translate-y-0",
+                      "can-hover:absolute can-hover:inset-x-0 can-hover:bottom-0 can-hover:translate-y-[calc(100%-4.25rem)] can-hover:transition-transform can-hover:duration-500 can-hover:ease-soft",
+                      "can-hover:group-hover:translate-y-0 can-hover:group-focus-visible:translate-y-0",
                       // Sin animaciones: el panel se ve entero desde el principio.
-                      "motion-reduce:[@media(hover:hover)]:translate-y-0",
+                      "motion-reduce:can-hover:translate-y-0",
                     )}
                   >
                     <h3 lang={block.lang} className="font-serif text-h3 leading-tight">

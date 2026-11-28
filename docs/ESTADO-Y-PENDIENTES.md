@@ -127,3 +127,18 @@ revisar en [TRADUCCIONES.md](TRADUCCIONES.md).
   blancas seguidas).
 - Inicio: se sacó la banda "Entrá. Recorré. Descubrí." con el botón "Recorré el espacio" (el
   recorrido sigue accesible desde el botón del hero).
+
+### Toques y visor de fotos (28-11)
+
+- **Un solo toque** en "Ver carta" (botón fijo de abajo), "Volver arriba" y el botón del menú.
+  Causa: si la página todavía venía deslizándose, el celular usaba el primer toque para
+  frenarla y no mandaba el click. Ahora esos botones responden al levantar el dedo
+  (`src/hooks/use-instant-tap.ts`).
+- Los efectos de hover (`hover:`, `group-hover:`) y las tarjetas de los momentos del inicio
+  solo se activan con mouse o trackpad: `(hover: hover) and (pointer: fine)` (globals.css).
+  En celulares y tablets que dicen tener hover, el primer toque ya no "pasa el mouse".
+- **Un solo visor de fotos** para toda la web (`src/components/shared/lightbox.tsx`): galería,
+  recorrido, formación y nosotros (tríptico "La experiencia" y la tira del servicio, que
+  ahora también se amplían). Cierra con la X, con Escape y tocando o haciendo click fuera de
+  la foto. Con varias fotos: deslizar con el dedo, flechas en pantalla y flechas del teclado.
+  Mientras está abierto la página de atrás no se mueve.

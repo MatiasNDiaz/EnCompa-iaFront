@@ -1,11 +1,11 @@
 "use client";
 
 import { BookOpen } from "lucide-react";
-import { Link } from "@/i18n/navigation";
-import { usePathname } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
+import { useInstantTap } from "@/hooks/use-instant-tap";
 import { cn } from "@/lib/utils";
 
 /**
@@ -17,9 +17,13 @@ import { cn } from "@/lib/utils";
  */
 export function MobileMenuCta() {
   const pathname = usePathname();
+  const router = useRouter();
   const t = useTranslations("common");
   const onHome = pathname === "/";
   const [heroCtaVisible, setHeroCtaVisible] = useState(false);
+  // Un solo toque aunque la página siga deslizándose (ver useInstantTap); con mouse o
+  // teclado navega el Link de siempre.
+  const tap = useInstantTap<HTMLAnchorElement>(() => router.push("/carta"));
 
   useEffect(() => {
     if (!onHome) return;
@@ -44,6 +48,7 @@ export function MobileMenuCta() {
     >
       <Link
         href="/carta"
+        {...tap}
         className={cn(
           "inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-7 text-sm font-semibold tracking-wide text-accent-foreground shadow-[0_10px_30px_-10px_rgb(72_54_41/0.55)] transition-transform active:scale-[0.97]",
           !hidden && "pointer-events-auto",

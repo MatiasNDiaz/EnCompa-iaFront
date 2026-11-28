@@ -194,7 +194,7 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 | Espresso · Molinos y calibración · Leche · Recetas · Organización de la barra | Espresso · Grinders and calibration · Milk · Recipes · Organizing the bar | `training.learn.cafe.items` |
 | Más que un café o un bar, un lugar para encontrarnos. | More than a café or a bar, a place to come together. | `training.team.title` |
 | Cuidar los detalles. Ayudarnos. Comunicar. Hacer que cada persona sienta que pertenece. | Caring for the details. Helping each other. Communicating. Making everyone feel they belong. | `training.team.commitment` |
-| En la cocina | In the kitchen | `training.kitchen.title` |
+| COCINA \| OFICIO, SABOR Y DEDICACIÓN | KITCHEN \| CRAFT, FLAVOR AND DEDICATION | `training.kitchen.title` |
 | Una gran experiencia comienza mucho antes de llegar a la mesa. | A great experience begins long before you reach the table. | `training.kitchen.before` |
 | Empieza con la elección de cada ingrediente, la calidad de la materia prima, el conocimiento de quienes preparan cada producto y la dedicación puesta en cada detalle. | It starts with the choice of every ingredient, the quality of the raw materials, the knowledge of those who prepare each product and the dedication put into every detail. | `training.kitchen.starts` |
 

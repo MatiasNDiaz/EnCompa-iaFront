@@ -148,6 +148,6 @@ revisar en [TRADUCCIONES.md](TRADUCCIONES.md).
 - Sin tarjetas montadas sobre las fotos: "Detrás de cada experiencia, hay conocimiento" (inicio)
   y "En la cocina" (Formación) son ahora una sola tarjeta con la foto y el texto lado a lado
   (en mobile, la foto arriba y el texto abajo). La foto se ve entera, sin nada encima.
-- Formación · "En la cocina": el título, del tamaño de los títulos de sección.
+- Formación · la cocina va justo después de Coctelería, con el título "COCINA | OFICIO, SABOR Y DEDICACIÓN"; abajo, "Más que un café o un bar…".
 - Ubicación: en desktop el banner usa la fachada desde la calle (la de frente se cortaba
   demasiado en el formato ancho); en mobile sigue la fachada de frente.

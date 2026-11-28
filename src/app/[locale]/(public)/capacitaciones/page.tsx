@@ -89,7 +89,8 @@ const toItem = (entry: PhotoId | ModuleItem, tp: PhotoT): LightboxItem =>
  * Formación (Prompt 15). Patrón de fondos: banner → BLANCO → color → BLANCO → … → BLANCO:
  *
  *   intro + Café (crema) · fondo fijo (el único) · Coctelería: título y tira de fotos
- *   (crema) · Coctelería: foto que rota y texto (espresso) · el equipo (crema)
+ *   (crema) · Coctelería: foto que rota y texto (espresso) · La cocina y, debajo, el equipo
+ *   (crema)
  *
  * Textos oficiales: la intro sale de "Nuestra esencia", las capacitaciones de `trainings`.
  */
@@ -133,7 +134,7 @@ export default async function TrainingsPage() {
         </Fragment>
       ))}
 
-      <Team />
+      <KitchenAndTeam />
     </>
   );
 }
@@ -198,40 +199,26 @@ function galleryOf(training: Training, tp: PhotoT): LightboxItem[] {
     : (MODULE_PHOTOS[training.slug]?.gallery ?? []).map((g) => toItem(g, tp));
 }
 
-/** El equipo: la foto grupal con el compromiso oficial como pie. (La tira de fotos del
- * servicio va solo en Nosotros, a pedido: no repetir la misma sección en dos páginas.) */
-function Team() {
+/**
+ * Después de Coctelería (pedido de Mati): primero "La cocina", con un título del mismo peso
+ * que Café y Coctelería, y abajo el equipo ("Más que un café o un bar…") con la foto grupal y
+ * el compromiso oficial. Van en la misma banda crema: entre dos cremas no puede haber una
+ * seguida de otra (patrón blanco/color/blanco). La tira de fotos del servicio va solo en
+ * Nosotros, a pedido: no repetir la misma sección en dos páginas.
+ */
+function KitchenAndTeam() {
   const t = useTranslations("training");
   const tp = useTranslations("photos");
   return (
-    <Section surface="cream" aria-labelledby="equipo" className="overflow-x-clip">
+    <Section surface="cream" aria-labelledby="cocina" className="overflow-x-clip">
       <div className="container-site">
-        <SectionTitle id="equipo">{t("team.title")}</SectionTitle>
-        <Reveal variant="clip" className="mt-12 md:mt-14">
-          <figure>
-            <div className="parallax-inner relative aspect-[4/3] overflow-hidden rounded-[5px] md:aspect-[21/9]">
-              <Pic
-                source={{
-                  image: FORMATION_PHOTOS.completo.image,
-                  alt: tp("formation.completo"),
-                }}
-                sizes="(min-width: 1344px) 1248px, 100vw"
-              />
-            </div>
-            <figcaption className="mx-auto mt-6 max-w-3xl text-center font-serif text-[clamp(1.35rem,1.1rem+0.9vw,1.85rem)] leading-snug text-balance italic">
-              {t("team.commitment")}
-            </figcaption>
-          </figure>
-        </Reveal>
-
-        {/* En la cocina (pedido de Mati): en zigzag, la foto en una diagonal y el texto en
-            la otra, en una misma tarjeta blanca (sin superponerse a la foto). Cada foto alterna
-            entre dos de la cocina. Los textos son del oficial "Nuestra esencia". */}
-        <div className="mx-auto mt-16 max-w-5xl md:mt-20">
-          <SectionTitle as="h3" size="h2" id="cocina">
+        {/* La cocina: en zigzag, la foto y la frase en una misma tarjeta blanca. Cada foto
+            alterna entre dos de la cocina. Los textos son del oficial "Nuestra esencia". */}
+        <div className="mx-auto max-w-5xl">
+          <SectionTitle id="cocina" icon="plato">
             {t("kitchen.title")}
           </SectionTitle>
-          <div className="mt-10 flex flex-col gap-14 md:mt-12 md:gap-16">
+          <div className="mt-12 flex flex-col gap-14 md:mt-14 md:gap-16">
             <KitchenRow
               photos={[kitchenPhoto("cocina-equipo"), kitchenPhoto("cocina-bandejas")]}
               icon="taza"
@@ -246,6 +233,26 @@ function Team() {
               {t("kitchen.starts")}
             </KitchenRow>
           </div>
+        </div>
+
+        <div className="mt-24 md:mt-32">
+          <SectionTitle id="equipo">{t("team.title")}</SectionTitle>
+          <Reveal variant="clip" className="mt-12 md:mt-14">
+            <figure>
+              <div className="parallax-inner relative aspect-[4/3] overflow-hidden rounded-[5px] md:aspect-[21/9]">
+                <Pic
+                  source={{
+                    image: FORMATION_PHOTOS.completo.image,
+                    alt: tp("formation.completo"),
+                  }}
+                  sizes="(min-width: 1344px) 1248px, 100vw"
+                />
+              </div>
+              <figcaption className="mx-auto mt-6 max-w-3xl text-center font-serif text-[clamp(1.35rem,1.1rem+0.9vw,1.85rem)] leading-snug text-balance italic">
+                {t("team.commitment")}
+              </figcaption>
+            </figure>
+          </Reveal>
         </div>
       </div>
     </Section>

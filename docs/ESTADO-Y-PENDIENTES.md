@@ -120,5 +120,10 @@ revisar en [TRADUCCIONES.md](TRADUCCIONES.md).
 - Inicio · **Detrás de cada experiencia, hay conocimiento**: siempre en marrón con las tazas y
   copas de fondo y la tarjeta crema. Antes cambiaba sola según hubiera o no plato del día o
   novedad publicados (por eso en la web publicada, sin nada publicado, se veía en blanco).
+- Inicio · **La experiencia** (nueva, entre la foto del claim y el equipo): la foto del mozo
+  con la bandeja de tragos y el texto oficial "Bienvenido · A gusto · Con ganas de volver",
+  con los íconos del manual. Aparece cuando no hay "Hoy en En Compañía"; si hay plato del
+  día o novedad publicados, ese bloque ocupa su lugar (así nunca quedan dos secciones
+  blancas seguidas).
 - Inicio: se sacó la banda "Entrá. Recorré. Descubrí." con el botón "Recorré el espacio" (el
   recorrido sigue accesible desde el botón del hero).

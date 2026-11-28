@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { ClaimScript } from "@/components/editorial/claim-script";
 import { FixedBackdrop } from "@/components/public/fixed-backdrop";
+import { HomeExperience } from "@/components/public/home/home-experience";
 import { HomeHero } from "@/components/public/home/home-hero";
 import { HomeLocation } from "@/components/public/home/home-location";
 import { HomeMoments } from "@/components/public/home/home-moments";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
  * Inicio (Prompt 15). Patrón de fondos: hero → BLANCO → color → BLANCO → … → BLANCO:
  *
  *   bienvenida (crema) · propuesta (verde) · momentos (crema) · foto fija con el claim ·
- *   hoy en En Compañía (crema, si hay) · equipo (marrón con tazas y copas) · ubicación
+ *   hoy en En Compañía (crema, si hay) o, si no, la experiencia (crema) · equipo (marrón con tazas y copas) · ubicación
  *   (crema)
  *
  * "Hoy" solo aparece si hay plato del día o novedad. El equipo va SIEMPRE en marrón con el
@@ -56,7 +57,13 @@ export default async function HomePage() {
       <FixedBackdrop photo="cartel-hiedra">
         <ClaimScript write className="mx-auto max-w-3xl text-cream" />
       </FixedBackdrop>
-      <HomeToday special={special} news={latest} />
+      {/* Entre la foto del claim y el equipo, una sección blanca: "Hoy en En Compañía" si
+          hay plato del día o novedad; si no, "La experiencia" (pedido de Mati). */}
+      {special || latest ? (
+        <HomeToday special={special} news={latest} />
+      ) : (
+        <HomeExperience block={content.experience} />
+      )}
       <HomeTeam trainings={trainings} surface="espresso" />
       <HomeLocation settings={settings} exceptions={exceptions} />
     </>

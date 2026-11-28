@@ -482,24 +482,43 @@ html:has([data-sticky-save]) {
   }
 }
 
-/* Fondo fijo (FixedBackdrop): la sección recorta la capa fija, así la foto se queda
-   quieta mientras la página avanza. Con reduced-motion, la foto queda dentro de la
-   sección, sin efecto. */
+/* Fondo fijo (FixedBackdrop): la sección es una ventana (clip-path) y la foto va en una
+   capa `position: fixed`, así se queda quieta mientras la página avanza.
+   ALTO ESTABLE (corrección mobile, 28-11): antes la capa iba con `inset: 0`, o sea pegada
+   arriba Y abajo de la pantalla. En el celular, cuando la barra del navegador se esconde o
+   aparece (al bajar, en el rebote del final), ese alto cambia; la capa se estiraba o
+   achicaba y la foto (object-fit: cover) se reescalaba: el "zoom raro". Ahora va anclada
+   solo arriba y con el alto de la pantalla GRANDE (100lvh, que no cambia con la barra);
+   100vh queda como respaldo (en iOS y Chrome también es el alto grande).
+   Sin transformaciones: nada se recalcula con el scroll. Con reduced-motion, la foto queda
+   dentro de la sección, sin efecto. */
 .fixed-backdrop {
   clip-path: inset(0);
 }
 .fixed-backdrop-layer {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+.fixed-backdrop-layer img {
+  transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .fixed-backdrop-layer {
     position: absolute;
+    inset: 0;
+    height: auto;
   }
 }
 
 /* Parallax interno: la foto se desplaza un poco dentro de su marco al hacer scroll.
-   Solo donde hay scroll-driven animations; en el resto queda quieta. */
+   Solo donde hay scroll-driven animations; en el resto queda quieta. El movimiento queda
+   acotado (`both`: fuera del recorrido se queda en ±6 %), así el rebote del scroll no lo
+   saca de rango. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .parallax-inner > img {

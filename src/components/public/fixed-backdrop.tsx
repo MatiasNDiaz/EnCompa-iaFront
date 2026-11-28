@@ -30,15 +30,9 @@ export function FixedBackdrop({
   children,
   tone = "espresso",
   short = false,
-  wholeOnMobile = false,
   className,
 }: {
   photo: PhotoId;
-  /**
-   * En mobile, la foto entera (contain) en vez de recortada a lo alto de la pantalla, que
-   * la agrandaba mucho; arriba y abajo, la misma foto desenfocada. Desde md, igual que siempre.
-   */
-  wholeOnMobile?: boolean;
   children?: ReactNode;
   tone?: "espresso" | "olive";
   /** Más angosto (la carta). */
@@ -80,20 +74,7 @@ export function FixedBackdrop({
         className="fixed-backdrop-layer -z-20"
         style={{ visibility: near ? "visible" : "hidden" }}
       >
-        {mounted && wholeOnMobile && (
-          <div className="absolute -inset-8 opacity-80 blur-2xl md:hidden">
-            <Photo id={photo} fill decorative sizes="40vw" />
-          </div>
-        )}
-        {mounted && (
-          <Photo
-            id={photo}
-            fill
-            decorative
-            sizes="100vw"
-            className={wholeOnMobile ? "fixed-backdrop-whole" : undefined}
-          />
-        )}
+        {mounted && <Photo id={photo} fill decorative sizes="100vw" />}
       </div>
       <div
         aria-hidden

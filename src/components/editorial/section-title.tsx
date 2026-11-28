@@ -25,6 +25,7 @@ export function SectionTitle({
   intro,
   as: Heading = "h2",
   large = false,
+  size,
   lang,
   introLang,
   className,
@@ -36,6 +37,8 @@ export function SectionTitle({
   as?: "h2" | "h3";
   /** Más grande y con la bajada sin atenuar (sobre una foto de fondo). */
   large?: boolean;
+  /** Tamaño visual si no coincide con la etiqueta (p. ej. un h3 con tamaño de h2). */
+  size?: "h2" | "h3";
   /** Idioma del título / de la bajada cuando vienen de la base (ver i18n/content-lang). */
   lang?: string;
   introLang?: string;
@@ -52,7 +55,7 @@ export function SectionTitle({
             "min-w-0 text-balance",
             large
               ? "font-serif text-[clamp(2.6rem,1.5rem+3.4vw,4.6rem)] leading-[1.05]"
-              : Heading === "h2"
+              : (size ?? Heading) === "h2"
                 ? "text-h2"
                 : "font-serif text-h3",
           )}

@@ -525,22 +525,6 @@ html:has([data-sticky-save]) {
 .fixed-backdrop-layer img {
   transform: none;
 }
-/* wholeOnMobile (cartel del inicio): en mobile la foto entera, centrada, con los bordes de
-   arriba y abajo fundidos sobre la misma foto desenfocada. --whole-h = alto de la foto a
-   todo el ancho (3:2 → 66.67vw). */
-@media (max-width: 47.99rem) {
-  .fixed-backdrop-whole {
-    --whole-h: 66.67vw;
-    object-fit: contain;
-    object-position: 50% 50% !important;
-    mask-image: linear-gradient(
-      transparent calc(50% - var(--whole-h) / 2),
-      black calc(50% - var(--whole-h) / 2 + 2.5rem),
-      black calc(50% + var(--whole-h) / 2 - 2.5rem),
-      transparent calc(50% + var(--whole-h) / 2)
-    );
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .fixed-backdrop-layer {
     position: absolute;

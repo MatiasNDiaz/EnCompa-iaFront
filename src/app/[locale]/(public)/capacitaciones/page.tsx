@@ -228,7 +228,7 @@ function Team() {
             la otra, en una misma tarjeta blanca (sin superponerse a la foto). Cada foto alterna
             entre dos de la cocina. Los textos son del oficial "Nuestra esencia". */}
         <div className="mx-auto mt-16 max-w-5xl md:mt-20">
-          <SectionTitle as="h3" id="cocina">
+          <SectionTitle as="h3" size="h2" id="cocina">
             {t("kitchen.title")}
           </SectionTitle>
           <div className="mt-10 flex flex-col gap-14 md:mt-12 md:gap-16">

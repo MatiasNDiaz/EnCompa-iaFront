@@ -148,7 +148,6 @@ revisar en [TRADUCCIONES.md](TRADUCCIONES.md).
 - Sin tarjetas montadas sobre las fotos: "Detrás de cada experiencia, hay conocimiento" (inicio)
   y "En la cocina" (Formación) son ahora una sola tarjeta con la foto y el texto lado a lado
   (en mobile, la foto arriba y el texto abajo). La foto se ve entera, sin nada encima.
-- Inicio · cartel con hiedra (mobile): la foto entera (contain), centrada, con los bordes
-  fundidos sobre la misma foto desenfocada; mantiene el efecto de fondo fijo. Desktop igual.
+- Formación · "En la cocina": el título, del tamaño de los títulos de sección.
 - Ubicación: en desktop el banner usa la fachada desde la calle (la de frente se cortaba
   demasiado en el formato ancho); en mobile sigue la fachada de frente.

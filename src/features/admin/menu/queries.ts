@@ -3,7 +3,6 @@ import "server-only";
 import { cache } from "react";
 
 import { LOCAL_PRODUCT_PHOTOS } from "@/assets/local";
-import { MENU_PRODUCT_IMAGES } from "@/assets/menu/products";
 import { requireAdmin } from "@/lib/auth/admin";
 import { getMediaUrl } from "@/lib/storage/media";
 import { QueryError } from "@/lib/supabase/query-error";
@@ -55,7 +54,8 @@ export const getAdminMenu = cache(async (): Promise<AdminMenu> => {
 
   const products: AdminProduct[] = productsResult.data.map((p) => {
     const own = getMediaUrl(p.image_path);
-    const fallback = LOCAL_PRODUCT_PHOTOS[p.slug] ?? MENU_PRODUCT_IMAGES[p.slug];
+    // Sin fotos de banco: solo la del panel o la foto real del local.
+    const fallback = LOCAL_PRODUCT_PHOTOS[p.slug];
     return {
       id: p.id,
       categoryId: p.category_id,
@@ -66,7 +66,7 @@ export const getAdminMenu = cache(async (): Promise<AdminMenu> => {
       price: p.price,
       imagePath: p.image_path,
       thumbUrl: own ?? fallback?.src ?? null,
-      thumbIsIllustrative: !own && !LOCAL_PRODUCT_PHOTOS[p.slug] && Boolean(fallback),
+      thumbIsIllustrative: false,
       isFeatured: p.is_featured,
       isAvailable: p.is_available,
       outOfStockOn: p.out_of_stock_on,

@@ -53,10 +53,11 @@ const CATEGORIES = [
   { slug: "sandwiches", name: "Sandwiches" },
   { slug: "desayunos-y-brunch", name: "Desayunos & Brunch" },
   { slug: "pasteleria", name: "Pastelería" },
-  { slug: "almuerzos", name: "Almuerzos" },
   { slug: "tapeo-y-para-compartir", name: "Tapeo & para compartir" },
-  { slug: "postres", name: "Postres" },
   { slug: "cocteleria", name: "Cocktails" },
+  // Carta impresa (27-11): Almuerzos y Postres quedan ocultas; entran Bebidas y Destilados.
+  { slug: "bebidas", name: "Bebidas" },
+  { slug: "destilados", name: "Destilados" },
 ];
 
 test.describe("Web pública · carta", () => {
@@ -138,7 +139,8 @@ test.describe("Web pública · carta", () => {
       withImage += await cards.filter({ has: page.locator("img") }).count();
       withDescription += await cards.filter({ has: page.locator("h3 + p") }).count();
       withIngredients += await cards.filter({ hasText: "Ingredientes" }).count();
-      await expect(page.locator("#contenido")).not.toContainText("Disponible");
+      // Sin la etiqueta "Disponible" (la bajada de Pastelería dice "Disponibles de jueves…").
+      await expect(page.locator("#contenido")).not.toContainText(/Disponible(?!s)/);
     }
     expect(total).toBe(expected.total);
     // Seed de desarrollo: precios ficticios y borradores de texto en todos los productos.
@@ -156,7 +158,11 @@ test.describe("Web pública · carta", () => {
     await page.goto("/carta");
     await page.getByRole("link", { name: "Sandwiches" }).click();
     await expect(page).toHaveURL(/\/carta\/sandwiches$/);
-    await expect(page.locator("#contenido article h3")).toHaveText(["Jamón y queso", "Pastrami"]);
+    await expect(page.locator("#contenido article h3")).toHaveText([
+      "J&Q En Compañía",
+      "Mortadella",
+      "Opción vegetariana",
+    ]);
 
     await page.goto("/carta/cafeteria");
     await page.mouse.wheel(0, 2500);

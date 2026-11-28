@@ -1,7 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 
 import { LOCAL_PRODUCT_PHOTOS } from "@/assets/local";
-import { MENU_PRODUCT_IMAGES } from "@/assets/menu/products";
 import { Reveal } from "@/components/motion/reveal";
 import { BrandIcon, type BrandIconName } from "@/components/shared/brand-icon";
 import { staggerDelay } from "@/config/motion";
@@ -13,16 +12,17 @@ import { cn } from "@/lib/utils";
 import type { MenuProduct } from "../queries";
 import { StockCard } from "./stock-card";
 
-/** Foto del CMS → foto real del local → foto de banco CC0 (ilustrativa) → ninguna. */
+/**
+ * Foto del CMS → foto real del local → ninguna (tarjeta tipográfica con ícono).
+ * Las fotos de banco de internet de los productos se sacaron a pedido de Mati (27-11).
+ */
 function productImage(
   product: MenuProduct,
 ): { src: string | StaticImageData; isStock: boolean } | null {
   const url = getMediaUrl(product.image_path);
   if (url) return { src: url, isStock: false };
   const local = LOCAL_PRODUCT_PHOTOS[product.slug];
-  if (local) return { src: local, isStock: false };
-  const stock = MENU_PRODUCT_IMAGES[product.slug];
-  return stock ? { src: stock, isStock: true } : null;
+  return local ? { src: local, isStock: false } : null;
 }
 
 /** ¿Alguna tarjeta muestra una foto de banco? (para el aviso "imágenes ilustrativas"). */

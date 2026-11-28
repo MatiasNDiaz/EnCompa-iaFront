@@ -19,6 +19,9 @@ export const REAL_CATEGORY_PHOTOS: Record<string, PhotoId> = {
   postres: "macarons",
   // La mano con el trago naranja en el patio (pedido de Mati).
   cocteleria: "brindis-foto",
+  // Secciones nuevas de la carta impresa (27-11).
+  bebidas: "vasos-fila",
+  destilados: "patio-botellas",
 };
 
 /** El tamaño mediano del catálogo (≥ 1080 px: el banner usa ~38 rem en desktop). */

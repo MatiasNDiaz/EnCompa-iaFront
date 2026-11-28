@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 
 import { ClaimScript } from "@/components/editorial/claim-script";
-import { rhythm } from "@/components/editorial/rhythm";
 import { FixedBackdrop } from "@/components/public/fixed-backdrop";
-import { HomeBand } from "@/components/public/home/home-band";
 import { HomeHero } from "@/components/public/home/home-hero";
 import { HomeLocation } from "@/components/public/home/home-location";
 import { HomeMoments } from "@/components/public/home/home-moments";
-import { hasOffer, HomeOffer } from "@/components/public/home/home-offer";
+import { HomeOffer } from "@/components/public/home/home-offer";
 import { HomeTeam } from "@/components/public/home/home-team";
 import { HomeToday } from "@/components/public/home/home-today";
 import { HomeWelcome } from "@/components/public/home/home-welcome";
@@ -29,12 +27,12 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
  * Inicio (Prompt 15). Patrón de fondos: hero → BLANCO → color → BLANCO → … → BLANCO:
  *
  *   bienvenida (crema) · propuesta (verde) · momentos (crema) · foto fija con el claim ·
- *   hoy en En Compañía (crema, si hay) · equipo (marrón o crema) · [banda de foto] ·
- *   ubicación (crema)
+ *   hoy en En Compañía (crema, si hay) · equipo (marrón con tazas y copas) · ubicación
+ *   (crema)
  *
- * "Hoy" solo aparece si hay plato del día o novedad. `rhythm()` calcula el resto: con
- * "Hoy", el equipo va en marrón; sin "Hoy", el equipo va en crema y entra la banda de foto
- * para que nunca queden dos secciones blancas seguidas.
+ * "Hoy" solo aparece si hay plato del día o novedad. El equipo va SIEMPRE en marrón con el
+ * patrón de íconos y la tarjeta crema (pedido de Mati, 28-11); sin "Hoy", queda pegado a la
+ * foto del claim. La banda "Entrá. Recorré. Descubrí." se sacó (pedido de Mati, 28-11).
  */
 export default async function HomePage() {
   const [settings, content, trainings, specials, news, exceptions] = await Promise.all([
@@ -48,17 +46,6 @@ export default async function HomePage() {
   const special = specials[0];
   const latest = news[0];
 
-  const surfaces = rhythm([
-    { id: "welcome", kind: "cream", show: Boolean(content.home_hero?.content) },
-    { id: "offer", kind: "color", show: hasOffer(content) },
-    { id: "moments", kind: "cream", show: Boolean(content.moments?.items?.length) },
-    { id: "claim", kind: "color" },
-    { id: "today", kind: "cream", show: Boolean(special || latest) },
-    { id: "team", kind: "flex", show: trainings.length > 0 },
-    { id: "band", kind: "filler" },
-    { id: "location", kind: "cream" },
-  ]);
-
   return (
     <>
       <LocalBusinessJsonLd settings={settings} />
@@ -70,8 +57,7 @@ export default async function HomePage() {
         <ClaimScript write className="mx-auto max-w-3xl text-cream" />
       </FixedBackdrop>
       <HomeToday special={special} news={latest} />
-      <HomeTeam trainings={trainings} surface={surfaces.team === "color" ? "espresso" : "cream"} />
-      {surfaces.band && <HomeBand />}
+      <HomeTeam trainings={trainings} surface="espresso" />
       <HomeLocation settings={settings} exceptions={exceptions} />
     </>
   );

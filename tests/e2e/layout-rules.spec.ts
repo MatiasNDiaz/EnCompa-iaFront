@@ -1,7 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-import { rhythm } from "../../src/components/editorial/rhythm";
-
 /**
  * Reglas de diseño (Prompts 13 a 15), en las páginas públicas menos la Galería (queda
  * como está):
@@ -103,32 +101,17 @@ test.describe("Reglas de diseño", () => {
     });
   }
 
-  test("inicio: el patrón se cumple con y sin 'Hoy en En Compañía'", () => {
-    // Las mismas secciones que declara src/app/(public)/page.tsx.
-    const home = (today: boolean) =>
-      rhythm([
-        { id: "welcome", kind: "cream" },
-        { id: "offer", kind: "color" },
-        { id: "moments", kind: "cream" },
-        { id: "claim", kind: "color" },
-        { id: "today", kind: "cream", show: today },
-        { id: "team", kind: "flex" },
-        { id: "band", kind: "filler" },
-        { id: "location", kind: "cream" },
-      ]);
-    const order = ["welcome", "offer", "moments", "claim", "today", "team", "band", "location"];
-    for (const today of [true, false]) {
-      const result = home(today);
-      const sequence = order.map((id) => result[id]).filter(Boolean);
-      // Alterna crema/color empezando y terminando en crema.
-      sequence.forEach((kind, i) => expect(kind).toBe(i % 2 === 0 ? "cream" : "color"));
-      expect(sequence.at(-1)).toBe("cream");
-    }
-    // Con "Hoy", el equipo va en marrón y no hace falta la banda; sin "Hoy", al revés.
-    expect(home(true).team).toBe("color");
-    expect(home(true).band).toBeUndefined();
-    expect(home(false).team).toBe("cream");
-    expect(home(false).band).toBe("color");
+  test("inicio: el equipo siempre en marrón con tazas y copas, y sin la banda del recorrido", async ({
+    page,
+  }) => {
+    // Pedido de Mati (28-11): con o sin "Hoy en En Compañía", la sección del equipo va en
+    // marrón con el patrón de íconos y la tarjeta crema; la banda "Entrá. Recorré.
+    // Descubrí." con "Recorré el espacio" ya no va.
+    await page.goto("/");
+    const team = page.locator('section[aria-labelledby="equipo"]');
+    await expect(team).toHaveAttribute("data-tone", "espresso");
+    await expect(team).toHaveClass(/pattern-cafe/);
+    await expect(page.getByText("Entrá. Recorré. Descubrí.")).toHaveCount(0);
   });
 
   test("carta: fotos reales por sección (solo Sandwiches ilustrativa) y cinta lenta", async ({

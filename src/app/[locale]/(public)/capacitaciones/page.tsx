@@ -225,7 +225,7 @@ function Team() {
         </Reveal>
 
         {/* En la cocina (pedido de Mati): en zigzag, la foto en una diagonal y el texto en
-            la otra, con la tarjeta blanca montada sobre el borde de la foto. Cada foto alterna
+            la otra, en una misma tarjeta blanca (sin superponerse a la foto). Cada foto alterna
             entre dos de la cocina. Los textos son del oficial "Nuestra esencia". */}
         <div className="mx-auto mt-16 max-w-5xl md:mt-20">
           <SectionTitle as="h3" id="cocina">
@@ -259,9 +259,9 @@ function kitchenPhoto(id: (typeof KITCHEN_PHOTOS)[number]["id"]): PicSource {
 }
 
 /**
- * Una fila de "En la cocina": la foto (que alterna entre dos) y una tarjeta blanca con la
- * frase, montada sobre el borde de la foto. `reversed`: la foto a la derecha. En mobile,
- * la tarjeta se apoya sobre el pie de la foto.
+ * Una fila de "En la cocina": una tarjeta blanca con la foto (que alterna entre dos) y la
+ * frase al lado, sin nada encima de la foto (pedido de Mati). `reversed`: la foto a la
+ * derecha (zigzag). En mobile, la foto arriba y la frase abajo, en la misma tarjeta.
  */
 function KitchenRow({
   photos,
@@ -275,38 +275,32 @@ function KitchenRow({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid items-center md:grid-cols-12">
-      <Reveal
-        variant={reversed ? "right" : "left"}
+    <Reveal
+      variant={reversed ? "right" : "left"}
+      className="grid overflow-hidden rounded-[6px] bg-white shadow-[0_26px_50px_-28px_rgb(30_22_16/0.45)] md:grid-cols-12"
+    >
+      <RotatingPhoto
+        items={photos}
+        interval={3600}
+        sizes="(min-width: 1024px) 600px, 100vw"
         className={cn(
-          "md:col-span-7 md:row-start-1",
+          "aspect-[4/3] md:col-span-7 md:row-start-1",
           reversed ? "md:col-start-6" : "md:col-start-1",
         )}
-      >
-        <RotatingPhoto
-          items={photos}
-          interval={3600}
-          sizes="(min-width: 1024px) 600px, 100vw"
-          className="aspect-[4/3] rounded-[6px]"
-        />
-      </Reveal>
-      <Reveal
-        variant={reversed ? "left" : "right"}
-        delay={160}
+      />
+      <div
         className={cn(
-          "relative z-10 mx-5 -mt-12 flex flex-col items-start gap-4 rounded-[6px] px-7 py-8 shadow-[0_26px_50px_-28px_rgb(30_22_16/0.55)] sm:mx-10 md:col-span-6 md:row-start-1 md:mx-0 md:mt-0 md:px-10 md:py-11",
-          reversed ? "md:col-start-1" : "md:col-start-7",
+          "flex flex-col items-start justify-center gap-4 px-7 py-8 md:col-span-5 md:row-start-1 md:px-10 md:py-11",
+          reversed ? "md:col-start-1" : "md:col-start-8",
         )}
       >
-        {/* Blanca (inline: como las tarjetas de "Nuestra propuesta"). */}
-        <span aria-hidden className="absolute inset-0 -z-10 rounded-[6px] bg-white" />
         <BrandIcon name={icon} className="h-9 w-12 shrink-0 text-terracotta" />
         <span aria-hidden className="h-px w-12 bg-caramel" />
         <p className="font-serif text-[clamp(1.3rem,1.1rem+0.7vw,1.7rem)] leading-snug text-balance">
           {children}
         </p>
-      </Reveal>
-    </div>
+      </div>
+    </Reveal>
   );
 }
 

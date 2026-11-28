@@ -18,6 +18,9 @@ const delay = (ms: number) => ({ "--hero-delay": `${ms}ms` }) as CSSProperties;
  * centrada; a los costados, la misma foto desenfocada y fundida. Ubicación: la fachada
  * completa sin tanto zoom (pedido de Mati), con el banner del mismo tamaño que los demás.
  * Recibe la proporción de la foto (p. ej. "3/2"). En mobile, igual que el resto.
+ *
+ * `desktopPhoto` (desde md): otra foto para pantallas anchas, cuando la de mobile se corta
+ * demasiado en el formato apaisado (Ubicación: la fachada en mobile, el cartel en desktop).
  */
 export function PageBanner({
   photo,
@@ -25,9 +28,12 @@ export function PageBanner({
   intro,
   format = "full",
   whole,
+  desktopPhoto,
   children,
 }: {
   photo: PicSource;
+  /** Otra foto desde md (ver arriba). */
+  desktopPhoto?: PicSource;
   title: string;
   intro?: ReactNode;
   format?: "full" | "low";
@@ -72,7 +78,16 @@ export function PageBanner({
       )}
     >
       <div aria-hidden className="banner-media absolute inset-0 -z-20">
-        {whole ? (
+        {desktopPhoto ? (
+          <>
+            <div className="absolute inset-0 md:hidden">
+              <Pic source={photo} priority decorative sizes="100vw" />
+            </div>
+            <div className="absolute inset-0 hidden md:block">
+              <Pic source={desktopPhoto} decorative sizes="100vw" />
+            </div>
+          </>
+        ) : whole ? (
           <>
             {/* Costados: la misma foto, desenfocada (solo desde md). */}
             <div className="absolute inset-0 hidden scale-110 opacity-90 blur-2xl md:block">

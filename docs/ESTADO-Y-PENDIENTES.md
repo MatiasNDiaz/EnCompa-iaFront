@@ -142,3 +142,13 @@ revisar en [TRADUCCIONES.md](TRADUCCIONES.md).
   ahora también se amplían). Cierra con la X, con Escape y tocando o haciendo click fuera de
   la foto. Con varias fotos: deslizar con el dedo, flechas en pantalla y flechas del teclado.
   Mientras está abierto la página de atrás no se mueve.
+
+### Tarjetas, cartel y Ubicación (28-11)
+
+- Sin tarjetas montadas sobre las fotos: "Detrás de cada experiencia, hay conocimiento" (inicio)
+  y "En la cocina" (Formación) son ahora una sola tarjeta con la foto y el texto lado a lado
+  (en mobile, la foto arriba y el texto abajo). La foto se ve entera, sin nada encima.
+- Inicio · cartel con hiedra (mobile): la foto entera (contain), centrada, con los bordes
+  fundidos sobre la misma foto desenfocada; mantiene el efecto de fondo fijo. Desktop igual.
+- Ubicación: en desktop el banner usa la fachada desde la calle (la de frente se cortaba
+  demasiado en el formato ancho); en mobile sigue la fachada de frente.

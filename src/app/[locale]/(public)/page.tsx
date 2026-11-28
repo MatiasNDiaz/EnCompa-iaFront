@@ -54,7 +54,7 @@ export default async function HomePage() {
       <HomeWelcome text={content.home_hero?.content} lang={content.home_hero?.lang} />
       <HomeOffer content={content} />
       <HomeMoments block={content.moments} />
-      <FixedBackdrop photo="cartel-hiedra">
+      <FixedBackdrop photo="cartel-hiedra" wholeOnMobile>
         <ClaimScript write className="mx-auto max-w-3xl text-cream" />
       </FixedBackdrop>
       {/* Entre la foto del claim y el equipo, una sección blanca: "Hoy en En Compañía" si

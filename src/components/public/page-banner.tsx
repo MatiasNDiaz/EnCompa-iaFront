@@ -11,22 +11,28 @@ const delay = (ms: number) => ({ "--hero-delay": `${ms}ms` }) as CSSProperties;
  * - `full`: velo mínimo abajo (solo lo necesario para leer el título). 62 svh en
  *   desktop, 50 en mobile.
  * - `low`: igual, más bajo (40 svh). Carta y Novedades.
- * - `tall`: más alto en desktop y más bajo en mobile, para que una foto apaisada (3:2) se
- *   vea casi entera, sin el efecto de zoom. Ubicación (la fachada completa, pedido de Mati).
  * (El formato dividido —panel de color + foto— se sacó a pedido de Mati: no va.)
  * La foto es el LCP: prioridad y solo un zoom lento (CSS).
+ *
+ * `whole` (desde md): la foto entera, sin el recorte del banner ancho, a todo el alto y
+ * centrada; a los costados, la misma foto desenfocada y fundida. Ubicación: la fachada
+ * completa sin tanto zoom (pedido de Mati), con el banner del mismo tamaño que los demás.
+ * Recibe la proporción de la foto (p. ej. "3/2"). En mobile, igual que el resto.
  */
 export function PageBanner({
   photo,
   title,
   intro,
   format = "full",
+  whole,
   children,
 }: {
   photo: PicSource;
   title: string;
   intro?: ReactNode;
-  format?: "full" | "low" | "tall";
+  format?: "full" | "low";
+  /** Proporción de la foto para mostrarla entera desde md (ver arriba). */
+  whole?: `${number}/${number}`;
   children?: ReactNode;
 }) {
   const text = (
@@ -62,13 +68,27 @@ export function PageBanner({
         "relative isolate flex items-end overflow-hidden bg-espresso text-cream",
         format === "low"
           ? "min-h-[40svh] md:min-h-[min(40svh,26rem)]"
-          : format === "tall"
-            ? "min-h-[42svh] md:min-h-[min(84svh,60rem)]"
-            : "min-h-[50svh] md:min-h-[min(62svh,46rem)]",
+          : "min-h-[50svh] md:min-h-[min(62svh,46rem)]",
       )}
     >
       <div aria-hidden className="banner-media absolute inset-0 -z-20">
-        <Pic source={photo} priority decorative sizes="100vw" />
+        {whole ? (
+          <>
+            {/* Costados: la misma foto, desenfocada (solo desde md). */}
+            <div className="absolute inset-0 hidden scale-110 opacity-90 blur-2xl md:block">
+              <Pic source={photo} decorative sizes="30vw" />
+            </div>
+            {/* La foto entera, a todo el alto, con los bordes fundidos. */}
+            <div
+              style={{ "--whole": whole } as CSSProperties}
+              className="absolute inset-0 md:relative md:mx-auto md:[aspect-ratio:var(--whole)] md:h-full md:max-w-full md:[mask-image:linear-gradient(90deg,transparent,black_9%,black_91%,transparent)]"
+            >
+              <Pic source={photo} priority decorative sizes="(min-width: 768px) 70vw, 100vw" />
+            </div>
+          </>
+        ) : (
+          <Pic source={photo} priority decorative sizes="100vw" />
+        )}
       </div>
       {/* Velo apenas necesario: solo el tercio de abajo, donde va el título. */}
       <div

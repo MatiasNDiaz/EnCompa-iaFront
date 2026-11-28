@@ -42,8 +42,8 @@ export default async function ContactPage() {
     <>
       {/* La fachada completa: el cartel se lee entero de 390 a 1440 px (con el cartel de
           cerca, en el celular quedaba cortado y en desktop el título lo pisaba). */}
-      {/* `tall`: la foto se ve casi entera, sin tanto zoom (pedido de Mati). */}
-      <PageBanner photo="fachada-frente" format="tall" title={t("common.brand.locality")} />
+      {/* `whole`: la foto entera, sin tanto zoom; el banner, del mismo tamaño (pedido de Mati). */}
+      <PageBanner photo="fachada-frente" whole="3/2" title={t("common.brand.locality")} />
 
       <Section surface="cream" pad="none" untitled aria-label={t("location.label")}>
         <div className="container-site grid gap-10 pt-12 pb-20 md:grid-cols-12 md:gap-16 md:pt-16 md:pb-24">

@@ -1,7 +1,7 @@
 {
   "inicio": {
     "mobile": {
-      "height": 7867,
+      "height": 7561,
       "secs": [
         {
           "tag": "script",
@@ -79,9 +79,8 @@
           "bg": "rgb(254, 249, 237)",
           "ownBg": "rgb(254, 249, 237)",
           "fixed": false,
-          "h": 733,
+          "h": 427,
           "imgs": [
-            "d9395363-912e-4b77-a111-b1852240621a.webp",
             "5d0c67d5-4244-4b06-8e24-b0b56d9f002e.webp"
           ]
         },
@@ -110,7 +109,7 @@
       ]
     },
     "desktop": {
-      "height": 7087,
+      "height": 7033,
       "secs": [
         {
           "tag": "script",
@@ -188,9 +187,8 @@
           "bg": "rgb(254, 249, 237)",
           "ownBg": "rgb(254, 249, 237)",
           "fixed": false,
-          "h": 601,
+          "h": 548,
           "imgs": [
-            "d9395363-912e-4b77-a111-b1852240621a.webp",
             "5d0c67d5-4244-4b06-8e24-b0b56d9f002e.webp"
           ]
         },
@@ -221,7 +219,7 @@
   },
   "carta": {
     "mobile": {
-      "height": 3150,
+      "height": 3366,
       "secs": [
         {
           "tag": "div",
@@ -249,7 +247,7 @@
           "bg": "rgb(254, 249, 237)",
           "ownBg": "rgb(254, 249, 237)",
           "fixed": false,
-          "h": 1588,
+          "h": 1804,
           "imgs": [
             "latte-taza",
             "sandwiches.webp",
@@ -258,13 +256,14 @@
             "croquetas",
             "brindis-foto",
             "vasos-fila",
-            "patio-botellas"
+            "patio-botellas",
+            "8cb68db8-adcb-420d-9798-cf4f7397e7d1.webp"
           ]
         }
       ]
     },
     "desktop": {
-      "height": 2903,
+      "height": 3115,
       "secs": [
         {
           "tag": "div",
@@ -292,7 +291,7 @@
           "bg": "rgb(254, 249, 237)",
           "ownBg": "rgb(254, 249, 237)",
           "fixed": false,
-          "h": 1956,
+          "h": 2168,
           "imgs": [
             "latte-taza",
             "sandwiches.webp",
@@ -301,7 +300,8 @@
             "croquetas",
             "brindis-foto",
             "vasos-fila",
-            "patio-botellas"
+            "patio-botellas",
+            "8cb68db8-adcb-420d-9798-cf4f7397e7d1.webp"
           ]
         }
       ]
@@ -319,7 +319,7 @@
           "fixed": false,
           "h": 422,
           "imgs": [
-            "grupo-barra"
+            "equipo-riendo-banner.2ql_f15jgx40j.webp"
           ]
         },
         {
@@ -424,7 +424,7 @@
           "fixed": false,
           "h": 558,
           "imgs": [
-            "grupo-barra"
+            "equipo-riendo-banner.2ql_f15jgx40j.webp"
           ]
         },
         {
@@ -521,7 +521,7 @@
   },
   "formacion": {
     "mobile": {
-      "height": 5904,
+      "height": 7064,
       "secs": [
         {
           "tag": "header",
@@ -531,7 +531,7 @@
           "fixed": false,
           "h": 422,
           "imgs": [
-            "equipo-espalda-banner.1k8twwx0n7iku.webp"
+            "equipo-patio-banner.13xjpyl9fqkb-.webp"
           ]
         },
         {
@@ -592,15 +592,19 @@
           "bg": "rgb(254, 249, 237)",
           "ownBg": "rgb(254, 249, 237)",
           "fixed": false,
-          "h": 659,
+          "h": 1819,
           "imgs": [
-            "equipo-completo.01h0e9a35efbe.webp"
+            "equipo-completo.01h0e9a35efbe.webp",
+            "cocina-equipo.0qsetggfon57s.webp",
+            "cocina-bandejas.1_3v04w6sv1qj.webp",
+            "cocina-salsa.3jpdduzz7rf46.webp",
+            "cocina-mesada.00-boh91oq61k.webp"
           ]
         }
       ]
     },
     "desktop": {
-      "height": 5229,
+      "height": 6374,
       "secs": [
         {
           "tag": "header",
@@ -610,7 +614,7 @@
           "fixed": false,
           "h": 558,
           "imgs": [
-            "equipo-espalda-banner.1k8twwx0n7iku.webp"
+            "equipo-patio-banner.13xjpyl9fqkb-.webp"
           ]
         },
         {
@@ -671,9 +675,13 @@
           "bg": "rgb(254, 249, 237)",
           "ownBg": "rgb(254, 249, 237)",
           "fixed": false,
-          "h": 1015,
+          "h": 2160,
           "imgs": [
-            "equipo-completo.01h0e9a35efbe.webp"
+            "equipo-completo.01h0e9a35efbe.webp",
+            "cocina-equipo.0qsetggfon57s.webp",
+            "cocina-bandejas.1_3v04w6sv1qj.webp",
+            "cocina-salsa.3jpdduzz7rf46.webp",
+            "cocina-mesada.00-boh91oq61k.webp"
           ]
         }
       ]
@@ -691,7 +699,7 @@
           "fixed": false,
           "h": 422,
           "imgs": [
-            "patio-barra-hiedra"
+            "salon-banner.3ahpur9kr9__w.webp"
           ]
         },
         {
@@ -729,7 +737,7 @@
           "fixed": false,
           "h": 558,
           "imgs": [
-            "patio-barra-hiedra"
+            "salon-banner.3ahpur9kr9__w.webp"
           ]
         },
         {
@@ -759,7 +767,7 @@
   },
   "ubicacion": {
     "mobile": {
-      "height": 2998,
+      "height": 3027,
       "secs": [
         {
           "tag": "header",
@@ -778,7 +786,7 @@
           "bg": "rgb(254, 249, 237)",
           "ownBg": "rgb(254, 249, 237)",
           "fixed": false,
-          "h": 1397,
+          "h": 1425,
           "imgs": []
         }
       ]
@@ -811,7 +819,7 @@
   },
   "novedades": {
     "mobile": {
-      "height": 2287,
+      "height": 2371,
       "secs": [
         {
           "tag": "header",
@@ -819,9 +827,9 @@
           "bg": "rgb(72, 54, 41)",
           "ownBg": "rgb(72, 54, 41)",
           "fixed": false,
-          "h": 338,
+          "h": 422,
           "imgs": [
-            "brindis-foto"
+            "croquetas-banner.0epcisg9e2hy3.webp"
           ]
         },
         {
@@ -838,7 +846,7 @@
       ]
     },
     "desktop": {
-      "height": 1558,
+      "height": 1756,
       "secs": [
         {
           "tag": "header",
@@ -846,9 +854,9 @@
           "bg": "rgb(72, 54, 41)",
           "ownBg": "rgb(72, 54, 41)",
           "fixed": false,
-          "h": 360,
+          "h": 558,
           "imgs": [
-            "brindis-foto"
+            "croquetas-banner.0epcisg9e2hy3.webp"
           ]
         },
         {

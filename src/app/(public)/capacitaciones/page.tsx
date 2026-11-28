@@ -9,6 +9,7 @@ import { SectionTitle } from "@/components/editorial/section-title";
 import { Reveal } from "@/components/motion/reveal";
 import { FixedBackdrop } from "@/components/public/fixed-backdrop";
 import { PageBanner } from "@/components/public/page-banner";
+import { BrandIcon } from "@/components/shared/brand-icon";
 import { LightboxGallery, type LightboxItem } from "@/components/shared/lightbox-gallery";
 import { staggerDelay } from "@/config/motion";
 import { SITE } from "@/config/site";
@@ -138,6 +139,13 @@ function TrainingOpening({ training }: { training: Training }) {
       </div>
     </Section>
   );
+}
+
+/** "COCTELERÍA | TÉCNICA, CREATIVIDAD Y PERSONALIDAD" → "Técnica, creatividad y personalidad". */
+function smallTitle(title: string) {
+  const part = (title.split("|")[1] ?? title).trim();
+  const lower = part.toLocaleLowerCase("es");
+  return lower.charAt(0).toLocaleUpperCase("es") + lower.slice(1);
 }
 
 const iconOf = (training: Training) => (training.slug === "cocteleria" ? "copa" : "taza");
@@ -286,6 +294,18 @@ function TrainingModule({
         <div
           className={cn("md:col-span-6", reversed ? "md:order-1 md:col-start-1" : "md:col-start-7")}
         >
+          {/* Sin el título grande (va en la apertura crema de arriba): un título chico para
+              que el bloque no quede vacío (pedido de Mati). Texto oficial: la parte del
+              nombre de la capacitación después de "|" ("Técnica, creatividad y
+              personalidad"); si no tiene, el nombre entero. */}
+          {!titled && (
+            <Reveal className="mb-7 flex items-center gap-4">
+              <BrandIcon name={iconOf(training)} className="h-9 w-12 shrink-0 text-caramel" />
+              <h3 className="font-serif text-[clamp(1.6rem,1.2rem+1.2vw,2.2rem)] leading-tight italic">
+                {smallTitle(training.title)}
+              </h3>
+            </Reveal>
+          )}
           <div className="flex flex-col gap-4 text-muted-foreground">
             {toParagraphs(training.description)
               // El claim ya está en el hero, el fondo fijo del inicio y el footer.

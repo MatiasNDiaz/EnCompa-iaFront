@@ -65,6 +65,7 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 | Página realizada por | Website by | `common.footer.madeBy` |
 | En Compañía · Inicio | En Compañía · Home | `common.a11y.homeLink` |
 | Principal | Main | `common.a11y.mainNav` |
+| Cambiar idioma | Change language | `common.a11y.changeLanguage` |
 | Abrir menú | Open menu | `common.a11y.openMenu` |
 | Menú | Menu | `common.a11y.menu` |
 | Cerrar menú | Close menu | `common.a11y.closeMenu` |

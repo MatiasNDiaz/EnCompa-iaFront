@@ -1,10 +1,101 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 /**
  * Sitio bilingüe (Prompt 16): español sin prefijo, inglés en /en, sin redirigir por el
  * idioma del navegador; la cookie NEXT_LOCALE (la guarda el selector) recuerda la elección.
  * El panel /admin queda siempre en español.
  */
+
+// Ver public-site.spec.ts: sin smooth-scroll en los tests.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    document.documentElement.style.scrollBehavior = "auto";
+  });
+});
+
+const switcher = (page: Page) =>
+  page.getByRole("group", { name: /^(Cambiar idioma|Change language)$/ }).first();
+const localeCookie = async (page: Page) =>
+  (await page.context().cookies()).find((c) => c.name === "NEXT_LOCALE")?.value;
+
+test.describe("Idiomas · selector ES | EN", () => {
+  test("desktop: a la izquierda de 'Nuestra carta', con lang, hreflang y el activo marcado", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "en mobile va dentro del menú");
+    await page.goto("/nosotros");
+    const group = switcher(page);
+    await expect(group).toBeVisible();
+    await expect(group.locator('[aria-current="true"]')).toHaveAttribute("lang", "es-AR");
+    const english = group.getByRole("link", { name: "English" });
+    await expect(english).toHaveAttribute("lang", "en");
+    await expect(english).toHaveAttribute("hreflang", "en");
+    await expect(english).toHaveAttribute("href", "/en/nosotros");
+    // A la izquierda del botón "Nuestra carta".
+    const carta = page.getByRole("banner").getByRole("link", { name: "Nuestra carta" });
+    expect((await group.boundingBox())!.x).toBeLessThan((await carta.boundingBox())!.x);
+  });
+
+  test("cambia en el acto, conserva la ruta y el ?momento=, y la cookie recuerda la elección", async ({
+    page,
+    isMobile,
+  }) => {
+    const open = async () => {
+      if (isMobile) await page.getByRole("button", { name: /^(Abrir menú|Open menu)$/ }).click();
+    };
+    await page.goto("/carta?momento=manana");
+    await open();
+    await switcher(page).getByRole("link", { name: "English" }).click();
+    await expect(page).toHaveURL(/\/en\/carta\?momento=manana$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("h1")).toHaveText("Menu · Morning");
+    expect(await localeCookie(page)).toBe("en");
+    if (isMobile) await expect(page.getByRole("dialog")).toBeHidden();
+
+    // La próxima visita entra en inglés.
+    await page.goto("/nosotros");
+    await expect(page).toHaveURL(/\/en\/nosotros$/);
+
+    await open();
+    await switcher(page).getByRole("link", { name: "Español" }).click();
+    await expect(page).toHaveURL(/\/nosotros$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "es-AR");
+    expect(await localeCookie(page)).toBe("es");
+    await page.goto("/carta");
+    await expect(page).toHaveURL(/\/carta$/);
+  });
+
+  test("conserva el ancla y la posición en la página", async ({ page, isMobile }) => {
+    test.skip(isMobile, "misma lógica que en desktop");
+    await page.goto("/recorrido#barra");
+    await switcher(page).getByRole("link", { name: "English" }).click();
+    await expect(page).toHaveURL(/\/en\/recorrido#barra$/);
+    await expect(page.locator("#barra")).toBeInViewport();
+
+    await page.goto("/en/nosotros");
+    await page.evaluate(() => window.scrollTo(0, 2000));
+    // Clic directo (el de Playwright desplaza la página antes de hacer clic).
+    await switcher(page)
+      .getByRole("link", { name: "Español" })
+      .evaluate((el: HTMLElement) => el.click());
+    await expect(page).toHaveURL(/\/nosotros$/);
+    await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(2000);
+  });
+
+  test("mobile: dentro del menú, con áreas táctiles de 44 × 44 px", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "solo mobile");
+    await page.goto("/galeria");
+    await expect(switcher(page)).toBeHidden();
+    await page.getByRole("button", { name: "Abrir menú" }).click();
+    const english = page.getByRole("dialog").getByRole("link", { name: "English" });
+    await expect(english).toBeVisible();
+    const box = (await english.boundingBox())!;
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+  });
+});
+
 test.describe("Idiomas · rutas", () => {
   test("el español va sin prefijo y el inglés en /en, cada uno con su <html lang>", async ({
     page,
@@ -139,7 +230,8 @@ test.describe("Idiomas · sin español en /en", () => {
     await expect(page.locator("h1")).toHaveAttribute("lang", "es-AR");
     expect(await page.locator('article h3[lang="es-AR"]').count()).toBeGreaterThan(0);
     await page.goto("/carta/cafeteria");
-    await expect(page.locator('[lang="es-AR"]:not(html)')).toHaveCount(0);
+    // (La opción "ES" del selector de idioma lleva su propio lang: no es contenido.)
+    await expect(page.locator('main [lang="es-AR"], footer [lang="es-AR"]')).toHaveCount(0);
   });
 });
 

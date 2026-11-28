@@ -42,7 +42,8 @@ export function HomeToday({ special, news }: { special?: DailySpecial; news?: Ne
   if (cards.length === 0) return null;
 
   return (
-    <Section surface="cream" pad="lg" aria-labelledby="hoy">
+    // overflow-x-clip: la tarjeta de la derecha entra desde el costado (en 768 px se salía).
+    <Section surface="cream" pad="lg" aria-labelledby="hoy" className="overflow-x-clip">
       <div className="container-site">
         <SectionTitle id="hoy">{t("home.today.title")}</SectionTitle>
         <ul className="mt-12 grid gap-5 md:mt-14 md:grid-cols-2 md:gap-8">
@@ -54,7 +55,8 @@ export function HomeToday({ special, news }: { special?: DailySpecial; news?: Ne
             >
               <Link
                 href={card.href}
-                className="group grid h-full grid-cols-[38%_1fr] overflow-hidden rounded-2xl border border-border bg-card transition-shadow duration-500 hover:shadow-[0_18px_40px_-24px_rgb(72_54_41/0.6)] focus-visible:outline-offset-4"
+                // minmax(0,1fr): una palabra larga no ensancha la tarjeta (en 768 px se salía).
+                className="group grid h-full grid-cols-[38%_minmax(0,1fr)] overflow-hidden rounded-2xl border border-border bg-card transition-shadow duration-500 hover:shadow-[0_18px_40px_-24px_rgb(72_54_41/0.6)] focus-visible:outline-offset-4"
               >
                 <div className="relative min-h-40 overflow-hidden bg-secondary">
                   {card.photo && (
@@ -67,7 +69,7 @@ export function HomeToday({ special, news }: { special?: DailySpecial; news?: Ne
                 </div>
                 <div className="flex flex-col gap-2 p-5 md:p-7">
                   <p className="text-sm font-semibold tracking-wide text-olive">{card.label}</p>
-                  <h3 lang={contentLang} className="font-serif text-h3 leading-tight">
+                  <h3 lang={contentLang} className="font-serif text-h3 leading-tight hyphens-auto">
                     {card.title}
                   </h3>
                   {card.text && (

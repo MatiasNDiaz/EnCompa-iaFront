@@ -10,6 +10,7 @@ import { useTranslations } from "next-intl";
 import { ALL_NAV, withExtras, type NavExtras } from "@/config/site";
 import { cn } from "@/lib/utils";
 
+import { LocaleSwitcher } from "./locale-switcher";
 import { isActivePath } from "./nav-link";
 
 /**
@@ -60,7 +61,9 @@ export function MobileMenu({ extras }: { extras: NavExtras }) {
         )}
       >
         <div className="flex h-full w-[min(22rem,88vw)] flex-col bg-background px-6 pt-5 pb-8 shadow-2xl motion-safe:animate-in motion-safe:duration-300 motion-safe:slide-in-from-right">
-          <div className="flex items-center justify-end">
+          {/* ES | EN arriba a la izquierda, a la altura de la X (áreas de 44 × 44 px). */}
+          <div className="flex items-center justify-between">
+            <LocaleSwitcher variant="menu" onSwitch={close} className="-ml-2" />
             <button
               type="button"
               onClick={close}
@@ -84,22 +87,22 @@ export function MobileMenu({ extras }: { extras: NavExtras }) {
             {withExtras(ALL_NAV, extras)
               .filter((item) => item.href !== "/carta")
               .map((item) => {
-              const active = isActivePath(pathname, item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={close}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "border-b border-border py-4 font-serif text-[1.75rem] leading-tight transition-colors",
-                    active ? "text-olive" : "text-foreground hover:text-olive",
-                  )}
-                >
-                  {t(`nav.${item.key}`)}
-                </Link>
-              );
-            })}
+                const active = isActivePath(pathname, item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={close}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "border-b border-border py-4 font-serif text-[1.75rem] leading-tight transition-colors",
+                      active ? "text-olive" : "text-foreground hover:text-olive",
+                    )}
+                  >
+                    {t(`nav.${item.key}`)}
+                  </Link>
+                );
+              })}
           </nav>
         </div>
       </dialog>

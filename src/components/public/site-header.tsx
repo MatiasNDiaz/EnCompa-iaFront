@@ -7,12 +7,13 @@ import { linkButtonVariants } from "@/components/shared/link-button";
 import { MAIN_NAV, withExtras, type NavExtras } from "@/config/site";
 import { cn } from "@/lib/utils";
 
+import { LocaleSwitcher } from "./locale-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
 
 /**
- * Barra minimalista. Mobile: logo centrado y menú. Desde md: logo a la izquierda,
- * navegación y "Nuestra carta" destacado.
+ * Barra minimalista. Mobile: logo centrado y menú (con el selector de idioma adentro).
+ * Desde md: logo a la izquierda, navegación, ES | EN y "Nuestra carta" destacado.
  * `extras`: suma "Novedades" solo si hay alguna publicada.
  */
 export function SiteHeader({ extras }: { extras: NavExtras }) {
@@ -31,10 +32,7 @@ export function SiteHeader({ extras }: { extras: NavExtras }) {
         </Link>
 
         {/* Completa recién desde xl: con "Novedades" no entra en 1024 px. */}
-        <nav
-          aria-label={t("a11y.mainNav")}
-          className="hidden items-center gap-6 xl:flex 2xl:gap-9"
-        >
+        <nav aria-label={t("a11y.mainNav")} className="hidden items-center gap-6 xl:flex 2xl:gap-9">
           {withExtras(MAIN_NAV, extras)
             .filter((item) => item.href !== "/carta")
             .map((item) => (
@@ -44,6 +42,8 @@ export function SiteHeader({ extras }: { extras: NavExtras }) {
 
         {/* contents en mobile: la cuenta y el menú pasan a ser columnas de la grilla. */}
         <div className="contents md:flex md:items-center md:gap-2">
+          {/* ES | EN a la izquierda de "Nuestra carta" (en mobile va dentro del menú). */}
+          <LocaleSwitcher className="hidden md:mr-3 md:flex" />
           <Link
             href="/carta"
             className={cn(

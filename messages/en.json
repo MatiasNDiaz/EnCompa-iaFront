@@ -73,6 +73,7 @@
     "a11y": {
       "homeLink": "En Compañía · Home",
       "mainNav": "Main",
+      "changeLanguage": "Change language",
       "openMenu": "Open menu",
       "menu": "Menu",
       "closeMenu": "Close menu",

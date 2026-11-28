@@ -55,7 +55,7 @@ export function HomeTeam({
           delay={160}
           className={cn(
             card,
-            "relative z-10 mx-4 -mt-16 rounded-[5px] px-6 py-9 shadow-[0_30px_60px_-30px_rgb(30_22_16/0.65)] sm:mx-10 sm:px-10 md:col-span-6 md:col-start-7 md:row-start-1 md:mx-0 md:mt-0 md:px-12 md:py-14",
+            "relative z-10 mx-4 -mt-16 rounded-[5px] px-6 py-9 shadow-[0_30px_60px_-30px_rgb(30_22_16/0.65)] sm:mx-10 sm:px-10 md:col-span-6 md:col-start-7 md:row-start-1 md:mx-0 md:mt-0 md:px-8 md:py-14 lg:px-12",
           )}
         >
           <SectionTitle id="equipo" className="max-w-md">

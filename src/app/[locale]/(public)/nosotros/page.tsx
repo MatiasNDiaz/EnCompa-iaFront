@@ -73,7 +73,8 @@ export default async function AboutPage() {
       )}
 
       {values?.items && values.items.length > 0 && (
-        <Section surface="olive" aria-labelledby="valores">
+        // Oliva liso con pocas tazas, copas y platos blancos de fondo (pedido de Mati).
+        <Section surface="olive" aria-labelledby="valores" className="pattern-blanco">
           <div className="container-site">
             <SectionTitle id="valores" lang={values.lang}>
               {values.title}

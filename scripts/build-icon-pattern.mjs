@@ -42,3 +42,16 @@ const tile = (wide, narrow, file) => {
 
 const BROWN = "#33251b";
 tile(icon("taza", BROWN), icon("copa", BROWN), "patron-cafe-tragos.svg");
+
+// - patron-blanco-espaciado.svg: una taza, una copa y un plato en blanco translúcido,
+//   bien separados (azulejo grande), sobre oliva (Nosotros · valores). Pedido de Mati:
+//   fondo liso, con solo los íconos necesarios para que no se vea vacío.
+const WIDE = 560;
+const WHITE = "#ffffff";
+const sparse = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDE}" height="${WIDE}" viewBox="0 0 ${WIDE} ${WIDE}">${[
+  place(icon("taza", WHITE, 0.1), 46, 58, 118, -8),
+  place(icon("copa", WHITE, 0.1), 372, 196, 78, 9),
+  place(icon("plato", WHITE, 0.1), 118, 384, 120, 6),
+].join("")}</svg>`;
+writeFileSync("public/images/brand/patron-blanco-espaciado.svg", sparse);
+console.log("ok", "patron-blanco-espaciado.svg", Math.round(sparse.length / 1024), "KB");

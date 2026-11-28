@@ -585,6 +585,12 @@ html:has([data-sticky-save]) {
   );
   color: var(--color-cream);
 }
+/* Oliva liso con pocas tazas, copas y platos en blanco translúcido (pedido de Mati: que
+   no se vea vacío). Azulejo grande: scripts/build-icon-pattern.mjs. */
+.surface-olive.pattern-blanco {
+  background-image: url("/images/brand/patron-blanco-espaciado.svg");
+  background-size: 560px 560px;
+}
 /* Terracota con su textura. El fondo base va un poco oscurecido con espresso para que el
    texto crema llegue a 4,8:1 (con el terracota puro da 4:1 y solo sirve para títulos). */
 .surface-terracotta {

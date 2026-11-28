@@ -58,7 +58,8 @@ export function HomeToday({ special, news }: { special?: DailySpecial; news?: Ne
                 // minmax(0,1fr): una palabra larga no ensancha la tarjeta (en 768 px se salía).
                 className="group grid h-full grid-cols-[38%_minmax(0,1fr)] overflow-hidden rounded-2xl border border-border bg-card transition-shadow duration-500 hover:shadow-[0_18px_40px_-24px_rgb(72_54_41/0.6)] focus-visible:outline-offset-4"
               >
-                <div className="relative min-h-40 overflow-hidden bg-secondary">
+                {/* lang: el alt de la foto es el título cargado en el panel (en español). */}
+                <div lang={contentLang} className="relative min-h-40 overflow-hidden bg-secondary">
                   {card.photo && (
                     <Pic
                       source={card.photo}

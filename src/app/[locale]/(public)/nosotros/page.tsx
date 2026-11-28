@@ -15,8 +15,6 @@ import { BrandLogo } from "@/components/shared/brand-logo";
 import { staggerDelay } from "@/config/motion";
 import { getSiteContent, type SiteContentBlock } from "@/features/institutional/queries";
 import { toParagraphs } from "@/lib/text";
-import { useContentLang } from "@/i18n/content-lang";
-import { getContentLang } from "@/i18n/content-lang-server";
 import { pageMetadata } from "@/i18n/metadata";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
@@ -38,11 +36,7 @@ export async function generateMetadata({
  * Misión (terracota) y valores (verde) ya no van pegadas. Textos oficiales sin cambios.
  */
 export default async function AboutPage() {
-  const [t, content, contentLang] = await Promise.all([
-    getTranslations("about"),
-    getSiteContent(),
-    getContentLang(),
-  ]);
+  const [t, content] = await Promise.all([getTranslations("about"), getSiteContent()]);
   const { history, essence, mission, vision, values, differentiation, name_meaning, experience } =
     content;
 
@@ -55,7 +49,7 @@ export default async function AboutPage() {
       {history?.quote && (
         <FixedBackdrop photo="salon-lleno">
           <BackdropQuote>
-            <span lang={contentLang}>«{history.quote}»</span>
+            <span lang={history.lang}>«{history.quote}»</span>
           </BackdropQuote>
         </FixedBackdrop>
       )}
@@ -71,7 +65,7 @@ export default async function AboutPage() {
       {values?.items && values.items.length > 0 && (
         <Section surface="olive" aria-labelledby="valores">
           <div className="container-site">
-            <SectionTitle id="valores" lang={contentLang}>
+            <SectionTitle id="valores" lang={values.lang}>
               {values.title}
             </SectionTitle>
             <ol className="mt-12 grid gap-x-12 gap-y-6 sm:grid-cols-2 md:mt-14 md:gap-y-8 lg:grid-cols-3">
@@ -86,12 +80,12 @@ export default async function AboutPage() {
                     {String(i + 1).padStart(2, "0")}
                   </p>
                   <h3
-                    lang={contentLang}
+                    lang={values.lang}
                     className="mt-2 font-sans text-sm font-semibold tracking-[0.14em]"
                   >
                     {item.title}
                   </h3>
-                  <p lang={contentLang} className="mt-3">
+                  <p lang={values.lang} className="mt-3">
                     {item.description}
                   </p>
                 </Reveal>
@@ -117,7 +111,6 @@ export default async function AboutPage() {
  */
 function MissionVision({ blocks }: { blocks: (SiteContentBlock | undefined)[] }) {
   const t = useTranslations("about");
-  const contentLang = useContentLang();
   const items = blocks.filter((b): b is SiteContentBlock => Boolean(b));
   return (
     <Section surface="terracotta" aria-label={t("missionVisionLabel")} className="overflow-x-clip">
@@ -130,12 +123,12 @@ function MissionVision({ blocks }: { blocks: (SiteContentBlock | undefined)[] })
         <div className="flex flex-col gap-12 md:col-span-6 md:gap-14">
           {items.map((block) => (
             <div key={block.section}>
-              <SectionTitle id={block.section} lang={contentLang}>
+              <SectionTitle id={block.section} lang={block.lang}>
                 {block.title}
               </SectionTitle>
               <Reveal
                 as="p"
-                lang={contentLang}
+                lang={block.lang}
                 className="mx-auto mt-6 max-w-xl text-center font-serif text-[1.35rem] leading-snug md:text-[1.7rem]"
               >
                 {block.content}
@@ -174,7 +167,6 @@ function EssenceAndDifference({
 }) {
   const t = useTranslations("about");
   const tp = useTranslations("photos");
-  const contentLang = useContentLang();
   const rows = [
     essence && {
       id: "esencia",
@@ -227,11 +219,11 @@ function EssenceAndDifference({
                   photoLeft ? "md:order-2" : "md:order-1 md:col-start-1",
                 )}
               >
-                <SectionTitle id={row.id} icon={row.icon} lang={contentLang}>
+                <SectionTitle id={row.id} icon={row.icon} lang={row.block.lang}>
                   {row.block.title}
                 </SectionTitle>
                 <div
-                  lang={contentLang}
+                  lang={row.block.lang}
                   className="mx-auto mt-6 flex max-w-[62ch] flex-col gap-3 text-[0.95rem] leading-relaxed text-muted-foreground"
                 >
                   {toParagraphs(row.block.content).map((paragraph, j) => (
@@ -241,7 +233,7 @@ function EssenceAndDifference({
                   ))}
                 </div>
                 {row.block.quote && (
-                  <PullQuote size="md" lang={contentLang} className="mx-auto mt-8 max-w-[62ch]">
+                  <PullQuote size="md" lang={row.block.lang} className="mx-auto mt-8 max-w-[62ch]">
                     {row.block.quote}
                   </PullQuote>
                 )}
@@ -260,7 +252,7 @@ function EssenceAndDifference({
  * Letra capital en el primer párrafo; un número romano fino acompaña cada capítulo.
  */
 function History({ block }: { block: SiteContentBlock }) {
-  const contentLang = useContentLang();
+  const contentLang = block.lang;
   const p = toParagraphs(block.content);
   // photo: una foto · [varias]: polaroids.
   type Chapter = { paragraphs: string[]; photo: PicSource | PicSource[] };
@@ -357,7 +349,7 @@ function History({ block }: { block: SiteContentBlock }) {
 
 /** ¿Qué significa En Compañía?: título centrado, la foto de la barra y 3 palabras grandes. */
 function NameMeaning({ block }: { block: SiteContentBlock }) {
-  const contentLang = useContentLang();
+  const contentLang = block.lang;
   if (!block.items?.length) return null;
   return (
     <Section surface="cream" aria-labelledby="significado" className="overflow-x-clip">
@@ -403,7 +395,7 @@ function NameMeaning({ block }: { block: SiteContentBlock }) {
 /** La experiencia: cada momento (Bienvenido · A gusto · Con ganas de volver) con su foto. */
 function Experience({ block }: { block: SiteContentBlock }) {
   const t = useTranslations("about");
-  const contentLang = useContentLang();
+  const contentLang = block.lang;
   if (!block.items?.length) return null;
   // Bienvenido: los dos chicos en la barra · A gusto: la moza sirviendo a la mesa · Con
   // ganas de volver: la gente en el patio, bajo el cartel.

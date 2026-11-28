@@ -12,6 +12,7 @@ import cafeCappuccinoCroissants from "../../../public/images/sesion/cafe-cappucc
 import cocinaEquipoTrabajando from "../../../public/images/sesion/cocina-equipo-trabajando.webp";
 import equipoCamisa from "../../../public/images/sesion/equipo-camisa.webp";
 import equipoCompleto from "../../../public/images/sesion/equipo-completo.webp";
+import equipoEspaldaBanner from "../../../public/images/sesion/equipo-espalda-banner.webp";
 import equipoRondaCuadernos from "../../../public/images/sesion/equipo-ronda-cuadernos.webp";
 import equipoRondaPatio from "../../../public/images/sesion/equipo-ronda-patio.webp";
 import equipoSillonSonrisas from "../../../public/images/sesion/equipo-sillon-sonrisas.webp";
@@ -91,5 +92,10 @@ export const FORMATION_PHOTOS = {
   identidad: {
     image: equipoCamisa,
     alt: "Camisa del equipo con el logo y la frase «Donde los encuentros saben mejor»",
+  },
+  /** 2400×1600 · banner de Formación (foto 34): el equipo en el salón, uno de espaldas. */
+  banner: {
+    image: equipoEspaldaBanner,
+    alt: "El equipo de En Compañía en el salón; uno, de espaldas, con el logo en la camisa",
   },
 } satisfies Record<string, SessionPhoto>;

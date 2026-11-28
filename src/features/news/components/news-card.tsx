@@ -86,6 +86,7 @@ export function NewsCard({
         </p>
       )}
       <Heading
+        id={preview ? undefined : `${post.slug}-title`}
         lang={post.title ? contentLang : undefined}
         // El interlineado va DESPUÉS del tamaño: tailwind-merge descarta un leading-* que
         // queda antes de un text-* (el tamaño de Tailwind también fija el interlineado).
@@ -201,7 +202,9 @@ export function NewsCard({
   return (
     <article
       id={preview ? undefined : post.slug}
-      aria-label={post.title}
+      // Nombre = el título visible (marcado en español en /en); en la vista previa, el texto.
+      aria-labelledby={preview ? undefined : `${post.slug}-title`}
+      aria-label={preview ? post.title : undefined}
       className="@container scroll-mt-28"
     >
       {card}

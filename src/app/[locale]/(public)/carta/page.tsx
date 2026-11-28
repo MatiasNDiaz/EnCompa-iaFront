@@ -98,7 +98,7 @@ export default async function MenuPage({ searchParams }: PageProps<"/[locale]/ca
               <>
                 {tagline && (
                   <p
-                    lang={contentLang}
+                    lang={content.moments?.lang}
                     className="font-serif text-2xl text-foreground italic md:text-3xl"
                   >
                     {tagline}

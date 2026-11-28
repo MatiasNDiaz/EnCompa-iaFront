@@ -3,16 +3,14 @@ import { useTranslations } from "next-intl";
 import { PhotoDuo } from "@/components/editorial/photo-duo";
 import { Section } from "@/components/editorial/section";
 import { Reveal } from "@/components/motion/reveal";
-import { useContentLang } from "@/i18n/content-lang";
 
 /**
  * Bienvenida oficial ("Hay lugares a los que siempre dan ganas de volver…"): el texto a
  * la izquierda y dos fotos superpuestas a la derecha (el café con medialunas, entera).
  * En mobile, las fotos arriba.
  */
-export function HomeWelcome({ text }: { text?: string | null }) {
+export function HomeWelcome({ text, lang }: { text?: string | null; lang?: string }) {
   const t = useTranslations("home");
-  const contentLang = useContentLang();
   if (!text) return null;
 
   return (
@@ -29,7 +27,7 @@ export function HomeWelcome({ text }: { text?: string | null }) {
         </div>
         <Reveal variant="left" className="md:order-1 md:col-span-6">
           <p
-            lang={contentLang}
+            lang={lang}
             className="font-serif text-[clamp(1.6rem,1.2rem+1.6vw,2.5rem)] leading-[1.3] text-balance"
           >
             {text}

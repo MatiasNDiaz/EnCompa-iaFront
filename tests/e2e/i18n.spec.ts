@@ -217,11 +217,39 @@ test.describe("Idiomas · sin español en /en", () => {
           const text = (walker.currentNode.textContent ?? "").replace(PROPER_NAMES, "").trim();
           if (SPANISH.test(text)) hits.push(text.slice(0, 80));
         }
+        // También lo que no se ve pero se lee: alt, aria-label, title, placeholder.
+        for (const el of document.querySelectorAll("[alt], [aria-label], [title], [placeholder]")) {
+          if (el.closest('[lang^="es"]')) continue;
+          for (const attr of ["alt", "aria-label", "title", "placeholder"]) {
+            const value = (el.getAttribute(attr) ?? "").replace(PROPER_NAMES, "");
+            if (SPANISH.test(value)) hits.push(`${attr}="${value.slice(0, 70)}"`);
+          }
+        }
         return hits;
       });
       expect(found, `texto en español fuera de lang="es-AR" en ${path}`).toEqual([]);
     });
   }
+
+  test("lo que no se edita desde el panel (textos institucionales, formaciones) sale en inglés", async ({
+    page,
+  }) => {
+    await page.goto("/en");
+    await expect(page.locator("h1")).toHaveText("Where gatherings taste better.");
+    await expect(page.locator("h1")).not.toHaveAttribute("lang", /./);
+    await expect(page.getByRole("heading", { name: "One place, different moments" })).toBeVisible();
+    await page.goto("/en/nosotros");
+    await expect(page.getByRole("heading", { name: "A story born around a table" })).toBeVisible();
+    // En Nosotros todo es institucional: nada queda marcado en español.
+    await expect(page.locator('main [lang="es-AR"]')).toHaveCount(0);
+    await page.goto("/en/capacitaciones");
+    await expect(page.getByRole("heading", { name: "Coffee is also knowledge" })).toBeVisible();
+    await expect(page.locator('main [lang="es-AR"]')).toHaveCount(0);
+    await page.goto("/en/carta?momento=manana");
+    await expect(page.getByText("Coffee and pastries")).toBeVisible();
+    await page.goto("/en/contacto");
+    await expect(page.locator("#horarios")).toContainText("Monday");
+  });
 
   test("el contenido de la base va marcado con lang=es-AR en /en, y sin marca en español", async ({
     page,
@@ -232,6 +260,71 @@ test.describe("Idiomas · sin español en /en", () => {
     await page.goto("/carta/cafeteria");
     // (La opción "ES" del selector de idioma lleva su propio lang: no es contenido.)
     await expect(page.locator('main [lang="es-AR"], footer [lang="es-AR"]')).toHaveCount(0);
+  });
+});
+
+test.describe("Idiomas · SEO", () => {
+  const href = (page: Page, selector: string) =>
+    page.locator(selector).first().getAttribute("href");
+
+  for (const [es, en] of [
+    ["/", "/en"],
+    ["/nosotros", "/en/nosotros"],
+    ["/carta", "/en/carta"],
+    ["/carta/cafeteria", "/en/carta/cafeteria"],
+  ]) {
+    test(`${en}: canónica, hreflang es-AR / en / x-default y og:locale`, async ({ page }) => {
+      for (const [path, ogLocale] of [
+        [es, "es_AR"],
+        [en, "en_US"],
+      ]) {
+        await page.goto(path);
+        expect(new URL((await href(page, 'link[rel="canonical"]'))!).pathname).toBe(path);
+        for (const [lang, target] of [
+          ["es-AR", es],
+          ["en", en],
+          ["x-default", es],
+        ])
+          expect(
+            new URL((await href(page, `link[rel="alternate"][hreflang="${lang}"]`))!).pathname,
+          ).toBe(target);
+        await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
+          "content",
+          ogLocale,
+        );
+      }
+    });
+  }
+
+  test("el sitemap tiene las dos versiones de cada página, con sus hreflang, y no /admin", async ({
+    request,
+  }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    for (const path of ["", "/nosotros", "/carta", "/carta/cafeteria", "/recorrido"]) {
+      expect(xml).toContain(`<loc>http://localhost:3000${path}</loc>`);
+      expect(xml).toContain(`<loc>http://localhost:3000/en${path}</loc>`);
+    }
+    expect(xml).toContain('hreflang="x-default"');
+    expect(xml).toContain('hreflang="en" href="http://localhost:3000/en/nosotros"');
+    expect(xml).not.toContain("/admin");
+  });
+
+  test("JSON-LD del local en el idioma de la página (la dirección no cambia)", async ({ page }) => {
+    const jsonLd = async () =>
+      JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+    await page.goto("/");
+    const es = await jsonLd();
+    await page.goto("/en");
+    const en = await jsonLd();
+    expect(es.description).toContain("Donde los encuentros saben mejor");
+    expect(en.description).toContain("Where gatherings taste better");
+    expect(new URL(en.url).pathname).toBe("/en");
+    expect(en.address).toEqual(es.address);
+  });
+
+  test("el panel no entra a buscadores", async ({ page }) => {
+    await page.goto("/admin/login");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   });
 });
 

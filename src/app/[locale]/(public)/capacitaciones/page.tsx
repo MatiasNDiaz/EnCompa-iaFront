@@ -18,8 +18,6 @@ import { getSiteContent, type SiteContentMap } from "@/features/institutional/qu
 import { getTrainings, type Training } from "@/features/trainings/queries";
 import { getMediaUrl } from "@/lib/storage/media";
 import { toParagraphs } from "@/lib/text";
-import { useContentLang } from "@/i18n/content-lang";
-import { getContentLang } from "@/i18n/content-lang-server";
 import { pageMetadata } from "@/i18n/metadata";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
@@ -36,10 +34,10 @@ export async function generateMetadata({
  * null si no está cargado (se usa el texto de respaldo de messages).
  */
 function introFrom(content: SiteContentMap) {
-  const paragraph = toParagraphs(content.essence?.content).find((p) => p.includes("equipo"));
+  const paragraph = toParagraphs(content.essence?.content).find((p) => /\b(equipo|team)\b/.test(p));
   if (!paragraph) return null;
-  const text = paragraph.replace(/^Por eso,\s*/i, "");
-  return text.charAt(0).toLocaleUpperCase("es") + text.slice(1);
+  const text = paragraph.replace(/^(Por eso,|That's why,?)\s*/i, "");
+  return text.charAt(0).toLocaleUpperCase() + text.slice(1);
 }
 
 const barraCafe = SESSION_SPACE.find((s) => s.id === "barra-cafe")!;
@@ -96,11 +94,10 @@ const toItem = (entry: PhotoId | ModuleItem, tp: PhotoT): LightboxItem =>
  * Textos oficiales: la intro sale de "Nuestra esencia", las capacitaciones de `trainings`.
  */
 export default async function TrainingsPage() {
-  const [t, content, trainings, contentLang] = await Promise.all([
+  const [t, content, trainings] = await Promise.all([
     getTranslations("training"),
     getSiteContent(),
     getTrainings(),
-    getContentLang(),
   ]);
   const intro = introFrom(content);
   const cafe = trainings.find((t) => t.slug === "cafe") ?? trainings[0];
@@ -108,7 +105,15 @@ export default async function TrainingsPage() {
 
   return (
     <>
-      <PageBanner photo="barra-en-accion" title={t("bannerTitle")} />
+      {/* El equipo en el salón, uno de espaldas con el logo (pedido de Mati). */}
+      <PageBanner
+        photo={{
+          image: FORMATION_PHOTOS.banner.image,
+          alt: FORMATION_PHOTOS.banner.alt,
+          altKey: "formation.banner",
+        }}
+        title={t("bannerTitle")}
+      />
 
       {/* La intro abre la sección de Café (sin bloque de color pegado al banner). */}
       {cafe && (
@@ -116,7 +121,7 @@ export default async function TrainingsPage() {
           training={cafe}
           surface="cream"
           intro={intro ?? t("introFallback")}
-          introLang={intro ? contentLang : undefined}
+          introLang={intro ? content.essence?.lang : undefined}
         />
       )}
 
@@ -140,7 +145,7 @@ export default async function TrainingsPage() {
 function TrainingOpening({ training }: { training: Training }) {
   const t = useTranslations("training");
   const tp = useTranslations("photos");
-  const contentLang = useContentLang();
+  const contentLang = training.lang;
   const gallery = galleryOf(training, tp as PhotoT);
   return (
     <Section surface="cream" aria-labelledby={`${training.slug}-title`} className="overflow-x-clip">
@@ -249,7 +254,8 @@ function TrainingModule({
 }) {
   const t = useTranslations("training");
   const tp = useTranslations("photos") as PhotoT;
-  const contentLang = useContentLang();
+  const claim = useTranslations("common.brand")("claim");
+  const contentLang = training.lang;
   const details = [
     { label: t("details.organization"), value: training.organization },
     { label: t("details.instructor"), value: training.instructor },
@@ -362,7 +368,7 @@ function TrainingModule({
           <div lang={contentLang} className="flex flex-col gap-4 text-muted-foreground">
             {toParagraphs(training.description)
               // El claim ya está en el hero, el fondo fijo del inicio y el footer.
-              .filter((paragraph) => !paragraph.includes(SITE.claim))
+              .filter((paragraph) => !paragraph.includes(SITE.claim) && !paragraph.includes(claim))
               .map((paragraph, i) => (
                 <Reveal
                   as="p"

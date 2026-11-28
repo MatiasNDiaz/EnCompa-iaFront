@@ -63,6 +63,8 @@ export function SpecialShowcase({
       <div className="flex w-full flex-col @3xl:grid @3xl:grid-cols-[1.1fr_1fr]">
         <div
           data-curtain-image=""
+          // El alt de la foto es el título cargado en el panel (en español).
+          lang={contentLang}
           className="relative min-h-[18rem] flex-1 overflow-hidden bg-[color-mix(in_oklab,var(--color-espresso)_80%,var(--color-olive))] @3xl:min-h-0"
         >
           {special.imageUrl ? (

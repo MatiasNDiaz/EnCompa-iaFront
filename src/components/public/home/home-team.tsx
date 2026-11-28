@@ -8,7 +8,6 @@ import { Reveal } from "@/components/motion/reveal";
 import { BrandIcon } from "@/components/shared/brand-icon";
 import { LinkButton } from "@/components/shared/link-button";
 import type { Training } from "@/features/trainings/queries";
-import { useContentLang } from "@/i18n/content-lang";
 import { cn } from "@/lib/utils";
 
 /**
@@ -26,7 +25,7 @@ export function HomeTeam({
   surface: "cream" | "espresso";
 }) {
   const t = useTranslations("home.team");
-  const contentLang = useContentLang();
+  const tp = useTranslations("photos");
   if (trainings.length === 0) return null;
   const card = surface === "espresso" ? "surface-cream" : "surface-espresso";
 
@@ -43,7 +42,7 @@ export function HomeTeam({
             <Pic
               source={{
                 image: FORMATION_PHOTOS.completo.image,
-                alt: FORMATION_PHOTOS.completo.alt,
+                alt: tp("formation.completo"),
               }}
               sizes="(min-width: 1344px) 860px, (min-width: 768px) 64vw, 100vw"
             />
@@ -68,7 +67,7 @@ export function HomeTeam({
                   name={training.slug === "cocteleria" ? "copa" : "taza"}
                   className="h-10 w-10 shrink-0 text-(--title-icon)"
                 />
-                <div lang={contentLang}>
+                <div lang={training.lang}>
                   {/* Las dos en mayúsculas (pedido de Mati), sin tocar el dato cargado. */}
                   <h3 className="font-serif text-[1.3rem] leading-tight tracking-[0.03em] uppercase">
                     {training.title}

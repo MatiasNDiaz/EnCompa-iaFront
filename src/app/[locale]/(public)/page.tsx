@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { ClaimScript } from "@/components/editorial/claim-script";
 import { rhythm } from "@/components/editorial/rhythm";
 import { FixedBackdrop } from "@/components/public/fixed-backdrop";
@@ -16,6 +18,12 @@ import { getPublishedNews } from "@/features/news/queries";
 import { getSiteSettings } from "@/features/settings/queries";
 import { getPublishedSpecials } from "@/features/specials/queries";
 import { getTrainings } from "@/features/trainings/queries";
+import { alternatesFor, toLocale } from "@/i18n/metadata";
+
+/** Título y descripción por defecto (layout); acá, la canónica y el hreflang del inicio. */
+export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
+  return { alternates: alternatesFor("/", toLocale((await params).locale)) };
+}
 
 /**
  * Inicio (Prompt 15). Patrón de fondos: hero → BLANCO → color → BLANCO → … → BLANCO:
@@ -55,7 +63,7 @@ export default async function HomePage() {
     <>
       <LocalBusinessJsonLd settings={settings} />
       <HomeHero heroPath={settings?.hero_media_path ?? null} content={content.home_hero} />
-      <HomeWelcome text={content.home_hero?.content} />
+      <HomeWelcome text={content.home_hero?.content} lang={content.home_hero?.lang} />
       <HomeOffer content={content} />
       <HomeMoments block={content.moments} />
       <FixedBackdrop photo="cartel-hiedra">

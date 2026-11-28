@@ -51,10 +51,11 @@ const normalize = (text: string) =>
  * Si el texto se edita y ya no empieza con el momento, se usa el orden como respaldo.
  */
 export function momentFromTitle(title: string, index: number): MomentDefinition | null {
+  // En español o en inglés (el contenido institucional se traduce en /en).
   const head = normalize(title.split("·")[0] ?? "");
-  if (head.includes("manana")) return MOMENTS[0];
-  if (head.includes("mediodia")) return MOMENTS[1];
-  if (head.includes("tarde") || head.includes("noche")) return MOMENTS[2];
+  if (head.includes("manana") || head.includes("morning")) return MOMENTS[0];
+  if (head.includes("mediodia") || head.includes("midday")) return MOMENTS[1];
+  if (/tarde|noche|afternoon|evening/.test(head)) return MOMENTS[2];
   return MOMENTS[index] ?? null;
 }
 

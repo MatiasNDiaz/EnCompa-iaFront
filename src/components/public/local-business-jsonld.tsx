@@ -1,19 +1,27 @@
+import { useLocale, useTranslations } from "next-intl";
+
 import { SITE } from "@/config/site";
 import { getSocialLinks } from "@/features/settings/format";
 import type { SiteSettings } from "@/features/settings/queries";
+import { localizedPath, toLocale } from "@/i18n/metadata";
 
 /**
  * Datos estructurados schema.org SOLO con datos reales cargados: hoy nombre, url y
  * logo; dirección, teléfono y redes se agregan solos cuando el admin los cargue.
+ * En el idioma de la página: la url y la descripción cambian con el idioma; la dirección,
+ * el teléfono y los nombres quedan iguales.
  */
 export function LocalBusinessJsonLd({ settings }: { settings: SiteSettings | null }) {
+  const locale = toLocale(useLocale());
+  const t = useTranslations("meta");
   const sameAs = getSocialLinks(settings).map((s) => s.href);
 
   const data = {
     "@context": "https://schema.org",
     "@type": ["CafeOrCoffeeShop", "BarOrPub"],
     name: settings?.business_name ?? SITE.name,
-    url: SITE.url,
+    description: t("defaultDescription"),
+    url: new URL(localizedPath("/", locale), SITE.url).toString(),
     // Logo 2026 (PNG: los buscadores no siempre aceptan SVG).
     logo: new URL(
       "/images/imagenes-actualizadas/logos-2026-actualizados/horizontal-verde_1976x784.png",

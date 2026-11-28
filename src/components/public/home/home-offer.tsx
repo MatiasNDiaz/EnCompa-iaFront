@@ -8,7 +8,6 @@ import { Section } from "@/components/editorial/section";
 import { SectionTitle } from "@/components/editorial/section-title";
 import { BrandIcon, type BrandIconName } from "@/components/shared/brand-icon";
 import type { SiteContentBlock, SiteContentMap } from "@/features/institutional/queries";
-import { useContentLang } from "@/i18n/content-lang";
 import { getMediaUrl } from "@/lib/storage/media";
 
 const OFFERS: {
@@ -44,7 +43,6 @@ export const hasOffer = (content: SiteContentMap) => offerBlocks(content).length
 
 export function HomeOffer({ content }: { content: SiteContentMap }) {
   const t = useTranslations();
-  const contentLang = useContentLang();
   const blocks = offerBlocks(content);
   if (blocks.length === 0) return null;
 
@@ -100,16 +98,16 @@ export function HomeOffer({ content }: { content: SiteContentMap }) {
                   </div>
                   <div className="flex flex-1 flex-col px-6 pt-5 pb-6 md:px-7 md:pb-7">
                     <BrandIcon name={icon} className="mb-3 h-9 w-12 text-terracotta" />
-                    <h3 lang={contentLang} className="font-serif text-h3">
+                    <h3 lang={block.lang} className="font-serif text-h3">
                       {block.title}
                     </h3>
                     {block.subtitle && (
-                      <p lang={contentLang} className="mt-1.5 font-serif text-lg text-olive italic">
+                      <p lang={block.lang} className="mt-1.5 font-serif text-lg text-olive italic">
                         {block.subtitle}
                       </p>
                     )}
                     {block.content && (
-                      <p lang={contentLang} className="mt-3 text-muted-foreground">
+                      <p lang={block.lang} className="mt-3 text-muted-foreground">
                         {block.content}
                       </p>
                     )}

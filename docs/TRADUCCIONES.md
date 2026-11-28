@@ -5,9 +5,11 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 
 - Son los **textos fijos** de la web: menú, botones, títulos, etiquetas, horarios, la
   página 404 y las descripciones de las fotos. El español es el oficial y no cambia.
-- **No están acá** los textos que se cargan desde el panel (carta, plato del día,
-  novedades, horarios especiales, textos institucionales y formaciones): se muestran
-  siempre en español, también en la versión en inglés.
+- Al final, los **textos institucionales y las formaciones** (historia, esencia,
+  momentos, hero…): vienen de la base pero no se editan desde el panel.
+- **No están acá** los textos que se cargan desde el panel (carta, categorías,
+  productos, plato del día, novedades, horarios y excepciones): se muestran siempre en
+  español, también en la versión en inglés.
 - `{nombre}` es un dato que se completa solo (por ejemplo, el nombre de una sección).
 
 ## Títulos y descripciones para Google y redes
@@ -320,6 +322,7 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 | Un grupo conversando y riendo delante de la barra | A group chatting and laughing in front of the bar | `photos.grupo-barra` |
 | El salón lleno, con el cuadro de montañas y la banqueta verde | The full dining room, with the mountain painting and the green bench | `photos.salon-lleno` |
 | El equipo de En Compañía, con sus camisas de la marca, reunido en el sillón del salón | The En Compañía team, in their branded shirts, gathered on the dining room sofa | `photos.formation.completo` |
+| El equipo de En Compañía en el salón; uno, de espaldas, con el logo en la camisa | The En Compañía team in the dining room; one of them, back to the camera, with the logo on the shirt | `photos.formation.banner` |
 | El equipo en ronda, con cuadernos, durante una charla de formación | The team in a circle, with notebooks, during a training talk | `photos.formation.conocimiento` |
 | El equipo sentado en el salón, tomando notas durante una capacitación | The team seated in the dining room, taking notes during a training session | `photos.formation.cafe` |
 | Salón con banqueta verde, mesas de madera y ventanas al jardín | Dining room with a green bench, wooden tables and windows onto the garden | `photos.sesion.salon-banqueta-ventana` |
@@ -328,3 +331,75 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 | Barra de café con la máquina de espresso y los molinos | The coffee bar with the espresso machine and grinders | `photos.sesion.barra-cafe` |
 | Cappuccino con latte art y croissants | A cappuccino with latte art and croissants | `photos.sesion.cafeCappuccinoCroissants` |
 | Huevos benedictinos sobre pan tostado, con flores y brotes | Eggs Benedict on toast, with flowers and sprouts | `photos.local.platoHuevosBenedictinos` |
+
+## Textos institucionales y formaciones
+
+Vienen de la base pero no se editan desde el panel: su inglés está en
+`src/content/translations-en.ts`. Los párrafos se separan con «¶».
+
+| Español | Inglés | Clave |
+|---|---|---|
+| La diferencia está en los detalles | The difference is in the details | `differentiation.title` |
+| En En Compañía no buscamos solamente servir algo rico. Queremos que cada detalle haga que la experiencia valga la pena. ¶ Nuestra propuesta se construye a partir de la calidad de la materia prima, el cuidado en cada elaboración, la técnica y la formación constante de nuestro equipo. Apostamos a una oferta diferente en La Cumbre, con cafés preparados con conocimiento, cocktails clásicos y de autor elaborados con precisión, y una presentación cuidada de principio a fin. ¶ Creemos que la calidad también se expresa en la manera de recibir, acompañar y atender. Por eso, cada preparación y cada encuentro son una oportunidad para compartir lo que nos apasiona y ofrecer una experiencia especial, cercana y memorable. | At En Compañía, we don't just want to serve something tasty. We want every detail to make the experience worthwhile. ¶ Our offering is built on the quality of our ingredients, the care in every preparation, technique and the ongoing training of our team. We are betting on something different in La Cumbre, with coffees prepared with knowledge, classic and signature cocktails made with precision, and careful presentation from start to finish. ¶ We believe quality also shows in the way we welcome, accompany and look after our guests. That's why every preparation and every gathering is a chance to share what we love and to offer a special, warm and memorable experience. | `differentiation.content` |
+| No buscamos solamente servir algo rico. Queremos que cada detalle haga que la experiencia valga la pena | We don't just want to serve something tasty. We want every detail to make the experience worthwhile | `differentiation.quote` |
+| Calidad en cada detalle | Quality in every detail | `essence.title` |
+| En En Compañía creemos que una gran experiencia comienza mucho antes de llegar a la mesa. Empieza con la elección de cada ingrediente, la calidad de la materia prima, el conocimiento de quienes preparan cada producto y la dedicación puesta en cada detalle. ¶ Nuestra apuesta es ofrecer en La Cumbre una propuesta gastronómica diferente, donde la técnica, la creatividad y la excelencia se encuentren en cada preparación. Desde un café cuidadosamente elaborado hasta un cocktail clásico o una creación de autor, buscamos que cada producto tenga identidad, calidad y una presentación a la altura de lo que queremos transmitir. ¶ Por eso, invertimos especialmente en la formación y capacitación de nuestro equipo. Creemos que el conocimiento se refleja en el resultado y que las personas son una parte esencial de la experiencia. Queremos que cada integrante conozca su oficio, perfeccione sus técnicas y pueda brindar una atención cálida, profesional y cercana. | At En Compañía, we believe a great experience begins long before you reach the table. It starts with the choice of every ingredient, the quality of the raw materials, the knowledge of those who prepare each product and the dedication put into every detail. ¶ Our aim is to offer La Cumbre a different food experience, where technique, creativity and excellence meet in every preparation. From a carefully made coffee to a classic cocktail or a signature creation, we want every product to have identity, quality and a presentation that lives up to what we want to convey. ¶ That's why we invest especially in training and developing our team. We believe knowledge shows in the result, and that people are an essential part of the experience. We want every team member to know their craft, refine their techniques and offer warm, professional and friendly service. | `essence.content` |
+| La experiencia | The experience | `experience.title` |
+| Nuestro servicio define cómo se vive En Compañía, desde la primera bienvenida hasta la despedida. | Our service defines how En Compañía is experienced, from the first welcome to the goodbye. | `experience.content` |
+| Bienvenido | Welcome | `experience.items.0.title` |
+| Un saludo genuino, atención presente y una sensación de pertenencia. | A genuine greeting, attentive service and a sense of belonging. | `experience.items.0.description` |
+| A gusto | At ease | `experience.items.1.title` |
+| Un ambiente relajado, cómodo para venir solo, con amigos, en pareja o en familia. | A relaxed atmosphere, comfortable whether you come alone, with friends, as a couple or with family. | `experience.items.1.description` |
+| Con ganas de volver | Wanting to come back | `experience.items.2.title` |
+| Consistencia, pequeños detalles y recomendaciones que demuestren que importa cada visita. | Consistency, small details and recommendations that show every visit matters. | `experience.items.2.description` |
+| Una historia que nació alrededor de una mesa | A story born around a table | `history.title` |
+| Hay historias que comienzan con un viaje, otras con un sueño. La de En Compañía nació de una pasión compartida: descubrir nuevos sabores, disfrutar de un buen café y encontrar en cada salida ese lugar especial al que siempre dan ganas de volver. ¶ Somos una familia que llegó desde Suiza y encontró en La Cumbre un lugar para echar raíces. Con el tiempo, fuimos construyendo nuestra vida alrededor de pequeños grandes placeres: salir a comer, conocer propuestas gastronómicas, degustar cafés de distintos rincones del mundo y, sobre todo, compartir momentos con familia y amigos. ¶ De esos encuentros, de tantos sabores descubiertos y de las ganas de tener un lugar propio, nació En Compañía. Un emprendimiento familiar que reúne aquello que tanto disfrutamos, sumando nuestra historia y nuestras raíces suizas a una propuesta gastronómica con identidad propia. ¶ Así imaginamos este espacio: un lugar donde convivan distintas culturas, sabores y aromas; donde cada café invite a hacer una pausa, cada plato despierte curiosidad y cada encuentro se convierta en un lindo recuerdo. ¶ Porque En Compañía no nació solamente para abrir las puertas de un café y bar. Nació para compartir aquello que nos apasiona y crear un lugar donde todos puedan sentirse parte. | Some stories begin with a journey, others with a dream. En Compañía's was born from a shared passion: discovering new flavors, enjoying a good coffee and finding, on every outing, that special place you always want to come back to. ¶ We are a family that came from Switzerland and found in La Cumbre a place to put down roots. Over time, we built our life around small big pleasures: eating out, discovering new places to eat, tasting coffees from different corners of the world and, above all, sharing moments with family and friends. ¶ From those gatherings, from so many flavors discovered and from the wish to have a place of our own, En Compañía was born. A family business that brings together everything we love, adding our story and our Swiss roots to a food offering with an identity of its own. ¶ That is how we imagined this space: a place where different cultures, flavors and aromas come together; where every coffee invites you to pause, every dish sparks curiosity and every gathering becomes a lovely memory. ¶ Because En Compañía was not born just to open the doors of a café and bar. It was born to share what we love and to create a place where everyone can feel they belong. | `history.content` |
+| De nuestras raíces, nuestros viajes y el placer de compartir, nació un lugar para encontrarnos | From our roots, our travels and the joy of sharing, a place to come together was born | `history.quote` |
+| Donde los encuentros saben mejor. | Where gatherings taste better. | `home_hero.title` |
+| Café · Tapeo · Cocktails | Coffee · Tapas · Cocktails | `home_hero.subtitle` |
+| Hay lugares a los que siempre dan ganas de volver. Un café, algo rico para compartir y ese momento que se disfruta un poquito más. Bienvenidos a En Compañía. | There are places you always want to come back to. A coffee, something tasty to share and that moment you enjoy just a little bit more. Welcome to En Compañía. | `home_hero.content` |
+| Nuestra misión | Our mission | `mission.title` |
+| Crear momentos que merezcan ser recordados, ofreciendo productos de calidad, una propuesta gastronómica cuidada y un servicio cálido y profesional. Queremos que cada visita sea una experiencia para disfrutar y compartir. | To create moments worth remembering, offering quality products, a carefully crafted food offering and warm, professional service. We want every visit to be an experience to enjoy and share. | `mission.content` |
+| Un mismo lugar, diferentes momentos | One place, different moments | `moments.title` |
+| La propuesta cambia durante el día, pero el nivel de atención y la identidad son siempre los mismos. | What we offer changes throughout the day, but the level of care and our identity always stay the same. | `moments.content` |
+| Mañana · Café y pastelería | Morning · Coffee and pastries | `moments.items.0.title` |
+| Buen café, brunch, opciones dulces y sándwiches. Servicio ágil, cálido y cuidadoso. | Good coffee, brunch, sweet options and sandwiches. Quick, warm and attentive service. | `moments.items.0.description` |
+| Mediodía · Algo rico y simple | Midday · Something tasty and simple | `moments.items.1.title` |
+| Carta acotada, sándwiches y un menú del día rotativo. | A short menu, sandwiches and a rotating daily menu. | `moments.items.1.description` |
+| Tarde / noche · Bar y tapeo | Afternoon / evening · Bar and tapas | `moments.items.2.title` |
+| Cócteles clásicos y de autor, vinos y un tapeo creativo para acompañar. | Classic and signature cocktails, wines and creative tapas to go with them. | `moments.items.2.description` |
+| ¿Qué significa En Compañía? | What does En Compañía mean? | `name_meaning.title` |
+| El nombre expresa el centro del proyecto: las personas y los momentos que compartimos. | The name expresses the heart of the project: people and the moments we share. | `name_meaning.content` |
+| Encuentro | Gathering | `name_meaning.items.0.title` |
+| Un punto de reunión donde siempre haya espacio para conversar, disfrutar o simplemente estar. | A meeting point where there is always room to talk, enjoy or simply be. | `name_meaning.items.0.description` |
+| Cercanía | Closeness | `name_meaning.items.1.title` |
+| Que cada cliente se sienta recibido, reconocido y cómodo, sea local o visitante. Con un portafolio para que todos encuentren algo que les guste. | We want every guest to feel welcomed, recognized and comfortable, whether local or visiting. With a range of options so everyone finds something they like. | `name_meaning.items.1.description` |
+| Calidad sin distancia | Quality without distance | `name_meaning.items.2.title` |
+| Café, gastronomía, vinos y coctelería cuidados, en un ambiente accesible y sin pretensiones. | Carefully made coffee, food, wines and cocktails, in an accessible, unpretentious setting. | `name_meaning.items.2.description` |
+| Cocktails | Cocktails | `offer_cocktails.title` |
+| El momento de brindar también tiene su lugar | The moment to raise a glass has its place too | `offer_cocktails.subtitle` |
+| Clásicos, aperitivos y creaciones de autor. | Classics, aperitifs and signature creations. | `offer_cocktails.content` |
+| Café | Coffee | `offer_coffee.title` |
+| El arte de preparar una buena taza | The art of making a good cup | `offer_coffee.subtitle` |
+| Cafés clásicos, especiales, fríos y filtrados. | Classic, specialty, iced and filter coffees. | `offer_coffee.content` |
+| Tapeo | Tapas | `offer_tapas.title` |
+| Pequeños grandes placeres para compartir | Small, big pleasures to share | `offer_tapas.subtitle` |
+| Opciones para compartir. | Options for sharing. | `offer_tapas.content` |
+| Nuestros valores | Our values | `values.title` |
+| CALIDAD | QUALITY | `values.items.0.title` |
+| Elegimos cuidadosamente cada producto y cada materia prima. La calidad es nuestro punto de partida. | We carefully choose every product and every ingredient. Quality is our starting point. | `values.items.0.description` |
+| CONOCIMIENTO Y FORMACIÓN | KNOWLEDGE AND TRAINING | `values.items.1.title` |
+| Aprender, perfeccionar técnicas y crecer para ofrecer siempre lo mejor. | Learning, refining techniques and growing to always offer the best. | `values.items.1.description` |
+| EXCELENCIA EN CADA DETALLE | EXCELLENCE IN EVERY DETAIL | `values.items.2.title` |
+| Cuidamos la preparación, la presentación y el servicio, porque todo forma parte de la experiencia. | We care for the preparation, the presentation and the service, because it is all part of the experience. | `values.items.2.description` |
+| CREATIVIDAD E IDENTIDAD | CREATIVITY AND IDENTITY | `values.items.3.title` |
+| Una propuesta que combina sabores, técnicas y tradiciones para ofrecer algo propio y diferente. | An offering that combines flavors, techniques and traditions to create something of our own and different. | `values.items.3.description` |
+| HOSPITALIDAD | HOSPITALITY | `values.items.4.title` |
+| Recibir bien, atender con calidez y hacer que cada persona se sienta cómoda y bienvenida. | Welcoming people well, serving with warmth and making everyone feel comfortable and welcome. | `values.items.4.description` |
+| Nuestra visión | Our vision | `vision.title` |
+| Convertirnos en un espacio de referencia en La Cumbre por la calidad de nuestra propuesta, la excelencia de nuestro servicio y una manera diferente de disfrutar la gastronomía. | To become a place of reference in La Cumbre for the quality of our offering, the excellence of our service and a different way to enjoy food. | `vision.content` |
+| El café también es conocimiento | Coffee is also knowledge | `trainings.cafe.title` |
+| Detrás de cada taza hay mucho más que una preparación: hay técnica, práctica, dedicación y pasión por hacer las cosas bien. Por eso, nuestro equipo se capacitó junto a Doppio Project y logró la certificación CSP Barista Skills – Foundation, de la Specialty Coffee Association (SCA). ¶ Una experiencia de aprendizaje que nos permitió incorporar conocimientos, perfeccionar habilidades y seguir creciendo en el mundo del café. Porque creemos que cada detalle importa y que ofrecer una buena experiencia empieza mucho antes de que la taza llegue a tu mesa. | Behind every cup there is much more than a preparation: there is technique, practice, dedication and a passion for doing things well. That's why our team trained with Doppio Project and earned the CSP Barista Skills – Foundation certification from the Specialty Coffee Association (SCA). ¶ A learning experience that allowed us to gain knowledge, refine our skills and keep growing in the world of coffee. Because we believe every detail matters, and that a good experience begins long before the cup reaches your table. | `trainings.cafe.description` |
+| COCTELERÍA \| TÉCNICA, CREATIVIDAD Y PERSONALIDAD | COCKTAILS \| TECHNIQUE, CREATIVITY AND PERSONALITY | `trainings.cocteleria.title` |
+| Una propuesta que combina técnica, creatividad y pasión por los sabores. | An offering that combines technique, creativity and a passion for flavors. | `trainings.cocteleria.subtitle` |
+| La coctelería es un universo de posibilidades donde cada ingrediente, cada combinación y cada técnica aportan personalidad a una preparación. ¶ Por eso, nuestro equipo recibió capacitación en coctelería clásica y creaciones de autor, elaboración de jarabes, tinturas y espumas, además de técnicas de preparación, presentación y servicio. ¶ Un recorrido de aprendizaje que nos permitió explorar nuevas combinaciones, incorporar herramientas y dominar cada etapa, desde la elaboración hasta el momento de llevar cada bebida a la mesa. ¶ Porque creemos que la creatividad necesita técnica, que la calidad está en los detalles y que cada encuentro merece una propuesta especial. ¶ En Compañía. Donde los encuentros saben mejor. | Cocktail-making is a world of possibilities, where every ingredient, every combination and every technique gives a drink its own personality. ¶ That's why our team trained in classic cocktails and signature creations, making syrups, tinctures and foams, as well as preparation, presentation and service techniques. ¶ A learning journey that allowed us to explore new combinations, add new tools and master every stage, from preparation to the moment each drink reaches the table. ¶ Because we believe creativity needs technique, that quality lies in the details and that every gathering deserves something special. ¶ En Compañía. Where gatherings taste better. | `trainings.cocteleria.description` |

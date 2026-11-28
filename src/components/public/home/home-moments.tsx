@@ -7,7 +7,6 @@ import { Pic, type PicSource } from "@/components/editorial/pic";
 import { Section } from "@/components/editorial/section";
 import { SectionTitle } from "@/components/editorial/section-title";
 import type { SiteContentBlock } from "@/features/institutional/queries";
-import { useContentLang } from "@/i18n/content-lang";
 import { cartaHref, momentFromTitle, type DayMoment } from "@/features/menu/moments";
 import { cn } from "@/lib/utils";
 
@@ -36,18 +35,12 @@ const PANEL: Record<DayMoment, string> = {
  */
 export function HomeMoments({ block }: { block?: SiteContentBlock }) {
   const t = useTranslations("menu.moments");
-  const contentLang = useContentLang();
   if (!block?.items?.length) return null;
 
   return (
     <Section surface="cream" pad="lg" aria-labelledby="momentos" className="overflow-x-clip">
       <div className="container-site">
-        <SectionTitle
-          id="momentos"
-          intro={block.content}
-          lang={contentLang}
-          introLang={contentLang}
-        >
+        <SectionTitle id="momentos" intro={block.content} lang={block.lang} introLang={block.lang}>
           {block.title}
         </SectionTitle>
 
@@ -77,7 +70,7 @@ export function HomeMoments({ block }: { block?: SiteContentBlock }) {
                       className="absolute inset-0 bg-[linear-gradient(180deg,rgb(40_30_22/0.55)_0%,transparent_45%)]"
                     />
                     <p
-                      lang={contentLang}
+                      lang={block.lang}
                       className="absolute top-5 left-6 font-serif text-[1.9rem] text-cream italic [text-shadow:0_1px_12px_rgb(40_30_22/0.6)]"
                     >
                       {label.trim()}
@@ -95,10 +88,10 @@ export function HomeMoments({ block }: { block?: SiteContentBlock }) {
                       "motion-reduce:[@media(hover:hover)]:translate-y-0",
                     )}
                   >
-                    <h3 lang={contentLang} className="font-serif text-h3 leading-tight">
+                    <h3 lang={block.lang} className="font-serif text-h3 leading-tight">
                       {rest.join("·").trim() || label.trim()}
                     </h3>
-                    <p lang={contentLang} className="opacity-85">
+                    <p lang={block.lang} className="opacity-85">
                       {item.description}
                     </p>
                     <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold tracking-wide">

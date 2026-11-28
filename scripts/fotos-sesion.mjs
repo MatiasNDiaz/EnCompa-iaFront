@@ -33,6 +33,8 @@ const PHOTOS = [
   [11, "cocina-equipo-trabajando.webp", 1600],
   [30, "equipo-sillon-sonrisas.webp", 1600],
   [33, "equipo-camisa.webp", 1600],
+  // Banner de Formación (pedido de Mati): el equipo en el salón, uno de espaldas con el logo.
+  [34, "equipo-espalda-banner.webp", 2400],
 ];
 
 if (!existsSync(SOURCE)) {

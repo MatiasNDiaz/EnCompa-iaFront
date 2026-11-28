@@ -1,5 +1,6 @@
+import { useTranslations } from "next-intl";
 import { Coffee, HandPlatter, Martini, UtensilsCrossed, type LucideIcon } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { Fragment, type ReactNode } from "react";
 
 import type { BrandIconName } from "@/components/shared/brand-icon";
@@ -34,10 +35,11 @@ export function MomentFilter({
   specials?: { href: string; active: boolean };
   className?: string;
 }) {
+  const t = useTranslations("menu");
   const options = [null, ...MOMENTS];
 
   return (
-    <nav aria-label="Filtrar la carta por momento del día" className={className}>
+    <nav aria-label={t("filterLabel")} className={className}>
       <div className="-mx-4 [scrollbar-width:none] overflow-x-auto px-4 pb-1 [&::-webkit-scrollbar]:hidden">
         <ul className="mx-auto flex w-max gap-2">
           {options.map((moment) => {
@@ -48,14 +50,14 @@ export function MomentFilter({
                 <li>
                   <FilterLink href={hrefFor(moment)} active={isActive}>
                     {moment && <MomentChipIcon moment={moment.value} />}
-                    {moment?.label ?? "Todo"}
+                    {moment ? t(`moments.${moment.value}.label`) : t("all")}
                   </FilterLink>
                 </li>
                 {moment === null && specials && (
                   <li>
                     <FilterLink href={specials.href} active={specials.active}>
                       <HandPlatter aria-hidden strokeWidth={1.75} className="size-5 shrink-0" />
-                      Platos del día
+                      {t("specialsTitle")}
                     </FilterLink>
                   </li>
                 )}

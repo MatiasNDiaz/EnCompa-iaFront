@@ -166,8 +166,14 @@ test("los platos del día se ven en la carta, con su animación, y no están en 
   // La home ya no tiene la sección del plato del día.
   await expect(page.locator("#plato-del-dia")).toHaveCount(0);
 
+  // Ni en la navbar ni en el menú mobile (el bloque "Hoy en En Compañía" de la home sí
+  // enlaza al plato publicado: no cuenta, no es navegación).
   if (isMobile) await page.getByRole("button", { name: "Abrir menú" }).click();
-  await expect(page.getByRole("link", { name: "Plato del día" })).toHaveCount(0);
+  await expect(
+    page
+      .getByRole("navigation", { name: "Principal", exact: true })
+      .getByRole("link", { name: "Plato del día" }),
+  ).toHaveCount(0);
   await page.goto("/carta?ver=platos-del-dia#platos-del-dia");
 
   // Llega con la lista a la vista (título del primer plato justo debajo de la barra).

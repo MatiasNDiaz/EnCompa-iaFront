@@ -1,10 +1,10 @@
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { LinkButton } from "@/components/shared/link-button";
 import { Photo } from "@/components/shared/photo";
-import { SITE } from "@/config/site";
 import type { SiteContentBlock } from "@/features/institutional/queries";
 import { getMediaUrl } from "@/lib/storage/media";
 
@@ -28,12 +28,13 @@ export function HomeHero({
   heroPath: string | null;
   content?: SiteContentBlock;
 }) {
+  const t = useTranslations("common");
   const heroUrl = getMediaUrl(heroPath);
-  const claim = content?.title ?? SITE.claim;
+  const claim = content?.title ?? t("brand.claim");
 
   return (
     <section
-      aria-label="Bienvenida"
+      aria-label={t("a11y.welcome")}
       data-hero
       data-surface="color"
       data-tone="photo"
@@ -75,11 +76,11 @@ export function HomeHero({
           style={delay(300)}
         >
           <LinkButton href="/recorrido" variant="light" arrow>
-            Recorré el espacio
+            {t("exploreSpace")}
           </LinkButton>
           <span data-hero-cta>
             <LinkButton href="/carta" variant="accent">
-              Ver carta
+              {t("viewMenu")}
             </LinkButton>
           </span>
         </div>

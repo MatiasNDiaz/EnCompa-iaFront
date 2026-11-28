@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Reveal } from "@/components/motion/reveal";
 import { BrandIcon, type BrandIconName } from "@/components/shared/brand-icon";
 import { staggerDelay } from "@/config/motion";
@@ -28,6 +29,7 @@ export function ProductGrid({ products, icon }: { products: MenuProduct[]; icon:
 }
 
 function ProductCard({ product, icon }: { product: MenuProduct; icon: BrandIconName }) {
+  const t = useTranslations("menu");
   const cardClass = cn(
     "group relative isolate flex h-full flex-col overflow-hidden rounded-3xl border border-caramel/35 bg-card",
     "transition-[transform,box-shadow,border-color] duration-500 ease-soft",
@@ -42,7 +44,7 @@ function ProductCard({ product, icon }: { product: MenuProduct; icon: BrandIconN
       {/* Etiqueta "Sin stock hoy": fuera del bloque atenuado para que se lea bien. */}
       {product.out_of_stock_on && (
         <span className="absolute top-4 right-4 z-10 hidden rounded-full bg-espresso px-3 py-1.5 text-[0.68rem] font-semibold tracking-[0.12em] text-cream uppercase shadow-sm group-data-out-of-stock:inline-flex">
-          Sin stock hoy
+          {t("outOfStock")}
         </span>
       )}
 
@@ -54,7 +56,7 @@ function ProductCard({ product, icon }: { product: MenuProduct; icon: BrandIconN
           <BrandIcon name={icon} className="h-8 w-11 shrink-0 text-terracotta/80" />
           {product.is_featured && (
             <span className="rounded-full bg-olive px-3 py-1 text-[0.65rem] font-semibold tracking-[0.14em] text-cream uppercase">
-              De la casa
+              {t("houseSpecial")}
             </span>
           )}
         </div>
@@ -73,7 +75,7 @@ function ProductCard({ product, icon }: { product: MenuProduct; icon: BrandIconN
           <div className="relative mt-4 border-t border-caramel/40 pt-4">
             <p className="flex items-center gap-2.5">
               <LeafIcon className="size-5 shrink-0" />
-              <span className="eyebrow text-olive">Ingredientes</span>
+              <span className="eyebrow text-olive">{t("ingredients")}</span>
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {product.ingredients}
@@ -88,7 +90,7 @@ function ProductCard({ product, icon }: { product: MenuProduct; icon: BrandIconN
             </p>
           ) : (
             // Sin precio cargado: no se inventa; se avisa con discreción.
-            <p className="font-serif text-lg text-muted-foreground italic">Precio a confirmar</p>
+            <p className="font-serif text-lg text-muted-foreground italic">{t("priceTbc")}</p>
           )}
         </div>
       </div>

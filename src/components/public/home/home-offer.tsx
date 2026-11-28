@@ -1,12 +1,12 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 
 import { Pic, type PicSource } from "@/components/editorial/pic";
 import { Section } from "@/components/editorial/section";
 import { SectionTitle } from "@/components/editorial/section-title";
 import { BrandIcon, type BrandIconName } from "@/components/shared/brand-icon";
-import { SITE } from "@/config/site";
 import type { SiteContentBlock, SiteContentMap } from "@/features/institutional/queries";
 import { getMediaUrl } from "@/lib/storage/media";
 
@@ -42,6 +42,7 @@ const offerBlocks = (content: SiteContentMap) =>
 export const hasOffer = (content: SiteContentMap) => offerBlocks(content).length > 0;
 
 export function HomeOffer({ content }: { content: SiteContentMap }) {
+  const t = useTranslations();
   const blocks = offerBlocks(content);
   if (blocks.length === 0) return null;
 
@@ -63,12 +64,12 @@ export function HomeOffer({ content }: { content: SiteContentMap }) {
           large
           intro={
             <span className="font-serif text-[clamp(1.6rem,1.2rem+1.2vw,2.3rem)] italic">
-              {SITE.descriptor}
+              {t("common.brand.descriptor")}
             </span>
           }
           className="mb-10 text-white [--title-icon:#fff] [text-shadow:0_2px_18px_rgb(30_20_14/0.75)] md:mb-14"
         >
-          Nuestra propuesta
+          {t("home.offer.title")}
         </SectionTitle>
 
         <ul className="snap-row -mx-5 flex gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:gap-7 md:overflow-visible md:px-0 md:pb-0">
@@ -105,7 +106,7 @@ export function HomeOffer({ content }: { content: SiteContentMap }) {
                     )}
                     {block.content && <p className="mt-3 text-muted-foreground">{block.content}</p>}
                     <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold tracking-wide text-olive">
-                      Ver en la carta
+                      {t("home.offer.seeInMenu")}
                       <ArrowRight
                         aria-hidden
                         className="size-4 transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1"

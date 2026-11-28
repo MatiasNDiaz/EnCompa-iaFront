@@ -2,26 +2,24 @@ import type { Metadata } from "next";
 
 import { SESSION_SPACE } from "@/assets/sesion";
 import { AnchorChips } from "@/components/editorial/anchor-chips";
-import { toZoomItem, type PicSource } from "@/components/editorial/pic";
+import { picAlt, toZoomItem, type PicSource } from "@/components/editorial/pic";
 import { Section } from "@/components/editorial/section";
 import { SectionTitle } from "@/components/editorial/section-title";
 import { ZoomGrid } from "@/components/editorial/zoom-grid";
 import { FixedBackdrop } from "@/components/public/fixed-backdrop";
 import { PageBanner } from "@/components/public/page-banner";
-import { TEXTS } from "@/content/texts";
 import { getTour, type TourAreaKey } from "@/features/tour/queries";
 import { getMediaUrl } from "@/lib/storage/media";
+import { pageMetadata } from "@/i18n/metadata";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = {
-  title: "Recorré el espacio",
-  description:
-    "El salón, la barra, nuestros rincones y los detalles de En Compañía, en fotos reales.",
-  alternates: { canonical: "/recorrido" },
-};
+export async function generateMetadata({ params }: PageProps<"/[locale]/recorrido">): Promise<Metadata> {
+  return pageMetadata((await params).locale, "/recorrido", "tour");
+}
 
 const session = (id: string): PicSource => {
   const s = SESSION_SPACE.find((p) => p.id === id)!;
-  return { image: s.image, alt: s.alt };
+  return { image: s.image, alt: s.alt, altKey: `sesion.${id}` };
 };
 
 /** Fotos reales de cada ambiente (las del panel se suman al final). */
@@ -73,21 +71,27 @@ const LOOK: Record<
  * (crema) · fondo fijo · los detalles (crema).
  */
 export default async function TourPage() {
+  const t = await getTranslations();
   const tour = await getTour();
+  const tp = await getTranslations("photos");
+  const areaText = (key: string, field: "title" | "description") =>
+    t(`tour.areas.${key}.${field}` as "tour.areas.salon.title");
 
   return (
     <>
-      <PageBanner photo="salon-dia" title="Recorré el espacio" intro={TEXTS.concept} />
+      <PageBanner photo="salon-dia" title={t("common.exploreSpace")} intro={t("common.brand.concept")} />
 
       <AnchorChips
-        label="Ambientes"
-        items={tour.map((area) => ({ id: area.key, label: area.title }))}
+        label={t("tour.areasLabel")}
+        items={tour.map((area) => ({ id: area.key, label: areaText(area.key, "title") }))}
       />
 
       {tour.map((area) => {
         const look = LOOK[area.key];
         const items = [
-          ...PHOTOS[area.key].map((p, i) => toZoomItem(p, `${area.key}-${i}`)),
+          ...PHOTOS[area.key].map((p, i) =>
+            toZoomItem(p, `${area.key}-${i}`, undefined, picAlt(p, tp)),
+          ),
           ...area.images.flatMap((image) => {
             const url = getMediaUrl(image.image_path);
             return url ? [toZoomItem({ url, alt: image.title }, image.id, image.description)] : [];
@@ -105,13 +109,13 @@ export default async function TourPage() {
                 <SectionTitle
                   id={`${area.key}-title`}
                   icon={look.icon}
-                  intro={<span className="font-serif text-xl italic">{area.description}</span>}
+                  intro={<span className="font-serif text-xl italic">{areaText(area.key, "description")}</span>}
                 >
-                  {area.title}
+                  {areaText(area.key, "title")}
                 </SectionTitle>
                 <div className="mx-auto mt-10 max-w-5xl md:mt-12">
                   <ZoomGrid
-                    label={`Fotos de ${area.title}`}
+                    label={t("tour.photosOf", { title: areaText(area.key, "title") })}
                     items={items}
                     className={look.grid}
                     itemClassName={look.item}

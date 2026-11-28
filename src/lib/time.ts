@@ -37,9 +37,15 @@ export function barMinutes(now: Date = new Date()): number {
   return h * 60 + m;
 }
 
-/** "Lunes 17 de noviembre". */
-export function barLongDate(now: Date = new Date()): string {
-  return capitalize(LONG_DATE.format(now));
+/** "Lunes 17 de noviembre" / "Monday, November 17". */
+export function barLongDate(now: Date = new Date(), locale: string = "es"): string {
+  if (locale === "es") return capitalize(LONG_DATE.format(now));
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: BAR_TIME_ZONE,
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  }).format(now);
 }
 
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
@@ -79,7 +85,24 @@ export function weekdayOf(iso: string) {
     | "sunday";
 }
 
-/** "Domingo 23" (o "Domingo 23 de noviembre" con `withMonth`). */
-export function formatDayDate(iso: string, withMonth = false): string {
-  return capitalize((withMonth ? DAY_NUMBER_MONTH : DAY_AND_NUMBER).format(fromIsoDate(iso)));
+/** "Domingo 23" (o "Domingo 23 de noviembre" con `withMonth`); en inglés, "Sunday 23". */
+export function formatDayDate(iso: string, withMonth = false, locale: string = "es"): string {
+  if (locale === "es")
+    return capitalize((withMonth ? DAY_NUMBER_MONTH : DAY_AND_NUMBER).format(fromIsoDate(iso)));
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: "UTC",
+    weekday: "long",
+    day: "numeric",
+    ...(withMonth ? { month: "long" as const } : {}),
+  }).format(fromIsoDate(iso));
+}
+
+/** Nombre del día ("Lunes" / "Monday") según el idioma. 2024-01-01 fue lunes. */
+export function weekdayName(index: number, locale: string = "es"): string {
+  return capitalize(
+    new Intl.DateTimeFormat(locale === "es" ? "es-AR" : locale, {
+      timeZone: "UTC",
+      weekday: "long",
+    }).format(fromIsoDate(addDays("2024-01-01", index))),
+  );
 }

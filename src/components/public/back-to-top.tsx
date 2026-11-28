@@ -1,6 +1,7 @@
 "use client";
 
 import { MoveUp } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -15,6 +16,7 @@ const SHOW_AFTER = 600;
  * Mientras está oculto no se puede enfocar ni tocar.
  */
 export function BackToTop() {
+  const t = useTranslations("common");
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -43,8 +45,8 @@ export function BackToTop() {
     <button
       type="button"
       onClick={toTop}
-      aria-label="Volver arriba"
-      title="Volver arriba"
+      aria-label={t("a11y.backToTop")}
+      title={t("a11y.backToTop")}
       aria-hidden={!visible || undefined}
       tabIndex={visible ? 0 : -1}
       className={cn(

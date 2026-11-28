@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { useSyncExternalStore } from "react";
 
 import { barToday } from "@/lib/time";
@@ -23,18 +24,20 @@ export function TodayHours({
   hours: OpeningHours | null;
   exceptions: OpeningException[];
 }) {
+  const t = useTranslations("hours");
   const today = useSyncExternalStore(noop, () => barToday(), () => null);
-  const info = today ? hoursFor(today, hours, exceptions) : null;
+  const words = { closed: t("closed"), to: t("to"), and: t("and") };
+  const info = today ? hoursFor(today, hours, exceptions, words) : null;
 
   return (
     <Link href="/contacto#horarios" className="underline-offset-4 hover:underline">
       {info ? (
         <>
-          <span className="font-semibold">Hoy:</span> {info.value.toLowerCase()}
+          <span className="font-semibold">{t("todayColon")}</span> {info.value.toLowerCase()}
           {info.note && <span className="block italic opacity-85">{info.note}</span>}
         </>
       ) : (
-        "Ver horarios"
+        t("seeHours")
       )}
     </Link>
   );

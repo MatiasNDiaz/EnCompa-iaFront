@@ -7,11 +7,21 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-/** Secciones esperadas por momento (seed: categories.moments + herencia). */
+/**
+ * Secciones esperadas por momento (categories.moments + herencia), según la carta impresa
+ * (migración 20261127210000_carta_impresa: suma Bebidas y Destilados).
+ */
 const BY_MOMENT = {
-  manana: ["cafeteria", "sandwiches", "desayunos-y-brunch", "pasteleria"],
-  mediodia: ["cafeteria", "sandwiches", "almuerzos", "postres"],
-  "tarde-noche": ["cafeteria", "pasteleria", "tapeo-y-para-compartir", "postres", "cocteleria"],
+  manana: ["cafeteria", "sandwiches", "desayunos-y-brunch", "pasteleria", "bebidas"],
+  mediodia: ["cafeteria", "sandwiches", "bebidas"],
+  "tarde-noche": [
+    "cafeteria",
+    "pasteleria",
+    "tapeo-y-para-compartir",
+    "cocteleria",
+    "bebidas",
+    "destilados",
+  ],
 } as const;
 
 const CARDS = [
@@ -73,7 +83,9 @@ test.describe("Momentos · tarjetas de la home", () => {
     for (let i = 0; i < 60 && !found; i++) {
       await page.keyboard.press("Tab");
       found = await page.evaluate(
-        (label) => document.activeElement?.getAttribute("aria-label") === label,
+        (label) =>
+          document.activeElement?.tagName === "A" &&
+          !!document.activeElement.textContent?.includes(label),
         target,
       );
     }
@@ -179,11 +191,11 @@ test.describe("Momentos · navegación entre secciones", () => {
     await expect(page.getByRole("link", { name: /Quitar el filtro Tarde \/ Noche/ })).toBeVisible();
 
     const pager = page.getByRole("navigation", { name: "Otras secciones de la carta" });
+    // Sandwiches y Desayunos no se sirven a la noche: Anterior vuelve directo a Cafetería.
     await expect(pager.getByRole("link", { name: /Anterior/ })).toHaveAttribute(
       "href",
       "/carta/cafeteria?momento=tarde-noche",
     );
-    // Almuerzos no se sirve a la noche: Siguiente salta directo a Tapeo.
     await pager.getByRole("link", { name: /Siguiente/ }).click();
     await expect(page).toHaveURL(/\/carta\/tapeo-y-para-compartir\?momento=tarde-noche$/);
     await expect(page.locator("h1")).toHaveText("Tapeo & para compartir");
@@ -215,7 +227,7 @@ test.describe("Momentos · 390 px", () => {
     await page.goto("/");
     const card = page.getByRole("link", { name: "Ver la carta de la tarde / noche" });
     await card.scrollIntoViewIfNeeded();
-    await expect(card.getByText("Ver carta")).toBeVisible();
+    await expect(card.getByText("Ver la carta de la tarde / noche")).toBeVisible();
     await card.click();
     await expect(page).toHaveURL(/\/carta\?momento=tarde-noche$/);
 

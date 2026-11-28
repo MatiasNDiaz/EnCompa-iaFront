@@ -1,8 +1,9 @@
 "use client";
 
 import { BookOpen } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link } from "@/i18n/navigation";
+import { usePathname } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -16,6 +17,7 @@ import { cn } from "@/lib/utils";
  */
 export function MobileMenuCta() {
   const pathname = usePathname();
+  const t = useTranslations("common");
   const onHome = pathname === "/";
   const [heroCtaVisible, setHeroCtaVisible] = useState(false);
 
@@ -48,7 +50,7 @@ export function MobileMenuCta() {
         )}
       >
         <BookOpen className="size-4" aria-hidden />
-        Ver carta
+        {t("viewMenu")}
       </Link>
     </div>
   );

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
@@ -39,6 +41,7 @@ export function LightboxGallery({
   sizes,
   label,
 }: LightboxGalleryProps) {
+  const t = useTranslations("common");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
@@ -86,7 +89,7 @@ export function LightboxGallery({
             <button
               type="button"
               onClick={() => open(i)}
-              aria-label={`Ampliar: ${item.alt}`}
+              aria-label={t("a11y.enlarge", { alt: item.alt })}
               className={cn(
                 "group relative block w-full overflow-hidden rounded-xl bg-secondary focus-visible:outline-offset-4",
                 thumbClassName,
@@ -137,7 +140,7 @@ export function LightboxGallery({
               <button
                 type="button"
                 onClick={close}
-                aria-label="Cerrar"
+                aria-label={t("a11y.close")}
                 autoFocus
                 className="inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-cream/10"
               >
@@ -180,7 +183,7 @@ export function LightboxGallery({
                 <button
                   type="button"
                   onClick={() => go(-1)}
-                  aria-label="Anterior"
+                  aria-label={t("previous")}
                   className="absolute top-1/2 left-2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-cream/10 transition-colors hover:bg-cream/20 sm:inline-flex"
                 >
                   <ChevronLeft className="size-6" aria-hidden />
@@ -188,7 +191,7 @@ export function LightboxGallery({
                 <button
                   type="button"
                   onClick={() => go(1)}
-                  aria-label="Siguiente"
+                  aria-label={t("next")}
                   className="absolute top-1/2 right-2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-cream/10 transition-colors hover:bg-cream/20 sm:inline-flex"
                 >
                   <ChevronRight className="size-6" aria-hidden />

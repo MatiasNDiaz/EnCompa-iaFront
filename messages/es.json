@@ -1,0 +1,330 @@
+{
+  "meta": {
+    "defaultTitle": "En Compañía · Café · Tapeo · Cocktails",
+    "defaultDescription": "Café · Tapeo · Cocktails en La Cumbre, Córdoba. Donde los encuentros saben mejor.",
+    "about": {
+      "title": "Nuestra historia",
+      "description": "Una familia que llegó desde Suiza y encontró en La Cumbre un lugar para echar raíces."
+    },
+    "training": {
+      "title": "Formación y experiencia",
+      "description": "Detrás de cada experiencia, hay conocimiento: la formación de nuestro equipo en café y coctelería, y las personas detrás de cada encuentro."
+    },
+    "tour": {
+      "title": "Recorré el espacio",
+      "description": "El salón, la barra, nuestros rincones y los detalles de En Compañía, en fotos reales."
+    },
+    "gallery": {
+      "title": "Galería",
+      "description": "Fotos y videos de En Compañía: el café, el tapeo, los cocktails, el equipo y los momentos."
+    },
+    "location": {
+      "title": "Ubicación y contacto",
+      "description": "Cómo llegar a En Compañía, en La Cumbre, Córdoba: dirección, horarios y redes."
+    },
+    "news": {
+      "title": "Novedades",
+      "description": "Eventos, promociones y propuestas especiales de En Compañía, en La Cumbre, Córdoba."
+    },
+    "menu": {
+      "title": "Nuestra carta",
+      "description": "Carta de En Compañía: cafetería, desayunos y brunch, pastelería, sandwiches, tapeo, coctelería, bebidas y destilados."
+    },
+    "menuSection": {
+      "description": "{name} en la carta de {site}, La Cumbre, Córdoba."
+    }
+  },
+  "common": {
+    "brand": {
+      "claim": "Donde los encuentros saben mejor.",
+      "descriptor": "Café · Tapeo · Cocktails",
+      "locality": "La Cumbre, Córdoba",
+      "concept": "Entrá. Recorré. Descubrí."
+    },
+    "nav": {
+      "home": "Inicio",
+      "menu": "Nuestra carta",
+      "about": "Nosotros",
+      "training": "Formación",
+      "gallery": "Galería",
+      "location": "Ubicación",
+      "news": "Novedades"
+    },
+    "viewMenu": "Ver carta",
+    "exploreSpace": "Recorré el espacio",
+    "getDirections": "Cómo llegar",
+    "locationAndContact": "Ubicación y contacto",
+    "seeMore": "Ver más",
+    "backHome": "Volver al inicio",
+    "back": "Volver",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "photoPending": "Foto pendiente",
+    "illustrative": "Imagen ilustrativa",
+    "soon": {
+      "address": "Muy pronto vas a encontrar acá la dirección y los horarios."
+    },
+    "footer": {
+      "follow": "Seguinos",
+      "sections": "Secciones",
+      "contact": "Contacto",
+      "madeBy": "Página realizada por"
+    },
+    "a11y": {
+      "homeLink": "En Compañía · Inicio",
+      "mainNav": "Principal",
+      "openMenu": "Abrir menú",
+      "menu": "Menú",
+      "closeMenu": "Cerrar menú",
+      "socialLink": "{network} de {name} (se abre en otra pestaña)",
+      "call": "Llamar al {phone}",
+      "backToTop": "Volver arriba",
+      "skipToContent": "Saltar al contenido",
+      "welcome": "Bienvenida",
+      "socialNetworks": "Redes sociales",
+      "enlarge": "Ampliar: {alt}",
+      "close": "Cerrar"
+    }
+  },
+  "home": {
+    "welcomeLabel": "Bienvenida a En Compañía",
+    "offer": {
+      "title": "Nuestra propuesta",
+      "seeInMenu": "Ver en la carta"
+    },
+    "today": {
+      "title": "Hoy en En Compañía",
+      "specialLabel": "Plato del día · {moment}"
+    },
+    "team": {
+      "title": "Detrás de cada experiencia, hay conocimiento",
+      "cta": "Formación y experiencia"
+    }
+  },
+  "menu": {
+    "moments": {
+      "morning": { "label": "Mañana", "of": "de la mañana" },
+      "midday": { "label": "Mediodía", "of": "del mediodía" },
+      "evening": { "label": "Tarde / Noche", "of": "de la tarde / noche" },
+      "viewMenuOf": "Ver la carta {moment}"
+    },
+    "specialsTitle": "Platos del día",
+    "menuOf": "Carta {moment}",
+    "menuMoment": "Carta · {moment}",
+    "fullMenu": "Ver carta completa",
+    "label": "La carta",
+    "soon": "Muy pronto vas a poder ver la carta completa.",
+    "emptyMoment": "Todavía no hay secciones cargadas para este momento.",
+    "sectionsLabel": "Secciones de la carta",
+    "removeFilter": "Quitar el filtro {moment}: ver la sección completa",
+    "notInMoment": "{name} no forma parte de la carta {moment}.",
+    "otherSections": "Otras secciones de la carta",
+    "filterLabel": "Filtrar la carta por momento del día",
+    "all": "Todo",
+    "outOfStock": "Sin stock hoy",
+    "houseSpecial": "De la casa",
+    "ingredients": "Ingredientes",
+    "priceTbc": "Precio a confirmar"
+  },
+  "specials": {
+    "moments": {
+      "morning": "Mañana",
+      "midday": "Mediodía",
+      "evening": "Tarde / Noche"
+    },
+    "momentsOf": {
+      "morning": "de la mañana",
+      "midday": "del mediodía",
+      "evening": "de la tarde / noche"
+    },
+    "labelWithMoment": "Plato del día · {moment}",
+    "dishOf": "Plato {moment}",
+    "ingredients": "Ingredientes",
+    "to": "a"
+  },
+  "hours": {
+    "closed": "Cerrado",
+    "to": "a",
+    "and": "y",
+    "today": "Hoy",
+    "todayColon": "Hoy:",
+    "seeHours": "Ver horarios",
+    "specialDays": "Días especiales"
+  },
+  "notFound": {
+    "metaTitle": "Página no encontrada",
+    "title": "Esta página no está en la carta",
+    "text": "El enlace puede estar roto o la página ya no existe."
+  },
+  "error": {
+    "title": "No pudimos cargar esta sección",
+    "text": "Probá de nuevo en unos segundos.",
+    "retry": "Reintentar",
+    "backHome": "Volver al inicio"
+  },
+  "about": {
+    "bannerTitle": "Nosotros",
+    "historyLead": "Todo empieza con una idea. Y algunas ideas nacen para compartirse.",
+    "missionVisionLabel": "Misión y visión",
+    "essenceLabel": "Nuestra esencia",
+    "experienceLabel": "La experiencia",
+    "serviceLabel": "El servicio en el salón"
+  },
+  "training": {
+    "bannerTitle": "Detrás de cada experiencia, hay conocimiento",
+    "introFallback": "Invertimos especialmente en la formación y capacitación de nuestro equipo. Creemos que el conocimiento se refleja en el resultado y que las personas son una parte esencial de la experiencia. Queremos que cada integrante conozca su oficio, perfeccione sus técnicas y pueda brindar una atención cálida, profesional y cercana.",
+    "photosOf": "Fotos de {title}",
+    "details": {
+      "organization": "Institución",
+      "instructor": "Instructor/a",
+      "certificate": "Certificación"
+    },
+    "certificateOf": "Certificado de {title}",
+    "certificateAlt": "Certificado: {name}",
+    "certificatePending": "Certificado — foto pendiente",
+    "learn": {
+      "cafe": {
+        "title": "Del grano a la taza",
+        "items": ["Espresso", "Molinos y calibración", "Leche", "Recetas", "Organización de la barra"]
+      }
+    },
+    "team": {
+      "title": "Más que un café o un bar, un lugar para encontrarnos.",
+      "commitment": "Cuidar los detalles. Ayudarnos. Comunicar. Hacer que cada persona sienta que pertenece."
+    }
+  },
+  "tour": {
+    "areasLabel": "Ambientes",
+    "photosOf": "Fotos de {title}",
+    "areas": {
+      "salon": { "title": "El salón", "description": "Mesas, espacios y ambientación." },
+      "barra": { "title": "La barra", "description": "Cafetería, preparación y detalles." },
+      "rincones": {
+        "title": "Nuestros rincones",
+        "description": "Sectores especiales del establecimiento."
+      },
+      "detalles": {
+        "title": "Los detalles",
+        "description": "Decoración, iluminación y elementos que construyen la identidad."
+      }
+    }
+  },
+  "gallery": {
+    "label": "Fotos y videos",
+    "filters": {
+      "cafe-y-tapeo": "Café y tapeo",
+      "cocktails": "Cocktails",
+      "equipo": "Equipo",
+      "momentos": "Momentos"
+    },
+    "all": "Todo",
+    "filterLabel": "Filtrar la galería",
+    "photosLabel": "Fotos de la galería",
+    "seeMore": "Ver más ({count})"
+  },
+  "location": {
+    "label": "Dirección, horarios y contacto",
+    "address": "Dirección",
+    "soonAddress": "Muy pronto vas a encontrar acá la dirección.",
+    "hours": "Horarios",
+    "contact": "Contacto",
+    "whatsapp": "Escribinos por WhatsApp",
+    "social": "Redes",
+    "mapTitle": "Mapa de ubicación de {name}",
+    "mapSoon": "Mapa muy pronto",
+    "mapSoonText": "Cuando esté cargada la ubicación, vas a ver el mapa acá."
+  },
+  "news": {
+    "bannerTitle": "Lo que pasa en En Compañía",
+    "bannerIntro": "Eventos, promociones y propuestas especiales.",
+    "listLabel": "Novedades publicadas",
+    "emptyTitle": "Todavía no hay novedades",
+    "emptyText": "Muy pronto vas a encontrar acá nuestros eventos y propuestas especiales.",
+    "viewMenu": "Ver la carta",
+    "videoLabel": "Video: {title}",
+    "videoUnsupported": "Tu navegador no puede reproducir este video.",
+    "previewTitle": "Título de la novedad",
+    "previewDescription": "La descripción aparece acá.",
+    "badge": "Novedades"
+  },
+  "photos": {
+    "fachada-calle": "La fachada de En Compañía desde la calle",
+    "fachada-frente": "La fachada completa de En Compañía, vista de frente",
+    "cartel-toldos": "El cartel iluminado de En Compañía sobre los toldos",
+    "cartel-noche": "El cartel iluminado entre la hiedra, de noche",
+    "patio-botellas": "Botellas y vasos sobre la barra de piedra del patio",
+    "patio-barra-hiedra": "La barra del patio bajo la hiedra y el cartel iluminado",
+    "barra-ventana": "Gente conversando en la barra junto a la ventana",
+    "botellero": "El botellero iluminado de la barra",
+    "copas-lampara": "Copas y una lámpara encendida sobre la barra del patio, de noche",
+    "barra-noche": "La barra con el botellero iluminado y gente conversando",
+    "cafe-filtrado": "Café filtrado sirviéndose entre cafeteras y prensas",
+    "cafe-medialunas": "Café con latte art y dos medialunas sobre la mesa de madera",
+    "bocados-bandeja": "Manos tomando bocados de una bandeja",
+    "moza-mesa": "Un invitado toma un bocado de la bandeja que ofrece la moza",
+    "mozo-bandeja": "Mozo de espaldas, con la camisa de En Compañía, llevando una bandeja",
+    "macarons": "Bandeja de macarons de colores",
+    "macarons-invitada": "Una invitada elige un macaron de la bandeja",
+    "limones": "Bandeja de rodajas de limón sobre la barra",
+    "vasos-fila": "Fila de vasos servidos sobre la barra de madera",
+    "espumante-copas": "Espumante sirviéndose en una fila de copas",
+    "copas-bandeja": "Copas de espumante sobre una bandeja en la barra",
+    "bandeja-aperitivos": "Mozo llevando una bandeja con cuatro aperitivos",
+    "dos-copas": "Dos copas servidas sobre la barra de madera",
+    "aperitivo-barra": "Un aperitivo naranja apoyado sobre la barra",
+    "aperitivo-entrega": "Una mano recibe el aperitivo en la barra",
+    "coctel-citrico": "Manos exprimiendo un cítrico sobre un cóctel",
+    "coctel-mano": "Mano sosteniendo un cóctel sobre la barra",
+    "coctel-twist": "Una pinza coloca un twist de limón en un cóctel",
+    "coctel-rojo": "Cóctel rojo con hielo sobre la barra",
+    "spritz-barra": "Un spritz naranja con hielo en copa, sobre la barra",
+    "sirviendo-aperitivo": "Integrante del equipo sirviendo un aperitivo en la barra",
+    "preparando-copas": "Integrante del equipo preparando copas detrás de la barra",
+    "barra-en-accion": "El equipo sirviendo en la barra",
+    "revolviendo-gin": "Bartender revolviendo un gin en el patio",
+    "bartender-tonica": "Bartender sirviendo tónica en una copa, con hiedra de fondo",
+    "charla-patio": "Un invitado con su copa conversa con la bartender en el patio",
+    "bartender-patio": "Bartender sonriendo mientras sirve hielo en la barra del patio",
+    "midiendo-gin": "Bartender midiendo gin en un jigger",
+    "cuchara-bartender": "Bartender revolviendo el trago con una cuchara larga",
+    "dos-en-la-barra": "Dos integrantes del equipo sonriendo detrás de la barra",
+    "moza-perfil": "Una moza de perfil en el salón",
+    "mozo-ventanas": "Mozo sirviendo entre los invitados, junto a las ventanas",
+    "ofreciendo-bocados": "El equipo ofreciendo bocados en el salón",
+    "camisa-salon": "Mozo de espaldas, con el logo en la camisa, entre las mesas",
+    "moza-ofreciendo": "Moza ofreciendo bocados a una mesa",
+    "bartender-noche": "Bartender de perfil preparando tragos de noche",
+    "sonrisa-barra": "Integrante del equipo sonriendo detrás de la barra",
+    "cocina-retrato": "Integrante del equipo con chaqueta de cocina",
+    "latte-taza": "Café con latte art en una taza de cerámica artesanal",
+    "latte-cerca": "El latte art de un café, de cerca",
+    "salon-dia": "El salón con la banqueta verde, las mesas de madera y la ventana, de día",
+    "cartel-hiedra": "El cartel iluminado de En Compañía entre la hiedra del patio",
+    "french-toast-frutas": "French toast con crema, frutas de estación y flores",
+    "croissant": "Croissants recién horneados sobre platos de cerámica, al sol",
+    "plato-mediodia": "Plato del mediodía con puré, cebolla encurtida y hojas verdes, visto desde arriba",
+    "alitas": "Alitas glaseadas con sésamo y verdeo, para compartir",
+    "croquetas": "Tres croquetas con flores comestibles sobre una tabla",
+    "flores": "Los dueños de En Compañía, sonriendo con un ramo de flores el día de la inauguración",
+    "familia-brindis": "Los dueños de En Compañía y su hijo brindando bajo el cartel iluminado del patio",
+    "brindis-foto": "Una mano levanta un aperitivo mientras otra persona le saca una foto",
+    "patio-gente": "Gente reunida en el patio bajo el cartel iluminado",
+    "grupo-barra": "Un grupo conversando y riendo delante de la barra",
+    "salon-lleno": "El salón lleno, con el cuadro de montañas y la banqueta verde",
+    "formation": {
+      "completo": "El equipo de En Compañía, con sus camisas de la marca, reunido en el sillón del salón",
+      "conocimiento": "El equipo en ronda, con cuadernos, durante una charla de formación",
+      "cafe": "El equipo sentado en el salón, tomando notas durante una capacitación"
+    },
+    "sesion": {
+      "salon-banqueta-ventana": "Salón con banqueta verde, mesas de madera y ventanas al jardín",
+      "salon-mesas": "Mesas de madera en fila junto a la banqueta del salón",
+      "salon-rincon-ventana": "Rincón del salón junto a la ventana",
+      "barra-cafe": "Barra de café con la máquina de espresso y los molinos",
+      "cafeCappuccinoCroissants": "Cappuccino con latte art y croissants"
+    },
+    "local": {
+      "platoHuevosBenedictinos": "Huevos benedictinos sobre pan tostado, con flores y brotes"
+    }
+  }
+}

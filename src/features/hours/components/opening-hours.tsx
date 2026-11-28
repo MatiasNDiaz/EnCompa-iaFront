@@ -1,4 +1,5 @@
 import { CalendarClock } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
 import { formatDayDate, weekdayOf } from "@/lib/time";
 import { cn } from "@/lib/utils";
@@ -22,26 +23,29 @@ export function OpeningHoursBlock({
   today: string;
   fallback: React.ReactNode;
 }) {
-  const rows = weekRows(hours);
+  const t = useTranslations("hours");
+  const locale = useLocale();
+  const words = { closed: t("closed"), to: t("to"), and: t("and") };
+  const rows = weekRows(hours, words, locale);
   const upcoming = upcomingExceptions(exceptions, today);
   const todayKey = weekdayOf(today);
 
   return (
     <div className="flex flex-col gap-6">
       {upcoming.length > 0 && (
-        <section aria-label="Días especiales" className="rounded-2xl bg-olive/[0.08] p-5">
+        <section aria-label={t("specialDays")} className="rounded-2xl bg-olive/[0.08] p-5">
           <p className="eyebrow mb-3 flex items-center gap-2 text-olive">
             <CalendarClock aria-hidden className="size-4" />
-            Días especiales
+            {t("specialDays")}
           </p>
           <ul className="flex flex-col gap-3 text-base">
             {upcoming.map((exception) => (
               <li key={exception.id}>
                 <p>
                   <span className="font-semibold">
-                    {exception.date === today ? "Hoy" : formatDayDate(exception.date)}
+                    {exception.date === today ? t("today") : formatDayDate(exception.date, false, locale)}
                   </span>
-                  : {exceptionHours(exception).toLowerCase()}
+                  : {exceptionHours(exception, words).toLowerCase()}
                 </p>
                 {exception.note && (
                   <p className="font-serif text-lg leading-snug text-olive italic">
@@ -69,7 +73,7 @@ export function OpeningHoursBlock({
               >
                 <dt className={cn("font-medium", isToday && "font-semibold")}>
                   {row.label}
-                  {isToday && <span className="sr-only"> (hoy)</span>}
+                  {isToday && <span className="sr-only"> ({t("today").toLowerCase()})</span>}
                 </dt>
                 <dd
                   className={cn(
@@ -83,7 +87,7 @@ export function OpeningHoursBlock({
                       aria-hidden
                       className="text-[0.65rem] font-semibold tracking-[0.16em] uppercase"
                     >
-                      Hoy
+                      {t("today")}
                     </span>
                   )}
                 </dd>

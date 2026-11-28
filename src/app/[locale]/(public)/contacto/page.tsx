@@ -15,12 +15,12 @@ import { getOpeningExceptions } from "@/features/hours/queries";
 import { getSocialLinks, mailHref, phoneHref, whatsappHref } from "@/features/settings/format";
 import { getSiteSettings } from "@/features/settings/queries";
 import { barToday } from "@/lib/time";
+import { pageMetadata } from "@/i18n/metadata";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = {
-  title: "Ubicación y contacto",
-  description: `Cómo llegar a ${SITE.name}, en ${SITE.locality}: dirección, horarios y redes.`,
-  alternates: { canonical: "/contacto" },
-};
+export async function generateMetadata({ params }: PageProps<"/[locale]/contacto">): Promise<Metadata> {
+  return pageMetadata((await params).locale, "/contacto", "location");
+}
 
 /**
  * Cada bloque aparece solo con datos reales de site_settings; si no hay, "Muy pronto…".
@@ -29,6 +29,7 @@ export const metadata: Metadata = {
  */
 export default async function ContactPage() {
   await connection();
+  const t = await getTranslations();
   const [settings, exceptions] = await Promise.all([getSiteSettings(), getOpeningExceptions()]);
   const hours = settings?.opening_hours ?? null;
   const socials = getSocialLinks(settings);
@@ -38,16 +39,16 @@ export default async function ContactPage() {
     <>
       {/* La fachada completa: el cartel se lee entero de 390 a 1440 px (con el cartel de
           cerca, en el celular quedaba cortado y en desktop el título lo pisaba). */}
-      <PageBanner photo="fachada-frente" title={SITE.locality} />
+      <PageBanner photo="fachada-frente" title={t("common.brand.locality")} />
 
-      <Section surface="cream" pad="none" untitled aria-label="Dirección, horarios y contacto">
+      <Section surface="cream" pad="none" untitled aria-label={t("location.label")}>
         <div className="container-site grid gap-10 pt-12 pb-20 md:grid-cols-12 md:gap-16 md:pt-16 md:pb-24">
           <div className="flex flex-col gap-10 md:col-span-5">
-            <Block eager icon={<MapPin aria-hidden />} title="Dirección">
+            <Block eager icon={<MapPin aria-hidden />} title={t("location.address")}>
               {settings?.address ? (
                 <address className="not-italic">{settings.address}</address>
               ) : (
-                <Soon>Muy pronto vas a encontrar acá la dirección.</Soon>
+                <Soon>{t("location.soonAddress")}</Soon>
               )}
               {settings?.google_maps_directions_url && (
                 <LinkButton
@@ -57,13 +58,13 @@ export default async function ContactPage() {
                   arrow
                   className="mt-5"
                 >
-                  Cómo llegar
+                  {t("common.getDirections")}
                 </LinkButton>
               )}
             </Block>
 
             {hours && (
-              <Block eager id="horarios" icon={<Clock aria-hidden />} title="Horarios">
+              <Block eager id="horarios" icon={<Clock aria-hidden />} title={t("location.hours")}>
                 <OpeningHoursBlock
                   hours={hours}
                   exceptions={exceptions}
@@ -74,7 +75,7 @@ export default async function ContactPage() {
             )}
 
             {hasAnyContact && (
-              <Block icon={<MessageCircle aria-hidden />} title="Contacto">
+              <Block icon={<MessageCircle aria-hidden />} title={t("location.contact")}>
                 <ul className="flex flex-col gap-2">
                   {settings?.whatsapp && (
                     <li className="flex items-center gap-2">
@@ -85,7 +86,7 @@ export default async function ContactPage() {
                         rel="noopener noreferrer"
                         className="font-medium underline-offset-4 hover:underline"
                       >
-                        Escribinos por WhatsApp
+                        {t("location.whatsapp")}
                       </a>
                     </li>
                   )}
@@ -116,7 +117,7 @@ export default async function ContactPage() {
             )}
 
             {socials.length > 0 && (
-              <Block icon={<ArrowUpRight aria-hidden />} title="Redes">
+              <Block icon={<ArrowUpRight aria-hidden />} title={t("location.social")}>
                 <ul className="flex flex-wrap gap-x-6 gap-y-2">
                   {socials.map((social) => (
                     <li key={social.label}>
@@ -141,15 +142,15 @@ export default async function ContactPage() {
             {settings?.google_maps_embed_url ? (
               <MapEmbed
                 src={settings.google_maps_embed_url}
-                title={`Mapa de ubicación de ${SITE.name}`}
+                title={t("location.mapTitle", { name: SITE.name })}
                 className="aspect-[4/3] md:aspect-auto md:h-full md:min-h-[28rem]"
               />
             ) : (
               <div className="flex aspect-[4/3] h-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-secondary/60 p-8 text-center md:min-h-[28rem]">
                 <MapPin className="size-8 text-olive" aria-hidden />
-                <p className="font-serif text-h3">Mapa muy pronto</p>
+                <p className="font-serif text-h3">{t("location.mapSoon")}</p>
                 <p className="max-w-xs text-sm text-muted-foreground">
-                  Cuando esté cargada la ubicación, vas a ver el mapa acá.
+                  {t("location.mapSoonText")}
                 </p>
               </div>
             )}

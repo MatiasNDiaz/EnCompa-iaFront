@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Image, { type StaticImageData } from "next/image";
 
 import { getMediaUrl } from "@/lib/storage/media";
@@ -79,11 +80,12 @@ export function MediaImage({
 /** Rótulo discreto: fotos de banco ("Imagen ilustrativa") o renders ("Render del proyecto"). */
 export function IllustrativeTag({
   className,
-  label = "Imagen ilustrativa",
+  label,
 }: {
   className?: string;
   label?: string;
 }) {
+  const t = useTranslations("common");
   return (
     <span
       className={cn(
@@ -91,7 +93,7 @@ export function IllustrativeTag({
         className,
       )}
     >
-      {label}
+      {label ?? t("illustrative")}
     </span>
   );
 }

@@ -24,8 +24,8 @@ const hhmm = (minutes: number) =>
   `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
 
 /** "06:00 a 12:00": horario de ese plato (se muestra junto a su título en la carta). */
-export function scheduleLabel(moment: DayMoment): string {
+export function scheduleLabel(moment: DayMoment, to = "a"): string {
   const index = SPECIAL_MOMENTS.indexOf(moment);
   const next = SPECIAL_MOMENTS[(index + 1) % SPECIAL_MOMENTS.length];
-  return `${hhmm(SPECIALS_SCHEDULE[moment].from)} a ${hhmm(SPECIALS_SCHEDULE[next].from)}`;
+  return `${hhmm(SPECIALS_SCHEDULE[moment].from)} ${to} ${hhmm(SPECIALS_SCHEDULE[next].from)}`;
 }

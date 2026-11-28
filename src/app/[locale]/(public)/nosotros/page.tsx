@@ -13,17 +13,16 @@ import { BackdropQuote, FixedBackdrop } from "@/components/public/fixed-backdrop
 import { PageBanner } from "@/components/public/page-banner";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { staggerDelay } from "@/config/motion";
-import { TEXTS } from "@/content/texts";
 import { getSiteContent, type SiteContentBlock } from "@/features/institutional/queries";
 import { toParagraphs } from "@/lib/text";
+import { pageMetadata } from "@/i18n/metadata";
+import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Nuestra historia",
-  description:
-    "Una familia que llegó desde Suiza y encontró en La Cumbre un lugar para echar raíces.",
-  alternates: { canonical: "/nosotros" },
-};
+export async function generateMetadata({ params }: PageProps<"/[locale]/nosotros">): Promise<Metadata> {
+  return pageMetadata((await params).locale, "/nosotros", "about");
+}
 
 /**
  * Nosotros (Prompt 15). Patrón de fondos: banner → BLANCO → color → BLANCO → … → BLANCO:
@@ -35,13 +34,14 @@ export const metadata: Metadata = {
  * Misión (terracota) y valores (verde) ya no van pegadas. Textos oficiales sin cambios.
  */
 export default async function AboutPage() {
+  const t = await getTranslations("about");
   const content = await getSiteContent();
   const { history, essence, mission, vision, values, differentiation, name_meaning, experience } =
     content;
 
   return (
     <>
-      <PageBanner photo="grupo-barra" title="Nosotros" intro={TEXTS.historyLead} />
+      <PageBanner photo="grupo-barra" title={t("bannerTitle")} intro={t("historyLead")} />
 
       {history && <History block={history} />}
 
@@ -100,9 +100,10 @@ export default async function AboutPage() {
  * En mobile, el texto y debajo las dos fotos lado a lado.
  */
 function MissionVision({ blocks }: { blocks: (SiteContentBlock | undefined)[] }) {
+  const t = useTranslations("about");
   const items = blocks.filter((b): b is SiteContentBlock => Boolean(b));
   return (
-    <Section surface="terracotta" aria-label="Misión y visión" className="overflow-x-clip">
+    <Section surface="terracotta" aria-label={t("missionVisionLabel")} className="overflow-x-clip">
       <div className="container-site grid items-center gap-10 md:grid-cols-12 md:gap-10">
         <Reveal variant="left" className="hidden md:col-span-3 md:block">
           <div className="relative aspect-[3/4] overflow-hidden rounded-[5px]">
@@ -151,13 +152,15 @@ function EssenceAndDifference({
   essence?: SiteContentBlock;
   differentiation?: SiteContentBlock;
 }) {
+  const t = useTranslations("about");
+  const tp = useTranslations("photos");
   const rows = [
     essence && {
       id: "esencia",
       block: essence,
       photo: {
         image: LOCAL_PHOTOS.platoHuevosBenedictinos,
-        alt: "Huevos benedictinos sobre pan tostado, con flores y brotes",
+        alt: tp("local.platoHuevosBenedictinos"),
       } as PicSource,
       icon: "taza" as const,
     },
@@ -172,7 +175,7 @@ function EssenceAndDifference({
   return (
     // Compacto (pedido de Mati: cada fila tiene que entrar en una pantalla): foto dentro
     // del contenedor, a lo sumo 30 rem de alto, y el texto un punto más chico.
-    <Section surface="cream" aria-label="Nuestra esencia" className="overflow-x-clip">
+    <Section surface="cream" aria-label={t("essenceLabel")} className="overflow-x-clip">
       <div className="container-site flex flex-col gap-16 md:gap-20">
         {rows.map((row, i) => {
           const photoLeft = i % 2 === 1;
@@ -358,6 +361,7 @@ function NameMeaning({ block }: { block: SiteContentBlock }) {
 
 /** La experiencia: cada momento (Bienvenido · A gusto · Con ganas de volver) con su foto. */
 function Experience({ block }: { block: SiteContentBlock }) {
+  const t = useTranslations("about");
   if (!block.items?.length) return null;
   // Bienvenido: los dos chicos en la barra · A gusto: la moza sirviendo a la mesa · Con
   // ganas de volver: la gente en el patio, bajo el cartel.
@@ -371,7 +375,7 @@ function Experience({ block }: { block: SiteContentBlock }) {
         <div className="mt-12 md:mt-16">
           <PhotoTriptych
             equal
-            label={block.title ?? "La experiencia"}
+            label={block.title ?? t("experienceLabel")}
             items={block.items.slice(0, 3).map((item, i) => ({
               source: photos[i],
               content: (
@@ -386,7 +390,7 @@ function Experience({ block }: { block: SiteContentBlock }) {
         {/* Más del servicio en el salón: mozos y mozas trabajando. */}
         <div className="mt-10 md:mt-14">
           <DetailStrip
-            label="El servicio en el salón"
+            label={t("serviceLabel")}
             items={[
               "mozo-bandeja",
               "bandeja-aperitivos",

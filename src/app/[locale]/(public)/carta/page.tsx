@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 import { Section } from "@/components/editorial/section";
 import { Reveal } from "@/components/motion/reveal";
 import { PageBanner } from "@/components/public/page-banner";
 import { PageHeader } from "@/components/public/page-header";
 import { staggerDelay } from "@/config/motion";
-import { SITE } from "@/config/site";
 import {
   SPECIALS_HREF,
   SPECIALS_LIST_ID,
@@ -28,25 +27,30 @@ import { getMenu } from "@/features/menu/queries";
 import { realCategoryImage } from "@/features/menu/real-photos";
 import { SpecialsList } from "@/features/specials/components/specials-list";
 import { getPublishedSpecials } from "@/features/specials/queries";
+import { alternatesFor, toLocale } from "@/i18n/metadata";
+import { getTranslations } from "next-intl/server";
 
-const DESCRIPTION = `Carta de ${SITE.name}: cafetería, desayunos y brunch, pastelería, almuerzos, tapeo, postres y coctelería.`;
 
 /**
  * La URL canónica es siempre /carta: las variantes ?momento= no compiten en buscadores
  * (y no figuran en el sitemap).
  */
-export async function generateMetadata({ searchParams }: PageProps<"/carta">): Promise<Metadata> {
-  const query = await searchParams;
+export async function generateMetadata({
+  params,
+  searchParams,
+}: PageProps<"/[locale]/carta">): Promise<Metadata> {
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
+  const t = await getTranslations({ locale: toLocale(locale) });
   const moment = parseMoment(query[MOMENT_PARAM]);
   return {
     title:
       query[SPECIALS_VIEW_PARAM] === SPECIALS_VIEW
-        ? "Platos del día"
+        ? t("menu.specialsTitle")
         : moment
-          ? `Carta ${moment.ofLabel}`
-          : "Nuestra carta",
-    description: DESCRIPTION,
-    alternates: { canonical: "/carta" },
+          ? t("menu.menuOf", { moment: t(`menu.moments.${moment.value}.of`) })
+          : t("common.nav.menu"),
+    description: t("meta.menu.description"),
+    alternates: alternatesFor("/carta", toLocale(locale)),
   };
 }
 
@@ -55,7 +59,8 @@ export async function generateMetadata({ searchParams }: PageProps<"/carta">): P
  * `?momento=manana|mediodia|tarde-noche` muestra solo lo que se sirve en ese momento;
  * un valor inválido o ausente muestra la carta completa.
  */
-export default async function MenuPage({ searchParams }: PageProps<"/carta">) {
+export default async function MenuPage({ searchParams }: PageProps<"/[locale]/carta">) {
+  const t = await getTranslations();
   const [menu, content, specials, query] = await Promise.all([
     getMenu(),
     getSiteContent(),
@@ -74,13 +79,17 @@ export default async function MenuPage({ searchParams }: PageProps<"/carta">) {
     <>
       {full ? (
         // El botellero iluminado (Prompt 15): antes era la foto quieta arriba de Cocktails.
-        <PageBanner photo="botellero" title="Nuestra carta" format="low" />
+        <PageBanner photo="botellero" title={t("common.nav.menu")} format="low" />
       ) : null}
       {!full && (
         <PageHeader
-          eyebrow={SITE.descriptor}
+          eyebrow={t("common.brand.descriptor")}
           title={
-            showSpecials ? "Platos del día" : moment ? `Carta · ${moment.label}` : "Nuestra carta"
+            showSpecials
+              ? t("menu.specialsTitle")
+              : moment
+                ? t("menu.menuMoment", { moment: t(`menu.moments.${moment.value}.label`) })
+                : t("common.nav.menu")
           }
           // Debajo de la cinta: menos aire arriba que el resto de las páginas.
           className="pt-8 pb-6 md:pt-12 md:pb-8"
@@ -97,7 +106,7 @@ export default async function MenuPage({ searchParams }: PageProps<"/carta">) {
                   scroll={false}
                   className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold tracking-wide text-olive underline decoration-olive/40 underline-offset-4 transition-colors hover:decoration-olive"
                 >
-                  Ver carta completa
+                  {t("menu.fullMenu")}
                 </Link>
               </>
             ) : undefined
@@ -106,10 +115,10 @@ export default async function MenuPage({ searchParams }: PageProps<"/carta">) {
       )}
 
       {/* Crema entre el banner y el footer (Prompt 15). Visualmente igual que antes. */}
-      <Section surface="cream" pad="none" untitled aria-label="La carta">
+      <Section surface="cream" pad="none" untitled aria-label={t("menu.label")}>
         {menu.length === 0 ? (
           <p className="container-site pb-24 text-center text-muted-foreground">
-            Muy pronto vas a poder ver la carta completa.
+            {t("menu.soon")}
           </p>
         ) : (
           <>
@@ -134,20 +143,20 @@ export default async function MenuPage({ searchParams }: PageProps<"/carta">) {
               {showSpecials ? (
                 <section
                   id={SPECIALS_LIST_ID}
-                  aria-label="Platos del día"
+                  aria-label={t("menu.specialsTitle")}
                   className="container-site pb-24 md:pb-32"
                 >
                   <SpecialsList specials={specials} />
                 </section>
               ) : sections.length === 0 ? (
                 <p className="container-site pb-24 text-center text-muted-foreground">
-                  Todavía no hay secciones cargadas para este momento.{" "}
+                  {t("menu.emptyMoment")}{" "}
                   <Link href="/carta" scroll={false} className="font-semibold text-olive underline">
-                    Ver carta completa
+                    {t("menu.fullMenu")}
                   </Link>
                 </p>
               ) : (
-                <nav aria-label="Secciones de la carta" className="container-site pb-24 md:pb-32">
+                <nav aria-label={t("menu.sectionsLabel")} className="container-site pb-24 md:pb-32">
                   <ul className="mx-auto flex max-w-5xl flex-col gap-4 md:gap-5">
                     {sections.map((category, index) => (
                       // Los dos primeros banners son la primera pantalla: visibles sin esperar al JS.

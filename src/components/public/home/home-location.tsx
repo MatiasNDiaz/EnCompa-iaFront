@@ -1,4 +1,5 @@
 import { MapPin } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Pic } from "@/components/editorial/pic";
 import { Section } from "@/components/editorial/section";
@@ -23,19 +24,20 @@ export function HomeLocation({
   settings: SiteSettings | null;
   exceptions: OpeningException[];
 }) {
+  const t = useTranslations("common");
   const directions = settings?.google_maps_directions_url;
   const socials = settings ? getSocialLinks(settings) : [];
 
   return (
     <Section surface="cream" pad="lg" aria-labelledby="ubicacion" className="overflow-x-clip">
       <SectionTitle id="ubicacion" className="container-site mb-12 md:mb-16">
-        {SITE.locality}
+        {t("brand.locality")}
       </SectionTitle>
       <div className="container-site grid items-center gap-10 md:grid-cols-12 md:gap-16">
         <Reveal variant="left" className="md:col-span-5">
           <p className="flex items-start gap-2 text-lead">
             <MapPin className="mt-1.5 size-5 shrink-0 text-olive" aria-hidden />
-            {settings?.address ?? "Muy pronto vas a encontrar acá la dirección y los horarios."}
+            {settings?.address ?? t("soon.address")}
           </p>
           {settings?.opening_hours && (
             <p className="mt-3 pl-7 text-muted-foreground">
@@ -45,22 +47,22 @@ export function HomeLocation({
           <div className="mt-8 flex flex-wrap items-center gap-4">
             {directions ? (
               <LinkButton href={directions} target="_blank" rel="noopener noreferrer" arrow>
-                Cómo llegar
+                {t("getDirections")}
               </LinkButton>
             ) : (
               <LinkButton href="/contacto" variant="outline" arrow>
-                Ubicación y contacto
+                {t("locationAndContact")}
               </LinkButton>
             )}
             {socials.length > 0 && (
-              <ul className="flex gap-1" aria-label="Redes sociales">
+              <ul className="flex gap-1" aria-label={t("a11y.socialNetworks")}>
                 {socials.map((social) => (
                   <li key={social.label}>
                     <a
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${social.label} de ${SITE.name} (se abre en otra pestaña)`}
+                      aria-label={t("a11y.socialLink", { network: social.label, name: SITE.name })}
                       title={social.label}
                       className="inline-flex size-11 items-center justify-center rounded-full text-olive transition-colors hover:bg-olive hover:text-cream"
                     >

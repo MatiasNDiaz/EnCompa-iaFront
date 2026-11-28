@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server";
+
 import { BackToTop } from "@/components/public/back-to-top";
 import { MobileMenuCta } from "@/components/public/mobile-menu-cta";
 import { ScrollToTop } from "@/components/public/scroll-to-top";
@@ -7,7 +9,8 @@ import { getOpeningExceptions } from "@/features/hours/queries";
 import { getPublishedNews } from "@/features/news/queries";
 import { getSiteSettings } from "@/features/settings/queries";
 
-export default async function PublicLayout({ children }: LayoutProps<"/">) {
+export default async function PublicLayout({ children }: LayoutProps<"/[locale]">) {
+  const t = await getTranslations("common");
   const [settings, exceptions, news] = await Promise.all([
     getSiteSettings(),
     getOpeningExceptions(),
@@ -20,7 +23,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
         href="#contenido"
         className="sr-only z-50 rounded-full bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
-        Saltar al contenido
+        {t("a11y.skipToContent")}
       </a>
       {/* "Novedades" solo aparece si hay algo publicado. */}
       <SiteHeader extras={{ news: news.length > 0 }} />

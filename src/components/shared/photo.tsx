@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+
 import { photo as resolve, srcSet, src, type PhotoId } from "@/content/photos";
 import { cn } from "@/lib/utils";
 
@@ -24,6 +26,7 @@ export function Photo({
   className?: string;
   style?: React.CSSProperties;
 }) {
+  const t = useTranslations("photos");
   const p = resolve(id);
   return (
     // eslint-disable-next-line @next/next/no-img-element -- srcset propio
@@ -33,7 +36,7 @@ export function Photo({
       sizes={sizes}
       width={p.width}
       height={p.height}
-      alt={decorative ? "" : p.alt}
+      alt={decorative ? "" : t(id)}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
       decoding="async"

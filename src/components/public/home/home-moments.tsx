@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 
 import { Pic, type PicSource } from "@/components/editorial/pic";
@@ -33,6 +34,7 @@ const PANEL: Record<DayMoment, string> = {
  * - Cada tarjeta es un único link a la carta filtrada (/carta?momento=…).
  */
 export function HomeMoments({ block }: { block?: SiteContentBlock }) {
+  const t = useTranslations("menu.moments");
   if (!block?.items?.length) return null;
 
   return (
@@ -88,7 +90,7 @@ export function HomeMoments({ block }: { block?: SiteContentBlock }) {
                     </h3>
                     <p className="opacity-85">{item.description}</p>
                     <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold tracking-wide">
-                      Ver la carta {moment?.ofLabel ?? ""}
+                      {t("viewMenuOf", { moment: t(`${value}.of`) })}
                       <ArrowRight aria-hidden className="size-4" />
                     </span>
                   </div>

@@ -6,18 +6,18 @@ import { Reveal } from "@/components/motion/reveal";
 import { PageBanner } from "@/components/public/page-banner";
 import { LinkButton } from "@/components/shared/link-button";
 import { staggerDelay } from "@/config/motion";
-import { SITE } from "@/config/site";
 import { NewsCard } from "@/features/news/components/news-card";
 import { getPublishedNews } from "@/features/news/queries";
+import { pageMetadata } from "@/i18n/metadata";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = {
-  title: "Novedades",
-  description: `Eventos, promociones y propuestas especiales de ${SITE.name}, en ${SITE.locality}.`,
-  alternates: { canonical: "/novedades" },
-};
+export async function generateMetadata({ params }: PageProps<"/[locale]/novedades">): Promise<Metadata> {
+  return pageMetadata((await params).locale, "/novedades", "news");
+}
 
 /** Lista de novedades publicadas, de la más reciente a la más vieja. */
 export default async function NewsPage() {
+  const t = await getTranslations("news");
   const news = await getPublishedNews();
 
   return (
@@ -25,13 +25,13 @@ export default async function NewsPage() {
       <PageBanner
         photo="brindis-foto"
         format="low"
-        title="Lo que pasa en En Compañía"
-        intro="Eventos, promociones y propuestas especiales."
+        title={t("bannerTitle")}
+        intro={t("bannerIntro")}
       />
 
       {/* Crema después del banner y antes del footer (patrón del Prompt 15). Sin título:
           el del banner ya dice qué es. */}
-      <Section surface="cream" pad="none" untitled aria-label="Novedades publicadas">
+      <Section surface="cream" pad="none" untitled aria-label={t("listLabel")}>
         <div className="container-site pt-14 pb-24 md:pt-20 md:pb-32">
           {news.length > 0 ? (
             // Una por fila: cada tarjeta usa su propio diseño (elegido en el panel).
@@ -45,12 +45,12 @@ export default async function NewsPage() {
           ) : (
             <Reveal className="mx-auto flex max-w-md flex-col items-center gap-4 rounded-3xl border border-dashed border-caramel/40 bg-card px-8 py-14 text-center">
               <Newspaper aria-hidden className="size-9 text-olive" strokeWidth={1.4} />
-              <p className="font-serif text-h3">Todavía no hay novedades</p>
+              <p className="font-serif text-h3">{t("emptyTitle")}</p>
               <p className="text-muted-foreground">
-                Muy pronto vas a encontrar acá nuestros eventos y propuestas especiales.
+                {t("emptyText")}
               </p>
               <LinkButton href="/carta" variant="accent" className="mt-2">
-                Ver la carta
+                {t("viewMenu")}
               </LinkButton>
             </Reveal>
           )}

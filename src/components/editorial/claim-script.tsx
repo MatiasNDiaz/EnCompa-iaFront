@@ -1,4 +1,4 @@
-import { SITE } from "@/config/site";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 /**
@@ -9,12 +9,13 @@ import { cn } from "@/lib/utils";
  * El texto real va oculto para lectores de pantalla y buscadores.
  */
 export function ClaimScript({ write = false, className }: { write?: boolean; className?: string }) {
+  const t = useTranslations("common");
   return (
     <p
       className={cn("flex items-end gap-[3%]", className)}
       {...(write ? { "data-reveal": "fade", "data-claim": "" } : {})}
     >
-      <span className="sr-only">{SITE.claim}</span>
+      <span className="sr-only">{t("brand.claim")}</span>
       <span aria-hidden className="claim-script block flex-1">
         <span />
         <span />

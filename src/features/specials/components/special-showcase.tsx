@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 
@@ -7,7 +8,7 @@ import { MOMENT_ICONS } from "@/features/menu/components/moment-filter";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-import { momentLabel, type DailySpecial } from "../moments";
+import { type DailySpecial } from "../moments";
 
 /** Orden de entrada escalonada (ver la cortina en globals.css). */
 const item = (index: number) => ({
@@ -35,7 +36,8 @@ export function SpecialShowcase({
   preview?: boolean;
   priority?: boolean;
 }) {
-  const label = momentLabel(special.moment);
+  const t = useTranslations("specials");
+  const label = t(`moments.${special.moment}`);
 
   return (
     <article
@@ -89,7 +91,7 @@ export function SpecialShowcase({
               name={MOMENT_ICONS[special.moment]}
               className="h-8 w-10 shrink-0 text-caramel @3xl:h-9 @3xl:w-12"
             />
-            Plato del día · {label}
+            {t("labelWithMoment", { moment: label })}
           </p>
           <h3
             {...item(1)}
@@ -115,7 +117,7 @@ export function SpecialShowcase({
           )}
           {special.ingredients && (
             <div {...item(4)} className="mt-6 border-t border-white/20 pt-5">
-              <p className="eyebrow text-caramel">Ingredientes</p>
+              <p className="eyebrow text-caramel">{t("ingredients")}</p>
               <p className="mt-2.5 max-w-prose text-sm leading-relaxed whitespace-pre-line text-white/90">
                 {special.ingredients}
               </p>

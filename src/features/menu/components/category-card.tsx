@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 import { BRAND_IMAGES } from "@/assets/brand";
 import { Pic, type PicSource } from "@/components/editorial/pic";

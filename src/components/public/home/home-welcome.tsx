@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+
 import { PhotoDuo } from "@/components/editorial/photo-duo";
 import { Section } from "@/components/editorial/section";
 import { Reveal } from "@/components/motion/reveal";
@@ -8,6 +10,7 @@ import { Reveal } from "@/components/motion/reveal";
  * En mobile, las fotos arriba.
  */
 export function HomeWelcome({ text }: { text?: string | null }) {
+  const t = useTranslations("home");
   if (!text) return null;
 
   return (
@@ -15,7 +18,7 @@ export function HomeWelcome({ text }: { text?: string | null }) {
       surface="cream"
       pad="lg"
       untitled
-      aria-label="Bienvenida a En Compañía"
+      aria-label={t("welcomeLabel")}
       className="overflow-x-clip"
     >
       <div className="container-site grid items-center gap-12 md:grid-cols-12 md:gap-16">

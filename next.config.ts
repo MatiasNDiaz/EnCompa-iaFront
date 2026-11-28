@@ -1,4 +1,7 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+import { localeRedirects } from "./src/i18n/redirects";
 
 /**
  * Las imágenes del CMS se sirven desde la ruta pública del bucket `site-media`.
@@ -110,13 +113,18 @@ const nextConfig: NextConfig = {
   // el query (?momento=…) se conserva solo.
   async redirects() {
     return [
-      {
-        source: "/carta/tapas-y-para-compartir",
-        destination: "/carta/tapeo-y-para-compartir",
-        permanent: true,
-      },
-      // Las novedades se ven completas en su tarjeta: no hay página de detalle.
-      { source: "/novedades/:slug", destination: "/novedades", permanent: false },
+      ...["", "/en"].flatMap((prefix) => [
+        {
+          source: `${prefix}/carta/tapas-y-para-compartir`,
+          destination: `${prefix}/carta/tapeo-y-para-compartir`,
+          permanent: true,
+        },
+        // Las novedades se ven completas en su tarjeta: no hay página de detalle.
+        { source: `${prefix}/novedades/:slug`, destination: `${prefix}/novedades`, permanent: false },
+      ]),
+      // Idiomas (Prompt 16): /es → sin prefijo; cookie NEXT_LOCALE=en → /en.
+      // (El español sin prefijo se sirve como /es/... desde el proxy: src/proxy.ts.)
+      ...localeRedirects,
     ];
   },
   turbopack: {
@@ -129,4 +137,6 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
+export default withNextIntl(nextConfig);

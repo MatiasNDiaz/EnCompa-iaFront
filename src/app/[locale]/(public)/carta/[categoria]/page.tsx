@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 
 import { BrandIcon, type BrandIconName } from "@/components/shared/brand-icon";
@@ -18,6 +18,8 @@ import {
   parseMoment,
 } from "@/features/menu/moments";
 import { getMenu } from "@/features/menu/queries";
+import { alternatesFor, toLocale } from "@/i18n/metadata";
+import { getTranslations } from "next-intl/server";
 import { realCategoryImage } from "@/features/menu/real-photos";
 
 /** Ícono de marca para las tarjetas sin foto. */
@@ -35,21 +37,23 @@ const CATEGORY_ICONS: Record<string, BrandIconName> = {
  */
 export async function generateMetadata({
   params,
-}: PageProps<"/carta/[categoria]">): Promise<Metadata> {
-  const { categoria } = await params;
+}: PageProps<"/[locale]/carta/[categoria]">): Promise<Metadata> {
+  const { categoria, locale } = await params;
   const category = (await getMenu()).find((c) => c.slug === categoria);
   if (!category) return {};
+  const t = await getTranslations({ locale: toLocale(locale) });
   return {
-    title: `${category.name} · Nuestra carta`,
-    description: `${category.name} en la carta de ${SITE.name}, ${SITE.locality}.`,
-    alternates: { canonical: `/carta/${category.slug}` },
+    title: `${category.name} · ${t("common.nav.menu")}`,
+    description: t("meta.menuSection.description", { name: category.name, site: SITE.name }),
+    alternates: alternatesFor(`/carta/${category.slug}`, toLocale(locale)),
   };
 }
 
 export default async function MenuCategoryPage({
   params,
   searchParams,
-}: PageProps<"/carta/[categoria]">) {
+}: PageProps<"/[locale]/carta/[categoria]">) {
+  const t = await getTranslations();
   const [{ categoria }, query, menu] = await Promise.all([params, searchParams, getMenu()]);
   const index = menu.findIndex((c) => c.slug === categoria);
   if (index === -1) notFound();
@@ -85,16 +89,16 @@ export default async function MenuCategoryPage({
               aria-hidden
               className="size-4 transition-transform duration-300 group-hover:-translate-x-1"
             />
-            Volver
+            {t("common.back")}
           </Link>
           {moment && (
             <Link
               href={cartaHref(category.slug)}
-              aria-label={`Quitar el filtro ${moment.label}: ver la sección completa`}
+              aria-label={t("menu.removeFilter", { moment: t(`menu.moments.${moment.value}.label`) })}
               className="-mr-1 inline-flex min-h-9 items-center gap-2 rounded-full border border-olive/30 bg-card py-1 pr-2.5 pl-3 text-xs font-semibold tracking-wide text-olive transition-colors hover:border-olive/60"
             >
               <BrandIcon name={MOMENT_ICONS[moment.value]} className="h-3.5 w-4" />
-              Carta · {moment.label}
+              {t("menu.menuMoment", { moment: t(`menu.moments.${moment.value}.label`) })}
               <X aria-hidden className="size-3.5" />
             </Link>
           )}
@@ -106,7 +110,7 @@ export default async function MenuCategoryPage({
         title={category.name}
         subtitle={category.description}
         as="h1"
-        eyebrow="Nuestra carta"
+        eyebrow={t("common.nav.menu")}
         size="hero"
         priority
       />
@@ -117,12 +121,12 @@ export default async function MenuCategoryPage({
             role="note"
             className="mb-8 rounded-2xl border border-olive/25 bg-card px-5 py-4 text-sm text-muted-foreground md:mb-12"
           >
-            {category.name} no forma parte de la carta {requestedMoment.ofLabel}.{" "}
+            {t("menu.notInMoment", { name: category.name, moment: t(`menu.moments.${requestedMoment.value}.of`) })}{" "}
             <Link
               href={cartaHref(undefined, requestedMoment)}
               className="font-semibold text-olive underline decoration-olive/40 underline-offset-4 hover:decoration-olive"
             >
-              Ver la carta {requestedMoment.ofLabel}
+              {t("menu.moments.viewMenuOf", { moment: t(`menu.moments.${requestedMoment.value}.of`) })}
             </Link>
           </p>
         )}
@@ -148,7 +152,7 @@ export default async function MenuCategoryPage({
       </div>
 
       {/* Navegación entre secciones: anterior / siguiente. */}
-      <nav aria-label="Otras secciones de la carta" className="container-site pb-20 md:pb-28">
+      <nav aria-label={t("menu.otherSections")} className="container-site pb-20 md:pb-28">
         <div className="grid gap-3 border-t border-border pt-8 sm:grid-cols-2">
           {previous ? (
             <Link
@@ -156,7 +160,7 @@ export default async function MenuCategoryPage({
               className="group -ml-4 flex flex-col rounded-2xl p-4 transition-colors hover:bg-secondary"
             >
               <span className="eyebrow flex items-center gap-2 text-olive">
-                <ArrowLeft aria-hidden className="size-3.5" /> Anterior
+                <ArrowLeft aria-hidden className="size-3.5" /> {t("common.previous")}
               </span>
               <span className="mt-1 font-serif text-h3">{previous.name}</span>
             </Link>
@@ -169,7 +173,7 @@ export default async function MenuCategoryPage({
               className="group -mr-4 flex flex-col rounded-2xl p-4 text-right transition-colors hover:bg-secondary sm:col-start-2"
             >
               <span className="eyebrow flex items-center justify-end gap-2 text-olive">
-                Siguiente <ArrowRight aria-hidden className="size-3.5" />
+                {t("common.next")} <ArrowRight aria-hidden className="size-3.5" />
               </span>
               <span className="mt-1 font-serif text-h3">{next.name}</span>
             </Link>

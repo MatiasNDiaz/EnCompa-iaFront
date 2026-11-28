@@ -1,0 +1,330 @@
+{
+  "meta": {
+    "defaultTitle": "En Compañía · Coffee · Tapas · Cocktails",
+    "defaultDescription": "Coffee · Tapas · Cocktails in La Cumbre, Córdoba. Where gatherings taste better.",
+    "about": {
+      "title": "Our story",
+      "description": "A family that came from Switzerland and found in La Cumbre a place to put down roots."
+    },
+    "training": {
+      "title": "Training and experience",
+      "description": "Behind every experience, there is knowledge: our team's training in coffee and cocktails, and the people behind every gathering."
+    },
+    "tour": {
+      "title": "Explore the space",
+      "description": "The dining room, the bar, our corners and the details of En Compañía, in real photos."
+    },
+    "gallery": {
+      "title": "Gallery",
+      "description": "Photos and videos of En Compañía: coffee, tapas, cocktails, our team and special moments."
+    },
+    "location": {
+      "title": "Location and contact",
+      "description": "How to get to En Compañía in La Cumbre, Córdoba: address, opening hours and social media."
+    },
+    "news": {
+      "title": "News",
+      "description": "Events, promotions and special offers at En Compañía, in La Cumbre, Córdoba."
+    },
+    "menu": {
+      "title": "Our menu",
+      "description": "En Compañía's menu: coffee, breakfast and brunch, pastries, sandwiches, tapas, cocktails, drinks and spirits."
+    },
+    "menuSection": {
+      "description": "{name} on the menu at {site}, La Cumbre, Córdoba."
+    }
+  },
+  "common": {
+    "brand": {
+      "claim": "Where gatherings taste better.",
+      "descriptor": "Coffee · Tapas · Cocktails",
+      "locality": "La Cumbre, Córdoba",
+      "concept": "Come in. Look around. Discover."
+    },
+    "nav": {
+      "home": "Home",
+      "menu": "Our menu",
+      "about": "About us",
+      "training": "Training",
+      "gallery": "Gallery",
+      "location": "Location",
+      "news": "News"
+    },
+    "viewMenu": "View menu",
+    "exploreSpace": "Explore the space",
+    "getDirections": "Get directions",
+    "locationAndContact": "Location and contact",
+    "seeMore": "See more",
+    "backHome": "Back to home",
+    "back": "Back",
+    "previous": "Previous",
+    "next": "Next",
+    "photoPending": "Photo coming soon",
+    "illustrative": "Illustrative image",
+    "soon": {
+      "address": "Our address and opening hours will be here very soon."
+    },
+    "footer": {
+      "follow": "Follow us",
+      "sections": "Sections",
+      "contact": "Contact",
+      "madeBy": "Website by"
+    },
+    "a11y": {
+      "homeLink": "En Compañía · Home",
+      "mainNav": "Main",
+      "openMenu": "Open menu",
+      "menu": "Menu",
+      "closeMenu": "Close menu",
+      "socialLink": "{name} on {network} (opens in a new tab)",
+      "call": "Call {phone}",
+      "backToTop": "Back to top",
+      "skipToContent": "Skip to content",
+      "welcome": "Welcome",
+      "socialNetworks": "Social media",
+      "enlarge": "Enlarge: {alt}",
+      "close": "Close"
+    }
+  },
+  "home": {
+    "welcomeLabel": "Welcome to En Compañía",
+    "offer": {
+      "title": "What we offer",
+      "seeInMenu": "See on the menu"
+    },
+    "today": {
+      "title": "Today at En Compañía",
+      "specialLabel": "Dish of the day · {moment}"
+    },
+    "team": {
+      "title": "Behind every experience, there is knowledge",
+      "cta": "Training and experience"
+    }
+  },
+  "menu": {
+    "moments": {
+      "morning": { "label": "Morning", "of": "for the morning" },
+      "midday": { "label": "Midday", "of": "for midday" },
+      "evening": { "label": "Afternoon / Evening", "of": "for the afternoon / evening" },
+      "viewMenuOf": "View the menu {moment}"
+    },
+    "specialsTitle": "Dishes of the day",
+    "menuOf": "Menu {moment}",
+    "menuMoment": "Menu · {moment}",
+    "fullMenu": "View full menu",
+    "label": "The menu",
+    "soon": "Our full menu will be here very soon.",
+    "emptyMoment": "There are no sections for this time of day yet.",
+    "sectionsLabel": "Menu sections",
+    "removeFilter": "Remove the {moment} filter: see the full section",
+    "notInMoment": "{name} is not part of the menu {moment}.",
+    "otherSections": "Other menu sections",
+    "filterLabel": "Filter the menu by time of day",
+    "all": "All",
+    "outOfStock": "Out of stock today",
+    "houseSpecial": "House special",
+    "ingredients": "Ingredients",
+    "priceTbc": "Price to be confirmed"
+  },
+  "specials": {
+    "moments": {
+      "morning": "Morning",
+      "midday": "Midday",
+      "evening": "Afternoon / Evening"
+    },
+    "momentsOf": {
+      "morning": "for the morning",
+      "midday": "for midday",
+      "evening": "for the afternoon / evening"
+    },
+    "labelWithMoment": "Dish of the day · {moment}",
+    "dishOf": "Dish {moment}",
+    "ingredients": "Ingredients",
+    "to": "–"
+  },
+  "hours": {
+    "closed": "Closed",
+    "to": "–",
+    "and": "and",
+    "today": "Today",
+    "todayColon": "Today:",
+    "seeHours": "See opening hours",
+    "specialDays": "Special days"
+  },
+  "notFound": {
+    "metaTitle": "Page not found",
+    "title": "This page is not on the menu",
+    "text": "The link may be broken, or the page no longer exists."
+  },
+  "error": {
+    "title": "We couldn't load this section",
+    "text": "Please try again in a few seconds.",
+    "retry": "Try again",
+    "backHome": "Back to home"
+  },
+  "about": {
+    "bannerTitle": "About us",
+    "historyLead": "Everything starts with an idea. And some ideas are born to be shared.",
+    "missionVisionLabel": "Mission and vision",
+    "essenceLabel": "Our essence",
+    "experienceLabel": "The experience",
+    "serviceLabel": "Service in the dining room"
+  },
+  "training": {
+    "bannerTitle": "Behind every experience, there is knowledge",
+    "introFallback": "We invest especially in training and developing our team. We believe knowledge shows in the result, and that people are an essential part of the experience. We want every team member to know their craft, refine their techniques and offer warm, professional and friendly service.",
+    "photosOf": "Photos of {title}",
+    "details": {
+      "organization": "Institution",
+      "instructor": "Instructor",
+      "certificate": "Certification"
+    },
+    "certificateOf": "{title} certificate",
+    "certificateAlt": "Certificate: {name}",
+    "certificatePending": "Certificate — photo coming soon",
+    "learn": {
+      "cafe": {
+        "title": "From bean to cup",
+        "items": ["Espresso", "Grinders and calibration", "Milk", "Recipes", "Organizing the bar"]
+      }
+    },
+    "team": {
+      "title": "More than a café or a bar, a place to come together.",
+      "commitment": "Caring for the details. Helping each other. Communicating. Making everyone feel they belong."
+    }
+  },
+  "tour": {
+    "areasLabel": "Spaces",
+    "photosOf": "Photos of {title}",
+    "areas": {
+      "salon": { "title": "The dining room", "description": "Tables, spaces and atmosphere." },
+      "barra": { "title": "The bar", "description": "Coffee, preparation and details." },
+      "rincones": {
+        "title": "Our corners",
+        "description": "Special spots around the place."
+      },
+      "detalles": {
+        "title": "The details",
+        "description": "Decor, lighting and the elements that shape our identity."
+      }
+    }
+  },
+  "gallery": {
+    "label": "Photos and videos",
+    "filters": {
+      "cafe-y-tapeo": "Coffee and tapas",
+      "cocktails": "Cocktails",
+      "equipo": "Team",
+      "momentos": "Moments"
+    },
+    "all": "All",
+    "filterLabel": "Filter the gallery",
+    "photosLabel": "Gallery photos",
+    "seeMore": "See more ({count})"
+  },
+  "location": {
+    "label": "Address, opening hours and contact",
+    "address": "Address",
+    "soonAddress": "Our address will be here very soon.",
+    "hours": "Opening hours",
+    "contact": "Contact",
+    "whatsapp": "Message us on WhatsApp",
+    "social": "Social media",
+    "mapTitle": "Map showing where {name} is",
+    "mapSoon": "Map coming soon",
+    "mapSoonText": "Once our location is added, you'll see the map here."
+  },
+  "news": {
+    "bannerTitle": "What's happening at En Compañía",
+    "bannerIntro": "Events, promotions and special offers.",
+    "listLabel": "Latest news",
+    "emptyTitle": "No news yet",
+    "emptyText": "Our events and special offers will be here very soon.",
+    "viewMenu": "View the menu",
+    "videoLabel": "Video: {title}",
+    "videoUnsupported": "Your browser can't play this video.",
+    "previewTitle": "News title",
+    "previewDescription": "The description will appear here.",
+    "badge": "News"
+  },
+  "photos": {
+    "fachada-calle": "En Compañía's façade from the street",
+    "fachada-frente": "En Compañía's full façade, seen from the front",
+    "cartel-toldos": "En Compañía's illuminated sign above the awnings",
+    "cartel-noche": "The illuminated sign among the ivy, at night",
+    "patio-botellas": "Bottles and glasses on the stone bar in the patio",
+    "patio-barra-hiedra": "The patio bar under the ivy and the illuminated sign",
+    "barra-ventana": "People chatting at the bar by the window",
+    "botellero": "The bar's illuminated bottle shelf",
+    "copas-lampara": "Glasses and a lit lamp on the patio bar, at night",
+    "barra-noche": "The bar with its illuminated bottle shelf and people chatting",
+    "cafe-filtrado": "Filter coffee being poured among coffee makers and presses",
+    "cafe-medialunas": "A coffee with latte art and two croissants on a wooden table",
+    "bocados-bandeja": "Hands taking bites from a tray",
+    "moza-mesa": "A guest takes a bite from the tray the waitress is offering",
+    "mozo-bandeja": "A waiter seen from behind, in an En Compañía shirt, carrying a tray",
+    "macarons": "A tray of colorful macarons",
+    "macarons-invitada": "A guest picks a macaron from the tray",
+    "limones": "A tray of lemon slices on the bar",
+    "vasos-fila": "A row of served glasses on the wooden bar",
+    "espumante-copas": "Sparkling wine being poured into a row of glasses",
+    "copas-bandeja": "Glasses of sparkling wine on a tray at the bar",
+    "bandeja-aperitivos": "A waiter carrying a tray with four aperitifs",
+    "dos-copas": "Two drinks served on the wooden bar",
+    "aperitivo-barra": "An orange aperitif resting on the bar",
+    "aperitivo-entrega": "A hand receives the aperitif at the bar",
+    "coctel-citrico": "Hands squeezing citrus over a cocktail",
+    "coctel-mano": "A hand holding a cocktail over the bar",
+    "coctel-twist": "Tongs placing a lemon twist in a cocktail",
+    "coctel-rojo": "A red cocktail with ice on the bar",
+    "spritz-barra": "An orange spritz with ice in a wine glass, on the bar",
+    "sirviendo-aperitivo": "A team member serving an aperitif at the bar",
+    "preparando-copas": "A team member preparing glasses behind the bar",
+    "barra-en-accion": "The team serving at the bar",
+    "revolviendo-gin": "A bartender stirring a gin in the patio",
+    "bartender-tonica": "A bartender pouring tonic into a glass, with ivy behind",
+    "charla-patio": "A guest with his drink chats with the bartender in the patio",
+    "bartender-patio": "A bartender smiling as she adds ice at the patio bar",
+    "midiendo-gin": "A bartender measuring gin with a jigger",
+    "cuchara-bartender": "A bartender stirring the drink with a long spoon",
+    "dos-en-la-barra": "Two team members smiling behind the bar",
+    "moza-perfil": "A waitress in profile in the dining room",
+    "mozo-ventanas": "A waiter serving among the guests, by the windows",
+    "ofreciendo-bocados": "The team offering bites in the dining room",
+    "camisa-salon": "A waiter seen from behind, with the logo on his shirt, among the tables",
+    "moza-ofreciendo": "A waitress offering bites to a table",
+    "bartender-noche": "A bartender in profile preparing drinks at night",
+    "sonrisa-barra": "A team member smiling behind the bar",
+    "cocina-retrato": "A team member in a chef's jacket",
+    "latte-taza": "A coffee with latte art in a handmade ceramic cup",
+    "latte-cerca": "A close-up of a coffee's latte art",
+    "salon-dia": "The dining room with the green bench, wooden tables and the window, by day",
+    "cartel-hiedra": "En Compañía's illuminated sign among the ivy in the patio",
+    "french-toast-frutas": "French toast with cream, seasonal fruit and flowers",
+    "croissant": "Freshly baked croissants on ceramic plates, in the sun",
+    "plato-mediodia": "A midday dish with mash, pickled onion and greens, seen from above",
+    "alitas": "Glazed chicken wings with sesame and spring onion, for sharing",
+    "croquetas": "Three croquettes with edible flowers on a board",
+    "flores": "The owners of En Compañía, smiling with a bouquet of flowers on opening day",
+    "familia-brindis": "The owners of En Compañía and their son raising a toast under the illuminated sign in the patio",
+    "brindis-foto": "A hand raises an aperitif while another person takes a photo",
+    "patio-gente": "People gathered in the patio under the illuminated sign",
+    "grupo-barra": "A group chatting and laughing in front of the bar",
+    "salon-lleno": "The full dining room, with the mountain painting and the green bench",
+    "formation": {
+      "completo": "The En Compañía team, in their branded shirts, gathered on the dining room sofa",
+      "conocimiento": "The team in a circle, with notebooks, during a training talk",
+      "cafe": "The team seated in the dining room, taking notes during a training session"
+    },
+    "sesion": {
+      "salon-banqueta-ventana": "Dining room with a green bench, wooden tables and windows onto the garden",
+      "salon-mesas": "Wooden tables in a row along the dining room bench",
+      "salon-rincon-ventana": "A corner of the dining room by the window",
+      "barra-cafe": "The coffee bar with the espresso machine and grinders",
+      "cafeCappuccinoCroissants": "A cappuccino with latte art and croissants"
+    },
+    "local": {
+      "platoHuevosBenedictinos": "Eggs Benedict on toast, with flowers and sprouts"
+    }
+  }
+}

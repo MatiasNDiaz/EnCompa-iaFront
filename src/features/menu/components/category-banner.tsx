@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import type { ReactNode } from "react";
 
@@ -37,6 +38,7 @@ export function CategoryBanner({
   className,
   unoptimized = false,
 }: CategoryBannerProps) {
+  const t = useTranslations();
   const hero = size === "hero";
 
   return (
@@ -111,7 +113,7 @@ export function CategoryBanner({
       )}
       {image.isPending && (
         <span className="eyebrow absolute right-3 bottom-3 rounded-full bg-cream/15 px-2.5 py-1 text-[0.6rem] text-cream/90 backdrop-blur-sm">
-          Foto pendiente
+          {t("common.photoPending")}
         </span>
       )}
     </div>

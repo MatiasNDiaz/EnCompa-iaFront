@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 
 import { Pic, type PicSource } from "@/components/editorial/pic";
@@ -7,7 +8,7 @@ import { Section } from "@/components/editorial/section";
 import { SectionTitle } from "@/components/editorial/section-title";
 import { SPECIALS_NAV_HREF } from "@/config/specials";
 import type { NewsPost } from "@/features/news/types";
-import { momentLabel, type DailySpecial } from "@/features/specials/moments";
+import { type DailySpecial } from "@/features/specials/moments";
 
 type Card = { href: string; label: string; title: string; text?: string | null; photo?: PicSource };
 
@@ -17,11 +18,12 @@ type Card = { href: string; label: string; title: string; text?: string | null; 
  * que da motivo para volver a entrar a la web.
  */
 export function HomeToday({ special, news }: { special?: DailySpecial; news?: NewsPost }) {
+  const t = useTranslations();
   const cards: Card[] = [];
   if (special)
     cards.push({
       href: SPECIALS_NAV_HREF,
-      label: `Plato del día · ${momentLabel(special.moment)}`,
+      label: t("home.today.specialLabel", { moment: t(`specials.moments.${special.moment}`) }),
       title: special.title,
       text: special.subtitle,
       photo: special.imageUrl ? { url: special.imageUrl, alt: special.title } : undefined,
@@ -30,7 +32,7 @@ export function HomeToday({ special, news }: { special?: DailySpecial; news?: Ne
     const url = news.media.type === "video" ? news.media.posterUrl : news.media.url;
     cards.push({
       href: "/novedades",
-      label: "Novedades",
+      label: t("common.nav.news"),
       title: news.title,
       photo: url ? { url, alt: news.title } : undefined,
     });
@@ -40,7 +42,7 @@ export function HomeToday({ special, news }: { special?: DailySpecial; news?: Ne
   return (
     <Section surface="cream" pad="lg" aria-labelledby="hoy">
       <div className="container-site">
-        <SectionTitle id="hoy">Hoy en En Compañía</SectionTitle>
+        <SectionTitle id="hoy">{t("home.today.title")}</SectionTitle>
         <ul className="mt-12 grid gap-5 md:mt-14 md:grid-cols-2 md:gap-8">
           {cards.map((card, i) => (
             <li
@@ -66,7 +68,7 @@ export function HomeToday({ special, news }: { special?: DailySpecial; news?: Ne
                   <h3 className="font-serif text-h3 leading-tight">{card.title}</h3>
                   {card.text && <p className="text-muted-foreground">{card.text}</p>}
                   <span className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold tracking-wide">
-                    Ver más
+                    {t("common.seeMore")}
                     <ArrowRight
                       aria-hidden
                       className="size-4 transition-transform duration-300 group-hover:translate-x-1"

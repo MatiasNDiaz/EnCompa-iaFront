@@ -11,17 +11,19 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 } as const;
 
-export type NavItem = { href: string; label: string };
+/** `key`: el texto sale de messages/*.json → common.nav.<key> (Prompt 16). */
+export type NavKey = "home" | "menu" | "about" | "training" | "gallery" | "location" | "news";
+export type NavItem = { href: string; key: NavKey };
 
 /** Navegación principal (dirección de arte: mínima). */
 export const MAIN_NAV: NavItem[] = [
-  { href: "/", label: "Inicio" },
-  { href: "/carta", label: "Nuestra carta" },
-  { href: "/nosotros", label: "Nosotros" },
+  { href: "/", key: "home" },
+  { href: "/carta", key: "menu" },
+  { href: "/nosotros", key: "about" },
   // Formación y equipo en una sola página.
-  { href: "/capacitaciones", label: "Formación" },
-  { href: "/galeria", label: "Galería" },
-  { href: "/contacto", label: "Ubicación" },
+  { href: "/capacitaciones", key: "training" },
+  { href: "/galeria", key: "gallery" },
+  { href: "/contacto", key: "location" },
 ];
 
 /** Secciones adicionales: menú mobile y footer (hoy todas están en la principal). */
@@ -30,7 +32,7 @@ export const SECONDARY_NAV: NavItem[] = [];
 export const ALL_NAV: NavItem[] = [...MAIN_NAV, ...SECONDARY_NAV];
 
 /** Ítem "Novedades": va después de "Galería" y solo si hay alguna publicada. */
-export const NEWS_NAV_ITEM: NavItem = { href: "/novedades", label: "Novedades" };
+export const NEWS_NAV_ITEM: NavItem = { href: "/novedades", key: "news" };
 
 /** Qué ítems condicionales se muestran (según haya contenido publicado). */
 export type NavExtras = { news: boolean };

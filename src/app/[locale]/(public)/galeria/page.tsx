@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 
 import { SESSION_PHOTOS } from "@/assets/sesion";
-import { toZoomItem, type PicSource } from "@/components/editorial/pic";
+import { picAlt, toZoomItem, type PicSource } from "@/components/editorial/pic";
 import { Section } from "@/components/editorial/section";
 import { PageBanner } from "@/components/public/page-banner";
-import { SITE } from "@/config/site";
 import {
   FilteredGallery,
   type FilteredItem,
@@ -12,20 +11,15 @@ import {
 } from "@/features/gallery/components/filtered-gallery";
 import { getGalleryItems } from "@/features/gallery/queries";
 import { getMediaUrl } from "@/lib/storage/media";
+import { pageMetadata } from "@/i18n/metadata";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = {
-  title: "Galería",
-  description:
-    "Fotos y videos de En Compañía: el café, el tapeo, los cocktails, el equipo y los momentos.",
-  alternates: { canonical: "/galeria" },
-};
+export async function generateMetadata({ params }: PageProps<"/[locale]/galeria">): Promise<Metadata> {
+  return pageMetadata((await params).locale, "/galeria", "gallery");
+}
 
-const FILTERS: GalleryFilter[] = [
-  { slug: "cafe-y-tapeo", label: "Café y tapeo" },
-  { slug: "cocktails", label: "Cocktails" },
-  { slug: "equipo", label: "Equipo" },
-  { slug: "momentos", label: "Momentos" },
-];
+/** Filtros: la etiqueta sale de messages → gallery.filters.<slug>. */
+const FILTER_SLUGS = ["cafe-y-tapeo", "cocktails", "equipo", "momentos"] as const;
 
 /** Fotos reales por filtro (el espacio vive en /recorrido). Equipo: las 10 mejores. */
 const PHOTOS: Record<string, PicSource[]> = {
@@ -35,6 +29,7 @@ const PHOTOS: Record<string, PicSource[]> = {
     {
       image: SESSION_PHOTOS.cafeCappuccinoCroissants,
       alt: "Cappuccino con latte art y croissants",
+      altKey: "sesion.cafeCappuccinoCroissants",
     },
     "french-toast-frutas",
     "alitas",
@@ -92,10 +87,21 @@ const CMS_FILTER: Record<string, string> = {
  * para que no queden bloques de lo mismo. Lo cargado desde el panel se suma al final.
  */
 export default async function GalleryPage() {
+  const t = await getTranslations();
   const cms = await getGalleryItems();
+  const tp = await getTranslations("photos");
+  const filters: GalleryFilter[] = FILTER_SLUGS.map((slug) => ({
+    slug,
+    label: t(`gallery.filters.${slug}`),
+  }));
 
   const byFilter = Object.entries(PHOTOS).map(([filter, list]) =>
-    list.map((source, i): FilteredItem => ({ ...toZoomItem(source, `${filter}-${i}`), filter })),
+    list.map(
+      (source, i): FilteredItem => ({
+        ...toZoomItem(source, `${filter}-${i}`, undefined, picAlt(source, tp)),
+        filter,
+      }),
+    ),
   );
   // Intercalado: una de cada filtro por vuelta.
   const longest = Math.max(...byFilter.map((l) => l.length));
@@ -122,10 +128,10 @@ export default async function GalleryPage() {
 
   return (
     <>
-      <PageBanner photo="patio-barra-hiedra" title="Galería" intro={SITE.descriptor} />
-      <Section surface="cream" aria-label="Fotos y videos">
+      <PageBanner photo="patio-barra-hiedra" title={t("common.nav.gallery")} intro={t("common.brand.descriptor")} />
+      <Section surface="cream" aria-label={t("gallery.label")}>
         <div className="container-site">
-          <FilteredGallery items={[...own.flat(), ...fromPanel]} filters={FILTERS} />
+          <FilteredGallery items={[...own.flat(), ...fromPanel]} filters={filters} />
         </div>
       </Section>
     </>

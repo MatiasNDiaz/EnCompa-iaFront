@@ -1,9 +1,11 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link } from "@/i18n/navigation";
+import { usePathname } from "@/i18n/navigation";
 import { useEffect, useRef, useState } from "react";
+
+import { useTranslations } from "next-intl";
 
 import { ALL_NAV, withExtras, type NavExtras } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -18,6 +20,7 @@ export function MobileMenu({ extras }: { extras: NavExtras }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const t = useTranslations("common");
 
   const close = () => dialogRef.current?.close();
 
@@ -30,7 +33,7 @@ export function MobileMenu({ extras }: { extras: NavExtras }) {
     <>
       <button
         type="button"
-        aria-label="Abrir menú"
+        aria-label={t("a11y.openMenu")}
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => {
@@ -45,7 +48,7 @@ export function MobileMenu({ extras }: { extras: NavExtras }) {
       <dialog
         id="mobile-menu"
         ref={dialogRef}
-        aria-label="Menú"
+        aria-label={t("a11y.menu")}
         onClose={() => setOpen(false)}
         onClick={(event) => {
           // Clic en el fondo (fuera del panel) cierra.
@@ -61,7 +64,7 @@ export function MobileMenu({ extras }: { extras: NavExtras }) {
             <button
               type="button"
               onClick={close}
-              aria-label="Cerrar menú"
+              aria-label={t("a11y.closeMenu")}
               className="-mr-2 inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-foreground/5"
             >
               <X className="size-6" aria-hidden />
@@ -74,10 +77,10 @@ export function MobileMenu({ extras }: { extras: NavExtras }) {
             onClick={close}
             className="mt-4 inline-flex min-h-14 items-center justify-center rounded-full bg-accent px-6 text-base font-semibold tracking-wide text-accent-foreground"
           >
-            Ver carta
+            {t("viewMenu")}
           </Link>
 
-          <nav aria-label="Principal" className="mt-4 flex flex-col">
+          <nav aria-label={t("a11y.mainNav")} className="mt-4 flex flex-col">
             {withExtras(ALL_NAV, extras)
               .filter((item) => item.href !== "/carta")
               .map((item) => {
@@ -93,7 +96,7 @@ export function MobileMenu({ extras }: { extras: NavExtras }) {
                     active ? "text-olive" : "text-foreground hover:text-olive",
                   )}
                 >
-                  {item.label}
+                  {t(`nav.${item.key}`)}
                 </Link>
               );
             })}

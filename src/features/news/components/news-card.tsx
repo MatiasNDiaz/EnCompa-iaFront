@@ -1,3 +1,4 @@
+import { useLocale, useTranslations } from "next-intl";
 import { CalendarDays, Megaphone } from "lucide-react";
 import Image from "next/image";
 import type { ElementType } from "react";
@@ -43,7 +44,9 @@ export function NewsCard({
 }) {
   const layout = post.cardLayout;
   const Heading: ElementType = preview ? "p" : "h2";
-  const date = newsShortDate(post);
+  const t = useTranslations("news");
+  const locale = useLocale();
+  const date = newsShortDate(post, locale);
   const paragraphs = toParagraphs(post.description);
   const isVideo = post.media.type === "video";
 
@@ -55,10 +58,10 @@ export function NewsCard({
         controls
         playsInline
         preload="none"
-        aria-label={`Video: ${post.title}`}
+        aria-label={t("videoLabel", { title: post.title })}
         className="absolute inset-0 size-full bg-espresso object-cover"
       >
-        Tu navegador no puede reproducir este video.
+        {t("videoUnsupported")}
       </video>
     ) : (
       <Image
@@ -91,7 +94,7 @@ export function NewsCard({
           "leading-[1.02]",
         )}
       >
-        {post.title || "Título de la novedad"}
+        {post.title || t("previewTitle")}
       </Heading>
       {layout !== "stacked" && <span aria-hidden className="block h-px w-16 bg-olive @3xl:w-20" />}
       <div
@@ -107,7 +110,7 @@ export function NewsCard({
             </p>
           ))
         ) : (
-          <p className="italic">La descripción aparece acá.</p>
+          <p className="italic">{t("previewDescription")}</p>
         )}
       </div>
       {post.closingMessage && (
@@ -197,6 +200,7 @@ export function NewsCard({
 
 /** Rótulo "Novedades" con el megáfono. `glass`: sobre la foto; `solid`: sobre el fondo. */
 function Badge({ tone }: { tone: "glass" | "solid" }) {
+  const t = useTranslations("news");
   return (
     <span
       className={cn(
@@ -207,7 +211,7 @@ function Badge({ tone }: { tone: "glass" | "solid" }) {
       )}
     >
       <Megaphone aria-hidden strokeWidth={1.6} className="size-5" />
-      Novedades
+      {t("badge")}
     </span>
   );
 }

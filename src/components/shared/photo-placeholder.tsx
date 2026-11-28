@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { ImageIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -16,10 +17,11 @@ export function PhotoPlaceholder({
   tone?: "light" | "dark";
   className?: string;
 }) {
+  const t = useTranslations("common");
   return (
     <div
       role="img"
-      aria-label={`Foto pendiente: ${label}`}
+      aria-label={`${t("photoPending")}: ${label}`}
       className={cn(
         "relative flex h-full w-full items-center justify-center overflow-hidden",
         tone === "light"
@@ -39,7 +41,7 @@ export function PhotoPlaceholder({
       />
       <span className="eyebrow relative flex items-center gap-2 rounded-full bg-background/85 px-3 py-1.5 text-[0.65rem] tracking-[0.18em] text-foreground">
         <ImageIcon className="size-3.5" aria-hidden />
-        Foto pendiente · {label}
+        {t("photoPending")} · {label}
       </span>
     </div>
   );

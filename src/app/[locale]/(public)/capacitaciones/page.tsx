@@ -14,27 +14,23 @@ import { LightboxGallery, type LightboxItem } from "@/components/shared/lightbox
 import { staggerDelay } from "@/config/motion";
 import { SITE } from "@/config/site";
 import { photo, src as photoSrc, type PhotoId } from "@/content/photos";
-import { TEXTS } from "@/content/texts";
 import { getSiteContent, type SiteContentMap } from "@/features/institutional/queries";
 import { getTrainings, type Training } from "@/features/trainings/queries";
 import { getMediaUrl } from "@/lib/storage/media";
 import { toParagraphs } from "@/lib/text";
+import { pageMetadata } from "@/i18n/metadata";
+import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Formación y experiencia",
-  description:
-    "Detrás de cada experiencia, hay conocimiento: la formación de nuestro equipo en café y coctelería, y las personas detrás de cada encuentro.",
-  alternates: { canonical: "/capacitaciones" },
-};
-
-const INTRO_FALLBACK =
-  "Invertimos especialmente en la formación y capacitación de nuestro equipo. Creemos que el conocimiento se refleja en el resultado y que las personas son una parte esencial de la experiencia. Queremos que cada integrante conozca su oficio, perfeccione sus técnicas y pueda brindar una atención cálida, profesional y cercana.";
+export async function generateMetadata({ params }: PageProps<"/[locale]/capacitaciones">): Promise<Metadata> {
+  return pageMetadata((await params).locale, "/capacitaciones", "training");
+}
 
 /** El párrafo de "Nuestra esencia" sobre el equipo, sin el "Por eso," que lo une al anterior. */
-function introFrom(content: SiteContentMap) {
+function introFrom(content: SiteContentMap, fallback: string) {
   const paragraph = toParagraphs(content.essence?.content).find((p) => p.includes("equipo"));
-  if (!paragraph) return INTRO_FALLBACK;
+  if (!paragraph) return fallback;
   const text = paragraph.replace(/^Por eso,\s*/i, "");
   return text.charAt(0).toLocaleUpperCase("es") + text.slice(1);
 }
@@ -42,7 +38,8 @@ function introFrom(content: SiteContentMap) {
 const barraCafe = SESSION_SPACE.find((s) => s.id === "barra-cafe")!;
 
 /** Fotos de cada capacitación (si el panel no cargó las suyas). */
-const MODULE_PHOTOS: Record<string, { cover: PicSource; gallery: (PhotoId | LightboxItem)[] }> = {
+type ModuleItem = LightboxItem & { altKey?: string };
+const MODULE_PHOTOS: Record<string, { cover: PicSource; gallery: (PhotoId | ModuleItem)[] }> = {
   cafe: {
     cover: "cafe-filtrado",
     gallery: [
@@ -51,14 +48,22 @@ const MODULE_PHOTOS: Record<string, { cover: PicSource; gallery: (PhotoId | Ligh
         type: "image",
         src: FORMATION_PHOTOS.cafe.image.src,
         alt: FORMATION_PHOTOS.cafe.alt,
+        altKey: "formation.cafe",
       },
       {
         id: "cafe-cuadernos",
         type: "image",
         src: FORMATION_PHOTOS.conocimiento.image.src,
         alt: FORMATION_PHOTOS.conocimiento.alt,
+        altKey: "formation.conocimiento",
       },
-      { id: "cafe-barra", type: "image", src: barraCafe.image.src, alt: barraCafe.alt },
+      {
+        id: "cafe-barra",
+        type: "image",
+        src: barraCafe.image.src,
+        alt: barraCafe.alt,
+        altKey: "sesion.barra-cafe",
+      },
     ],
   },
   cocteleria: {
@@ -67,10 +72,13 @@ const MODULE_PHOTOS: Record<string, { cover: PicSource; gallery: (PhotoId | Ligh
   },
 };
 
-const toItem = (entry: PhotoId | LightboxItem): LightboxItem =>
+type PhotoT = (key: string) => string;
+
+/** Una foto de la tira, con el alt en el idioma de la página (`tp` = traductor de "photos"). */
+const toItem = (entry: PhotoId | ModuleItem, tp: PhotoT): LightboxItem =>
   typeof entry === "string"
-    ? { id: entry, type: "image", src: photoSrc(photo(entry)), alt: photo(entry).alt }
-    : entry;
+    ? { id: entry, type: "image", src: photoSrc(photo(entry)), alt: tp(entry) }
+    : { ...entry, alt: entry.altKey ? tp(entry.altKey) : entry.alt };
 
 /**
  * Formación (Prompt 15). Patrón de fondos: banner → BLANCO → color → BLANCO → … → BLANCO:
@@ -81,16 +89,17 @@ const toItem = (entry: PhotoId | LightboxItem): LightboxItem =>
  * Textos oficiales: la intro sale de "Nuestra esencia", las capacitaciones de `trainings`.
  */
 export default async function TrainingsPage() {
+  const t = await getTranslations("training");
   const [content, trainings] = await Promise.all([getSiteContent(), getTrainings()]);
   const cafe = trainings.find((t) => t.slug === "cafe") ?? trainings[0];
   const rest = trainings.filter((t) => t !== cafe);
 
   return (
     <>
-      <PageBanner photo="barra-en-accion" title="Detrás de cada experiencia, hay conocimiento" />
+      <PageBanner photo="barra-en-accion" title={t("bannerTitle")} />
 
       {/* La intro abre la sección de Café (sin bloque de color pegado al banner). */}
-      {cafe && <TrainingModule training={cafe} surface="cream" intro={introFrom(content)} />}
+      {cafe && <TrainingModule training={cafe} surface="cream" intro={introFrom(content, t("introFallback"))} />}
 
       {rest.length > 0 && <FixedBackdrop photo="preparando-copas" short />}
 
@@ -110,7 +119,9 @@ export default async function TrainingsPage() {
 
 /** Apertura de una capacitación en crema: título centrado (dos copas) y la tira de fotos. */
 function TrainingOpening({ training }: { training: Training }) {
-  const gallery = galleryOf(training);
+  const t = useTranslations("training");
+  const tp = useTranslations("photos");
+  const gallery = galleryOf(training, tp as PhotoT);
   return (
     <Section surface="cream" aria-labelledby={`${training.slug}-title`} className="overflow-x-clip">
       <div className="container-site">
@@ -128,7 +139,7 @@ function TrainingOpening({ training }: { training: Training }) {
         {gallery.length > 0 && (
           <Reveal className="mx-auto mt-12 max-w-5xl md:mt-14">
             <LightboxGallery
-              label={`Fotos de ${training.title}`}
+              label={t("photosOf", { title: training.title })}
               items={gallery}
               className="grid grid-cols-3 gap-2 md:gap-4"
               thumbClassName="aspect-[4/5] rounded-[5px] md:aspect-[4/3]"
@@ -151,36 +162,38 @@ function smallTitle(title: string) {
 const iconOf = (training: Training) => (training.slug === "cocteleria" ? "copa" : "taza");
 
 /** Fotos de una capacitación: las del panel o, si no hay, las de la sesión. */
-function galleryOf(training: Training): LightboxItem[] {
+function galleryOf(training: Training, tp: PhotoT): LightboxItem[] {
   const cms: LightboxItem[] = training.training_images.map((image) => ({
     id: image.id,
     type: "image",
     src: getMediaUrl(image.image_path)!,
     alt: image.alt_text,
   }));
-  return cms.length > 0 ? cms : (MODULE_PHOTOS[training.slug]?.gallery ?? []).map(toItem);
+  return cms.length > 0 ? cms : (MODULE_PHOTOS[training.slug]?.gallery ?? []).map((g) => toItem(g, tp));
 }
 
 /** El equipo: la foto grupal con el compromiso oficial como pie. (La tira de fotos del
  * servicio va solo en Nosotros, a pedido: no repetir la misma sección en dos páginas.) */
 function Team() {
+  const t = useTranslations("training");
+  const tp = useTranslations("photos");
   return (
     <Section surface="cream" aria-labelledby="equipo" className="overflow-x-clip">
       <div className="container-site">
-        <SectionTitle id="equipo">{TEXTS.welcome}</SectionTitle>
+        <SectionTitle id="equipo">{t("team.title")}</SectionTitle>
         <Reveal variant="clip" className="mt-12 md:mt-14">
           <figure>
             <div className="parallax-inner relative aspect-[4/3] overflow-hidden rounded-[5px] md:aspect-[21/9]">
               <Pic
                 source={{
                   image: FORMATION_PHOTOS.completo.image,
-                  alt: FORMATION_PHOTOS.completo.alt,
+                  alt: tp("formation.completo"),
                 }}
                 sizes="(min-width: 1344px) 1248px, 100vw"
               />
             </div>
             <figcaption className="mx-auto mt-6 max-w-3xl text-center font-serif text-[clamp(1.35rem,1.1rem+0.9vw,1.85rem)] leading-snug text-balance italic">
-              {TEXTS.commitment}
+              {t("team.commitment")}
             </figcaption>
           </figure>
         </Reveal>
@@ -207,15 +220,17 @@ function TrainingModule({
   /** Texto que abre la sección (la intro de la página, arriba de Café). */
   intro?: string;
 }) {
+  const t = useTranslations("training");
+  const tp = useTranslations("photos") as PhotoT;
   const details = [
-    { label: "Institución", value: training.organization },
-    { label: "Instructor/a", value: training.instructor },
+    { label: t("details.organization"), value: training.organization },
+    { label: t("details.instructor"), value: training.instructor },
     // Solo si está cargada (la de coctelería no está confirmada: no se muestra).
-    { label: "Certificación", value: training.certificate_name },
+    { label: t("details.certificate"), value: training.certificate_name },
   ].filter((d): d is { label: string; value: string } => Boolean(d.value));
 
   const own = MODULE_PHOTOS[training.slug];
-  const gallery = titled ? galleryOf(training) : [];
+  const gallery = titled ? galleryOf(training, tp) : [];
   const certificateUrl = getMediaUrl(training.certificate_image_path);
   const coverUrl = getMediaUrl(training.cover_image_path);
   const cover: PicSource | null = coverUrl
@@ -223,12 +238,16 @@ function TrainingModule({
     : (own?.cover ?? null);
   // "Del grano a la taza" queda en Café; "A preparar y servir" se sacó de Coctelería
   // (Prompt 15).
-  const learn = training.slug === "cafe" ? TEXTS.learn.cafe : null;
+  // "Del grano a la taza" (solo Café; "A preparar y servir" se sacó en el Prompt 15).
+  const learn =
+    training.slug === "cafe"
+      ? { title: t("learn.cafe.title"), items: t.raw("learn.cafe.items") as string[] }
+      : null;
   const dark = surface === "espresso";
   // Coctelería: la foto grande va rotando entre la portada y las de la tira (cada 3 s).
   const rotation: PicSource[] | null =
     training.slug === "cocteleria" && cover
-      ? [cover, ...galleryOf(training).map((p) => ({ url: p.src, alt: p.alt }))]
+      ? [cover, ...galleryOf(training, tp).map((p) => ({ url: p.src, alt: p.alt }))]
       : null;
 
   return (
@@ -281,7 +300,7 @@ function TrainingModule({
             )}
             {gallery.length > 0 && (
               <LightboxGallery
-                label={`Fotos de ${training.title}`}
+                label={t("photosOf", { title: training.title })}
                 items={gallery}
                 className="mt-2 grid grid-cols-3 gap-2 md:mt-3 md:gap-3"
                 thumbClassName="aspect-[4/3] rounded-[4px]"
@@ -362,13 +381,13 @@ function TrainingModule({
             <Reveal className="mt-7">
               {certificateUrl ? (
                 <LightboxGallery
-                  label={`Certificado de ${training.title}`}
+                  label={t("certificateOf", { title: training.title })}
                   items={[
                     {
                       id: `${training.id}-cert`,
                       type: "image",
                       src: certificateUrl,
-                      alt: `Certificado: ${training.certificate_name}`,
+                      alt: t("certificateAlt", { name: training.certificate_name }),
                     },
                   ]}
                   className="max-w-56"
@@ -377,7 +396,7 @@ function TrainingModule({
                 />
               ) : (
                 <p className="flex aspect-[4/3] max-w-56 items-center justify-center rounded-[5px] border border-dashed border-current/35 px-4 text-center text-sm opacity-80">
-                  Certificado — foto pendiente
+                  {t("certificatePending")}
                 </p>
               )}
             </Reveal>

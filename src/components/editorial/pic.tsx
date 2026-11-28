@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import { useTranslations } from "next-intl";
 
 import { Photo } from "@/components/shared/photo";
 import { photo, src, srcSet, type PhotoId } from "@/content/photos";
@@ -10,22 +11,47 @@ import { cn } from "@/lib/utils";
  */
 export type PicSource =
   | PhotoId
-  | { image: StaticImageData; alt: string; focal?: string }
+  /** `altKey`: clave de messages → photos (el alt en el idioma de la página). */
+  | { image: StaticImageData; alt: string; altKey?: string; focal?: string }
   /** Foto cargada desde el panel (URL pública de Storage). */
   | { url: string; alt: string; focal?: string };
 
-export const picAlt = (source: PicSource) =>
-  typeof source === "string" ? photo(source).alt : source.alt;
+type PhotoT = (key: string) => string;
+
+/**
+ * Alt de cualquier PicSource en el idioma de la página. `t` = traductor de "photos"
+ * (useTranslations / getTranslations): las claves son los ids del catálogo o un `altKey`.
+ */
+export const picAlt = (source: PicSource, t: (key: never) => string) => {
+  const tr = t as unknown as PhotoT;
+  return typeof source === "string"
+    ? tr(source)
+    : "altKey" in source && source.altKey
+      ? tr(source.altKey)
+      : source.alt;
+};
+
+/** Hook: alt de un PicSource en el idioma de la página. */
+export function usePicAlt() {
+  const t = useTranslations("photos");
+  return (source: PicSource) => picAlt(source, t);
+}
 
 /** Para los visores (ZoomGrid): URL, srcset y foco de cualquier PicSource. */
-export function toZoomItem(source: PicSource, id: string, caption?: string | null) {
+export function toZoomItem(
+  source: PicSource,
+  id: string,
+  caption?: string | null,
+  /** Alt ya traducido (ver picAlt); sin él, el del catálogo en español. */
+  alt?: string,
+) {
   if (typeof source === "string") {
     const p = photo(source);
     return {
       id,
       src: src(p),
       srcSet: srcSet(p),
-      alt: p.alt,
+      alt: alt ?? p.alt,
       focal: p.focal,
       blur: p.blur,
       ratio: p.width / p.height,
@@ -33,11 +59,11 @@ export function toZoomItem(source: PicSource, id: string, caption?: string | nul
     };
   }
   if ("url" in source)
-    return { id, src: source.url, alt: source.alt, focal: source.focal, caption };
+    return { id, src: source.url, alt: alt ?? source.alt, focal: source.focal, caption };
   return {
     id,
     src: source.image.src,
-    alt: source.alt,
+    alt: alt ?? source.alt,
     focal: source.focal,
     blur: source.image.blurDataURL,
     ratio: source.image.width / source.image.height,
@@ -59,6 +85,7 @@ export function Pic({
   priority?: boolean;
   decorative?: boolean;
 }) {
+  const altOf = usePicAlt();
   if (typeof source === "string") {
     return (
       <Photo
@@ -84,7 +111,8 @@ export function Pic({
       />
     );
   }
-  const { image, alt, focal = "50% 50%" } = source;
+  const { image, focal = "50% 50%" } = source;
+  const alt = altOf(source);
   return (
     // eslint-disable-next-line @next/next/no-img-element -- archivo ya optimizado
     <img

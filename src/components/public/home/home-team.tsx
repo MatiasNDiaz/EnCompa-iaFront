@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+
 import { FORMATION_PHOTOS } from "@/assets/sesion";
 import { Pic } from "@/components/editorial/pic";
 import { Section } from "@/components/editorial/section";
@@ -22,6 +24,7 @@ export function HomeTeam({
   trainings: Training[];
   surface: "cream" | "espresso";
 }) {
+  const t = useTranslations("home.team");
   if (trainings.length === 0) return null;
   const card = surface === "espresso" ? "surface-cream" : "surface-espresso";
 
@@ -54,7 +57,7 @@ export function HomeTeam({
           )}
         >
           <SectionTitle id="equipo" className="max-w-md">
-            Detrás de cada experiencia, hay conocimiento
+            {t("title")}
           </SectionTitle>
           <ul className="mt-8 flex flex-col divide-y divide-current/15 border-y border-current/15">
             {trainings.map((training) => (
@@ -85,7 +88,7 @@ export function HomeTeam({
               variant={surface === "espresso" ? "outline" : "light"}
               arrow
             >
-              Formación y experiencia
+              {t("cta")}
             </LinkButton>
           </div>
         </Reveal>

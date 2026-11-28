@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useEffect, useState } from "react";
 
 import { ZoomGrid, type ZoomItem } from "@/components/editorial/zoom-grid";
@@ -24,6 +26,7 @@ export function FilteredGallery({
   items: FilteredItem[];
   filters: GalleryFilter[];
 }) {
+  const t = useTranslations("gallery");
   const [active, setActive] = useState("todo");
   const [shown, setShown] = useState(FIRST);
 
@@ -44,13 +47,13 @@ export function FilteredGallery({
   };
 
   const list = active === "todo" ? items : items.filter((item) => item.filter === active);
-  const all = [{ slug: "todo", label: "Todo" }, ...filters];
+  const all = [{ slug: "todo", label: t("all") }, ...filters];
 
   return (
     <div>
       <div
         role="toolbar"
-        aria-label="Filtrar la galería"
+        aria-label={t("filterLabel")}
         className="snap-row -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
       >
         {all.map((filter) => (
@@ -76,7 +79,7 @@ export function FilteredGallery({
         className="mt-8 motion-safe:animate-in motion-safe:duration-500 motion-safe:fade-in"
       >
         <ZoomGrid
-          label="Fotos de la galería"
+          label={t("photosLabel")}
           items={list}
           limit={shown}
           className="columns-2 gap-2 md:columns-3 md:gap-4 [&>li]:mb-2 [&>li]:break-inside-avoid md:[&>li]:mb-4"
@@ -91,7 +94,7 @@ export function FilteredGallery({
             onClick={() => setShown((n) => n + MORE)}
             className="inline-flex min-h-12 items-center rounded-full border border-foreground/30 px-7 text-sm font-semibold tracking-wide transition-colors hover:border-foreground hover:bg-foreground/5"
           >
-            Ver más ({list.length - shown})
+            {t("seeMore", { count: list.length - shown })}
           </button>
         </div>
       )}

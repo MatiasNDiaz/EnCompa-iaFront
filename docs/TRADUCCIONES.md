@@ -23,7 +23,7 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 | Recorré el espacio | Explore the space | `meta.tour.title` |
 | El salón, la barra, nuestros rincones y los detalles de En Compañía, en fotos reales. | The dining room, the bar, our corners and the details of En Compañía, in real photos. | `meta.tour.description` |
 | Galería | Gallery | `meta.gallery.title` |
-| Fotos y videos de En Compañía: el café, el tapeo, los cocktails, el equipo y los momentos. | Photos and videos of En Compañía: coffee, tapas, cocktails, our team and special moments. | `meta.gallery.description` |
+| Fotos y videos de En Compañía: el café, el tapeo, los cocktails, el equipo y los momentos. | Photos and videos of En Compañía: coffee, tapas, cocktails, the team and the moments. | `meta.gallery.description` |
 | Ubicación y contacto | Location and contact | `meta.location.title` |
 | Cómo llegar a En Compañía, en La Cumbre, Córdoba: dirección, horarios y redes. | How to get to En Compañía in La Cumbre, Córdoba: address, opening hours and social media. | `meta.location.description` |
 | Novedades | News | `meta.news.title` |
@@ -110,7 +110,7 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 | Todavía no hay secciones cargadas para este momento. | There are no sections for this time of day yet. | `menu.emptyMoment` |
 | Secciones de la carta | Menu sections | `menu.sectionsLabel` |
 | Quitar el filtro {moment}: ver la sección completa | Remove the {moment} filter: see the full section | `menu.removeFilter` |
-| {name} no forma parte de la carta {moment}. | {name} is not part of the menu {moment}. | `menu.notInMoment` |
+| {name} no forma parte de la carta {moment}. | {name} is not on the menu {moment}. | `menu.notInMoment` |
 | Otras secciones de la carta | Other menu sections | `menu.otherSections` |
 | Filtrar la carta por momento del día | Filter the menu by time of day | `menu.filterLabel` |
 | Todo | All | `menu.all` |
@@ -126,11 +126,11 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 | Mañana | Morning | `specials.moments.morning` |
 | Mediodía | Midday | `specials.moments.midday` |
 | Tarde / Noche | Afternoon / Evening | `specials.moments.evening` |
-| de la mañana | for the morning | `specials.momentsOf.morning` |
-| del mediodía | for midday | `specials.momentsOf.midday` |
-| de la tarde / noche | for the afternoon / evening | `specials.momentsOf.evening` |
+| de la mañana | Morning | `specials.momentsOf.morning` |
+| del mediodía | Midday | `specials.momentsOf.midday` |
+| de la tarde / noche | Afternoon / evening | `specials.momentsOf.evening` |
 | Plato del día · {moment} | Dish of the day · {moment} | `specials.labelWithMoment` |
-| Plato {moment} | Dish {moment} | `specials.dishOf` |
+| Plato {moment} | {moment} dish | `specials.dishOf` |
 | Ingredientes | Ingredients | `specials.ingredients` |
 | a | – | `specials.to` |
 
@@ -242,7 +242,7 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 |---|---|---|
 | Lo que pasa en En Compañía | What's happening at En Compañía | `news.bannerTitle` |
 | Eventos, promociones y propuestas especiales. | Events, promotions and special offers. | `news.bannerIntro` |
-| Novedades publicadas | Latest news | `news.listLabel` |
+| Novedades publicadas | Published news | `news.listLabel` |
 | Todavía no hay novedades | No news yet | `news.emptyTitle` |
 | Muy pronto vas a encontrar acá nuestros eventos y propuestas especiales. | Our events and special offers will be here very soon. | `news.emptyText` |
 | Ver la carta | View the menu | `news.viewMenu` |
@@ -285,14 +285,14 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 | Mano sosteniendo un cóctel sobre la barra | A hand holding a cocktail over the bar | `photos.coctel-mano` |
 | Una pinza coloca un twist de limón en un cóctel | Tongs placing a lemon twist in a cocktail | `photos.coctel-twist` |
 | Cóctel rojo con hielo sobre la barra | A red cocktail with ice on the bar | `photos.coctel-rojo` |
-| Un spritz naranja con hielo en copa, sobre la barra | An orange spritz with ice in a wine glass, on the bar | `photos.spritz-barra` |
+| Un spritz naranja con hielo en copa, sobre la barra | An orange spritz with ice in a stemmed glass, on the bar | `photos.spritz-barra` |
 | Integrante del equipo sirviendo un aperitivo en la barra | A team member serving an aperitif at the bar | `photos.sirviendo-aperitivo` |
 | Integrante del equipo preparando copas detrás de la barra | A team member preparing glasses behind the bar | `photos.preparando-copas` |
 | El equipo sirviendo en la barra | The team serving at the bar | `photos.barra-en-accion` |
 | Bartender revolviendo un gin en el patio | A bartender stirring a gin in the patio | `photos.revolviendo-gin` |
 | Bartender sirviendo tónica en una copa, con hiedra de fondo | A bartender pouring tonic into a glass, with ivy behind | `photos.bartender-tonica` |
 | Un invitado con su copa conversa con la bartender en el patio | A guest with his drink chats with the bartender in the patio | `photos.charla-patio` |
-| Bartender sonriendo mientras sirve hielo en la barra del patio | A bartender smiling as she adds ice at the patio bar | `photos.bartender-patio` |
+| Bartender sonriendo mientras sirve hielo en la barra del patio | A bartender smiling while adding ice at the patio bar | `photos.bartender-patio` |
 | Bartender midiendo gin en un jigger | A bartender measuring gin with a jigger | `photos.midiendo-gin` |
 | Bartender revolviendo el trago con una cuchara larga | A bartender stirring the drink with a long spoon | `photos.cuchara-bartender` |
 | Dos integrantes del equipo sonriendo detrás de la barra | Two team members smiling behind the bar | `photos.dos-en-la-barra` |

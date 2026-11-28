@@ -16,7 +16,7 @@
     },
     "gallery": {
       "title": "Gallery",
-      "description": "Photos and videos of En Compañía: coffee, tapas, cocktails, our team and special moments."
+      "description": "Photos and videos of En Compañía: coffee, tapas, cocktails, the team and the moments."
     },
     "location": {
       "title": "Location and contact",
@@ -118,7 +118,7 @@
     "emptyMoment": "There are no sections for this time of day yet.",
     "sectionsLabel": "Menu sections",
     "removeFilter": "Remove the {moment} filter: see the full section",
-    "notInMoment": "<db>{name}</db> is not part of the menu {moment}.",
+    "notInMoment": "<db>{name}</db> is not on the menu {moment}.",
     "otherSections": "Other menu sections",
     "filterLabel": "Filter the menu by time of day",
     "all": "All",
@@ -134,12 +134,12 @@
       "evening": "Afternoon / Evening"
     },
     "momentsOf": {
-      "morning": "for the morning",
-      "midday": "for midday",
-      "evening": "for the afternoon / evening"
+      "morning": "Morning",
+      "midday": "Midday",
+      "evening": "Afternoon / evening"
     },
     "labelWithMoment": "Dish of the day · {moment}",
-    "dishOf": "Dish {moment}",
+    "dishOf": "{moment} dish",
     "ingredients": "Ingredients",
     "to": "–"
   },
@@ -238,7 +238,7 @@
   "news": {
     "bannerTitle": "What's happening at En Compañía",
     "bannerIntro": "Events, promotions and special offers.",
-    "listLabel": "Latest news",
+    "listLabel": "Published news",
     "emptyTitle": "No news yet",
     "emptyText": "Our events and special offers will be here very soon.",
     "viewMenu": "View the menu",
@@ -278,14 +278,14 @@
     "coctel-mano": "A hand holding a cocktail over the bar",
     "coctel-twist": "Tongs placing a lemon twist in a cocktail",
     "coctel-rojo": "A red cocktail with ice on the bar",
-    "spritz-barra": "An orange spritz with ice in a wine glass, on the bar",
+    "spritz-barra": "An orange spritz with ice in a stemmed glass, on the bar",
     "sirviendo-aperitivo": "A team member serving an aperitif at the bar",
     "preparando-copas": "A team member preparing glasses behind the bar",
     "barra-en-accion": "The team serving at the bar",
     "revolviendo-gin": "A bartender stirring a gin in the patio",
     "bartender-tonica": "A bartender pouring tonic into a glass, with ivy behind",
     "charla-patio": "A guest with his drink chats with the bartender in the patio",
-    "bartender-patio": "A bartender smiling as she adds ice at the patio bar",
+    "bartender-patio": "A bartender smiling while adding ice at the patio bar",
     "midiendo-gin": "A bartender measuring gin with a jigger",
     "cuchara-bartender": "A bartender stirring the drink with a long spoon",
     "dos-en-la-barra": "Two team members smiling behind the bar",

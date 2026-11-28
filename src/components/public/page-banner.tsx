@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils";
 const delay = (ms: number) => ({ "--hero-delay": `${ms}ms` }) as CSSProperties;
 
 /**
- * Banner de página: foto a todo el ancho con el título encima. Sin números ni
+ * Banner de página: foto a todo el ancho con el título encima, centrado, sobre un velo
+ * oscuro suave y parejo (pedido de Mati: que las letras se lean bien en cualquier foto). Sin números ni
  * antetítulos: la foto, el título en Cormorant y, si existe, una bajada oficial corta.
- * - `full`: velo mínimo abajo (solo lo necesario para leer el título). 62 svh en
- *   desktop, 50 en mobile.
+ * - `full`: 62 svh en desktop, 50 en mobile.
  * - `low`: igual, más bajo (40 svh). Carta y Novedades.
  * (El formato dividido —panel de color + foto— se sacó a pedido de Mati: no va.)
  * La foto es el LCP: prioridad y solo un zoom lento (CSS).
@@ -45,7 +45,7 @@ export function PageBanner({
       </h1>
       {intro && (
         <div
-          className="hero-rise mt-4 max-w-2xl font-serif text-xl italic opacity-90 md:text-2xl"
+          className="hero-rise mx-auto mt-4 max-w-2xl font-serif text-xl italic opacity-90 md:text-2xl"
           style={delay(240)}
         >
           {intro}
@@ -65,7 +65,7 @@ export function PageBanner({
       data-tone="photo"
       data-banner
       className={cn(
-        "relative isolate flex items-end overflow-hidden bg-espresso text-cream",
+        "relative isolate flex items-center justify-center overflow-hidden bg-espresso text-center text-cream",
         format === "low"
           ? "min-h-[40svh] md:min-h-[min(40svh,26rem)]"
           : "min-h-[50svh] md:min-h-[min(62svh,46rem)]",
@@ -90,13 +90,11 @@ export function PageBanner({
           <Pic source={photo} priority decorative sizes="100vw" />
         )}
       </div>
-      {/* Velo apenas necesario: solo el tercio de abajo, donde va el título. */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_38%,rgb(40_30_22/0.42)_66%,rgb(40_30_22/0.8)_100%)]"
-      />
-      <div className="container-site relative w-full pt-24 pb-9 [text-shadow:0_1px_18px_rgb(40_30_22/0.55)] md:pb-12">
-        <div className="max-w-3xl">{text}</div>
+      {/* Velo oscuro parejo y suave sobre toda la foto: el título, centrado, se lee bien
+          sobre cualquier imagen (pedido de Mati). */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[rgb(36_26_19/0.42)]" />
+      <div className="container-site relative w-full py-16 [text-shadow:0_2px_18px_rgb(30_20_14/0.6)] md:py-20">
+        <div className="mx-auto max-w-3xl">{text}</div>
       </div>
     </header>
   );

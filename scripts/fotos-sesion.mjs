@@ -39,6 +39,8 @@ const PHOTOS = [
   [35, "equipo-patio-banner.webp", 2000],
   // Banner de Galería (pedido de Mati, 28-11): el salón, con las mesas y la banqueta.
   [114, "salon-banner.webp", 2400],
+  // Banner de Novedades (pedido de Mati, 28-11): las croquetas con flores.
+  [204, "croquetas-banner.webp", 2400],
   // Formación · "En la cocina" (pedido de Mati, 28-11).
   [1, "cocina-mesada.webp", 1600],
   [50, "cocina-salsa.webp", 1600],

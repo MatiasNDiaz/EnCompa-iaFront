@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 
 import { Section } from "@/components/editorial/section";
 import { Reveal } from "@/components/motion/reveal";
+import { NEWS_BANNER } from "@/assets/sesion";
 import { PageBanner } from "@/components/public/page-banner";
 import { LinkButton } from "@/components/shared/link-button";
 import { staggerDelay } from "@/config/motion";
@@ -11,7 +12,9 @@ import { getPublishedNews } from "@/features/news/queries";
 import { pageMetadata } from "@/i18n/metadata";
 import { getTranslations } from "next-intl/server";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/novedades">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/novedades">): Promise<Metadata> {
   return pageMetadata((await params).locale, "/novedades", "news");
 }
 
@@ -23,8 +26,8 @@ export default async function NewsPage() {
   return (
     <>
       <PageBanner
-        photo="brindis-foto"
-        format="low"
+        // Las croquetas con flores (pedido de Mati).
+        photo={{ ...NEWS_BANNER, altKey: "croquetas" }}
         title={t("bannerTitle")}
         intro={t("bannerIntro")}
       />
@@ -46,9 +49,7 @@ export default async function NewsPage() {
             <Reveal className="mx-auto flex max-w-md flex-col items-center gap-4 rounded-3xl border border-dashed border-caramel/40 bg-card px-8 py-14 text-center">
               <Newspaper aria-hidden className="size-9 text-olive" strokeWidth={1.4} />
               <p className="font-serif text-h3">{t("emptyTitle")}</p>
-              <p className="text-muted-foreground">
-                {t("emptyText")}
-              </p>
+              <p className="text-muted-foreground">{t("emptyText")}</p>
               <LinkButton href="/carta" variant="accent" className="mt-2">
                 {t("viewMenu")}
               </LinkButton>

@@ -22,6 +22,7 @@ import equipoRondaCuadernos from "../../../public/images/sesion/equipo-ronda-cua
 import equipoRondaPatio from "../../../public/images/sesion/equipo-ronda-patio.webp";
 import equipoSillonSonrisas from "../../../public/images/sesion/equipo-sillon-sonrisas.webp";
 import equipoSillon from "../../../public/images/sesion/equipo-sillon.webp";
+import croquetasBanner from "../../../public/images/sesion/croquetas-banner.webp";
 import salonBanner from "../../../public/images/sesion/salon-banner.webp";
 import salonBanquetaVentana from "../../../public/images/sesion/salon-banqueta-ventana.webp";
 import salonMesas from "../../../public/images/sesion/salon-mesas.webp";
@@ -105,6 +106,16 @@ export const FORMATION_PHOTOS = {
     alt: "Integrantes del equipo riendo en el sillón del salón",
   },
 } satisfies Record<string, SessionPhoto>;
+
+/**
+ * 2400×1600 · banner de Novedades (foto 204): las croquetas con flores. Banner de alto normal (no
+ * el bajo) y el foco un poco abajo del centro: entran las flores y casi toda la croqueta.
+ */
+export const NEWS_BANNER: SessionPhoto & { focal: string } = {
+  image: croquetasBanner,
+  alt: "Tres croquetas con flores comestibles sobre una tabla",
+  focal: "50% 55%",
+};
 
 /** 2400×1600 · banner de Galería (foto 114): el salón, con las mesas y la banqueta verde. */
 export const GALLERY_BANNER: SessionPhoto = {

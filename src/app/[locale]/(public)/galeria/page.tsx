@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { SESSION_PHOTOS } from "@/assets/sesion";
+import { GALLERY_BANNER, SESSION_PHOTOS } from "@/assets/sesion";
 import { picAlt, toZoomItem, type PicSource } from "@/components/editorial/pic";
 import { Section } from "@/components/editorial/section";
 import { PageBanner } from "@/components/public/page-banner";
@@ -14,7 +14,9 @@ import { getMediaUrl } from "@/lib/storage/media";
 import { pageMetadata } from "@/i18n/metadata";
 import { getTranslations } from "next-intl/server";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/galeria">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/galeria">): Promise<Metadata> {
   return pageMetadata((await params).locale, "/galeria", "gallery");
 }
 
@@ -96,12 +98,10 @@ export default async function GalleryPage() {
   }));
 
   const byFilter = Object.entries(PHOTOS).map(([filter, list]) =>
-    list.map(
-      (source, i): FilteredItem => ({
-        ...toZoomItem(source, `${filter}-${i}`, undefined, picAlt(source, tp)),
-        filter,
-      }),
-    ),
+    list.map((source, i): FilteredItem => ({
+      ...toZoomItem(source, `${filter}-${i}`, undefined, picAlt(source, tp)),
+      filter,
+    })),
   );
   // Intercalado: una de cada filtro por vuelta.
   const longest = Math.max(...byFilter.map((l) => l.length));
@@ -128,7 +128,16 @@ export default async function GalleryPage() {
 
   return (
     <>
-      <PageBanner photo="patio-barra-hiedra" title={t("common.nav.gallery")} intro={t("common.brand.descriptor")} />
+      {/* El salón: las mesas y la banqueta verde (pedido de Mati: algo del lugar). */}
+      <PageBanner
+        photo={{
+          image: GALLERY_BANNER.image,
+          alt: GALLERY_BANNER.alt,
+          altKey: "sesion.salon-banner",
+        }}
+        title={t("common.nav.gallery")}
+        intro={t("common.brand.descriptor")}
+      />
       <Section surface="cream" aria-label={t("gallery.label")}>
         <div className="container-site">
           <FilteredGallery items={[...own.flat(), ...fromPanel]} filters={filters} />

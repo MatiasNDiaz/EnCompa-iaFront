@@ -194,7 +194,8 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 | Más que un café o un bar, un lugar para encontrarnos. | More than a café or a bar, a place to come together. | `training.team.title` |
 | Cuidar los detalles. Ayudarnos. Comunicar. Hacer que cada persona sienta que pertenece. | Caring for the details. Helping each other. Communicating. Making everyone feel they belong. | `training.team.commitment` |
 | En la cocina | In the kitchen | `training.kitchen.title` |
-| Fotos de la cocina | Kitchen photos | `training.kitchen.photosLabel` |
+| Una gran experiencia comienza mucho antes de llegar a la mesa. | A great experience begins long before you reach the table. | `training.kitchen.before` |
+| Empieza con la elección de cada ingrediente, la calidad de la materia prima, el conocimiento de quienes preparan cada producto y la dedicación puesta en cada detalle. | It starts with the choice of every ingredient, the quality of the raw materials, the knowledge of those who prepare each product and the dedication put into every detail. | `training.kitchen.starts` |
 
 ## Recorré el espacio
 
@@ -331,6 +332,7 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 | Mesas de madera en fila junto a la banqueta del salón | Wooden tables in a row along the dining room bench | `photos.sesion.salon-mesas` |
 | Rincón del salón junto a la ventana | A corner of the dining room by the window | `photos.sesion.salon-rincon-ventana` |
 | Barra de café con la máquina de espresso y los molinos | The coffee bar with the espresso machine and grinders | `photos.sesion.barra-cafe` |
+| Mesas de madera junto a la banqueta verde del salón, con la ventana al fondo | Wooden tables beside the green bench in the dining room, with the window behind | `photos.sesion.salon-banner` |
 | El equipo reunido en el patio; uno, de espaldas, con el logo en la camisa | The team gathered in the patio; one of them, back to the camera, with the logo on the shirt | `photos.sesion.equipo-patio` |
 | El equipo de cocina trabajando | The kitchen team at work | `photos.sesion.cocina-equipo` |
 | Cocineras preparando en la mesada de la cocina | Cooks preparing food at the kitchen counter | `photos.sesion.cocina-mesada` |

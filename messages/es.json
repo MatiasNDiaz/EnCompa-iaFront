@@ -201,7 +201,8 @@
     },
     "kitchen": {
       "title": "En la cocina",
-      "photosLabel": "Fotos de la cocina"
+      "before": "Una gran experiencia comienza mucho antes de llegar a la mesa.",
+      "starts": "Empieza con la elección de cada ingrediente, la calidad de la materia prima, el conocimiento de quienes preparan cada producto y la dedicación puesta en cada detalle."
     }
   },
   "tour": {
@@ -333,6 +334,7 @@
       "salon-mesas": "Mesas de madera en fila junto a la banqueta del salón",
       "salon-rincon-ventana": "Rincón del salón junto a la ventana",
       "barra-cafe": "Barra de café con la máquina de espresso y los molinos",
+      "salon-banner": "Mesas de madera junto a la banqueta verde del salón, con la ventana al fondo",
       "equipo-patio": "El equipo reunido en el patio; uno, de espaldas, con el logo en la camisa",
       "cocina-equipo": "El equipo de cocina trabajando",
       "cocina-mesada": "Cocineras preparando en la mesada de la cocina",

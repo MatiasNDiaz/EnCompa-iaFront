@@ -22,6 +22,7 @@ import equipoRondaCuadernos from "../../../public/images/sesion/equipo-ronda-cua
 import equipoRondaPatio from "../../../public/images/sesion/equipo-ronda-patio.webp";
 import equipoSillonSonrisas from "../../../public/images/sesion/equipo-sillon-sonrisas.webp";
 import equipoSillon from "../../../public/images/sesion/equipo-sillon.webp";
+import salonBanner from "../../../public/images/sesion/salon-banner.webp";
 import salonBanquetaVentana from "../../../public/images/sesion/salon-banqueta-ventana.webp";
 import salonMesas from "../../../public/images/sesion/salon-mesas.webp";
 import salonRinconVentana from "../../../public/images/sesion/salon-rincon-ventana.webp";
@@ -104,6 +105,12 @@ export const FORMATION_PHOTOS = {
     alt: "Integrantes del equipo riendo en el sillón del salón",
   },
 } satisfies Record<string, SessionPhoto>;
+
+/** 2400×1600 · banner de Galería (foto 114): el salón, con las mesas y la banqueta verde. */
+export const GALLERY_BANNER: SessionPhoto = {
+  image: salonBanner,
+  alt: "Mesas de madera junto a la banqueta verde del salón, con la ventana al fondo",
+};
 
 /** 2000×1333 · banner de Nosotros (foto 35): todos reunidos en el patio, uno de espaldas. */
 export const ABOUT_BANNER: SessionPhoto = {

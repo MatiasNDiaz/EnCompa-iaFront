@@ -37,6 +37,8 @@ const supabaseUrl = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "http://127.
 const isLocalSupabase = ["127.0.0.1", "localhost"].includes(supabaseUrl.hostname);
 const isDev = process.env.NODE_ENV === "development";
 const siteIsHttps = (process.env.NEXT_PUBLIC_SITE_URL ?? "").startsWith("https://");
+/** WebSocket de Supabase Realtime (avisos en vivo, Prompt 17): mismo host, ws o wss. */
+const supabaseRealtime = `${supabaseUrl.protocol === "https:" ? "wss:" : "ws:"}//${supabaseUrl.host}`;
 
 /**
  * Política de contenido (CSP). Lo único externo que usa el sitio es Supabase (imágenes,
@@ -53,7 +55,7 @@ const csp = [
   `img-src 'self' data: blob: ${supabaseUrl.origin}`,
   `media-src 'self' blob: ${supabaseUrl.origin}`,
   "font-src 'self'",
-  `connect-src 'self' ${supabaseUrl.origin}${isDev ? " ws: wss:" : ""}`,
+  `connect-src 'self' ${supabaseUrl.origin} ${supabaseRealtime}${isDev ? " ws: wss:" : ""}`,
   "frame-src https://www.google.com https://maps.google.com",
   "worker-src 'self' blob:",
   "object-src 'none'",

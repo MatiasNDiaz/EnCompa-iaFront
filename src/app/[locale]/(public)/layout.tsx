@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
 import { BackToTop } from "@/components/public/back-to-top";
+import { LiveUpdates } from "@/components/public/live-updates";
 import { MobileMenuCta } from "@/components/public/mobile-menu-cta";
 import { ScrollToTop } from "@/components/public/scroll-to-top";
 import { SiteFooter } from "@/components/public/site-footer";
@@ -35,6 +36,8 @@ export default async function PublicLayout({ children }: LayoutProps<"/[locale]"
       <MobileMenuCta />
       <BackToTop />
       <ScrollToTop />
+      {/* Se refresca sola cuando el admin cambia algo (Realtime, Prompt 17). */}
+      <LiveUpdates />
     </>
   );
 }

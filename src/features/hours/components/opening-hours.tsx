@@ -1,6 +1,9 @@
+"use client";
+
 import { CalendarClock } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
+import { useBarToday } from "@/hooks/use-bar-today";
 import { contentLangFor } from "@/i18n/content-lang";
 import { formatDayDate, weekdayOf } from "@/lib/time";
 import { cn } from "@/lib/utils";
@@ -10,20 +13,22 @@ import type { OpeningException, OpeningHours } from "../schemas";
 
 /**
  * Horarios en Ubicación: días especiales de los próximos 7 días (arriba, destacados) y la
- * tabla semanal con hoy resaltado. `today` es la fecha del local (YYYY-MM-DD).
- * Sin horario cargado, `fallback`.
+ * tabla semanal con hoy resaltado. "Hoy" se calcula en el navegador (useBarToday): la
+ * página es estática y no puede quedar con el día anterior después de medianoche.
+ * `renderedOn` = el día del servidor, solo para el HTML inicial. Sin horario, `fallback`.
  */
 export function OpeningHoursBlock({
   hours,
   exceptions,
-  today,
+  renderedOn,
   fallback,
 }: {
   hours: OpeningHours | null;
   exceptions: OpeningException[];
-  today: string;
+  renderedOn: string;
   fallback: React.ReactNode;
 }) {
+  const today = useBarToday(renderedOn) ?? renderedOn;
   const t = useTranslations("hours");
   const locale = useLocale();
   const contentLang = contentLangFor(locale);

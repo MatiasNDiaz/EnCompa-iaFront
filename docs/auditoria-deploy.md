@@ -10,6 +10,9 @@ producción ni se cambió código: solo lectura.
 
 **El sistema está sano y listo para producción, con 1 corrección alta antes del lanzamiento.**
 
+> **Actualización (Etapa 2, 30/11):** H1 (la alta) y H2 (en vivo) ya están resueltos y verificados.
+> Quedan H3 a H9, que son medios y bajos (ver "Etapa 2 · Resultado").
+
 - **Críticos: 0.** No hay agujeros de seguridad. La RLS está activa en las 12 tablas, todas las
   acciones del panel exigen admin, no hay secretos en el navegador y la base no tiene errores de lint.
 - **Altos: 1.** La página de Ubicación calcula "hoy" en el servidor, y como es una página estática,
@@ -161,9 +164,56 @@ mientras regenera, así que no conviene usarlo acá.
 
 ---
 
-## 7. Decisión pendiente: actualización en vivo (Realtime Broadcast)
+## Etapa 2 · Resultado (30/11)
 
-**Recomendación: sí**, con un ajuste a lo que dice el prompt. El prompt manda el aviso desde el servidor
+| # | Estado | Qué se hizo |
+|---|---|---|
+| H1 | ✅ Resuelto | `OpeningHoursBlock` pasó a calcular "hoy" en el navegador con `useBarToday()` (`src/hooks/use-bar-today.ts`), que vuelve a mirar la fecha cada minuto. El footer usa el mismo hook. El HTML inicial usa el día del servidor y al hidratar se corrige, sin desajustes |
+| H2 | ✅ Resuelto | Actualización en vivo con Realtime Broadcast, tal como se describe abajo (sección 7) |
+
+**Archivos**
+- **Back:** migración `20261130120000_site_updates_realtime.sql`, test `07_site_updates.test.sql` (12 tests) y `config.toml` con `[realtime] enabled = true`. Estaba apagado en local desde el primer commit; en la nube viene prendido.
+- **Front:**
+  - `src/lib/live/scopes.ts`, `src/lib/live/notify.ts` y `src/components/public/live-updates.tsx`.
+  - Las 4 `actions.ts` del panel ahora avisan después de `updateTag`.
+  - `next.config.ts`: la CSP suma el WebSocket de Supabase (`wss://<proyecto>.supabase.co`). Sin eso el navegador bloqueaba la conexión.
+  - Tipos regenerados.
+
+**Verificado**
+- **pgTAP:** `07_site_updates` 12/12. Solo el admin avisa, el scope se valida, anon puede escuchar `site-updates` y ningún otro canal, y anon no puede mandar avisos falsos.
+- **Prueba con aviso desde la base, en `/carta`:**
+  - Un aviso de la carta → 1 refresco.
+  - 4 avisos seguidos → 1 solo refresco.
+  - Un aviso de la carta estando en el inicio → no refresca.
+  - El scroll se conserva.
+  - Sin errores en consola.
+- **E2E `admin-carta-live.spec.ts` (desktop y 390 px):**
+  - El admin cambia un precio en el panel y la página abierta del visitante lo muestra en menos de 5 s, sin recargar y con el mismo scroll.
+  - Una visita nueva lo ve en la primera carga en `/carta/cafeteria` y `/en/carta/cafeteria`.
+- **Regresión:** typecheck y lint limpios. Tests de horarios 6/6. Web pública, idiomas y reglas de diseño: 149 pasaron, 7 se saltearon.
+
+**Límites de Realtime** (documentación oficial, `supabase.com/docs/guides/realtime/limits`)
+
+| Plan | Conexiones simultáneas | Mensajes por segundo | Uniones a canales por segundo |
+|---|---|---|---|
+| Free | 200 | 100 | 100 |
+| Pro | 500 | 500 | 500 |
+
+- Cada pestaña **visible** con la web abierta es 1 conexión. Las pestañas ocultas se desconectan.
+- Si se superara el límite, Supabase rechaza la conexión nueva. Esa página no se actualiza sola, pero **funciona igual que antes**: el cambio se ve al navegar o recargar.
+
+**Para producción (con tu OK)**
+1. `npx supabase db push`: aplica esta migración y la de la carta impresa.
+2. En el dashboard de Supabase, confirmar que **Realtime** está habilitado (viene así por defecto).
+3. Deploy del front.
+
+No hay variables de entorno nuevas.
+
+---
+
+## 7. Actualización en vivo (Realtime Broadcast): cómo funciona
+
+**Aprobada e implementada**, con un ajuste a lo que dice el prompt. El prompt manda el aviso desde el servidor
 con la API REST, y eso necesita la **clave secreta**, que este proyecto no usa en el front (lo pediste y
 lo dice `.env.example`). La propuesta sin clave secreta:
 
@@ -175,8 +225,7 @@ lo dice `.env.example`). La propuesta sin clave secreta:
    mandar.
 4. `<LiveUpdates />` en el layout público, con una sola suscripción. Hace `router.refresh()` con espera
    de ~800 ms y como máximo una vez cada 3 s, se desconecta con la pestaña oculta y refresca al volver.
-5. El límite de conexiones simultáneas del plan de Supabase lo confirmo en la documentación oficial
-   antes de implementarlo y lo dejo anotado.
+5. El límite de conexiones simultáneas está anotado en la sección "Etapa 2 · Resultado".
 
 No suma variables de entorno ni dependencias, porque `supabase-js` ya está instalado. Necesita **1
 migración nueva**.

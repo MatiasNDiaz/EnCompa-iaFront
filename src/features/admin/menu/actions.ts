@@ -6,11 +6,18 @@ import { refresh, updateTag } from "next/cache";
 import { removeImages, verifyUploadedImage } from "@/features/admin/media/server";
 import { requireAdmin } from "@/lib/auth/admin";
 import { CACHE_TAGS } from "@/lib/cache/tags";
+import { notifySiteUpdate } from "@/lib/live/notify";
 import { slugify, uniqueSlug } from "@/lib/slug";
 import type { ImageChange } from "@/lib/storage/image-rules";
 import { barToday } from "@/lib/time";
 
-import { priceField, productSchema, sectionSchema, type ProductInput, type SectionInput } from "./schemas";
+import {
+  priceField,
+  productSchema,
+  sectionSchema,
+  type ProductInput,
+  type SectionInput,
+} from "./schemas";
 import type { ActionResult } from "./types";
 
 /**
@@ -51,8 +58,10 @@ function friendly(error: PostgrestError, fallback: string): string {
   }
 }
 
-function published() {
+/** Invalida la caché, avisa a las páginas abiertas (en vivo) y refresca el panel. */
+async function published(supabase: Supabase) {
   updateTag(CACHE_TAGS.menu);
+  await notifySiteUpdate(supabase, "menu");
   refresh();
 }
 
@@ -62,13 +71,22 @@ const firstIssue = (error: { issues: { message: string }[] }) =>
 async function freeSlug(supabase: Supabase, table: "categories" | "products", name: string) {
   const base = slugify(name);
   const { data } = await supabase.from(table).select("slug").like("slug", `${base}%`);
-  return uniqueSlug(base, (data ?? []).map((row) => row.slug));
+  return uniqueSlug(
+    base,
+    (data ?? []).map((row) => row.slug),
+  );
 }
 
 /** Al final de sus hermanas (sección raíz si parentId es null). */
 async function nextSectionOrder(supabase: Supabase, parentId: string | null) {
-  const base = supabase.from("categories").select("sort_order").order("sort_order", { ascending: false }).limit(1);
-  const { data } = await (parentId === null ? base.is("parent_id", null) : base.eq("parent_id", parentId));
+  const base = supabase
+    .from("categories")
+    .select("sort_order")
+    .order("sort_order", { ascending: false })
+    .limit(1);
+  const { data } = await (parentId === null
+    ? base.is("parent_id", null)
+    : base.eq("parent_id", parentId));
   return (data?.[0]?.sort_order ?? -1) + 1;
 }
 
@@ -110,7 +128,8 @@ export async function saveSection(
   const parsed = sectionSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: firstIssue(parsed.error) };
   const data = parsed.data;
-  if (id && data.parentId === id) return { ok: false, error: "Una sección no puede estar dentro de sí misma." };
+  if (id && data.parentId === id)
+    return { ok: false, error: "Una sección no puede estar dentro de sí misma." };
 
   const resolved = await resolveImage(supabase, image, "categories");
   if ("error" in resolved) return { ok: false, error: resolved.error };
@@ -131,7 +150,10 @@ export async function saveSection(
     parent_id: data.parentId,
     is_active: data.isActive,
     // Foto nueva o quitada: ya no es una foto de banco.
-    ...(resolved.value !== undefined && { image_path: resolved.value, image_is_illustrative: false }),
+    ...(resolved.value !== undefined && {
+      image_path: resolved.value,
+      image_is_illustrative: false,
+    }),
   };
 
   const result = id
@@ -156,14 +178,21 @@ export async function saveSection(
           "La carta tiene un solo nivel: una subsección va dentro de una sección principal, y una sección con subsecciones no puede pasar a ser subsección.",
       };
     }
-    return { ok: false, error: friendly(result.error, "No pudimos guardar la sección. Probá de nuevo.") };
+    return {
+      ok: false,
+      error: friendly(result.error, "No pudimos guardar la sección. Probá de nuevo."),
+    };
   }
 
-  if (resolved.value !== undefined && previous?.image_path && previous.image_path !== resolved.value) {
+  if (
+    resolved.value !== undefined &&
+    previous?.image_path &&
+    previous.image_path !== resolved.value
+  ) {
     await removeImages(supabase, [previous.image_path]);
   }
 
-  published();
+  await published(supabase);
   return { ok: true, data: result.data };
 }
 
@@ -177,13 +206,14 @@ export async function deleteSection(id: string): Promise<ActionResult> {
     supabase.from("products").select("id", { count: "exact", head: true }).eq("category_id", id),
   ]);
   if (!section.data) return { ok: false, error: "No encontramos esa sección. Recargá la página." };
-  if ((children.count ?? 0) > 0 || (products.count ?? 0) > 0) return { ok: false, error: HAS_CHILDREN };
+  if ((children.count ?? 0) > 0 || (products.count ?? 0) > 0)
+    return { ok: false, error: HAS_CHILDREN };
 
   const { error } = await supabase.from("categories").delete().eq("id", id);
   if (error) return { ok: false, error: friendly(error, "No pudimos eliminar la sección.") };
 
   await removeImages(supabase, [section.data.image_path]);
-  published();
+  await published(supabase);
   return { ok: true, data: undefined };
 }
 
@@ -197,7 +227,7 @@ export async function setSectionVisibility(id: string, isActive: boolean): Promi
     .select("id")
     .single();
   if (error) return { ok: false, error: friendly(error, "No pudimos cambiar la visibilidad.") };
-  published();
+  await published(supabase);
   return { ok: true, data: undefined };
 }
 
@@ -206,7 +236,7 @@ export async function reorderSections(ids: string[]): Promise<ActionResult> {
   if (!supabase) return SESSION_ERROR;
   const { error } = await supabase.rpc("reorder_categories", { ids });
   if (error) return { ok: false, error: friendly(error, "No pudimos guardar el orden.") };
-  published();
+  await published(supabase);
   return { ok: true, data: undefined };
 }
 
@@ -231,7 +261,8 @@ export async function saveProduct(
   const newPath = image.kind === "new" ? image.path : null;
 
   const previous = id
-    ? (await supabase.from("products").select("image_path, category_id").eq("id", id).maybeSingle()).data
+    ? (await supabase.from("products").select("image_path, category_id").eq("id", id).maybeSingle())
+        .data
     : null;
   if (id && !previous) {
     await removeImages(supabase, [newPath]);
@@ -274,14 +305,21 @@ export async function saveProduct(
 
   if (result.error) {
     await removeImages(supabase, [newPath]);
-    return { ok: false, error: friendly(result.error, "No pudimos guardar el producto. Probá de nuevo.") };
+    return {
+      ok: false,
+      error: friendly(result.error, "No pudimos guardar el producto. Probá de nuevo."),
+    };
   }
 
-  if (resolved.value !== undefined && previous?.image_path && previous.image_path !== resolved.value) {
+  if (
+    resolved.value !== undefined &&
+    previous?.image_path &&
+    previous.image_path !== resolved.value
+  ) {
     await removeImages(supabase, [previous.image_path]);
   }
 
-  published();
+  await published(supabase);
   return { ok: true, data: result.data };
 }
 
@@ -300,7 +338,7 @@ export async function deleteProduct(id: string): Promise<ActionResult> {
 
   // Primero la fila (lo importante), después la foto.
   await removeImages(supabase, [data.image_path]);
-  published();
+  await published(supabase);
   return { ok: true, data: undefined };
 }
 
@@ -317,8 +355,9 @@ export async function moveProduct(id: string, categoryId: string): Promise<Actio
     .eq("id", id)
     .select("id")
     .single();
-  if (error) return { ok: false, error: friendly(error, "No pudimos cambiar el producto de sección.") };
-  published();
+  if (error)
+    return { ok: false, error: friendly(error, "No pudimos cambiar el producto de sección.") };
+  await published(supabase);
   return { ok: true, data: undefined };
 }
 
@@ -334,11 +373,14 @@ export async function setProductStock(id: string, outToday: boolean): Promise<Ac
     .select("id")
     .single();
   if (error) return { ok: false, error: friendly(error, "No pudimos cambiar el stock.") };
-  published();
+  await published(supabase);
   return { ok: true, data: undefined };
 }
 
-export async function setProductVisibility(id: string, isAvailable: boolean): Promise<ActionResult> {
+export async function setProductVisibility(
+  id: string,
+  isAvailable: boolean,
+): Promise<ActionResult> {
   const supabase = await admin();
   if (!supabase) return SESSION_ERROR;
 
@@ -349,7 +391,7 @@ export async function setProductVisibility(id: string, isAvailable: boolean): Pr
     .select("id")
     .single();
   if (error) return { ok: false, error: friendly(error, "No pudimos cambiar la visibilidad.") };
-  published();
+  await published(supabase);
   return { ok: true, data: undefined };
 }
 
@@ -370,6 +412,6 @@ export async function updateProductPrice(
     .select("id")
     .single();
   if (error) return { ok: false, error: friendly(error, "No pudimos guardar el precio.") };
-  published();
+  await published(supabase);
   return { ok: true, data: { price: parsed.data } };
 }

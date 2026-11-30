@@ -249,7 +249,10 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "out_of_stock_today":
+            "notify_site_update":
+{ Args: { "scope": string }; Returns: undefined
+                           },
+"out_of_stock_today":
 { Args: { "product": Omit<Database["public"]['Tables']["products"]['Row'], Database["public"]['Tables']["products"]['ComputedFields']> }; Returns: boolean
                            },
 "purge_past_opening_exceptions":

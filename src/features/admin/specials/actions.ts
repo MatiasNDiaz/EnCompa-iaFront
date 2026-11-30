@@ -8,6 +8,7 @@ import { removeImages, verifyUploadedImage } from "@/features/admin/media/server
 import type { DayMoment } from "@/features/menu/moments";
 import { requireAdmin } from "@/lib/auth/admin";
 import { CACHE_TAGS } from "@/lib/cache/tags";
+import { notifySiteUpdate } from "@/lib/live/notify";
 import type { ImageChange } from "@/lib/storage/image-rules";
 
 import { momentSchema, PUBLISH_NEEDS, specialSchema, type SpecialInput } from "./schemas";
@@ -29,6 +30,8 @@ async function admin() {
   }
 }
 
+type Supabase = NonNullable<Awaited<ReturnType<typeof admin>>>;
+
 function friendly(error: PostgrestError, fallback: string): string {
   switch (error.code) {
     case "23514":
@@ -44,8 +47,10 @@ function friendly(error: PostgrestError, fallback: string): string {
   }
 }
 
-function published() {
+/** Invalida la caché, avisa a las páginas abiertas (en vivo) y refresca el panel. */
+async function published(supabase: Supabase) {
   updateTag(CACHE_TAGS.specials);
+  await notifySiteUpdate(supabase, "specials");
   refresh();
 }
 
@@ -114,7 +119,7 @@ export async function saveSpecial(
     await removeImages(supabase, [previous.image_path]);
   }
 
-  published();
+  await published(supabase);
   return { ok: true, data: undefined };
 }
 
@@ -147,7 +152,7 @@ export async function setSpecialPublished(
   if (error)
     return { ok: false, error: friendly(error, "No pudimos cambiar el estado. Probá de nuevo.") };
 
-  published();
+  await published(supabase);
   return { ok: true, data: undefined };
 }
 
@@ -183,6 +188,6 @@ export async function clearSpecial(moment: DayMoment): Promise<ActionResult> {
     return { ok: false, error: friendly(error, "No pudimos vaciar el espacio. Probá de nuevo.") };
 
   await removeImages(supabase, [previous.image_path]);
-  published();
+  await published(supabase);
   return { ok: true, data: undefined };
 }

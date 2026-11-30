@@ -80,7 +80,7 @@ export default async function ContactPage() {
                 <OpeningHoursBlock
                   hours={hours}
                   exceptions={exceptions}
-                  today={barToday()}
+                  renderedOn={barToday()}
                   fallback={null}
                 />
               </Block>

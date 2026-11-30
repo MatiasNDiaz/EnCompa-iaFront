@@ -2,15 +2,12 @@
 
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { useSyncExternalStore } from "react";
 
+import { useBarToday } from "@/hooks/use-bar-today";
 import { useContentLang } from "@/i18n/content-lang";
-import { barToday } from "@/lib/time";
 
 import { hoursFor } from "../format";
 import type { OpeningException, OpeningHours } from "../schemas";
-
-const noop = () => () => {};
 
 /**
  * "Hoy: 9:00 a 23:00" (o la nota del día especial) en el footer. El "hoy" se calcula en
@@ -27,11 +24,7 @@ export function TodayHours({
 }) {
   const t = useTranslations("hours");
   const contentLang = useContentLang();
-  const today = useSyncExternalStore(
-    noop,
-    () => barToday(),
-    () => null,
-  );
+  const today = useBarToday();
   const words = { closed: t("closed"), to: t("to"), and: t("and") };
   const info = today ? hoursFor(today, hours, exceptions, words) : null;
 

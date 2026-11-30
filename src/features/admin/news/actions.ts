@@ -4,15 +4,26 @@ import type { PostgrestError, SupabaseClient } from "@supabase/supabase-js";
 import { refresh, updateTag } from "next/cache";
 import { z } from "zod";
 
-import { removeImages, verifyUploadedImage, verifyUploadedVideo } from "@/features/admin/media/server";
+import {
+  removeImages,
+  verifyUploadedImage,
+  verifyUploadedVideo,
+} from "@/features/admin/media/server";
 import type { ActionResult } from "@/features/admin/menu/types";
 import { requireAdmin } from "@/lib/auth/admin";
 import { CACHE_TAGS } from "@/lib/cache/tags";
+import { notifySiteUpdate } from "@/lib/live/notify";
 import { slugify, uniqueSlug } from "@/lib/slug";
 import type { ImageChange } from "@/lib/storage/image-rules";
 import type { Database } from "@/types/database.types";
 
-import { MEDIA_NEEDED, newsSchema, POSTER_NEEDED, type MediaChange, type NewsFormValues } from "./schemas";
+import {
+  MEDIA_NEEDED,
+  newsSchema,
+  POSTER_NEEDED,
+  type MediaChange,
+  type NewsFormValues,
+} from "./schemas";
 
 /**
  * Server Actions de Novedades. Igual que el resto del panel: requireAdmin() + el mismo
@@ -35,6 +46,8 @@ async function admin() {
   }
 }
 
+type Supabase = NonNullable<Awaited<ReturnType<typeof admin>>>;
+
 function friendly(error: PostgrestError, fallback: string): string {
   switch (error.code) {
     case "23514":
@@ -47,8 +60,10 @@ function friendly(error: PostgrestError, fallback: string): string {
   }
 }
 
-function changed() {
+/** Invalida la caché, avisa a las páginas abiertas (en vivo) y refresca el panel. */
+async function changed(supabase: Supabase) {
   updateTag(CACHE_TAGS.news);
+  await notifySiteUpdate(supabase, "news");
   refresh();
 }
 
@@ -57,11 +72,11 @@ const firstIssue = (error: { issues: { message: string }[] }) =>
 
 async function freeSlug(supabase: Client, title: string): Promise<string> {
   const base = slugify(title);
-  const { data } = await supabase
-    .from("news_posts")
-    .select("slug")
-    .like("slug", `${base}%`);
-  return uniqueSlug(base, (data ?? []).map((row) => row.slug));
+  const { data } = await supabase.from("news_posts").select("slug").like("slug", `${base}%`);
+  return uniqueSlug(
+    base,
+    (data ?? []).map((row) => row.slug),
+  );
 }
 
 /**
@@ -78,7 +93,10 @@ export async function saveNews(
   const supabase = await admin();
   if (!supabase) return SESSION_ERROR;
 
-  const uploaded = [media.kind === "new" ? media.path : null, poster.kind === "new" ? poster.path : null];
+  const uploaded = [
+    media.kind === "new" ? media.path : null,
+    poster.kind === "new" ? poster.path : null,
+  ];
   const fail = async (error: string): Promise<ActionResult<{ slug: string }>> => {
     await removeImages(supabase, uploaded); // compensación: la fila no se guardó
     return { ok: false, error };
@@ -102,8 +120,12 @@ export async function saveNews(
     if (problem) return fail(problem);
   }
 
-  let previous: { media_type: string; media_path: string; poster_path: string | null; slug: string } | null =
-    null;
+  let previous: {
+    media_type: string;
+    media_path: string;
+    poster_path: string | null;
+    slug: string;
+  } | null = null;
   if (id) {
     const { data: row } = await supabase
       .from("news_posts")
@@ -147,7 +169,12 @@ export async function saveNews(
 
   let slug = previous?.slug ?? "";
   if (id) {
-    const { error } = await supabase.from("news_posts").update(row).eq("id", id).select("id").single();
+    const { error } = await supabase
+      .from("news_posts")
+      .update(row)
+      .eq("id", id)
+      .select("id")
+      .single();
     if (error) return fail(friendly(error, "No pudimos guardar la novedad. Probá de nuevo."));
   } else {
     // Dos intentos por si otro guardado tomó el mismo slug al mismo tiempo (23505).
@@ -172,7 +199,7 @@ export async function saveNews(
     ]);
   }
 
-  changed();
+  await changed(supabase);
   return { ok: true, data: { slug } };
 }
 
@@ -193,7 +220,7 @@ export async function setNewsPublished(id: string, publish: boolean): Promise<Ac
     return { ok: false, error: friendly(error, "No pudimos cambiar el estado. Probá de nuevo.") };
   }
 
-  changed();
+  await changed(supabase);
   return { ok: true, data: undefined };
 }
 
@@ -214,6 +241,6 @@ export async function deleteNews(id: string): Promise<ActionResult> {
   if (error) return { ok: false, error: friendly(error, "No pudimos eliminarla. Probá de nuevo.") };
 
   await removeImages(supabase, [previous.media_path, previous.poster_path]);
-  changed();
+  await changed(supabase);
   return { ok: true, data: undefined };
 }

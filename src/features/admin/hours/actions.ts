@@ -8,6 +8,7 @@ import type { ActionResult } from "@/features/admin/menu/types";
 import { openingHoursSchema } from "@/features/hours/schemas";
 import { requireAdmin } from "@/lib/auth/admin";
 import { CACHE_TAGS } from "@/lib/cache/tags";
+import { notifySiteUpdate } from "@/lib/live/notify";
 import { barToday, formatDayDate } from "@/lib/time";
 
 import {
@@ -39,6 +40,8 @@ async function admin() {
   }
 }
 
+type Supabase = NonNullable<Awaited<ReturnType<typeof admin>>>;
+
 function friendly(error: PostgrestError, fallback: string): string {
   switch (error.code) {
     case "23514":
@@ -51,9 +54,11 @@ function friendly(error: PostgrestError, fallback: string): string {
   }
 }
 
-function saved() {
+/** Invalida la caché, avisa a las páginas abiertas (en vivo) y refresca el panel. */
+async function saved(supabase: Supabase) {
   updateTag(CACHE_TAGS.settings);
   updateTag(CACHE_TAGS.hours);
+  await notifySiteUpdate(supabase, "hours");
   refresh();
 }
 
@@ -73,9 +78,10 @@ export async function saveWeeklyHours(days: WeekDayValues[]): Promise<ActionResu
     .eq("singleton", true)
     .select("singleton")
     .single();
-  if (error) return { ok: false, error: friendly(error, "No pudimos guardar el horario. Probá de nuevo.") };
+  if (error)
+    return { ok: false, error: friendly(error, "No pudimos guardar el horario. Probá de nuevo.") };
 
-  saved();
+  await saved(supabase);
   return { ok: true, data: undefined };
 }
 
@@ -110,7 +116,7 @@ export async function saveException(
     return { ok: false, error: friendly(error, "No pudimos guardar el día. Probá de nuevo.") };
   }
 
-  saved();
+  await saved(supabase);
   return { ok: true, data: undefined };
 }
 
@@ -122,7 +128,7 @@ export async function deleteException(id: string): Promise<ActionResult> {
   const { error } = await supabase.from("opening_exceptions").delete().eq("id", id);
   if (error) return { ok: false, error: friendly(error, "No pudimos eliminarlo. Probá de nuevo.") };
 
-  saved();
+  await saved(supabase);
   return { ok: true, data: undefined };
 }
 
@@ -134,6 +140,6 @@ export async function purgePastExceptions(): Promise<ActionResult<number>> {
   const { data, error } = await supabase.rpc("purge_past_opening_exceptions");
   if (error) return { ok: false, error: friendly(error, "No pudimos borrarlos. Probá de nuevo.") };
 
-  saved();
+  await saved(supabase);
   return { ok: true, data: data ?? 0 };
 }

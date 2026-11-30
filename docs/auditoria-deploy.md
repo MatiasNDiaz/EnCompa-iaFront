@@ -229,13 +229,29 @@ No hay variables de entorno nuevas.
 - **Typecheck y lint:** limpios.
 - **E2E completo** contra el build de producción: **238 pasaron, 10 se saltearon** (los mismos de siempre).
 
-**Storage en producción:** el chequeo se corre en el deploy, de solo lectura, y te muestro el resultado
-antes de borrar cualquier cosa:
+**Storage en producción:** el chequeo se corre de solo lectura:
 
 ```
 cd EnCompa-iaBack
-npx supabase db query --linked --read-only -f scripts/storage-audit.sql
+npx supabase db query --remote --read-only -f scripts/storage-audit.sql
 ```
+
+---
+
+## Deploy · Verificación en producción (30/11)
+
+Todo con consultas de **solo lectura** (`db query --remote --read-only`).
+
+| Control | Resultado |
+|---|---|
+| Storage | 8 archivos (680 kB, banners de secciones): **0 huérfanos, 0 filas rotas**. No se borró nada |
+| Realtime antes del push | Existen `realtime.send` y `realtime.messages` con RLS |
+| `db push` (lo corrió Mati) | Aplicadas `20261127210000_carta_impresa`, `20261130120000_site_updates_realtime` y `20261130130000_rls_select_unificada` |
+| `notify_site_update` | SECURITY DEFINER, `search_path` vacío, `anon` sin permiso de ejecución y `authenticated` con permiso (adentro exige admin) |
+| Política de `realtime.messages` | Recibir solo en `site-updates` (anon y authenticated); sin política para enviar |
+| Reglas de lectura | Máximo 1 por rol en cada tabla (23 combinaciones tabla-rol) |
+| RLS | Activa en 12 de 12 tablas |
+| Carta impresa | 10 secciones raíz, 36 en total, 172 productos |
 
 ---
 

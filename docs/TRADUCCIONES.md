@@ -51,7 +51,7 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 | Ubicación | Location | `common.nav.location` |
 | Novedades | News | `common.nav.news` |
 | Ver carta | View menu | `common.viewMenu` |
-| Recorré el espacio | Explore the space | `common.exploreSpace` |
+| Mirá la galería | See the gallery | `common.exploreSpace` |
 | Cómo llegar | Get directions | `common.getDirections` |
 | Ubicación y contacto | Location and contact | `common.locationAndContact` |
 | Ver más | See more | `common.seeMore` |
@@ -195,8 +195,13 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 | Más que un café o un bar, un lugar para encontrarnos. | More than a café or a bar, a place to come together. | `training.team.title` |
 | Cuidar los detalles. Ayudarnos. Comunicar. Hacer que cada persona sienta que pertenece. | Caring for the details. Helping each other. Communicating. Making everyone feel they belong. | `training.team.commitment` |
 | COCINA \| OFICIO, SABOR Y DEDICACIÓN | KITCHEN \| CRAFT, FLAVOR AND DEDICATION | `training.kitchen.title` |
+| Detrás de cada plato hay un equipo que trabaja en conjunto, con orden, tiempos cuidados y atención en cada paso. | Behind every dish there is a team working together, with order, careful timing and attention at every step. | `training.kitchen.intro` |
+| Antes de llegar a la mesa | Before it reaches the table | `training.kitchen.beforeTitle` |
 | Una gran experiencia comienza mucho antes de llegar a la mesa. | A great experience begins long before you reach the table. | `training.kitchen.before` |
+| Organización, limpieza y preparación previa: cada servicio empieza mucho antes de abrir, para que en el momento justo todo salga a tiempo y como tiene que salir. | Organization, cleanliness and preparation: every service starts long before we open, so that at the right moment everything comes out on time and just as it should. | `training.kitchen.beforeText` |
+| Ingredientes y oficio | Ingredients and craft | `training.kitchen.startsTitle` |
 | Empieza con la elección de cada ingrediente, la calidad de la materia prima, el conocimiento de quienes preparan cada producto y la dedicación puesta en cada detalle. | It starts with the choice of every ingredient, the quality of the raw materials, the knowledge of those who prepare each product and the dedication put into every detail. | `training.kitchen.starts` |
+| Probamos, ajustamos y cuidamos cada preparación, porque lo que llega a la mesa es el resultado del trabajo de todo un equipo. | We taste, adjust and look after every preparation, because what reaches the table is the result of the work of a whole team. | `training.kitchen.startsText` |
 
 ## Recorré el espacio
 

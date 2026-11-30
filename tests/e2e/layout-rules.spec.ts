@@ -16,7 +16,6 @@ const PAGES = [
   "/carta",
   "/nosotros",
   "/capacitaciones",
-  "/recorrido",
   "/contacto",
   "/novedades",
 ];

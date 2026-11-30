@@ -68,10 +68,10 @@ test.describe("Idiomas · selector ES | EN", () => {
 
   test("conserva el ancla y la posición en la página", async ({ page, isMobile }) => {
     test.skip(isMobile, "misma lógica que en desktop");
-    await page.goto("/recorrido#barra");
+    await page.goto("/capacitaciones#cocina");
     await switcher(page).getByRole("link", { name: "English" }).click();
-    await expect(page).toHaveURL(/\/en\/recorrido#barra$/);
-    await expect(page.locator("#barra")).toBeInViewport();
+    await expect(page).toHaveURL(/\/en\/capacitaciones#cocina$/);
+    await expect(page.locator("#cocina")).toBeInViewport();
 
     await page.goto("/en/nosotros");
     await page.evaluate(() => window.scrollTo(0, 2000));
@@ -191,7 +191,6 @@ const EN_PAGES = [
   "/en/nosotros",
   "/en/capacitaciones",
   "/en/galeria",
-  "/en/recorrido",
   "/en/contacto",
   "/en/novedades",
   "/en/no-existe",
@@ -300,7 +299,7 @@ test.describe("Idiomas · SEO", () => {
     request,
   }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
-    for (const path of ["", "/nosotros", "/carta", "/carta/cafeteria", "/recorrido"]) {
+    for (const path of ["", "/nosotros", "/carta", "/carta/cafeteria", "/galeria"]) {
       expect(xml).toContain(`<loc>http://localhost:3000${path}</loc>`);
       expect(xml).toContain(`<loc>http://localhost:3000/en${path}</loc>`);
     }

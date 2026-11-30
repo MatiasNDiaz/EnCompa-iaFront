@@ -73,12 +73,12 @@ export function HomeHero({
         </h1>
 
         {/* "Ver carta" (data-hero-cta: la píldora fija de mobile espera a que salga de
-            pantalla) y el recorrido. */}
+            pantalla) y la Galería (Recorrido se sacó a pedido de Mati). */}
         <div
           className="hero-rise mt-10 flex flex-col items-center gap-4 sm:flex-row"
           style={delay(300)}
         >
-          <LinkButton href="/recorrido" variant="light" arrow>
+          <LinkButton href="/galeria" variant="light" arrow>
             {t("exploreSpace")}
           </LinkButton>
           <span data-hero-cta>

@@ -18,7 +18,6 @@ const PAGES = [
   { path: "/capacitaciones", h1: "Detrás de cada experiencia, hay conocimiento" },
   { path: "/galeria", h1: "Galería" },
   { path: "/contacto", h1: "La Cumbre, Córdoba" },
-  { path: "/recorrido", h1: "Recorré el espacio" },
 ];
 
 test.describe("Web pública · páginas", () => {
@@ -474,8 +473,8 @@ test.describe("Web pública · galería y recorrido", () => {
   test("el visor es uno solo en toda la web y cierra tocando fuera de la foto", async ({
     page,
   }) => {
-    // Galería, recorrido, formación y nosotros usan el mismo visor (Lightbox).
-    for (const path of ["/galeria", "/recorrido", "/capacitaciones", "/nosotros"]) {
+    // Galería, formación y nosotros usan el mismo visor (Lightbox).
+    for (const path of ["/galeria", "/capacitaciones", "/nosotros"]) {
       await page.goto(path);
       await page
         .getByRole("button", { name: /^Ampliar:/ })
@@ -494,25 +493,15 @@ test.describe("Web pública · galería y recorrido", () => {
     }
   });
 
-  test("recorrido: los 4 ambientes, con chips que llevan a cada uno", async ({ page }) => {
+  test("Recorrido ya no existe: redirige a la Galería, y el hero lleva a la Galería", async ({
+    page,
+  }) => {
     await page.goto("/recorrido");
-    await expect(page.locator("main h2")).toHaveText([
-      "El salón",
-      "La barra",
-      "Nuestros rincones",
-      "Los detalles",
-    ]);
-    const chips = page.getByRole("navigation", { name: "Ambientes" });
-    await chips.getByRole("link", { name: "Los detalles" }).click();
-    await expect(page).toHaveURL(/#detalles$/);
-    await expect(chips.getByRole("link", { name: "Los detalles" })).toHaveAttribute(
-      "aria-current",
-      "location",
-    );
-    // No está en la navbar (a pedido).
+    await expect(page).toHaveURL(/\/galeria$/);
+    await page.goto("/en/recorrido");
+    await expect(page).toHaveURL(/\/en\/galeria$/);
     await page.goto("/");
-    await expect(
-      page.getByRole("banner").getByRole("link", { name: "Recorré el espacio" }),
-    ).toHaveCount(0);
+    await page.getByRole("link", { name: "Mirá la galería" }).click();
+    await expect(page).toHaveURL(/\/galeria$/);
   });
 });

@@ -52,7 +52,7 @@
       "news": "News"
     },
     "viewMenu": "View menu",
-    "exploreSpace": "Explore the space",
+    "exploreSpace": "See the gallery",
     "getDirections": "Get directions",
     "locationAndContact": "Location and contact",
     "seeMore": "See more",
@@ -196,8 +196,13 @@
     },
     "kitchen": {
       "title": "KITCHEN | CRAFT, FLAVOR AND DEDICATION",
+      "intro": "Behind every dish there is a team working together, with order, careful timing and attention at every step.",
+      "beforeTitle": "Before it reaches the table",
       "before": "A great experience begins long before you reach the table.",
-      "starts": "It starts with the choice of every ingredient, the quality of the raw materials, the knowledge of those who prepare each product and the dedication put into every detail."
+      "beforeText": "Organization, cleanliness and preparation: every service starts long before we open, so that at the right moment everything comes out on time and just as it should.",
+      "startsTitle": "Ingredients and craft",
+      "starts": "It starts with the choice of every ingredient, the quality of the raw materials, the knowledge of those who prepare each product and the dedication put into every detail.",
+      "startsText": "We taste, adjust and look after every preparation, because what reaches the table is the result of the work of a whole team."
     }
   },
   "tour": {

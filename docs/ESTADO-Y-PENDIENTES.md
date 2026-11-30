@@ -151,3 +151,15 @@ revisar en [TRADUCCIONES.md](TRADUCCIONES.md).
 - Formación · la cocina va justo después de Coctelería, con el título "COCINA | OFICIO, SABOR Y DEDICACIÓN"; abajo, "Más que un café o un bar…".
 - Ubicación: en desktop el banner usa la fachada desde la calle (la de frente se cortaba
   demasiado en el formato ancho); en mobile sigue la fachada de frente.
+
+### Galería en el hero y Formación (30-11)
+
+- Se sacó la página **Recorrido**: el botón izquierdo del hero ahora es "Mirá la galería" y
+  lleva a /galeria; /recorrido y /en/recorrido redirigen a la Galería (308).
+- Formación · **Cocina**: más ancha, con una bajada y, en cada fila, título, frase oficial y
+  un texto nuevo (escrito para la web; revisar si se quiere ajustar). Las fotos cambian de a
+  una en cadena: arriba, abajo, arriba… cada 2,5 s.
+- Formación · **Coctelería**: de fondo, la barra del patio con el cartel de En Compañía (con
+  velo oscuro para leer el texto), en lugar del marrón liso.
+- Formación · **Café**: se sacó el lugar del certificado ("Certificado — foto pendiente"). La
+  certificación sigue nombrada en los datos (Institución / Certificación).

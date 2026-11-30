@@ -120,7 +120,13 @@ const nextConfig: NextConfig = {
           permanent: true,
         },
         // Las novedades se ven completas en su tarjeta: no hay página de detalle.
-        { source: `${prefix}/novedades/:slug`, destination: `${prefix}/novedades`, permanent: false },
+        {
+          source: `${prefix}/novedades/:slug`,
+          destination: `${prefix}/novedades`,
+          permanent: false,
+        },
+        // Recorrido se sacó (pedido de Mati): sus links van a la Galería.
+        { source: `${prefix}/recorrido`, destination: `${prefix}/galeria`, permanent: true },
       ]),
       // Idiomas (Prompt 16): /es → sin prefijo; cookie NEXT_LOCALE=en → /en.
       // (El español sin prefijo se sirve como /es/... desde el proxy: src/proxy.ts.)

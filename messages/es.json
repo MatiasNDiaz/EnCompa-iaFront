@@ -52,7 +52,7 @@
       "news": "Novedades"
     },
     "viewMenu": "Ver carta",
-    "exploreSpace": "Recorré el espacio",
+    "exploreSpace": "Mirá la galería",
     "getDirections": "Cómo llegar",
     "locationAndContact": "Ubicación y contacto",
     "seeMore": "Ver más",
@@ -202,8 +202,13 @@
     },
     "kitchen": {
       "title": "COCINA | OFICIO, SABOR Y DEDICACIÓN",
+      "intro": "Detrás de cada plato hay un equipo que trabaja en conjunto, con orden, tiempos cuidados y atención en cada paso.",
+      "beforeTitle": "Antes de llegar a la mesa",
       "before": "Una gran experiencia comienza mucho antes de llegar a la mesa.",
-      "starts": "Empieza con la elección de cada ingrediente, la calidad de la materia prima, el conocimiento de quienes preparan cada producto y la dedicación puesta en cada detalle."
+      "beforeText": "Organización, limpieza y preparación previa: cada servicio empieza mucho antes de abrir, para que en el momento justo todo salga a tiempo y como tiene que salir.",
+      "startsTitle": "Ingredientes y oficio",
+      "starts": "Empieza con la elección de cada ingrediente, la calidad de la materia prima, el conocimiento de quienes preparan cada producto y la dedicación puesta en cada detalle.",
+      "startsText": "Probamos, ajustamos y cuidamos cada preparación, porque lo que llega a la mesa es el resultado del trabajo de todo un equipo."
     }
   },
   "tour": {

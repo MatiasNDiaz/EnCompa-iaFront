@@ -8,6 +8,7 @@ import { Section } from "@/components/editorial/section";
 import { SectionTitle } from "@/components/editorial/section-title";
 import { Reveal } from "@/components/motion/reveal";
 import { FixedBackdrop } from "@/components/public/fixed-backdrop";
+import { KitchenRows } from "@/features/trainings/components/kitchen-rows";
 import { PageBanner } from "@/components/public/page-banner";
 import { BrandIcon } from "@/components/shared/brand-icon";
 import { LightboxGallery, type LightboxItem } from "@/components/shared/lightbox-gallery";
@@ -212,28 +213,37 @@ function KitchenAndTeam() {
   return (
     <Section surface="cream" aria-labelledby="cocina" className="overflow-x-clip">
       <div className="container-site">
-        {/* La cocina: en zigzag, la foto y la frase en una misma tarjeta blanca. Cada foto
-            alterna entre dos de la cocina. Los textos son del oficial "Nuestra esencia". */}
-        <div className="mx-auto max-w-5xl">
-          <SectionTitle id="cocina" icon="plato">
-            {t("kitchen.title")}
-          </SectionTitle>
-          <div className="mt-12 flex flex-col gap-14 md:mt-14 md:gap-16">
-            <KitchenRow
-              photos={[kitchenPhoto("cocina-equipo"), kitchenPhoto("cocina-bandejas")]}
-              icon="taza"
-            >
-              {t("kitchen.before")}
-            </KitchenRow>
-            <KitchenRow
-              photos={[kitchenPhoto("cocina-salsa"), kitchenPhoto("cocina-mesada")]}
-              icon="plato"
-              reversed
-            >
-              {t("kitchen.starts")}
-            </KitchenRow>
-          </div>
-        </div>
+        {/* La cocina: más ancha, con una bajada y, en cada fila, foto + título + frase
+            oficial ("Nuestra esencia") + texto. Las fotos cambian de a una: arriba, abajo,
+            arriba… cada 2,5 s (KitchenRows). */}
+        <SectionTitle
+          id="cocina"
+          icon="plato"
+          intro={
+            <span className="font-serif text-2xl text-olive italic">{t("kitchen.intro")}</span>
+          }
+        >
+          {t("kitchen.title")}
+        </SectionTitle>
+        <KitchenRows
+          className="mx-auto mt-12 max-w-6xl md:mt-16"
+          rows={[
+            {
+              photos: [kitchenPhoto("cocina-equipo"), kitchenPhoto("cocina-bandejas")],
+              icon: "taza",
+              title: t("kitchen.beforeTitle"),
+              quote: t("kitchen.before"),
+              text: t("kitchen.beforeText"),
+            },
+            {
+              photos: [kitchenPhoto("cocina-salsa"), kitchenPhoto("cocina-mesada")],
+              icon: "plato",
+              title: t("kitchen.startsTitle"),
+              quote: t("kitchen.starts"),
+              text: t("kitchen.startsText"),
+            },
+          ]}
+        />
 
         <div className="mt-24 md:mt-32">
           <SectionTitle id="equipo">{t("team.title")}</SectionTitle>
@@ -263,52 +273,6 @@ function KitchenAndTeam() {
 function kitchenPhoto(id: (typeof KITCHEN_PHOTOS)[number]["id"]): PicSource {
   const photo = KITCHEN_PHOTOS.find((p) => p.id === id)!;
   return { image: photo.image, alt: photo.alt, altKey: `sesion.${photo.id}` };
-}
-
-/**
- * Una fila de "En la cocina": una tarjeta blanca con la foto (que alterna entre dos) y la
- * frase al lado, sin nada encima de la foto (pedido de Mati). `reversed`: la foto a la
- * derecha (zigzag). En mobile, la foto arriba y la frase abajo, en la misma tarjeta.
- */
-function KitchenRow({
-  photos,
-  icon,
-  reversed = false,
-  children,
-}: {
-  photos: PicSource[];
-  icon: "taza" | "plato";
-  reversed?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <Reveal
-      variant={reversed ? "right" : "left"}
-      className="grid overflow-hidden rounded-[6px] bg-white shadow-[0_26px_50px_-28px_rgb(30_22_16/0.45)] md:grid-cols-12"
-    >
-      <RotatingPhoto
-        items={photos}
-        interval={3600}
-        sizes="(min-width: 1024px) 600px, 100vw"
-        className={cn(
-          "aspect-[4/3] md:col-span-7 md:row-start-1",
-          reversed ? "md:col-start-6" : "md:col-start-1",
-        )}
-      />
-      <div
-        className={cn(
-          "flex flex-col items-start justify-center gap-4 px-7 py-8 md:col-span-5 md:row-start-1 md:px-10 md:py-11",
-          reversed ? "md:col-start-1" : "md:col-start-8",
-        )}
-      >
-        <BrandIcon name={icon} className="h-9 w-12 shrink-0 text-terracotta" />
-        <span aria-hidden className="h-px w-12 bg-caramel" />
-        <p className="font-serif text-[clamp(1.3rem,1.1rem+0.7vw,1.7rem)] leading-snug text-balance">
-          {children}
-        </p>
-      </div>
-    </Reveal>
-  );
 }
 
 function TrainingModule({
@@ -345,7 +309,6 @@ function TrainingModule({
 
   const own = MODULE_PHOTOS[training.slug];
   const gallery = titled ? galleryOf(training, tp) : [];
-  const certificateUrl = getMediaUrl(training.certificate_image_path);
   const coverUrl = getMediaUrl(training.cover_image_path);
   const cover: PicSource | null = coverUrl
     ? { url: coverUrl, alt: training.title }
@@ -358,6 +321,10 @@ function TrainingModule({
       ? { title: t("learn.cafe.title"), items: t.raw("learn.cafe.items") as string[] }
       : null;
   const dark = surface === "espresso";
+  // Coctelería: de fondo, la barra del patio con el cartel (pedido de Mati), con un velo
+  // oscuro para que el texto se lea.
+  const backdrop: PicSource | null =
+    dark && training.slug === "cocteleria" ? "patio-barra-hiedra" : null;
   // Coctelería: la foto grande va rotando entre la portada y las de la tira (cada 3 s).
   const rotation: PicSource[] | null =
     training.slug === "cocteleria" && cover
@@ -369,8 +336,14 @@ function TrainingModule({
       surface={surface}
       untitled={!titled}
       aria-labelledby={`${training.slug}-title`}
-      className="overflow-x-clip"
+      className={cn("overflow-x-clip", backdrop && "relative isolate")}
     >
+      {backdrop && (
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <Pic source={backdrop} decorative sizes="100vw" />
+          <div className="absolute inset-0 bg-[rgb(36_26_19/0.74)]" />
+        </div>
+      )}
       {intro && (
         <Reveal
           as="p"
@@ -494,33 +467,6 @@ function TrainingModule({
                   </dd>
                 </div>
               ))}
-            </Reveal>
-          )}
-
-          {/* Certificado ampliable. Solo en el módulo que tiene certificación cargada; si
-              todavía no hay foto, un lugar prolijo (sin inventar datos). */}
-          {training.certificate_name && (
-            <Reveal className="mt-7">
-              {certificateUrl ? (
-                <LightboxGallery
-                  label={t("certificateOf", { title: training.title })}
-                  items={[
-                    {
-                      id: `${training.id}-cert`,
-                      type: "image",
-                      src: certificateUrl,
-                      alt: t("certificateAlt", { name: training.certificate_name }),
-                    },
-                  ]}
-                  className="max-w-56"
-                  thumbClassName="aspect-[4/3] border border-border"
-                  sizes="14rem"
-                />
-              ) : (
-                <p className="flex aspect-[4/3] max-w-56 items-center justify-center rounded-[5px] border border-dashed border-current/35 px-4 text-center text-sm opacity-80">
-                  {t("certificatePending")}
-                </p>
-              )}
             </Reveal>
           )}
         </div>

@@ -38,7 +38,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   // Recorré el espacio: no está en la navbar (se llega desde el hero), pero se indexa.
-  pages.push(...bothLanguages("/recorrido", { changeFrequency: "monthly", priority: 0.7 }));
 
   // Una URL por sección de la carta.
   const categories = (await getMenu()).flatMap((category) =>

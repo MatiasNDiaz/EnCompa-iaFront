@@ -15,19 +15,23 @@ export function RotatingPhoto({
   items,
   sizes,
   interval = 3000,
+  active: controlled,
   className,
 }: {
   items: PicSource[];
   sizes: string;
   interval?: number;
+  /** Foto visible controlada desde afuera (sin timer propio): varias en sincronía. */
+  active?: number;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
+  const [own, setActive] = useState(0);
+  const active = controlled === undefined ? own : controlled % items.length;
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || items.length < 2) return;
+    if (!el || items.length < 2 || controlled !== undefined) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let timer: number | undefined;
     const io = new IntersectionObserver(([entry]) => {
@@ -40,7 +44,7 @@ export function RotatingPhoto({
       io.disconnect();
       window.clearInterval(timer);
     };
-  }, [items.length, interval]);
+  }, [items.length, interval, controlled]);
 
   return (
     <div ref={ref} className={cn("relative overflow-hidden", className)}>

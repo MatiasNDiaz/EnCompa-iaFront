@@ -17,13 +17,18 @@ export const GALLERY_CATEGORIES = [
   { key: "momentos", label: "Momentos" },
 ] as const;
 
-export type GalleryItem = Tables<"gallery_items">;
+/** Columnas que usa la web (auditoría H6: nada de select("*")). */
+const GALLERY_COLUMNS =
+  "id, media_type, title, description, media_path, poster_path, category, is_published, sort_order";
+export type GalleryItem = Omit<Tables<"gallery_items">, "created_at" | "updated_at">;
 
-/** Ítems publicados (la RLS ya filtra los borradores). */
+/** Ítems publicados (filtrado acá y en la RLS). */
 export const getGalleryItems = cache(async (): Promise<GalleryItem[]> => {
   const { data, error } = await createPublicClient([CACHE_TAGS.gallery])
     .from("gallery_items")
-    .select("*")
+    .select(GALLERY_COLUMNS)
+    // Filtros iguales a los de la RLS (auditoría H4): dos capas, no una.
+    .eq("is_published", true)
     .order("sort_order")
     .order("created_at", { ascending: false });
 

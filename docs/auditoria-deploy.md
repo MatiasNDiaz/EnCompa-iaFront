@@ -10,8 +10,8 @@ producción ni se cambió código: solo lectura.
 
 **El sistema está sano y listo para producción, con 1 corrección alta antes del lanzamiento.**
 
-> **Actualización (Etapa 2, 30/11):** H1 (la alta) y H2 (en vivo) ya están resueltos y verificados.
-> Quedan H3 a H9, que son medios y bajos (ver "Etapa 2 · Resultado").
+> **Actualización (Etapas 2 y 3, 30/11):** todos los hallazgos quedaron resueltos y verificados,
+> salvo H5, que se mantiene a propósito (ver "Etapa 3 · Resultado").
 
 - **Críticos: 0.** No hay agujeros de seguridad. La RLS está activa en las 12 tablas, todas las
   acciones del panel exigen admin, no hay secretos en el navegador y la base no tiene errores de lint.
@@ -203,11 +203,39 @@ mientras regenera, así que no conviene usarlo acá.
 - Si se superara el límite, Supabase rechaza la conexión nueva. Esa página no se actualiza sola, pero **funciona igual que antes**: el cambio se ve al navegar o recargar.
 
 **Para producción (con tu OK)**
-1. `npx supabase db push`: aplica esta migración y la de la carta impresa.
+1. `npx supabase db push`: aplica esta migración, la de la Etapa 3 (H8) y la de la carta impresa.
 2. En el dashboard de Supabase, confirmar que **Realtime** está habilitado (viene así por defecto).
 3. Deploy del front.
 
 No hay variables de entorno nuevas.
+
+---
+
+## Etapa 3 · Resultado (30/11)
+
+| # | Estado | Qué se hizo |
+|---|---|---|
+| H3 | ✅ Resuelto | El test ahora espera **9** secciones con texto de banner (las 8 originales + Destilados). Bebidas va sin texto a propósito: la carta impresa no tiene |
+| H4 | ✅ Resuelto | Cada consulta pública repite el filtro de la RLS: `is_published` (novedades, platos, galería, recorrido, formación), `is_active` (secciones), `is_available` (productos) y `date >= hoy` (días especiales) |
+| H5 | ➖ Se mantiene | Si Supabase falla al regenerar una página, Next sigue mostrando la última versión buena. Devolver "vacío" haría que guardara una carta vacía para todos |
+| H6 | ✅ Resuelto | Sin `select("*")`: galería, ajustes, contenido institucional, formación (con sus fotos) y recorrido piden columnas explícitas. Los tipos quedaron con `Omit<…, "created_at" \| "updated_at">` |
+| H7 | ✅ Resuelto | Eliminar sección, novedad o día especial confirma la fila con `.select("id")`. Si no se borró, avisa y **no borra los archivos**: antes podía quedar una fila apuntando a un archivo borrado |
+| H8 | ✅ Resuelto | Migración `20261130130000_rls_select_unificada.sql`: una sola política de lectura por rol en 9 tablas, con la misma visibilidad de antes. Test nuevo `08_rls_unificada` (6 tests) |
+| H9 | ✅ Revisado | `EnCompa-iaBack/scripts/storage-audit.sql`, de solo lectura. **Local: 13 archivos, 0 huérfanos, 0 filas rotas.** Probado simulando los dos casos en una transacción descartada. **No se borró nada** |
+
+**Verificado**
+- **pgTAP:** 250/250 (8 archivos).
+- **`supabase db lint`:** sin errores.
+- **Typecheck y lint:** limpios.
+- **E2E completo** contra el build de producción: **238 pasaron, 10 se saltearon** (los mismos de siempre).
+
+**Storage en producción:** el chequeo se corre en el deploy, de solo lectura, y te muestro el resultado
+antes de borrar cualquier cosa:
+
+```
+cd EnCompa-iaBack
+npx supabase db query --linked --read-only -f scripts/storage-audit.sql
+```
 
 ---
 

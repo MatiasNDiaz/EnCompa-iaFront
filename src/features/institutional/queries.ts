@@ -11,7 +11,13 @@ import type { Tables } from "@/types/database.types";
 import { localizeSiteBlock } from "./localize";
 import { SITE_SECTIONS, valueItemsSchema, type SiteSection, type ValueItem } from "./schemas";
 
-export type SiteContentBlock = Omit<Tables<"site_content">, "items" | "section"> & {
+/** Columnas que usa la web (auditoría H6: nada de select("*")). */
+const SITE_CONTENT_COLUMNS = "id, section, title, subtitle, content, quote, items, image_path";
+
+export type SiteContentBlock = Omit<
+  Tables<"site_content">,
+  "items" | "section" | "created_at" | "updated_at"
+> & {
   section: SiteSection;
   items: ValueItem[] | null;
   /** "es-AR" si en /en el bloque quedó en español (ver localize.ts). */
@@ -27,7 +33,7 @@ const isSection = (value: string): value is SiteSection =>
 const fetchSiteContent = cache(async (): Promise<SiteContentMap> => {
   const { data, error } = await createPublicClient([CACHE_TAGS.institutional])
     .from("site_content")
-    .select("*");
+    .select(SITE_CONTENT_COLUMNS);
 
   if (error) throw new QueryError("el contenido institucional", error);
 

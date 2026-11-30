@@ -125,8 +125,15 @@ export async function deleteException(id: string): Promise<ActionResult> {
   if (!supabase) return SESSION_ERROR;
   if (!z.uuid().safeParse(id).success) return { ok: false, error: "No encontramos ese día." };
 
-  const { error } = await supabase.from("opening_exceptions").delete().eq("id", id);
+  // .select(): confirma que la fila se borró (si la RLS la filtrara, no daría error). H7.
+  const { data: deleted, error } = await supabase
+    .from("opening_exceptions")
+    .delete()
+    .eq("id", id)
+    .select("id");
   if (error) return { ok: false, error: friendly(error, "No pudimos eliminarlo. Probá de nuevo.") };
+  if (deleted.length === 0)
+    return { ok: false, error: "No encontramos ese día. Recargá la página." };
 
   await saved(supabase);
   return { ok: true, data: undefined };

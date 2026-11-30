@@ -9,7 +9,14 @@ import type { Tables } from "@/types/database.types";
 
 import { openingHoursSchema, type OpeningHours } from "./schemas";
 
-export type SiteSettings = Omit<Tables<"site_settings">, "opening_hours"> & {
+/** Columnas que usa la web (auditoría H6: nada de select("*")). */
+const SETTINGS_COLUMNS =
+  "id, singleton, business_name, address, phone, whatsapp, email, instagram_url, facebook_url, tiktok_url, opening_hours, google_maps_embed_url, google_maps_directions_url, logo_path, hero_media_path";
+
+export type SiteSettings = Omit<
+  Tables<"site_settings">,
+  "opening_hours" | "created_at" | "updated_at"
+> & {
   opening_hours: OpeningHours | null;
 };
 
@@ -17,7 +24,7 @@ export type SiteSettings = Omit<Tables<"site_settings">, "opening_hours"> & {
 export const getSiteSettings = cache(async (): Promise<SiteSettings | null> => {
   const { data, error } = await createPublicClient([CACHE_TAGS.settings])
     .from("site_settings")
-    .select("*")
+    .select(SETTINGS_COLUMNS)
     .maybeSingle();
 
   if (error) throw new QueryError("la configuración del sitio", error);

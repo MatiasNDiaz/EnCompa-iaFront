@@ -24,7 +24,9 @@ export const TOUR_AREAS = [
 ] as const;
 
 export type TourAreaKey = (typeof TOUR_AREAS)[number]["key"];
-export type TourImage = Tables<"tour_images">;
+/** Columnas que usa la web (auditoría H6: nada de select("*")). */
+const TOUR_COLUMNS = "id, area, title, description, image_path, is_published, sort_order";
+export type TourImage = Omit<Tables<"tour_images">, "created_at" | "updated_at">;
 
 export type TourArea = (typeof TOUR_AREAS)[number] & { images: TourImage[] };
 
@@ -32,7 +34,9 @@ export type TourArea = (typeof TOUR_AREAS)[number] & { images: TourImage[] };
 export const getTour = cache(async (): Promise<TourArea[]> => {
   const { data, error } = await createPublicClient([CACHE_TAGS.tour])
     .from("tour_images")
-    .select("*")
+    .select(TOUR_COLUMNS)
+    // Filtros iguales a los de la RLS (auditoría H4): dos capas, no una.
+    .eq("is_published", true)
     .order("sort_order")
     .order("created_at");
 

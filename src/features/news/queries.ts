@@ -53,13 +53,15 @@ export function toNewsPost(row: Row): NewsPost | null {
 }
 
 /**
- * Novedades publicadas (la RLS ya filtra los borradores), de la más reciente a la más
+ * Novedades publicadas (filtrado acá y en la RLS), de la más reciente a la más
  * vieja. Con caché por tag `news`: el panel lo invalida al guardar.
  */
 export const getPublishedNews = cache(async (): Promise<NewsPost[]> => {
   const { data, error } = await createPublicClient([CACHE_TAGS.news])
     .from("news_posts")
     .select(NEWS_COLUMNS)
+    // Filtros iguales a los de la RLS (auditoría H4): dos capas, no una.
+    .eq("is_published", true)
     .order("published_at", { ascending: false })
     .limit(60);
 

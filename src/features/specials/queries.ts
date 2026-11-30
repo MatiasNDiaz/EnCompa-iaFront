@@ -16,7 +16,9 @@ import { SPECIAL_MOMENTS, type DailySpecial } from "./moments";
 export const getPublishedSpecials = cache(async (): Promise<DailySpecial[]> => {
   const { data, error } = await createPublicClient([CACHE_TAGS.specials])
     .from("daily_specials")
-    .select("moment, title, subtitle, body, price, ingredients, image_path");
+    .select("moment, title, subtitle, body, price, ingredients, image_path")
+    // Filtros iguales a los de la RLS (auditoría H4): dos capas, no una.
+    .eq("is_published", true);
 
   if (error) throw new QueryError("el plato del día", error);
 

@@ -237,8 +237,15 @@ export async function deleteNews(id: string): Promise<ActionResult> {
     .maybeSingle();
   if (!previous) return NOT_FOUND;
 
-  const { error } = await supabase.from("news_posts").delete().eq("id", id);
+  // .select(): confirma que la fila se borró (si la RLS la filtrara, no daría error y los
+  // archivos se borrarían igual, dejando una fila rota). Auditoría H7.
+  const { data: deleted, error } = await supabase
+    .from("news_posts")
+    .delete()
+    .eq("id", id)
+    .select("id");
   if (error) return { ok: false, error: friendly(error, "No pudimos eliminarla. Probá de nuevo.") };
+  if (deleted.length === 0) return NOT_FOUND;
 
   await removeImages(supabase, [previous.media_path, previous.poster_path]);
   await changed(supabase);

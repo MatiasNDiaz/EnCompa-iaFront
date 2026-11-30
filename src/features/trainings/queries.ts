@@ -9,8 +9,13 @@ import { createPublicClient } from "@/lib/supabase/public";
 import { QueryError } from "@/lib/supabase/query-error";
 import type { Tables } from "@/types/database.types";
 
-export type TrainingImage = Tables<"training_images">;
-export type Training = Tables<"trainings"> & {
+/** Columnas que usa la web (auditoría H6: nada de select("*")). */
+const TRAINING_COLUMNS =
+  "id, title, slug, subtitle, description, organization, instructor, certificate_name, certificate_image_path, cover_image_path, is_published, sort_order, training_images(id, training_id, image_path, alt_text, sort_order)";
+
+type Timestamps = "created_at" | "updated_at";
+export type TrainingImage = Omit<Tables<"training_images">, Timestamps>;
+export type Training = Omit<Tables<"trainings">, Timestamps> & {
   training_images: TrainingImage[];
   /** "es-AR" si en /en la formación quedó en español (ver institutional/localize.ts). */
   lang?: string;
@@ -20,7 +25,9 @@ export type Training = Tables<"trainings"> & {
 const fetchTrainings = cache(async (): Promise<Training[]> => {
   const { data, error } = await createPublicClient([CACHE_TAGS.trainings])
     .from("trainings")
-    .select("*, training_images(*)")
+    .select(TRAINING_COLUMNS)
+    // Filtros iguales a los de la RLS (auditoría H4): dos capas, no una.
+    .eq("is_published", true)
     .order("sort_order")
     .order("sort_order", { referencedTable: "training_images" });
 

@@ -40,7 +40,8 @@ export type MenuCategory = MenuSubcategory & {
 export const getMenu = cache(async (): Promise<MenuCategory[]> => {
   const client = createPublicClient([CACHE_TAGS.menu]);
 
-  // La RLS ya filtra: solo categorías visibles y productos disponibles de categorías visibles.
+  // Filtros iguales a los de la RLS (auditoría H4): secciones activas y productos disponibles.
+  // La RLS además exige que la sección padre esté visible (private.is_category_visible).
   // `categories_with_moments` es una vista security_invoker: misma RLS que `categories`,
   // más `effective_moments` con la herencia padre → subcategoría resuelta en SQL.
   const [categoriesResult, productsResult] = await Promise.all([
@@ -49,6 +50,7 @@ export const getMenu = cache(async (): Promise<MenuCategory[]> => {
       .select(
         "id, parent_id, name, slug, description, image_path, image_is_illustrative, effective_moments",
       )
+      .eq("is_active", true)
       .order("sort_order")
       .order("name"),
     client
@@ -58,6 +60,7 @@ export const getMenu = cache(async (): Promise<MenuCategory[]> => {
         // de Córdoba al mostrarla, así una caché del día anterior no lo deja pegado.
         "id, category_id, name, slug, description, ingredients, price, image_path, is_featured, out_of_stock_on",
       )
+      .eq("is_available", true)
       .order("sort_order")
       .order("name"),
   ]);

@@ -209,8 +209,16 @@ export async function deleteSection(id: string): Promise<ActionResult> {
   if ((children.count ?? 0) > 0 || (products.count ?? 0) > 0)
     return { ok: false, error: HAS_CHILDREN };
 
-  const { error } = await supabase.from("categories").delete().eq("id", id);
+  // .select(): confirma que la fila se borró (si la RLS la filtrara, no daría error y el
+  // banner se borraría igual, dejando una sección sin su imagen). Auditoría H7.
+  const { data: deleted, error } = await supabase
+    .from("categories")
+    .delete()
+    .eq("id", id)
+    .select("id");
   if (error) return { ok: false, error: friendly(error, "No pudimos eliminar la sección.") };
+  if (deleted.length === 0)
+    return { ok: false, error: "No encontramos esa sección. Recargá la página." };
 
   await removeImages(supabase, [section.data.image_path]);
   await published(supabase);

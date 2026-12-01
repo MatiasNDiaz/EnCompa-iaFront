@@ -4,7 +4,7 @@ import type { PostgrestError } from "@supabase/supabase-js";
 import { refresh, updateTag } from "next/cache";
 
 import { removeImages, verifyUploadedImage } from "@/features/admin/media/server";
-import { requireAdmin } from "@/lib/auth/admin";
+import { loginIfSessionExpired, requireAdmin } from "@/lib/auth/admin";
 import { CACHE_TAGS } from "@/lib/cache/tags";
 import { notifySiteUpdate } from "@/lib/live/notify";
 import { slugify, uniqueSlug } from "@/lib/slug";
@@ -33,6 +33,8 @@ const SESSION_ERROR = { ok: false, error: "Tu sesión terminó. Volvé a ingresa
 const HAS_CHILDREN = "Esta sección tiene productos o subsecciones. Movelos o eliminalos primero.";
 
 async function admin() {
+  // Sesión vencida → login con aviso, y de vuelta a esta sección (fuera del try).
+  await loginIfSessionExpired();
   try {
     return (await requireAdmin()).supabase;
   } catch {

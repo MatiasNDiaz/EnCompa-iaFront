@@ -20,7 +20,8 @@ async function login(page: Page, email: string, password: string) {
 test.describe("Admin · autenticación y protección", () => {
   test("sin sesión, /admin/dashboard redirige al login", async ({ page }) => {
     await page.goto("/admin/dashboard");
-    await expect(page).toHaveURL(/\/admin\/login$/);
+    // Recuerda la sección pedida: al entrar vuelve ahí (Prompt 18).
+    await expect(page).toHaveURL(/\/admin\/login\?volver=%2Fadmin%2Fdashboard$/);
     await expect(page.getByRole("heading", { name: "Panel de En Compañía" })).toBeVisible();
   });
 
@@ -85,6 +86,45 @@ test.describe("Admin · autenticación y protección", () => {
     await expect(page).toHaveURL(/\/admin\/dashboard$/);
   });
 
+  test("sesión vencida en una acción: lleva al login con aviso y vuelve a la misma sección", async ({
+    page,
+    context,
+  }, testInfo) => {
+    // Usuario propio: la acción no llega a escribir (redirige antes), pero no se usa el
+    // admin compartido por las dudas.
+    const email = `e2e-sesion-${testInfo.project.name}-${Date.now()}@test.local`;
+    const password = `Aa1${randomBytes(10).toString("hex")}`;
+    await createUser(email, password, "admin");
+    try {
+      await login(page, email, password);
+      await expect(page).toHaveURL(/\/admin\/dashboard$/);
+      await page.goto("/admin/cuenta");
+      const next = `Bb2${randomBytes(10).toString("hex")}`;
+      await page.getByLabel("Contraseña actual").fill(password);
+      await page.getByLabel("Nueva contraseña", { exact: true }).fill(next);
+      await page.getByLabel("Repetí la nueva contraseña").fill(next);
+
+      // La sesión se vence con el formulario abierto.
+      await context.clearCookies();
+      await page.getByRole("button", { name: "Cambiar contraseña" }).click();
+
+      await expect(page).toHaveURL(/\/admin\/login\?sesion=vencida&volver=%2Fadmin%2Fcuenta$/);
+      await expect(
+        page
+          .getByRole("alert")
+          .filter({ hasText: "Tu sesión se cerró. Volvé a entrar para seguir." }),
+      ).toBeVisible();
+
+      // Al volver a entrar (con la contraseña de siempre: no se cambió), vuelve a Mi cuenta.
+      await page.getByLabel("Email").fill(email);
+      await page.getByLabel("Contraseña").fill(password);
+      await page.getByRole("button", { name: "Ingresar" }).click();
+      await expect(page).toHaveURL(/\/admin\/cuenta$/);
+    } finally {
+      await deleteUser(email);
+    }
+  });
+
   test("logout cierra la sesión", async ({ page }, testInfo) => {
     // Usuario propio: cerrar sesión cierra TODAS las sesiones de esa cuenta (scope global)
     // y con el admin compartido cortaba la de los demás tests que corren en paralelo.
@@ -101,7 +141,7 @@ test.describe("Admin · autenticación y protección", () => {
       await expect(page).toHaveURL(/\/admin\/login$/);
 
       await page.goto("/admin/dashboard");
-      await expect(page).toHaveURL(/\/admin\/login$/);
+      await expect(page).toHaveURL(/\/admin\/login\?volver=%2Fadmin%2Fdashboard$/);
     } finally {
       await deleteUser(email);
     }

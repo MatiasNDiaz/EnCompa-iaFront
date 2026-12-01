@@ -17,6 +17,8 @@ export type AdminSection = {
   moments: DayMomentValue[];
   effectiveMoments: DayMomentValue[];
   sortOrder: number;
+  /** Solo en pantalla: hay una acción de un toque en curso sobre esta sección. */
+  pending?: boolean;
 };
 
 export type AdminProduct = {
@@ -36,6 +38,8 @@ export type AdminProduct = {
   /** Fecha `YYYY-MM-DD` en que se marcó sin stock (solo cuenta si es hoy). */
   outOfStockOn: string | null;
   sortOrder: number;
+  /** Solo en pantalla: hay una acción en curso sobre este producto (atenúa la fila). */
+  pending?: boolean;
 };
 
 export type AdminMenu = {

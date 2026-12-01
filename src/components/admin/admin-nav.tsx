@@ -12,9 +12,9 @@ import {
   UtensilsCrossed,
   type LucideIcon,
 } from "lucide-react";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 
 import { Sheet, SheetBody } from "@/components/ui/sheet";
 import { ADMIN_NAV, type AdminNavIcon } from "@/config/admin";
@@ -50,15 +50,48 @@ function ActiveLine({ active }: { active: boolean }) {
 }
 
 /**
+ * Mientras la sección tocada está llegando: un punto caramelo que late (sin animación con
+ * prefers-reduced-motion). Usa useLinkStatus, que existe en Next 16.4.
+ */
+function PendingMark({ className }: { className?: string }) {
+  const { pending } = useLinkStatus();
+  return (
+    <span
+      aria-hidden
+      data-nav-pending={pending || undefined}
+      className={cn(
+        "size-1.5 shrink-0 rounded-full bg-caramel transition-opacity duration-200",
+        pending ? "opacity-100 motion-safe:animate-pulse" : "opacity-0",
+        className,
+      )}
+    />
+  );
+}
+
+/** ¿Es un clic que navega en la misma pestaña? (no Ctrl/⌘ + clic, ni botón del medio). */
+const isPlainClick = (event: MouseEvent) =>
+  event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+
+/**
  * Navegación del panel.
+ * - El ítem tocado se marca como activo AL INSTANTE (sin esperar al servidor) y muestra un
+ *   punto mientras llega la sección (auditoría del panel, P3).
  * - `sidebar`: lista vertical (desktop). El activo lleva una barra caramelo a la izquierda.
  * - `bar`: barra inferior fija (mobile), a mano del pulgar. El activo, una línea caramelo
  *   arriba. Las secciones de todos los días van en la barra y "Más" abre el resto.
  */
 export function AdminNav({ variant }: { variant: "sidebar" | "bar" }) {
   const pathname = usePathname();
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const [moreOpen, setMoreOpen] = useState(false);
+  // Ítem tocado mientras su sección todavía no llegó. Se descarta solo cuando cambia la
+  // ruta (`from` deja de coincidir), sin efectos.
+  const [tapped, setTapped] = useState<{ href: string; from: string } | null>(null);
+  const current = tapped && tapped.from === pathname ? tapped.href : pathname;
+  const isActive = (href: string) => current === href || current.startsWith(`${href}/`);
+  const onNavigate = (href: string) => (event: MouseEvent) => {
+    if (!event.defaultPrevented && isPlainClick(event) && href !== pathname)
+      setTapped({ href, from: pathname });
+  };
 
   if (variant === "bar") {
     const moreActive = MORE_ITEMS.some((item) => isActive(item.href));
@@ -73,6 +106,7 @@ export function AdminNav({ variant }: { variant: "sidebar" | "bar" }) {
                 <Link
                   href={href}
                   aria-current={active ? "page" : undefined}
+                  onClick={onNavigate(href)}
                   className={cn(
                     BAR_ITEM_CLASS,
                     active ? "text-cream" : "text-cream/65 hover:text-cream",
@@ -81,6 +115,7 @@ export function AdminNav({ variant }: { variant: "sidebar" | "bar" }) {
                   <ActiveLine active={active} />
                   <Icon aria-hidden className="size-5" strokeWidth={1.6} />
                   <span className="leading-tight">{label}</span>
+                  <PendingMark className="absolute top-2 right-[calc(50%-1.1rem)]" />
                 </Link>
               </li>
             );
@@ -114,7 +149,10 @@ export function AdminNav({ variant }: { variant: "sidebar" | "bar" }) {
                     <Link
                       href={href}
                       aria-current={active ? "page" : undefined}
-                      onClick={() => setMoreOpen(false)}
+                      onClick={(event) => {
+                        onNavigate(href)(event);
+                        setMoreOpen(false);
+                      }}
                       className={cn(
                         "flex min-h-14 items-center gap-4 rounded-2xl px-4 text-lg transition-colors",
                         active ? "bg-olive/10 font-semibold text-olive" : "hover:bg-secondary",
@@ -122,6 +160,7 @@ export function AdminNav({ variant }: { variant: "sidebar" | "bar" }) {
                     >
                       <Icon aria-hidden className="size-5" strokeWidth={1.6} />
                       {label}
+                      <PendingMark className="ml-auto" />
                     </Link>
                   </li>
                 );
@@ -132,6 +171,7 @@ export function AdminNav({ variant }: { variant: "sidebar" | "bar" }) {
                 href="/"
                 target="_blank"
                 rel="noopener"
+                prefetch={false}
                 className="flex min-h-14 items-center gap-4 rounded-2xl px-4 text-lg transition-colors hover:bg-secondary"
               >
                 <ExternalLink aria-hidden className="size-5" strokeWidth={1.6} />
@@ -156,6 +196,7 @@ export function AdminNav({ variant }: { variant: "sidebar" | "bar" }) {
             <Link
               href={href}
               aria-current={active ? "page" : undefined}
+              onClick={onNavigate(href)}
               className={cn(
                 "group relative flex min-h-11 items-center gap-3.5 rounded-xl px-4 py-2.5 text-[0.95rem] transition-colors duration-300",
                 active
@@ -179,6 +220,7 @@ export function AdminNav({ variant }: { variant: "sidebar" | "bar" }) {
                 )}
               />
               {label}
+              <PendingMark className="ml-auto" />
             </Link>
           </li>
         );

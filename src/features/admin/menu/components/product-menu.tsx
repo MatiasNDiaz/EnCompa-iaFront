@@ -54,6 +54,19 @@ export function ProductMenu({ product, className }: { product: AdminProduct; cla
     else toast.error("No se pudo completar", result.error);
   };
 
+  /** Un toque: el cambio se ve al instante; si el servidor falla, vuelve y avisa. */
+  const quick = (
+    changes: Partial<AdminProduct>,
+    action: () => Promise<{ ok: true } | { ok: false; error: string }>,
+    success: [string, string?],
+    failure: string,
+  ) =>
+    editor.quick(
+      { type: "product", id: product.id, changes: { ...changes, pending: true } },
+      action,
+      (result) => (result.ok ? toast.success(...success) : toast.error(failure, result.error)),
+    );
+
   const onDelete = async () => {
     const ok = await confirm({
       title: `¿Eliminar «${product.name}»?`,
@@ -63,13 +76,18 @@ export function ProductMenu({ product, className }: { product: AdminProduct; cla
       confirmLabel: "Eliminar",
       tone: "danger",
     });
-    if (ok) await run(() => deleteProduct(product.id), ["Producto eliminado", "Ya no aparece en la web."]);
+    if (ok)
+      await run(
+        () => deleteProduct(product.id),
+        ["Producto eliminado", "Ya no aparece en la web."],
+      );
   };
 
   return (
     <MenuRoot>
       <MenuTrigger
         aria-label={`Opciones de ${product.name}`}
+        disabled={product.pending}
         className={cn(
           "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-popup-open:bg-secondary data-popup-open:text-foreground",
           className,
@@ -91,7 +109,11 @@ export function ProductMenu({ product, className }: { product: AdminProduct; cla
             <SubmenuTrigger>
               <ArrowRightLeft aria-hidden /> Cambiar de sección
             </SubmenuTrigger>
-            <MenuContent side="inline-end" align="start" className="max-h-[min(26rem,var(--available-height))] overflow-y-auto">
+            <MenuContent
+              side="inline-end"
+              align="start"
+              className="max-h-[min(26rem,var(--available-height))] overflow-y-auto"
+            >
               <MenuLabel>Mover a</MenuLabel>
               {sectionOptions(editor.menu.sections).map((option) => {
                 const current = option.id === product.categoryId;
@@ -123,10 +145,12 @@ export function ProductMenu({ product, className }: { product: AdminProduct; cla
         {outToday ? (
           <MenuItem
             onClick={() =>
-              run(() => setProductStock(product.id, false), [
-                "Disponible otra vez",
-                `«${product.name}» ya se ve normal en la carta.`,
-              ])
+              quick(
+                { outOfStockOn: null },
+                () => setProductStock(product.id, false),
+                ["Disponible otra vez", `«${product.name}» ya se ve normal en la carta.`],
+                "No se pudo marcar como disponible",
+              )
             }
           >
             <PackageCheck aria-hidden /> Disponible otra vez
@@ -134,10 +158,12 @@ export function ProductMenu({ product, className }: { product: AdminProduct; cla
         ) : (
           <MenuItem
             onClick={() =>
-              run(() => setProductStock(product.id, true), [
-                "Sin stock por hoy",
-                "Se ve atenuado en la carta y mañana vuelve solo.",
-              ])
+              quick(
+                { outOfStockOn: editor.menu.today },
+                () => setProductStock(product.id, true),
+                ["Sin stock por hoy", "Se ve atenuado en la carta y mañana vuelve solo."],
+                "No se pudo marcar sin stock",
+              )
             }
           >
             <PackageX aria-hidden /> Sin stock por hoy
@@ -147,10 +173,12 @@ export function ProductMenu({ product, className }: { product: AdminProduct; cla
         {product.isAvailable ? (
           <MenuItem
             onClick={() =>
-              run(() => setProductVisibility(product.id, false), [
-                "Producto oculto",
-                "Ya no aparece en la web.",
-              ])
+              quick(
+                { isAvailable: false },
+                () => setProductVisibility(product.id, false),
+                ["Producto oculto", "Ya no aparece en la web."],
+                "No se pudo ocultar",
+              )
             }
           >
             <EyeOff aria-hidden /> Ocultar de la carta
@@ -158,10 +186,12 @@ export function ProductMenu({ product, className }: { product: AdminProduct; cla
         ) : (
           <MenuItem
             onClick={() =>
-              run(() => setProductVisibility(product.id, true), [
-                "Producto visible",
-                "Ya se ve en la web.",
-              ])
+              quick(
+                { isAvailable: true },
+                () => setProductVisibility(product.id, true),
+                ["Producto visible", "Ya se ve en la web."],
+                "No se pudo mostrar",
+              )
             }
           >
             <Eye aria-hidden /> Mostrar en la carta

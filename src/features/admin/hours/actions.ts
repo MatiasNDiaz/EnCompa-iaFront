@@ -6,7 +6,7 @@ import { z } from "zod";
 
 import type { ActionResult } from "@/features/admin/menu/types";
 import { openingHoursSchema } from "@/features/hours/schemas";
-import { requireAdmin } from "@/lib/auth/admin";
+import { loginIfSessionExpired, requireAdmin } from "@/lib/auth/admin";
 import { CACHE_TAGS } from "@/lib/cache/tags";
 import { notifySiteUpdate } from "@/lib/live/notify";
 import { barToday, formatDayDate } from "@/lib/time";
@@ -33,6 +33,8 @@ const SESSION_ERROR = { ok: false, error: "Tu sesión terminó. Volvé a ingresa
 const INVALID = { ok: false, error: "Hay horarios para revisar en el formulario." } as const;
 
 async function admin() {
+  // Sesión vencida → login con aviso, y de vuelta a esta sección (fuera del try).
+  await loginIfSessionExpired();
   try {
     return (await requireAdmin()).supabase;
   } catch {

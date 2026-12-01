@@ -12,7 +12,6 @@ import {
   Trash2,
 } from "lucide-react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 
 import { BrandIcon, type BrandIconName } from "@/components/shared/brand-icon";
 import { useConfirm } from "@/components/ui/confirm";
@@ -62,7 +61,13 @@ export function Badge({
 }
 
 /** Momentos del día en texto ("Mañana · Mediodía"), con el ícono de cada uno. */
-export function MomentIcons({ moments, inherited }: { moments: DayMomentValue[]; inherited?: boolean }) {
+export function MomentIcons({
+  moments,
+  inherited,
+}: {
+  moments: DayMomentValue[];
+  inherited?: boolean;
+}) {
   if (moments.length === 0) return null;
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5">
@@ -107,11 +112,23 @@ export function ProductRow({ product, path }: { product: AdminProduct; path?: st
   const outToday = isOutToday(product, menu.today);
 
   return (
-    <li className="flex items-start gap-3 py-3.5 sm:items-center sm:gap-4" data-product-id={product.id}>
+    <li
+      className={cn(
+        "flex items-start gap-3 py-3.5 transition-opacity sm:items-center sm:gap-4",
+        product.pending && "opacity-60",
+      )}
+      data-product-id={product.id}
+      aria-busy={product.pending || undefined}
+    >
       <ProductThumb product={product} />
       <div className="min-w-0 flex-1 sm:flex sm:items-center sm:gap-4">
         <div className="min-w-0 flex-1">
-          <p className={cn("font-medium leading-snug", !product.isAvailable && "text-muted-foreground")}>
+          <p
+            className={cn(
+              "leading-snug font-medium",
+              !product.isAvailable && "text-muted-foreground",
+            )}
+          >
             {product.name}
           </p>
           {path && <p className="mt-0.5 text-xs text-muted-foreground">{path}</p>}
@@ -160,12 +177,16 @@ export function SectionMenu({
         productCount > 0 && `${productCount} ${productCount === 1 ? "producto" : "productos"}`,
         childCount > 0 && `${childCount} ${childCount === 1 ? "subsección" : "subsecciones"}`,
       ].filter(Boolean);
-      toast.error(`No se puede eliminar «${section.name}»`, `Tiene ${parts.join(" y ")}. Movelos o eliminalos primero.`);
+      toast.error(
+        `No se puede eliminar «${section.name}»`,
+        `Tiene ${parts.join(" y ")}. Movelos o eliminalos primero.`,
+      );
       return;
     }
     const ok = await confirm({
       title: `¿Eliminar «${section.name}»?`,
-      description: "La sección está vacía. Se borra junto con la foto del banner. No se puede deshacer.",
+      description:
+        "La sección está vacía. Se borra junto con la foto del banner. No se puede deshacer.",
       confirmLabel: "Eliminar",
       tone: "danger",
     });
@@ -179,20 +200,27 @@ export function SectionMenu({
     onDeleted?.();
   };
 
-  const toggle = async () => {
-    const result = await setSectionVisibility(section.id, !section.isActive);
-    if (!result.ok) toast.error("No se pudo cambiar", result.error);
-    else
-      toast.success(
-        section.isActive ? "Sección oculta" : "Sección visible",
-        section.isActive ? "Ya no aparece en la web." : "Ya se ve en la web.",
-      );
+  /** Un toque: se ve al instante; si el servidor falla, vuelve y avisa. */
+  const toggle = () => {
+    const hide = section.isActive;
+    editor.quick(
+      { type: "section", id: section.id, changes: { isActive: !hide, pending: true } },
+      () => setSectionVisibility(section.id, !hide),
+      (result) =>
+        result.ok
+          ? toast.success(
+              hide ? "Sección oculta" : "Sección visible",
+              hide ? "Ya no aparece en la web." : "Ya se ve en la web.",
+            )
+          : toast.error(hide ? "No se pudo ocultar" : "No se pudo mostrar", result.error),
+    );
   };
 
   return (
     <MenuRoot>
       <MenuTrigger
         aria-label={`Opciones de la sección ${section.name}`}
+        disabled={section.pending}
         className={cn(
           "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-popup-open:bg-secondary",
           className,
@@ -233,15 +261,21 @@ export function ReorderButtons({
   /** `responsive`: en columna en mobile (tarjetas altas), en fila desde sm. */
   layout?: "responsive" | "row";
 }) {
-  const router = useRouter();
+  const editor = useMenuEditor();
   const index = siblings.findIndex((s) => s.id === section.id);
 
-  const moveTo = async (target: number) => {
+  /** Un toque: el orden nuevo se ve al instante; si falla, vuelve y avisa. La acción ya
+   * refresca la carta (antes había además un router.refresh() de más). */
+  const moveTo = (target: number) => {
     const ids = siblings.map((s) => s.id);
     [ids[index], ids[target]] = [ids[target], ids[index]];
-    const result = await reorderSections(ids);
-    if (!result.ok) toast.error("No se pudo reordenar", result.error);
-    router.refresh();
+    editor.quick(
+      { type: "order", ids },
+      () => reorderSections(ids),
+      (result) => {
+        if (!result.ok) toast.error("No se pudo reordenar", result.error);
+      },
+    );
   };
 
   const button =
@@ -252,8 +286,8 @@ export function ReorderButtons({
       <button
         type="button"
         className={button}
-        disabled={index <= 0}
-        onClick={() => void moveTo(index - 1)}
+        disabled={index <= 0 || editor.busy}
+        onClick={() => moveTo(index - 1)}
         aria-label={`Subir ${section.name}`}
       >
         <ArrowUp aria-hidden className="size-4.5" />
@@ -261,8 +295,8 @@ export function ReorderButtons({
       <button
         type="button"
         className={button}
-        disabled={index === siblings.length - 1}
-        onClick={() => void moveTo(index + 1)}
+        disabled={index === siblings.length - 1 || editor.busy}
+        onClick={() => moveTo(index + 1)}
         aria-label={`Bajar ${section.name}`}
       >
         <ArrowDown aria-hidden className="size-4.5" />
@@ -271,7 +305,10 @@ export function ReorderButtons({
   );
 }
 
-export function sectionCounts(menu: { sections: AdminSection[]; products: AdminProduct[] }, section: AdminSection) {
+export function sectionCounts(
+  menu: { sections: AdminSection[]; products: AdminProduct[] },
+  section: AdminSection,
+) {
   const products = productsUnder(menu, section.id).length;
   const children = menu.sections.filter((s) => s.parentId === section.id).length;
   return { products, children };

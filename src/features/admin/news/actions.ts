@@ -10,7 +10,7 @@ import {
   verifyUploadedVideo,
 } from "@/features/admin/media/server";
 import type { ActionResult } from "@/features/admin/menu/types";
-import { requireAdmin } from "@/lib/auth/admin";
+import { loginIfSessionExpired, requireAdmin } from "@/lib/auth/admin";
 import { CACHE_TAGS } from "@/lib/cache/tags";
 import { notifySiteUpdate } from "@/lib/live/notify";
 import { slugify, uniqueSlug } from "@/lib/slug";
@@ -39,6 +39,8 @@ const SESSION_ERROR = { ok: false, error: "Tu sesión terminó. Volvé a ingresa
 const NOT_FOUND = { ok: false, error: "No encontramos esa novedad. Recargá la página." } as const;
 
 async function admin() {
+  // Sesión vencida → login con aviso, y de vuelta a esta sección (fuera del try).
+  await loginIfSessionExpired();
   try {
     return (await requireAdmin()).supabase;
   } catch {

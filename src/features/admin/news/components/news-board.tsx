@@ -1,8 +1,20 @@
 "use client";
 
-import { ExternalLink, EyeOff, MoreHorizontal, Newspaper, Pencil, Play, Plus, Send, Trash2 } from "lucide-react";
+import dynamic from "next/dynamic";
+
+import {
+  ExternalLink,
+  EyeOff,
+  MoreHorizontal,
+  Newspaper,
+  Pencil,
+  Play,
+  Plus,
+  Send,
+  Trash2,
+} from "lucide-react";
 import Image from "next/image";
-import { useCallback, useRef, useState, useTransition } from "react";
+import { useCallback, useRef, useOptimistic, useState, useTransition } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useConfirm } from "@/components/ui/confirm";
@@ -15,7 +27,16 @@ import { cn } from "@/lib/utils";
 
 import { deleteNews, setNewsPublished } from "../actions";
 import type { AdminNewsPost } from "../types";
-import { NewsForm } from "./news-form";
+
+import { FormSkeleton } from "@/components/admin/admin-skeletons";
+import { useIdlePreload } from "@/hooks/use-idle-preload";
+
+// Los formularios se bajan recién al abrirse (dynamic) y se precargan en un momento libre
+// (useIdlePreload): no pesan en la primera carga de la pantalla. Auditoría del panel, P6.
+const loadNewsForm = () => import("./news-form");
+const NewsForm = dynamic(() => loadNewsForm().then((m) => m.NewsForm), {
+  loading: () => <FormSkeleton />,
+});
 
 /**
  * Novedades del panel: lista con miniatura, título, fecha y estado (Publicada / Borrador),
@@ -24,6 +45,7 @@ import { NewsForm } from "./news-form";
 export function NewsBoard({ posts }: { posts: AdminNewsPost[] }) {
   const confirm = useConfirm();
   const [editing, setEditing] = useState<{ post: AdminNewsPost | null; key: number } | null>(null);
+  useIdlePreload(loadNewsForm);
   const [open, setOpen] = useState(false);
   const [dirty, setDirty] = useState(false);
   const counter = useRef(0);
@@ -107,14 +129,18 @@ export function NewsBoard({ posts }: { posts: AdminNewsPost[] }) {
 function NewsRow({ post, onEdit }: { post: AdminNewsPost; onEdit: () => void }) {
   const confirm = useConfirm();
   const [pending, startTransition] = useTransition();
+  // Publicar / ocultar: se ve al instante; si falla, vuelve solo (Prompt 18).
+  const [published, setPublished] = useOptimistic(post.isPublished);
   const thumbnail = post.mediaType === "video" ? post.posterUrl : post.mediaUrl;
   const date = newsDateLabel(post);
 
   const togglePublished = () =>
     startTransition(async () => {
-      const publish = !post.isPublished;
+      const publish = !published;
+      setPublished(publish);
       const result = await setNewsPublished(post.id, publish);
-      if (!result.ok) toast.error(publish ? "No se pudo publicar" : "No se pudo ocultar", result.error);
+      if (!result.ok)
+        toast.error(publish ? "No se pudo publicar" : "No se pudo ocultar", result.error);
       else
         toast.success(
           publish ? "Novedad publicada" : "Novedad ocultada",
@@ -144,7 +170,7 @@ function NewsRow({ post, onEdit }: { post: AdminNewsPost; onEdit: () => void }) 
       aria-busy={pending || undefined}
       className={cn(
         "flex items-center gap-4 rounded-3xl border bg-card p-3 pr-2 transition-opacity sm:p-4",
-        post.isPublished ? "border-olive/40" : "border-caramel/25",
+        published ? "border-olive/40" : "border-caramel/25",
         pending && "opacity-70",
       )}
     >
@@ -169,15 +195,24 @@ function NewsRow({ post, onEdit }: { post: AdminNewsPost; onEdit: () => void }) 
         <span
           className={cn(
             "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold",
-            post.isPublished ? "bg-olive text-cream" : "bg-secondary text-espresso",
+            published ? "bg-olive text-cream" : "bg-secondary text-espresso",
           )}
         >
-          <span aria-hidden className={cn("size-1.5 rounded-full", post.isPublished ? "bg-cream" : "bg-caramel")} />
-          {post.isPublished ? "Publicada" : "Borrador"}
+          <span
+            aria-hidden
+            className={cn("size-1.5 rounded-full", published ? "bg-cream" : "bg-caramel")}
+          />
+          {published ? "Publicada" : "Borrador"}
         </span>
-        <h2 className="mt-1.5 truncate font-serif text-[1.4rem] leading-tight sm:text-[1.6rem]">{post.title}</h2>
+        <h2 className="mt-1.5 truncate font-serif text-[1.4rem] leading-tight sm:text-[1.6rem]">
+          {post.title}
+        </h2>
         <p className="truncate text-sm text-muted-foreground">
-          {post.eventDate ? `Evento · ${date}` : date ? `Publicada el ${date.toLowerCase()}` : "Todavía no se publicó"}
+          {post.eventDate
+            ? `Evento · ${date}`
+            : date
+              ? `Publicada el ${date.toLowerCase()}`
+              : "Todavía no se publicó"}
         </p>
       </div>
 
@@ -194,7 +229,7 @@ function NewsRow({ post, onEdit }: { post: AdminNewsPost; onEdit: () => void }) 
             <Pencil aria-hidden /> Editar
           </MenuItem>
           <MenuItem onClick={togglePublished}>
-            {post.isPublished ? (
+            {published ? (
               <>
                 <EyeOff aria-hidden /> Ocultar
               </>
@@ -204,7 +239,7 @@ function NewsRow({ post, onEdit }: { post: AdminNewsPost; onEdit: () => void }) 
               </>
             )}
           </MenuItem>
-          {post.isPublished && (
+          {published && (
             <MenuItem onClick={() => window.open(`/novedades#${post.slug}`, "_blank", "noopener")}>
               <ExternalLink aria-hidden /> Ver en la web
             </MenuItem>

@@ -41,10 +41,17 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const isAuthenticated = Boolean(data?.claims?.sub);
 
-  if (!isAuthenticated && request.nextUrl.pathname !== LOGIN_PATH) {
+  // Solo las navegaciones (GET) se redirigen. Una Server Action (POST) que recibe una
+  // redirección HTML se queda colgada sin avisar nada: la acción misma verifica la sesión
+  // (requireAdmin) y, si venció, lleva al login con el aviso (loginIfSessionExpired).
+  if (!isAuthenticated && request.method === "GET" && request.nextUrl.pathname !== LOGIN_PATH) {
     const url = request.nextUrl.clone();
+    const from = request.nextUrl.pathname;
     url.pathname = LOGIN_PATH;
     url.search = "";
+    // Al entrar, vuelve a la sección que pidió (solo rutas del panel). Prompt 18.
+    if (/^\/admin\/[a-z0-9\-/]+$/i.test(from) && !from.includes("//"))
+      url.searchParams.set("volver", from);
     const redirect = NextResponse.redirect(url);
     // Conservar cookies que el refresco haya modificado (p. ej. limpieza de sesión inválida).
     response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));

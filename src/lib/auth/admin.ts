@@ -1,5 +1,7 @@
 import "server-only";
 
+import { headers } from "next/headers";
+import { RedirectType, redirect } from "next/navigation";
 import { cache } from "react";
 
 import { createClient } from "@/lib/supabase/server";
@@ -38,6 +40,41 @@ export const getAdminStatus = cache(async (): Promise<AdminStatus> => {
   const email = typeof claimsData.claims.email === "string" ? claimsData.claims.email : null;
   return { status: "admin", userId, email, fullName: profile.full_name };
 });
+
+/** Login con el aviso de sesión vencida (lo muestra /admin/login). */
+export const SESSION_EXPIRED_PARAM = "sesion";
+
+/** ¿Es una sección del panel a la que se puede volver después del login? */
+export function isAdminReturnPath(path: string | null | undefined): path is string {
+  return (
+    typeof path === "string" &&
+    /^\/admin(\/[a-z0-9\-/]*)?$/i.test(path) &&
+    !path.startsWith("/admin/login") &&
+    !path.includes("//")
+  );
+}
+
+/**
+ * Para las Server Actions del panel, ANTES de su try/catch: si la sesión venció (no hay
+ * usuario), lleva al login con el aviso "Tu sesión se cerró" y, al volver a entrar, a la
+ * misma sección (la página desde la que se hizo la acción). `redirect()` en una Server
+ * Action navega en el cliente; tiene que ir fuera del try (doc de Next 16).
+ * Si hay sesión pero no es admin, no hace nada: la acción sigue con su error de siempre.
+ */
+export async function loginIfSessionExpired() {
+  const auth = await getAdminStatus();
+  if (auth.status !== "anonymous") return;
+  const referer = (await headers()).get("referer");
+  let from: string | null = null;
+  try {
+    from = referer ? new URL(referer).pathname : null;
+  } catch {
+    from = null;
+  }
+  const params = new URLSearchParams({ [SESSION_EXPIRED_PARAM]: "vencida" });
+  if (isAdminReturnPath(from)) params.set("volver", from);
+  redirect(`/admin/login?${params}`, RedirectType.replace);
+}
 
 export class UnauthorizedError extends Error {
   constructor() {

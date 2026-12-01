@@ -11,7 +11,8 @@ import { Label } from "@/components/ui/label";
 import { loginAction } from "../actions";
 import { loginSchema, type LoginInput } from "../schemas";
 
-export function LoginForm() {
+/** `returnTo`: la sección del panel a la que vuelve después de entrar (sesión vencida). */
+export function LoginForm({ returnTo }: { returnTo?: string }) {
   const [serverError, setServerError] = useState<string | null>(null);
   const {
     register,
@@ -25,7 +26,7 @@ export function LoginForm() {
   const onSubmit = handleSubmit(async (values) => {
     setServerError(null);
     // Si el login es correcto, la Server Action redirige y este código no sigue.
-    const result = await loginAction(values);
+    const result = await loginAction(values, returnTo);
     if (result?.error) setServerError(result.error);
   });
 

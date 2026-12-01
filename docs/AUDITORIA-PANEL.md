@@ -219,3 +219,95 @@ incluida la web pública, y P1 + P2 ya alcanzan los objetivos.
    acciones rápidas de un toque.
 3. **Medición en un Preview** con `Server-Timing` temporal, sin escribir datos: confirma C2, C3 y el
    arranque en frío (C11).
+
+---
+
+## Etapa 2 · Resultado (30/11)
+
+### Qué se hizo
+
+| # | Cambio | Archivos |
+|---|---|---|
+| P1 | Funciones en **São Paulo**: `"regions": ["gru1"]` | `vercel.json` (nuevo). Aplica con el próximo deploy |
+| P2 | **`loading.tsx` en las 8 secciones**, con skeletons de la forma real (3 tarjetas del plato, 7 días, lista de la carta…). Sin animación con `prefers-reduced-motion` | `src/app/admin/(protected)/*/loading.tsx`, `src/components/admin/admin-skeletons.tsx` |
+| P3 | **Ítem activo al instante** y punto caramelo que late mientras llega la sección (`useLinkStatus`) | `src/components/admin/admin-nav.tsx` |
+| P4 | **"Ver la web" sin prefetch** | `admin-shell.tsx`, `admin-nav.tsx` |
+| P6 | **Formularios con `dynamic()`** (producto, sección, plato, novedad) y precarga en un momento libre (`useIdlePreload`): no pesan al entrar y abren igual de rápido | `menu-editor.tsx`, `news-board.tsx`, `specials-board.tsx`, `src/hooks/use-idle-preload.ts` |
+| P8 | **Acciones de un toque instantáneas** (`useOptimistic`): sin stock / disponible, ocultar / mostrar producto y sección, ↑ ↓, publicar / quitar plato y novedad. Si el servidor falla, la pantalla vuelve sola y aparece el aviso. **Mover de sección** no es instantáneo: la fila se atenúa y queda bloqueada mientras guarda | `menu-editor.tsx`, `product-menu.tsx`, `menu-items.tsx`, `specials-board.tsx`, `news-board.tsx`, `types.ts` |
+| P9 | **Sesión vencida → login** con "Tu sesión se cerró. Volvé a entrar para seguir." y, al entrar, **vuelve a la misma sección** (también al navegar sin sesión) | `src/lib/auth/admin.ts` (`loginIfSessionExpired`), las 6 `actions.ts` del panel, `login/page.tsx`, `login-form.tsx`, `src/lib/supabase/proxy.ts` |
+| — | Se sacó un `router.refresh()` de más al reordenar (la acción ya refresca) | `menu-items.tsx` |
+
+**Bug que ya existía (encontrado con el test nuevo):** con la sesión vencida, el proxy redirigía también el
+POST de las Server Actions. El navegador recibía HTML en vez de la respuesta de la acción y el botón quedaba
+colgado **sin ningún aviso**. Ahora el proxy redirige solo navegaciones (GET). Las acciones verifican la
+sesión ellas mismas, y la seguridad no cambia: `requireAdmin()` + RLS.
+
+**No se hizo (y por qué):**
+- **P5 (rol y datos en paralelo):** con las funciones en São Paulo ahorra unos 3 ms y suma complejidad a
+  la seguridad. No vale la pena.
+- **P7 (miniaturas chicas):** queda para después, porque las de la carta son pocas.
+
+### Antes y después (local, `next start`, mismas condiciones)
+
+**Primer cambio en pantalla** (siguientes navegaciones, mediana / p75, ms)
+
+| Navegación | Desktop antes | Desktop después | Mobile antes | Mobile después |
+|---|---|---|---|---|
+| Plato del día → Horarios | 38 / 43 | **2 / 2** | 314 / 349 | **15 / 35** |
+| Horarios → Carta | 47 / 48 | **2 / 3** | 333 / 349 | **22 / 30** |
+| Carta → Novedades | 39 / 40 | **1 / 1** | 187 / 214 | **51 / 63** |
+| Novedades → Inicio | 35 / 37 | **7 / 16** | 155 / 165 | **88 / 93** |
+| Inicio → Plato del día | 34 / 35 | **1 / 2** | 188 / 199 | **118 / 163** |
+
+**Primera navegación en mobile:** el primer cambio en pantalla pasó de 256–1683 ms a **32–156 ms**.
+
+**Contenido listo** (siguientes navegaciones, mediana / p75, ms)
+
+| Navegación | Desktop antes | Desktop después | Mobile antes | Mobile después |
+|---|---|---|---|---|
+| Plato del día → Horarios | 38 / 43 | 321 / 323 | 314 / 349 | 470 / 632 |
+| Horarios → Carta | 47 / 48 | 312 / 330 | 333 / 349 | 713 / 714 |
+| Carta → Novedades | 39 / 40 | 313 / 314 | 187 / 214 | 338 / 343 |
+| Novedades → Inicio | 35 / 37 | 319 / 324 | 155 / 165 | 360 / 364 |
+| Inicio → Plato del día | 34 / 35 | 312 / 322 | 188 / 199 | 384 / 496 |
+
+**Por qué "contenido listo" subió en local, y por qué en producción no pesa:**
+- **El piso de ~310 ms en desktop:** React 19, una vez que mostró un skeleton, espera unos **300 ms**
+  antes de reemplazarlo por el contenido, para que la pantalla no parpadee. En local, antes no había
+  skeleton y el dato llegaba en 40 ms, porque la base está en la misma máquina.
+- **En producción** el contenido tarda eso o más de todos modos (antes: ~650–750 ms estimados, sin
+  ninguna señal). Ahora la respuesta visual es inmediata y, con `gru1`, el contenido llega en ~300 ms.
+- **En mobile**, parte de la suba es de la medición: el script navega 600 ms después de llegar y en
+  ese momento todavía se están precargando los formularios (la red simulada es lenta). En uso real el
+  admin no toca tan rápido. Se mide de nuevo en producción.
+
+**First Load JS** (desktop, sin caché)
+
+| Ruta | JS antes | JS después | Imágenes antes | Imágenes después |
+|---|---|---|---|---|
+| `/admin/dashboard` | 330 KB | **234 KB** | 346 KB | **167 KB** |
+| `/admin/carta` | 436 KB | **414 KB** | 346 KB | **167 KB** |
+| `/admin/plato-del-dia` | 396 KB | **365 KB** | 346 KB | **167 KB** |
+| `/admin/horarios` | 377 KB | **280 KB** | 346 KB | **167 KB** |
+| `/admin/novedades` | 428 KB | **396 KB** | 346 KB | **167 KB** |
+| `/admin/cuenta` | 380 KB | **284 KB** | 346 KB | **167 KB** |
+| `/admin/ayuda` | 330 KB | **234 KB** | 575 KB | **396 KB** |
+
+Los ~96 KB menos de JS en todas las rutas son del inicio público que se prefetcheaba con "Ver la web".
+Los 180 KB menos de imágenes son su foto del hero.
+
+### Verificación
+- **Typecheck, lint y build:** limpios.
+- **E2E completo:** 240 pasaron, 14 se saltearon (los 10 de siempre + los 4 de medición, que solo corren
+  con `PERF=1`).
+- **Test nuevo:** sesión vencida en una acción → login con aviso → vuelve a la sección (desktop y 390 px).
+- **Tests de login actualizados:** sin sesión, `/admin/dashboard` va a `/admin/login?volver=%2Fadmin%2Fdashboard`.
+
+### Medición en un Preview: bloqueada
+Las 3 variables del proyecto en Vercel (`NEXT_PUBLIC_SUPABASE_URL`,
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y `NEXT_PUBLIC_SITE_URL`) están cargadas **solo para
+Production**, así que el build de un Preview fallaría. Opciones:
+1. **Cargarlas también para Preview.** Es configuración remota y la hacés vos.
+2. **Medir directo en producción después del deploy, sin escribir datos.** Recomendado: el
+   `x-vercel-id` tiene que pasar a `gru1::gru1`, y se compara el tiempo de `/admin/login` con los 356 ms
+   de antes.

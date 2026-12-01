@@ -6,7 +6,7 @@ import { refresh, updateTag } from "next/cache";
 import type { ActionResult } from "@/features/admin/menu/types";
 import { removeImages, verifyUploadedImage } from "@/features/admin/media/server";
 import type { DayMoment } from "@/features/menu/moments";
-import { requireAdmin } from "@/lib/auth/admin";
+import { loginIfSessionExpired, requireAdmin } from "@/lib/auth/admin";
 import { CACHE_TAGS } from "@/lib/cache/tags";
 import { notifySiteUpdate } from "@/lib/live/notify";
 import type { ImageChange } from "@/lib/storage/image-rules";
@@ -23,6 +23,8 @@ const SESSION_ERROR = { ok: false, error: "Tu sesión terminó. Volvé a ingresa
 const NOT_FOUND = { ok: false, error: "No encontramos ese espacio. Recargá la página." } as const;
 
 async function admin() {
+  // Sesión vencida → login con aviso, y de vuelta a esta sección (fuera del try).
+  await loginIfSessionExpired();
   try {
     return (await requireAdmin()).supabase;
   } catch {

@@ -2,7 +2,7 @@
 
 import { randomUUID } from "node:crypto";
 
-import { requireAdmin } from "@/lib/auth/admin";
+import { loginIfSessionExpired, requireAdmin } from "@/lib/auth/admin";
 import {
   IMAGE_TYPES,
   imageProblem,
@@ -20,9 +20,7 @@ import {
 
 const FOLDERS: ImageFolder[] = ["products", "categories", "specials", "news"];
 
-export type UploadTicket =
-  | { ok: true; path: string; token: string }
-  | { ok: false; error: string };
+export type UploadTicket = { ok: true; path: string; token: string } | { ok: false; error: string };
 
 /**
  * Paso 1 de la subida de una foto: el servidor valida tipo y tamaño declarados y entrega
@@ -39,6 +37,7 @@ export async function requestImageUpload(input: {
   size: number;
 }): Promise<UploadTicket> {
   let supabase;
+  await loginIfSessionExpired();
   try {
     ({ supabase } = await requireAdmin());
   } catch {
@@ -47,7 +46,8 @@ export async function requestImageUpload(input: {
 
   if (!FOLDERS.includes(input.folder)) return { ok: false, error: "Carpeta no permitida." };
   const problem = imageProblem(input);
-  if (problem || !isImageType(input.type)) return { ok: false, error: problem ?? "Foto no válida." };
+  if (problem || !isImageType(input.type))
+    return { ok: false, error: problem ?? "Foto no válida." };
 
   const path = `${input.folder}/${randomUUID()}.${IMAGE_TYPES[input.type]}`;
   const { data, error } = await supabase.storage.from(MEDIA_BUCKET).createSignedUploadUrl(path);
@@ -62,6 +62,7 @@ export async function requestImageUpload(input: {
  */
 export async function discardUploads(paths: string[]): Promise<void> {
   let supabase;
+  await loginIfSessionExpired();
   try {
     ({ supabase } = await requireAdmin());
   } catch {
@@ -75,8 +76,12 @@ export async function discardUploads(paths: string[]): Promise<void> {
  * Igual que requestImageUpload, para videos de Novedades (MP4 o WebM, hasta 50 MiB).
  * Siempre van a news/: es la única sección del panel con videos.
  */
-export async function requestVideoUpload(input: { type: string; size: number }): Promise<UploadTicket> {
+export async function requestVideoUpload(input: {
+  type: string;
+  size: number;
+}): Promise<UploadTicket> {
   let supabase;
+  await loginIfSessionExpired();
   try {
     ({ supabase } = await requireAdmin());
   } catch {
@@ -84,7 +89,8 @@ export async function requestVideoUpload(input: { type: string; size: number }):
   }
 
   const problem = videoProblem(input);
-  if (problem || !isVideoType(input.type)) return { ok: false, error: problem ?? "Video no válido." };
+  if (problem || !isVideoType(input.type))
+    return { ok: false, error: problem ?? "Video no válido." };
 
   const path = `news/${randomUUID()}.${VIDEO_TYPES[input.type]}`;
   const { data, error } = await supabase.storage.from(MEDIA_BUCKET).createSignedUploadUrl(path);

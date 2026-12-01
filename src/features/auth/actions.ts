@@ -3,7 +3,7 @@
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 
-import { requireAdmin } from "@/lib/auth/admin";
+import { isAdminReturnPath, loginIfSessionExpired, requireAdmin } from "@/lib/auth/admin";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -20,7 +20,7 @@ export type LoginResult = { error: string } | undefined;
 /** Mensaje único: no revela si el email existe ni cuál de los dos datos falló. */
 const GENERIC_ERROR = "Email o contraseña incorrectos.";
 
-export async function loginAction(input: LoginInput): Promise<LoginResult> {
+export async function loginAction(input: LoginInput, returnTo?: string): Promise<LoginResult> {
   const parsed = loginSchema.safeParse(input);
   if (!parsed.success) return { error: GENERIC_ERROR };
 
@@ -35,8 +35,9 @@ export async function loginAction(input: LoginInput): Promise<LoginResult> {
     return { error: GENERIC_ERROR };
   }
 
-  // El layout protegido decide si el usuario es admin o ve "acceso denegado".
-  redirect("/admin/dashboard");
+  // El layout protegido decide si el usuario es admin o ve "acceso denegado". Si venía de
+  // una sección (sesión vencida), vuelve ahí; solo rutas del panel (no redirige afuera).
+  redirect(isAdminReturnPath(returnTo) ? returnTo : "/admin/dashboard");
 }
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
@@ -55,6 +56,8 @@ export async function changePasswordAction(input: PasswordChangeInput): Promise<
     return { ok: false, error: parsed.error.issues[0]?.message ?? "Revisá los datos." };
   }
 
+  // Sesión vencida → login con aviso, y de vuelta a Mi cuenta (fuera del try).
+  await loginIfSessionExpired();
   let session;
   try {
     session = await requireAdmin();

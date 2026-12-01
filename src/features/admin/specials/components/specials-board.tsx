@@ -1,8 +1,10 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 import { ExternalLink, EyeOff, PencilLine, Send, Trash2 } from "lucide-react";
 import Image from "next/image";
-import { useCallback, useRef, useState, useTransition } from "react";
+import { useCallback, useRef, useOptimistic, useState, useTransition } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useConfirm } from "@/components/ui/confirm";
@@ -19,7 +21,16 @@ import { cn } from "@/lib/utils";
 
 import { clearSpecial, setSpecialPublished } from "../actions";
 import type { AdminSpecial } from "../types";
-import { SpecialForm } from "./special-form";
+
+import { FormSkeleton } from "@/components/admin/admin-skeletons";
+import { useIdlePreload } from "@/hooks/use-idle-preload";
+
+// Los formularios se bajan recién al abrirse (dynamic) y se precargan en un momento libre
+// (useIdlePreload): no pesan en la primera carga de la pantalla. Auditoría del panel, P6.
+const loadSpecialForm = () => import("./special-form");
+const SpecialForm = dynamic(() => loadSpecialForm().then((m) => m.SpecialForm), {
+  loading: () => <FormSkeleton />,
+});
 
 /**
  * Los 3 espacios del plato del día (Mañana · Mediodía · Tarde/Noche): cada tarjeta muestra
@@ -28,6 +39,7 @@ import { SpecialForm } from "./special-form";
 export function SpecialsBoard({ specials }: { specials: AdminSpecial[] }) {
   const confirm = useConfirm();
   const [editing, setEditing] = useState<{ moment: DayMoment; key: number } | null>(null);
+  useIdlePreload(loadSpecialForm);
   const [open, setOpen] = useState(false);
   const [dirty, setDirty] = useState(false);
   const counter = useRef(0);
@@ -107,6 +119,8 @@ export function SpecialsBoard({ specials }: { specials: AdminSpecial[] }) {
 function SpecialCard({ special, onEdit }: { special: AdminSpecial; onEdit: () => void }) {
   const confirm = useConfirm();
   const [pending, startTransition] = useTransition();
+  // Publicar / quitar de la web: se ve al instante; si falla, vuelve solo (Prompt 18).
+  const [published, setPublished] = useOptimistic(special.isPublished);
   const label = momentLabel(special.moment);
   const headingId = `especial-${special.moment}`;
   const isEmpty =
@@ -119,7 +133,8 @@ function SpecialCard({ special, onEdit }: { special: AdminSpecial; onEdit: () =>
 
   const togglePublished = () =>
     startTransition(async () => {
-      const publish = !special.isPublished;
+      const publish = !published;
+      setPublished(publish);
       const result = await setSpecialPublished(special.moment, publish);
       if (!result.ok) {
         toast.error(publish ? "No se pudo publicar" : "No se pudo quitar", result.error);
@@ -162,7 +177,7 @@ function SpecialCard({ special, onEdit }: { special: AdminSpecial; onEdit: () =>
       aria-busy={pending || undefined}
       className={cn(
         "flex w-full flex-col overflow-hidden rounded-3xl border bg-card shadow-[0_12px_32px_-24px_rgb(72_54_41/0.45)] transition-opacity",
-        special.isPublished ? "border-olive/45" : "border-caramel/25",
+        published ? "border-olive/45" : "border-caramel/25",
         pending && "opacity-70",
       )}
     >
@@ -184,14 +199,14 @@ function SpecialCard({ special, onEdit }: { special: AdminSpecial; onEdit: () =>
         <span
           className={cn(
             "absolute top-4 left-4 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm",
-            special.isPublished ? "bg-olive text-cream" : "bg-cream/95 text-espresso",
+            published ? "bg-olive text-cream" : "bg-cream/95 text-espresso",
           )}
         >
           <span
             aria-hidden
-            className={cn("size-2 rounded-full", special.isPublished ? "bg-cream" : "bg-caramel")}
+            className={cn("size-2 rounded-full", published ? "bg-cream" : "bg-caramel")}
           />
-          {special.isPublished ? "Publicado" : "Sin publicar"}
+          {published ? "Publicado" : "Sin publicar"}
         </span>
       </div>
 
@@ -231,7 +246,7 @@ function SpecialCard({ special, onEdit }: { special: AdminSpecial; onEdit: () =>
           </div>
         )}
 
-        {!special.isPublished && !isEmpty && !canPublish && (
+        {!published && !isEmpty && !canPublish && (
           <p className="mt-3 rounded-xl bg-secondary px-3 py-2 text-sm">
             Para publicarlo falta{" "}
             {special.imagePath ? "el título" : special.title ? "la foto" : "la foto y el título"}.
@@ -243,7 +258,7 @@ function SpecialCard({ special, onEdit }: { special: AdminSpecial; onEdit: () =>
             <PencilLine aria-hidden />
             {isEmpty ? "Cargar plato" : "Editar"}
           </Button>
-          {special.isPublished ? (
+          {published ? (
             <Button
               type="button"
               variant="outline"
@@ -270,9 +285,9 @@ function SpecialCard({ special, onEdit }: { special: AdminSpecial; onEdit: () =>
           )}
         </div>
 
-        {(!isEmpty || special.isPublished) && (
+        {(!isEmpty || published) && (
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-            {special.isPublished && (
+            {published && (
               <a
                 href={SPECIALS_NAV_HREF}
                 target="_blank"

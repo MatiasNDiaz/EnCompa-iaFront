@@ -247,8 +247,9 @@ producción) y `purge_past_opening_exceptions()`. En producción va **después**
 |---|---|---|
 | Banners en la base (`seed-category-banners.mjs`) | Mati | ✓ 9 secciones, incluidas Bebidas, Almuerzos y Destilados |
 | Push de la web (Etapas 2–4) | Claude | ✓ deploy Ready, región `gru1`; `/carta` y `/carta/bebidas` sirven los banners desde Storage |
-| `npx supabase db push` (un horario por día + borrar días especiales) | Mati | pendiente al escribir esto |
-| Borrar los 7 banners viejos (`remove-unused-category-banners.mjs --borrar`) | Mati | pendiente al escribir esto |
+| `npx supabase db push` (un horario por día + borrar días especiales) | Mati | ✓ aplicó las 2 migraciones (después del deploy de la web) |
+| Borrar los 7 banners viejos (`remove-unused-category-banners.mjs --borrar`) | Mati | ✓ listó los 7 esperados y los borró |
+| Push de la Etapa 5 (front y back) | Claude | ✓ deploy Ready; las páginas responden 200 y `/carta` carga sus 10 fotos de sección (9 del script + Sandwiches) |
 
 El script de borrado solo toca archivos de `categories/` con nombre fijo (no uuid) que ninguna sección ni
 producto usa; Sandwiches conserva el suyo. En local encontró y borró exactamente 7.

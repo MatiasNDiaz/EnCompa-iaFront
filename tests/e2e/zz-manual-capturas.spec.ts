@@ -6,20 +6,22 @@ import { login } from "../support/db";
 import { e2eUsers } from "../support/users";
 
 /**
- * Capturas del manual del panel (docs/MANUAL-PANEL.md), en el celular.
- * NO es un test: solo corre a pedido y no guarda nada (abre pantallas y formularios,
- * saca la captura y los cierra sin guardar). Entra con el usuario admin de los tests.
+ * Capturas del manual del panel (docs/MANUAL-PANEL.md), en un celular de 390 px.
+ * NO es un test: solo corre a pedido y NO GUARDA NADA (abre pantallas, menús y formularios,
+ * saca la captura y los cierra sin guardar). Entra con el usuario admin de los tests, contra
+ * Supabase LOCAL con la carta real. El email del admin no aparece en ninguna captura.
  *
- *   CAPTURE_MANUAL=1 npx playwright test zz-manual-capturas --project=mobile --no-deps
+ *   node scripts/capturas-manual.mjs      (corre esto, pasa las capturas a WebP y actualiza
+ *                                           src/features/help/images.ts)
  *
- * Deja PNG en docs/manual/originales/ (ignorado por git); `npm run manual:imagenes` los
- * pasa a WebP livianos en docs/manual/.
+ * Deja PNG en docs/manual/originales/ (ignorado por git).
  */
 test.skip(!process.env.CAPTURE_MANUAL, "Solo a pedido (CAPTURE_MANUAL=1).");
 test.describe.configure({ mode: "serial" });
 // Como en un celular de Argentina: horas de 24 h y fechas dd/mm/aaaa.
 // Los campos de hora y fecha de Chrome siguen el idioma con que arranca el navegador.
 test.use({
+  viewport: { width: 390, height: 844 },
   locale: "es-AR",
   timezoneId: "America/Argentina/Cordoba",
   launchOptions: { args: ["--lang=es-AR"] },
@@ -42,73 +44,151 @@ async function shot(page: Page, name: string) {
   await page.screenshot({ path: `${OUT}/${name}.png` });
 }
 
-/** Cierra el panel lateral abierto sin guardar (descarta si pregunta). */
-async function closeSheet(page: Page) {
+/** Cierra el panel lateral, el menú o el diálogo abierto sin guardar (descarta si pregunta). */
+async function close(page: Page) {
   await page.keyboard.press("Escape");
   const discard = page.getByRole("alertdialog").getByRole("button", { name: "Descartar" });
   if (await discard.isVisible().catch(() => false)) await discard.click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("menu")).toHaveCount(0);
 }
 
-test("capturas del manual (celular)", async ({ page }) => {
-  test.setTimeout(180_000);
+async function openSection(page: Page, name: string) {
+  await page.goto("/admin/carta");
+  await page.getByRole("link", { name: new RegExp(`^${name}`) }).first().click();
+  await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+}
+
+/** Lleva un elemento arriba de la pantalla (debajo de la barra del panel). */
+async function toTop(page: Page, selector: ReturnType<Page["locator"]>) {
+  await selector.first().evaluate((el) => {
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: "instant" });
+  });
+}
+
+test("capturas del manual (celular, 390 px)", async ({ page }) => {
+  test.setTimeout(300_000);
   mkdirSync(OUT, { recursive: true });
   await page.emulateMedia({ reducedMotion: "reduce" });
 
-  // 1. Entrar y salir
+  // Entrar
   await page.goto("/admin/login");
   await shot(page, "01-ingresar");
   const { admin } = e2eUsers();
   await login(page, admin.email, admin.password);
   await shot(page, "02-inicio");
-  await page
-    .getByRole("navigation", { name: "Panel" })
-    .getByRole("button", { name: "Más" })
-    .click();
-  await shot(page, "03-mas");
-  await closeSheet(page);
+  await toTop(page, page.getByRole("heading", { name: "Para revisar" }));
+  await shot(page, "03-para-revisar");
+  await page.getByRole("navigation", { name: "Panel" }).getByRole("button", { name: "Más" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await shot(page, "04-mas");
+  await close(page);
 
-  // 2. Carta: sección, precio rápido, menú del producto y edición
+  // La carta
   await page.goto("/admin/carta");
-  await shot(page, "04-carta");
-  await page.getByRole("link", { name: /^Cafetería/ }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Cafetería" })).toBeVisible();
-  await page.getByLabel("Precio de Espresso").scrollIntoViewIfNeeded();
-  await shot(page, "05-seccion");
+  await shot(page, "05-carta");
+  await openSection(page, "Cafetería");
+  await toTop(page, page.getByLabel("Precio de Americano"));
+  await shot(page, "06-seccion");
   await page.getByRole("button", { name: "Opciones de Espresso" }).click();
-  await shot(page, "06-menu-producto");
-  await page.getByRole("menuitem", { name: "Editar" }).click();
-  await expect(page.getByRole("dialog", { name: "Editar producto" })).toBeVisible();
-  await shot(page, "07-editar-producto");
-  await closeSheet(page);
+  await expect(page.getByRole("menu")).toBeVisible();
+  await shot(page, "07-menu-producto");
+  await close(page);
 
-  // 3. Nueva sección
+  await page.getByRole("button", { name: "Agregar producto" }).first().click();
+  await expect(page.getByRole("dialog", { name: "Nuevo producto" })).toBeVisible();
+  await shot(page, "08-nuevo-producto");
+  await close(page);
+
+  await page.getByRole("button", { name: "Opciones de Espresso" }).click();
+  await page.getByRole("menuitem", { name: "Editar" }).click();
+  const edit = page.getByRole("dialog", { name: "Editar producto" });
+  await expect(edit).toBeVisible();
+  await shot(page, "09-editar-producto");
+  await edit.getByRole("switch", { name: "De la casa" }).scrollIntoViewIfNeeded();
+  await shot(page, "10-de-la-casa");
+  await close(page);
+
+  await page.getByRole("button", { name: "Opciones de Espresso" }).click();
+  await page.getByRole("menuitem", { name: "Cambiar de sección" }).click();
+  await expect(page.getByRole("dialog", { name: "Cambiar de sección" })).toBeVisible();
+  await shot(page, "11-cambiar-seccion");
+  await close(page);
+
+  await page.getByRole("button", { name: "Opciones de Espresso" }).click();
+  await page.getByRole("menuitem", { name: "Eliminar" }).click();
+  const confirmDelete = page.getByRole("alertdialog");
+  await expect(confirmDelete).toBeVisible();
+  await shot(page, "12-eliminar-producto");
+  await confirmDelete.getByRole("button", { name: "Cancelar" }).click();
+
   await page.goto("/admin/carta");
   await page.getByRole("button", { name: "Nueva sección" }).click();
   await expect(page.getByRole("dialog", { name: "Nueva sección" })).toBeVisible();
-  await shot(page, "08-nueva-seccion");
-  await closeSheet(page);
+  await shot(page, "13-nueva-seccion");
+  await close(page);
 
-  // 4. Plato del día
+  await openSection(page, "Cafetería");
+  await page.getByRole("button", { name: "Editar sección" }).first().click();
+  await expect(page.getByRole("dialog", { name: "Editar sección" })).toBeVisible();
+  await shot(page, "14-editar-seccion");
+  await close(page);
+
+  await page.goto("/admin/carta");
+  await page.getByRole("button", { name: "Opciones de la sección Cafetería" }).click();
+  await expect(page.getByRole("menu")).toBeVisible();
+  await shot(page, "15-menu-seccion");
+  await close(page);
+
+  await openSection(page, "Bebidas");
+  await toTop(page, page.getByRole("heading", { name: "Sin alcohol" }));
+  await shot(page, "16-subsecciones");
+  await page.getByRole("button", { name: "Opciones de la sección Sin alcohol" }).click();
+  await expect(page.getByRole("menu")).toBeVisible();
+  await shot(page, "17-menu-subseccion");
+  await close(page);
+
+  // Plato del día
   await page.goto("/admin/plato-del-dia");
-  await shot(page, "09-plato-del-dia");
-  await page
-    .getByRole("button", { name: /^(Editar|Cargar plato)$/ })
-    .first()
-    .click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await shot(page, "10-plato-formulario");
-  await closeSheet(page);
+  await shot(page, "18-plato-del-dia");
+  await page.getByRole("button", { name: /^(Cargar plato|Editar)$/ }).first().click();
+  await expect(page.getByRole("dialog").getByLabel("Foto del plato")).toBeAttached();
+  await shot(page, "19-plato-formulario");
+  await close(page);
+  await page.getByRole("button", { name: "Vaciar" }).first().click();
+  const confirmEmpty = page.getByRole("alertdialog");
+  await expect(confirmEmpty).toBeVisible();
+  await shot(page, "20-vaciar-plato");
+  await confirmEmpty.getByRole("button", { name: "Cancelar" }).click();
 
-  // 5. Horarios (los días especiales se sacaron en el Prompt 19)
+  // Horarios
   await page.goto("/admin/horarios");
-  await shot(page, "11-horarios");
+  await shot(page, "21-horarios");
+  await page
+    .getByRole("region", { name: "Lunes", exact: true })
+    .getByRole("button", { name: /Copiar a todos los días/ })
+    .click();
+  const confirmCopy = page.getByRole("alertdialog");
+  await expect(confirmCopy).toBeVisible();
+  await shot(page, "22-copiar-horario");
+  await confirmCopy.getByRole("button", { name: "Cancelar" }).click();
 
-  // 6. Novedades
+  // Novedades
   await page.goto("/admin/novedades");
-  await shot(page, "13-novedades");
+  await shot(page, "23-novedades");
   await page.getByRole("button", { name: "Nueva novedad" }).click();
   await expect(page.getByRole("dialog", { name: "Nueva novedad" })).toBeVisible();
-  await shot(page, "14-novedad-formulario");
-  await closeSheet(page);
+  await shot(page, "24-novedad-formulario");
+  await close(page);
+  await page.getByRole("button", { name: /^Opciones de / }).first().click();
+  await expect(page.getByRole("menu")).toBeVisible();
+  await shot(page, "25-menu-novedad");
+  await close(page);
+
+  // Mi cuenta (sin el email del admin en la captura)
+  await page.goto("/admin/cuenta");
+  await page.getByText(admin.email).evaluate((el) => {
+    el.textContent = "tu email";
+  });
+  await shot(page, "26-cuenta");
 });

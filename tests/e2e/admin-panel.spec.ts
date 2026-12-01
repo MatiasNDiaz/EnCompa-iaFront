@@ -95,17 +95,20 @@ test.describe("Panel · estructura e inicio", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "Manual del panel de En Compañía" }),
     ).toBeVisible();
+    // Índice (Prompt 20): 8 grupos (##) y 24 tareas (###), cada uno con su link.
     const topics = page.getByRole("navigation", { name: "Temas del manual" }).getByRole("link");
-    await expect(topics).toHaveCount(10);
-    await topics.filter({ hasText: "Publicar el plato del día" }).click();
-    await expect(page).toHaveURL(/#6-publicar-el-plato-del-dia$/);
+    await expect(topics).toHaveCount(32);
+    await topics.filter({ hasText: "Agregar un producto" }).click();
+    await expect(page).toHaveURL(/#agregar-un-producto$/);
     await expect(
-      page.getByRole("heading", { level: 2, name: "6. Publicar el plato del día" }),
+      page.getByRole("heading", { level: 3, name: "Agregar un producto" }),
     ).toBeInViewport();
+    await topics.filter({ hasText: /^Plato del día$/ }).click();
+    await expect(page).toHaveURL(/#plato-del-dia$/);
+    await expect(page.getByRole("heading", { level: 2, name: "Plato del día" })).toBeInViewport();
     // Capturas: todas con texto alternativo y cargadas.
     const images = page.getByRole("main").locator("figure img");
-    // 13: la del día especial se sacó en el Prompt 19.
-    await expect(images).toHaveCount(13);
+    await expect(images).toHaveCount(26);
     for (const image of await images.all()) {
       await image.scrollIntoViewIfNeeded();
       await expect(image).not.toHaveAttribute("alt", "");

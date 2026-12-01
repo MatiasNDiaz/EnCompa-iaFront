@@ -3,7 +3,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { MANUAL_IMAGES } from "../images";
-import type { Manual, ManualBlock } from "../manual";
+import type { Manual, ManualBlock, ManualSection } from "../manual";
 
 /** "**negrita**" → <strong>. El manual no usa otro formato dentro del texto. */
 function inline(text: string): ReactNode[] {
@@ -104,37 +104,81 @@ export function ManualView({ manual }: { manual: Manual }) {
         className="rounded-3xl border border-caramel/25 bg-card p-5 sm:p-6"
       >
         <p className="eyebrow mb-4 text-terracotta-ink">Temas</p>
-        <ol className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
-          {manual.sections.map((section) => (
-            <li key={section.id}>
+        <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          {groups(manual).map(({ group, tasks }) => (
+            <div key={group.id}>
               <a
-                href={`#${section.id}`}
-                className="flex min-h-11 items-center rounded-lg text-[0.95rem] font-medium underline-offset-4 hover:text-olive hover:underline"
+                href={`#${group.id}`}
+                className="flex min-h-11 items-center font-serif text-[1.35rem] leading-tight underline-offset-4 hover:text-olive hover:underline"
               >
-                {section.title}
+                {group.title}
               </a>
-            </li>
+              {tasks.length > 0 && (
+                <ul className="flex flex-col">
+                  {tasks.map((task) => (
+                    <li key={task.id}>
+                      <a
+                        href={`#${task.id}`}
+                        className="flex min-h-11 items-center rounded-lg text-[0.95rem] font-medium underline-offset-4 hover:text-olive hover:underline"
+                      >
+                        {task.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           ))}
-        </ol>
+        </div>
       </nav>
 
-      {manual.sections.map((section) => (
-        <section
-          key={section.id}
-          id={section.id}
-          aria-labelledby={`${section.id}-titulo`}
-          className="flex scroll-mt-24 flex-col gap-5 border-t border-caramel/25 pt-10"
-        >
-          <h2 id={`${section.id}-titulo`} className="font-serif text-[2rem] leading-tight">
-            {section.title}
-          </h2>
-          <div className="flex max-w-2xl flex-col gap-5">
-            {section.blocks.map((block, i) => (
-              <Block key={i} block={block} />
-            ))}
-          </div>
-        </section>
-      ))}
+      {manual.sections.map((section) =>
+        section.level === 2 ? (
+          <section
+            key={section.id}
+            id={section.id}
+            aria-labelledby={`${section.id}-titulo`}
+            className="flex scroll-mt-24 flex-col gap-5 border-t-2 border-espresso/15 pt-10"
+          >
+            <h2 id={`${section.id}-titulo`} className="font-serif text-[2.3rem] leading-tight">
+              {section.title}
+            </h2>
+            {section.blocks.length > 0 && (
+              <div className="flex max-w-2xl flex-col gap-5">
+                {section.blocks.map((block, i) => (
+                  <Block key={i} block={block} />
+                ))}
+              </div>
+            )}
+          </section>
+        ) : (
+          <section
+            key={section.id}
+            id={section.id}
+            aria-labelledby={`${section.id}-titulo`}
+            className="flex scroll-mt-24 flex-col gap-5 border-t border-caramel/25 pt-8"
+          >
+            <h3 id={`${section.id}-titulo`} className="font-serif text-[1.7rem] leading-tight">
+              {section.title}
+            </h3>
+            <div className="flex max-w-2xl flex-col gap-5">
+              {section.blocks.map((block, i) => (
+                <Block key={i} block={block} />
+              ))}
+            </div>
+          </section>
+        ),
+      )}
     </div>
   );
+}
+
+/** Índice: cada grupo (`##`) con sus tareas (`###`). */
+function groups(manual: Manual) {
+  const out: { group: ManualSection; tasks: ManualSection[] }[] = [];
+  for (const section of manual.sections) {
+    if (section.level === 2 || out.length === 0) out.push({ group: section, tasks: [] });
+    else out.at(-1)!.tasks.push(section);
+  }
+  return out;
 }

@@ -10,23 +10,26 @@ import { cache } from "react";
  * lee y se convierte en bloques para mostrarlo en /admin/ayuda.
  *
  * Formato admitido (el que usa el manual; el archivo es nuestro, no lo escribe el
- * usuario): `#`, `##`, títulos; párrafos; listas `- ` y `1. `; notas `> `; una imagen
- * sola en su línea `![texto](manual/archivo.webp)`; y **negrita** dentro del texto.
+ * usuario): `#` título; `##` grupo (La carta, Horarios…); `###` tarea (Prompt 20);
+ * párrafos; listas `- ` y `1. `; notas `> `; una imagen sola en su línea
+ * `![texto](manual/archivo.webp)`; y **negrita** dentro del texto.
+ * Cada `##` y `###` tiene un id (su título sin tildes): /admin/ayuda#agregar-un-producto.
  * next.config.ts incluye el archivo en el deploy (outputFileTracingIncludes).
  */
 
 export type ManualBlock =
-  | { type: "h1" | "h2" | "p" | "note"; text: string }
+  | { type: "h1" | "h2" | "h3" | "p" | "note"; text: string }
   | { type: "ul" | "ol"; items: string[] }
   | { type: "images"; images: { alt: string; src: string }[] };
 
-export type ManualSection = { id: string; title: string; blocks: ManualBlock[] };
+/** Un grupo (`##`, level 2) o una tarea (`###`, level 3), en el orden del archivo. */
+export type ManualSection = { id: string; title: string; level: 2 | 3; blocks: ManualBlock[] };
 
 export type Manual = { title: string; intro: ManualBlock[]; sections: ManualSection[] };
 
 const IMAGE = /^!\[([^\]]*)\]\(([^)]+)\)$/;
 
-const slug = (text: string) =>
+export const manualSlug = (text: string) =>
   text
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
@@ -57,6 +60,9 @@ export function parseManual(markdown: string): Manual {
     const image = line.match(IMAGE);
     if (!line) {
       flush();
+    } else if (line.startsWith("### ")) {
+      flush();
+      blocks.push({ type: "h3", text: line.slice(4) });
     } else if (line.startsWith("## ")) {
       flush();
       blocks.push({ type: "h2", text: line.slice(3) });
@@ -86,7 +92,13 @@ export function parseManual(markdown: string): Manual {
   const sections: ManualSection[] = [];
   for (const block of blocks) {
     if (block.type === "h1") continue;
-    if (block.type === "h2") sections.push({ id: slug(block.text), title: block.text, blocks: [] });
+    if (block.type === "h2" || block.type === "h3")
+      sections.push({
+        id: manualSlug(block.text),
+        title: block.text,
+        level: block.type === "h2" ? 2 : 3,
+        blocks: [],
+      });
     else (sections.at(-1)?.blocks ?? intro).push(block);
   }
   return { title: title && "text" in title ? title.text : "Manual del panel", intro, sections };

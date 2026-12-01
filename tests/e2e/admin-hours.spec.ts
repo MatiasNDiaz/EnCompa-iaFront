@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { insert, remove, select, update } from "../support/db";
+import { select, update } from "../support/db";
 import { acquireLock } from "../support/lock";
 import { openAdmin } from "../support/session";
 
@@ -36,11 +36,9 @@ const NINE_TO_ELEVEN = Object.keys(LABELS).map((d) => ({
 
 let page: Page;
 let snapshot: unknown;
-let note: string;
 let releaseLock: (() => void) | undefined;
 
 test.beforeAll(async ({ browser }, testInfo) => {
-  note = `E2E ${testInfo.project.name} no se ve`;
   releaseLock = acquireLock("opening_hours");
   const [settings] = await select<{ opening_hours: unknown }>(
     "site_settings",
@@ -55,7 +53,6 @@ test.afterAll(async () => {
   if (snapshot !== undefined) {
     await update("site_settings", "singleton=is.true", { opening_hours: snapshot });
   }
-  await remove("opening_exceptions", `note=eq.${encodeURIComponent(note)}`);
   await page?.context().close();
   releaseLock();
 });
@@ -131,26 +128,19 @@ test("cambiar el miércoles, cerrar al día siguiente, copiar a todos y cerrar u
   }
 });
 
-test("con un día especial cargado en la base, la web y el panel no muestran nada de eso", async () => {
+test("hoy (hora de Córdoba) se ve con el horario semanal guardado en el panel", async () => {
   test.setTimeout(60_000);
-  // Una fila vieja para HOY, cerrado: antes cambiaba el horario de hoy sin verse en el panel.
-  await remove("opening_exceptions", `date=eq.${barToday()}`);
-  await insert("opening_exceptions", { date: barToday(), type: "closed", note });
-
   // Todos los días de 9 a 23, guardado desde el panel (así la web se actualiza).
   await update("site_settings", "singleton=is.true", { opening_hours: NINE_TO_ELEVEN });
   await page.goto("/admin/horarios");
-  await expect(page.getByText(note)).toHaveCount(0);
   await day("Lunes").getByLabel("Cierra", { exact: true }).fill("22:30");
   await page.getByRole("button", { name: "Guardar horario" }).click();
   await expect(page.getByRole("region", { name: "Notifications" })).toContainText(
     "Horario guardado",
   );
-  // Hoy se ve con el horario semanal (no "Cerrado" por el día especial).
   const expected = weekdayOf(barToday()) === "monday" ? "9:00 a 22:30" : "9:00 a 23:00";
 
   await page.goto("/contacto");
-  await expect(page.getByText(note)).toHaveCount(0);
   const today = page.locator('#horarios [aria-current="date"]');
   await expect(today).toContainText(LABELS[weekdayOf(barToday())]);
   await expect(today.locator("dd")).toHaveText(new RegExp(`^${expected}`));

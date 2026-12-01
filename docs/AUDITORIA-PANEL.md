@@ -311,3 +311,22 @@ Production**, así que el build de un Preview fallaría. Opciones:
 2. **Medir directo en producción después del deploy, sin escribir datos.** Recomendado: el
    `x-vercel-id` tiene que pasar a `gru1::gru1`, y se compara el tiempo de `/admin/login` con los 356 ms
    de antes.
+
+### Producción: antes y después del cambio de región (30/11)
+
+Deploy `dda0c36`. Medido desde Argentina con `curl`, tiempo hasta el primer byte (mediana), sin escribir
+datos.
+
+| | Antes (`iad1`) | Después (`gru1`) |
+|---|---|---|
+| Encabezado `x-vercel-id` | `gru1::iad1` | **`gru1::gru1`** ✓ |
+| `/admin/login` (función, sin consultas) | 356–419 ms | **303 ms** |
+| Lo que agrega la función sobre un archivo estático | **~165–173 ms** | **~63 ms** |
+
+- **Medido:** −105 ms por request solo por no ir a Washington y volver.
+- **Estimado, no medido:** cada navegación del panel con sesión hace **2 consultas en serie** a la base.
+  Antes, cada una cruzaba Washington ↔ São Paulo (~120 ms); ahora la función está en la misma región que
+  la base (pocos ms). Son **~240 ms menos** por navegación, que se suman a los 105 ms medidos.
+- **Por qué no se midió con sesión:** requiere entrar al panel de producción, y los logs del plan Hobby
+  guardan solo 1 hora, sin la duración de cada request. **Para confirmarlo:** navegá el panel desde el
+  celular. Al tocar una sección tiene que aparecer el skeleton al instante y el contenido enseguida.

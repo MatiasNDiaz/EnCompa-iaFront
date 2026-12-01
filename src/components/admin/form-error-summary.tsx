@@ -1,5 +1,6 @@
 import { CircleAlert } from "lucide-react";
 import type { FieldErrors } from "react-hook-form";
+import { ADMIN_COPY } from "@/features/admin/copy";
 
 /**
  * Resumen arriba del formulario cuando se intenta guardar con errores (Prompt 18, 3.1).
@@ -22,8 +23,8 @@ export function FormErrorSummary({
     >
       <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
       {count === 1
-        ? "Hay un dato para revisar. Está marcado en rojo."
-        : `Hay ${count} datos para revisar. Están marcados en rojo.`}
+        ? ADMIN_COPY.fixOne
+        : ADMIN_COPY.fixCount(count)}
     </p>
   );
 }

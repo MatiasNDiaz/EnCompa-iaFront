@@ -193,7 +193,7 @@ test("10 · eliminar un producto", async () => {
   await check("El botón de la confirmación dice «Eliminar producto»", () =>
     seen(confirm.getByRole("button", { name: "Eliminar producto" }), 1500),
   );
-  await confirm.getByRole("button", { name: "Eliminar" }).click();
+  await confirm.getByRole("button", { name: "Eliminar producto" }).click();
   await check("Aviso «Producto eliminado»", () => seen(toast("Producto eliminado")));
 });
 
@@ -202,8 +202,8 @@ test("11 · crear una sección con banner y momentos", async () => {
   await page.goto("/admin/carta");
   await page.getByRole("button", { name: "Nueva sección" }).click();
   const form = dialog("Nueva sección");
-  await form.getByLabel("Foto del banner").setInputFiles(PHOTO);
-  await form.getByLabel("Título", { exact: true }).fill(SECTION);
+  await form.getByLabel("Foto de la sección").setInputFiles(PHOTO);
+  await form.getByLabel("Nombre de la sección", { exact: true }).fill(SECTION);
   await form.getByLabel("Texto breve").fill("Para probar el manual.");
   await form.getByText("Mañana", { exact: true }).click();
   await shot("11-nueva-seccion");
@@ -218,7 +218,7 @@ test("12 · cambiar el banner y el texto de una sección", async () => {
   await shot("12-seccion-vacia");
   await page.getByRole("button", { name: "Editar sección" }).first().click();
   const form = dialog("Editar sección");
-  await form.getByLabel("Foto del banner").setInputFiles(PHOTO_2);
+  await form.getByLabel("Foto de la sección").setInputFiles(PHOTO_2);
   await form.getByLabel("Texto breve").fill("Texto cambiado.");
   await shot("12-editar-seccion");
   await form.getByRole("button", { name: "Guardar cambios" }).click();
@@ -242,10 +242,10 @@ test("13 · subsecciones: crear dos, ordenar, editar y eliminar", async () => {
   await shot("13-subsecciones");
   await page.getByRole("button", { name: `Opciones de la sección ${PREFIX} Sub A` }).click();
   await shot("13-menu-subseccion");
-  await check("⋯ de la subsección: «Editar sección»", () => seen(page.getByRole("menuitem", { name: "Editar sección" })));
-  await page.getByRole("menuitem", { name: "Eliminar sección" }).click();
-  await page.getByRole("alertdialog").getByRole("button", { name: "Eliminar" }).click();
-  await check("Aviso «Sección eliminada»", () => seen(toast("Sección eliminada")));
+  await check("⋯ de la subsección: «Editar subsección»", () => seen(page.getByRole("menuitem", { name: "Editar subsección" })));
+  await page.getByRole("menuitem", { name: "Eliminar subsección" }).click();
+  await check("Confirmación: botón «Eliminar subsección»", () => page.getByRole("alertdialog").getByRole("button", { name: "Eliminar subsección" }).click());
+  await check("Aviso «Subsección eliminada»", () => seen(toast("Subsección eliminada")));
 });
 
 test("15 · ocultar y eliminar una sección con contenido", async () => {
@@ -316,18 +316,18 @@ test("18–19 · novedades: feriado con foto (publicar, ocultar, eliminar) y una
   await form.getByLabel("Título").fill(title);
   await form.getByLabel("Descripción").fill("Volvemos el martes a las 9.");
   await shot("19-novedad-formulario");
-  await form.getByRole("button", { name: "Publicar" }).click();
+  await form.getByRole("button", { name: "Publicar", exact: true }).click();
   await check("Aviso «Novedad publicada»", () => seen(toast("Novedad publicada"), 15000));
   await expect(form).toBeHidden({ timeout: 15000 });
 
   await page.getByRole("button", { name: `Opciones de ${title}` }).click();
   await shot("19-menu-novedad");
-  await page.getByRole("menuitem", { name: "Ocultar" }).click();
-  await check("⋯ → «Ocultar» → aviso «Novedad ocultada»", () => seen(toast("Novedad ocultada")));
+  await page.getByRole("menuitem", { name: "Quitar de la web" }).click();
+  await check("⋯ → «Quitar de la web» → aviso «Novedad quitada de la web»", () => seen(toast("Novedad quitada de la web")));
   await page.getByRole("button", { name: `Opciones de ${title}` }).click();
   await page.getByRole("menuitem", { name: "Eliminar" }).click();
   await shot("19-eliminar-novedad");
-  await page.getByRole("alertdialog").getByRole("button", { name: "Eliminar" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Eliminar novedad" }).click();
   await check("Aviso «Novedad eliminada»", () => seen(toast("Novedad eliminada")));
 
   const videoTitle = `${PREFIX} Video de prueba`;
@@ -340,8 +340,8 @@ test("18–19 · novedades: feriado con foto (publicar, ocultar, eliminar) y una
   await form.getByLabel("Título").fill(videoTitle);
   await form.getByLabel("Descripción").fill("Probando el video.");
   await shot("19-novedad-video");
-  await form.getByRole("button", { name: "Guardar borrador" }).click();
-  await check("Video: aviso «Borrador guardado»", () => seen(toast("Borrador guardado"), 20000));
+  await form.getByRole("button", { name: "Guardar sin publicar" }).click();
+  await check("Video: aviso «Guardada sin publicar»", () => seen(toast("Guardada sin publicar"), 20000));
   await check("Video: quedó guardada", async () =>
     (await select<{ id: string }>("news_posts", `select=id&title=eq.${encodeURIComponent(videoTitle)}`)).length === 1,
   );
@@ -371,10 +371,13 @@ test("21 · errores comunes: foto pesada, archivo que no es foto, sin nombre", a
     mimeType: "image/jpeg",
     buffer: Buffer.alloc(9 * 1024 * 1024, 1),
   });
-  await check("Foto de 9 MB: «La foto pesa más de 8 MB…»", () => seen(form.getByText(/pesa más de 8 MB/)));
+  // Prompt 20: la foto se achica antes de controlar el peso, así que una de 9 MB se acepta.
+  await check("Foto de 9 MB: se acepta al elegirla (se achica antes de subir)", async () =>
+    (await form.getByText(/pesa más de 8 MB/).count()) === 0,
+  );
   await shot("21-foto-pesada");
   await form.getByLabel("Foto del producto").setInputFiles("tests/fixtures/no-es-imagen.txt");
-  await check("Archivo .txt: «Esa imagen no sirve…»", () => seen(form.getByText(/Esa imagen no sirve/)));
+  await check("Archivo .txt: «Ese archivo no es una foto…»", () => seen(form.getByText(/Ese archivo no es una foto/)));
   await shot("21-no-es-foto");
   await form.getByRole("button", { name: "Crear producto" }).click();
   await check("Sin nombre: «Poné el nombre del producto.»", () => seen(form.getByText("Poné el nombre del producto.")));

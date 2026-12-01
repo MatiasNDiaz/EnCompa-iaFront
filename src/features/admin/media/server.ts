@@ -5,6 +5,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   isImageType,
   MAX_IMAGE_BYTES,
+  NOT_A_PHOTO,
   UPLOAD_PATH,
   type ImageFolder,
 } from "@/lib/storage/image-rules";
@@ -25,7 +26,7 @@ export async function verifyUploadedImage(
   folder: ImageFolder,
 ): Promise<string | null> {
   if (!UPLOAD_PATH.test(path) || !path.startsWith(`${folder}/`)) {
-    return "La foto no es válida. Volvé a subirla.";
+    return "No pudimos leer la foto. Volvé a elegirla.";
   }
 
   const name = path.slice(folder.length + 1);
@@ -41,7 +42,7 @@ export async function verifyUploadedImage(
     await removeImages(supabase, [path]);
     return size > MAX_IMAGE_BYTES
       ? "La foto pesa más de 8 MB. Probá con una más liviana."
-      : "Esa imagen no sirve: subí una foto JPG, PNG, WebP o AVIF.";
+      : NOT_A_PHOTO;
   }
   return null;
 }
@@ -51,7 +52,7 @@ export async function verifyUploadedImage(
  * tipo MP4/WebM y hasta 50 MiB. Si no cumple, lo borra.
  */
 export async function verifyUploadedVideo(supabase: Client, path: string): Promise<string | null> {
-  if (!VIDEO_UPLOAD_PATH.test(path)) return "El video no es válido. Volvé a subirlo.";
+  if (!VIDEO_UPLOAD_PATH.test(path)) return "No pudimos leer el video. Volvé a elegirlo.";
 
   const name = path.slice("news/".length);
   const { data, error } = await supabase.storage

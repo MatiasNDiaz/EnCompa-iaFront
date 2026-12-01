@@ -12,6 +12,7 @@ import { notifySiteUpdate } from "@/lib/live/notify";
 import type { ImageChange } from "@/lib/storage/image-rules";
 
 import { momentSchema, PUBLISH_NEEDS, specialSchema, type SpecialInput } from "./schemas";
+import { ADMIN_COPY } from "@/features/admin/copy";
 
 /**
  * Server Actions del plato del día. Igual que la carta: requireAdmin() + mismo schema
@@ -19,8 +20,8 @@ import { momentSchema, PUBLISH_NEEDS, specialSchema, type SpecialInput } from ".
  * Después de escribir se invalida el tag `specials` (home, nav y filtro "Platos del día" de la carta).
  */
 
-const SESSION_ERROR = { ok: false, error: "Tu sesión terminó. Volvé a ingresar." } as const;
-const NOT_FOUND = { ok: false, error: "No encontramos ese espacio. Recargá la página." } as const;
+const SESSION_ERROR = { ok: false, error: ADMIN_COPY.sessionExpired } as const;
+const NOT_FOUND = { ok: false, error: "No encontramos ese plato. Recargá la página." } as const;
 
 async function admin() {
   // Sesión vencida → login con aviso, y de vuelta a esta sección (fuera del try).
@@ -40,9 +41,9 @@ function friendly(error: PostgrestError, fallback: string): string {
       // CHECK daily_specials_publishable u otro dato fuera de rango.
       return /publishable/.test(error.message)
         ? PUBLISH_NEEDS
-        : "Algún dato no es válido. Revisá el formulario.";
+        : ADMIN_COPY.fixOne;
     case "42501":
-      return "No tenés permiso para hacer esto.";
+      return ADMIN_COPY.noPermission;
     default:
       console.error("[plato del día]", error.code, error.message);
       return fallback;
@@ -57,7 +58,7 @@ async function published(supabase: Supabase) {
 }
 
 const firstIssue = (error: { issues: { message: string }[] }) =>
-  error.issues[0]?.message ?? "Revisá los datos.";
+  error.issues[0]?.message ?? ADMIN_COPY.fixMany;
 
 /**
  * Guarda un espacio. `publish` es cómo queda: true = se ve en la web, false = no.
@@ -79,7 +80,7 @@ export async function saveSpecial(
   };
 
   const parsedMoment = momentSchema.safeParse(moment);
-  if (!parsedMoment.success) return fail("Momento no válido.");
+  if (!parsedMoment.success) return fail("No encontramos ese momento del día. Recargá la página.");
   const parsed = specialSchema.safeParse(input);
   if (!parsed.success) return fail(firstIssue(parsed.error));
   const data = parsed.data;
@@ -133,7 +134,7 @@ export async function setSpecialPublished(
   const supabase = await admin();
   if (!supabase) return SESSION_ERROR;
   const parsedMoment = momentSchema.safeParse(moment);
-  if (!parsedMoment.success) return { ok: false, error: "Momento no válido." };
+  if (!parsedMoment.success) return { ok: false, error: "No encontramos ese momento del día. Recargá la página." };
 
   if (publish) {
     const { data } = await supabase
@@ -163,7 +164,7 @@ export async function clearSpecial(moment: DayMoment): Promise<ActionResult> {
   const supabase = await admin();
   if (!supabase) return SESSION_ERROR;
   const parsedMoment = momentSchema.safeParse(moment);
-  if (!parsedMoment.success) return { ok: false, error: "Momento no válido." };
+  if (!parsedMoment.success) return { ok: false, error: "No encontramos ese momento del día. Recargá la página." };
 
   const { data: previous } = await supabase
     .from("daily_specials")
@@ -187,7 +188,7 @@ export async function clearSpecial(moment: DayMoment): Promise<ActionResult> {
     .select("moment")
     .single();
   if (error)
-    return { ok: false, error: friendly(error, "No pudimos vaciar el espacio. Probá de nuevo.") };
+    return { ok: false, error: friendly(error, "No pudimos vaciar el plato. Probá de nuevo.") };
 
   await removeImages(supabase, [previous.image_path]);
   await published(supabase);

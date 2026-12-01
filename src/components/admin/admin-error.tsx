@@ -49,7 +49,7 @@ export function AdminError({
         </Link>
       </div>
       {error.digest && (
-        <p className="text-xs text-muted-foreground">Código del error: {error.digest}</p>
+        <p className="text-xs text-muted-foreground">Si avisás del problema, pasá este código: {error.digest}</p>
       )}
     </section>
   );

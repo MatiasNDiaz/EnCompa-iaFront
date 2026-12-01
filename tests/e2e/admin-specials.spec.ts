@@ -252,8 +252,8 @@ test("quitar de la web: desaparecen la sección y el filtro de la carta; vaciar 
   await page.goto("/admin/plato-del-dia");
   await card("morning").getByRole("button", { name: "Vaciar" }).click();
   const confirm = page.getByRole("alertdialog", { name: "¿Vaciar el plato de mañana?" });
-  await confirm.getByRole("button", { name: "Vaciar" }).click();
-  await expect(toast("Espacio vacío")).toBeVisible();
+  await confirm.getByRole("button", { name: "Vaciar plato" }).click();
+  await expect(toast("Plato vaciado")).toBeVisible();
   await expect(card("morning").getByRole("button", { name: "Cargar plato" })).toBeVisible();
   expect(await storageHas(morning.image_path!)).toBe(false);
 });

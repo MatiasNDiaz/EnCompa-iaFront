@@ -122,7 +122,7 @@ test("con imagen: vista previa, publicar y verla completa en su tarjeta; aparece
   await expect(previews.first().getByText("¡Te esperamos!", { exact: true })).toBeVisible();
   await form.getByRole("button", { name: "Datos" }).click();
 
-  await form.getByRole("button", { name: "Publicar" }).click();
+  await form.getByRole("button", { name: "Publicar", exact: true }).click();
   await expect(form).toBeHidden();
   await expect(page.getByRole("region", { name: "Notifications" })).toContainText(
     "Novedad publicada",
@@ -174,13 +174,13 @@ test("con video: pide portada, se guarda como borrador (no se ve) y se publica d
     .fill("Aprendé a preparar tres clásicos con nuestro bartender.");
 
   // Sin portada no se puede guardar.
-  await form.getByRole("button", { name: "Guardar borrador" }).click();
+  await form.getByRole("button", { name: "Guardar sin publicar" }).click();
   await expect(form.getByRole("alert")).toHaveText(POSTER_NEEDED);
 
   await form.locator('input[type="file"][accept*="image"]').setInputFiles(PHOTO);
-  await form.getByRole("button", { name: "Guardar borrador" }).click();
+  await form.getByRole("button", { name: "Guardar sin publicar" }).click();
   await expect(form).toBeHidden();
-  await expect(row(titles.video)).toContainText("Borrador");
+  await expect(row(titles.video)).toContainText("Sin publicar");
 
   const [draft] = await rowsFor(titles.video);
   expect(draft.is_published).toBe(false);
@@ -213,15 +213,15 @@ test("ocultar y eliminar (borra los archivos); sin publicadas, la navbar no mues
 
   await page.goto("/admin/novedades");
   await page.getByRole("button", { name: `Opciones de ${titles.image}` }).click();
-  await page.getByRole("menuitem", { name: "Ocultar" }).click();
-  await expect(row(titles.image)).toContainText("Borrador");
+  await page.getByRole("menuitem", { name: "Quitar de la web" }).click();
+  await expect(row(titles.image)).toContainText("Sin publicar");
   await eventually(() => publicCount(titles.image)).toBe(0);
 
   await page.goto("/admin/novedades");
   for (const title of [titles.image, titles.video]) {
     await page.getByRole("button", { name: `Opciones de ${title}` }).click();
     await page.getByRole("menuitem", { name: "Eliminar" }).click();
-    await page.getByRole("alertdialog").getByRole("button", { name: "Eliminar" }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Eliminar novedad" }).click();
     await expect(row(title)).toHaveCount(0);
   }
 

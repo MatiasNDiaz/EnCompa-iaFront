@@ -39,8 +39,8 @@ const NewsForm = dynamic(() => loadNewsForm().then((m) => m.NewsForm), {
 });
 
 /**
- * Novedades del panel: lista con miniatura, título, fecha y estado (Publicada / Borrador),
- * menú ⋯ (Editar · Publicar u Ocultar · Ver en la web · Eliminar) y "Nueva novedad".
+ * Novedades del panel: lista con miniatura, título, fecha y estado (Publicada / Sin publicar),
+ * menú ⋯ (Editar · Publicar o Quitar de la web · Ver en la web · Eliminar) y "Nueva novedad".
  */
 export function NewsBoard({ posts }: { posts: AdminNewsPost[] }) {
   const confirm = useConfirm();
@@ -110,7 +110,7 @@ export function NewsBoard({ posts }: { posts: AdminNewsPost[] }) {
         open={open}
         onOpenChange={(next) => (next ? setOpen(true) : void requestClose())}
         title={editing?.post ? "Editar novedad" : "Nueva novedad"}
-        description="Foto o video, título, descripción y un mensaje final. Solo se ven las publicadas."
+        description="Foto o video, título y descripción son obligatorios. Se ve en la web cuando tocás «Publicar»."
       >
         {editing && (
           <NewsForm
@@ -140,11 +140,11 @@ function NewsRow({ post, onEdit }: { post: AdminNewsPost; onEdit: () => void }) 
       setPublished(publish);
       const result = await setNewsPublished(post.id, publish);
       if (!result.ok)
-        toast.error(publish ? "No se pudo publicar" : "No se pudo ocultar", result.error);
+        toast.error(publish ? "No se pudo publicar" : "No se pudo quitar de la web", result.error);
       else
         toast.success(
-          publish ? "Novedad publicada" : "Novedad ocultada",
-          publish ? "Ya se ve en la web." : "Ya no se ve en la web. Queda guardada como borrador.",
+          publish ? "Novedad publicada" : "Novedad quitada de la web",
+          publish ? "Ya se ve en la web." : "Ya no se ve en la web. Queda guardada sin publicar.",
         );
     });
 
@@ -152,7 +152,7 @@ function NewsRow({ post, onEdit }: { post: AdminNewsPost; onEdit: () => void }) 
     const ok = await confirm({
       title: `¿Eliminar «${post.title}»?`,
       description: `Se borra junto con ${post.mediaType === "video" ? "el video y su portada" : "su foto"}. No se puede deshacer.`,
-      confirmLabel: "Eliminar",
+      confirmLabel: "Eliminar novedad",
       cancelLabel: "Cancelar",
       tone: "danger",
     });
@@ -202,7 +202,7 @@ function NewsRow({ post, onEdit }: { post: AdminNewsPost; onEdit: () => void }) 
             aria-hidden
             className={cn("size-1.5 rounded-full", published ? "bg-cream" : "bg-caramel")}
           />
-          {published ? "Publicada" : "Borrador"}
+          {published ? "Publicada" : "Sin publicar"}
         </span>
         <h2 className="mt-1.5 truncate font-serif text-[1.4rem] leading-tight sm:text-[1.6rem]">
           {post.title}
@@ -231,7 +231,7 @@ function NewsRow({ post, onEdit }: { post: AdminNewsPost; onEdit: () => void }) 
           <MenuItem onClick={togglePublished}>
             {published ? (
               <>
-                <EyeOff aria-hidden /> Ocultar
+                <EyeOff aria-hidden /> Quitar de la web
               </>
             ) : (
               <>

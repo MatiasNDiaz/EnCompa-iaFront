@@ -13,7 +13,7 @@ export default async function AdminSpecialsPage() {
       <AdminPageHeader
         eyebrow="Plato del día"
         title="Plato del día"
-        description="Un plato recomendado para cada momento del día. En la web se ven en la carta, en «Platos del día». Solo se ven los publicados."
+        description="Un plato recomendado para cada momento del día. En la web se ven en la carta, en «Platos del día». Solo se ven los publicados. Cargá la foto y el título, y tocá «Publicar»."
       />
       <SpecialsBoard specials={specials} />
     </>

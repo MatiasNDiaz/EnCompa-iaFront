@@ -173,7 +173,7 @@ Rutas relativas a `src/`. Los textos con `${…}` mantienen su parte variable.
 | I6 | `app/admin/(protected)/layout.tsx:27` | Acceso denegado | Esta cuenta no puede usar el panel | 2, 7 |
 | I7 | `app/admin/(protected)/layout.tsx:29` | Tu cuenta no tiene permisos para administrar este sitio. | Cerrá sesión y volvé a ingresar con la cuenta del panel. | 7 |
 | I8 | `components/admin/admin-error.tsx:52` | Código del error: | Si avisás del problema, pasá este código: | 2, 7 |
-| I9 | `features/auth/actions.ts:56` | Revisá los datos. | Revisá el email y la contraseña. | 7 |
+| I9 | `features/auth/actions.ts:56` | Revisá los datos. | Hay datos para corregir. Están marcados en rojo. *(Corregido al aplicar: este mensaje es del cambio de contraseña, no del ingreso.)* | 7 |
 | I10 | `features/auth/actions.ts:67` | No pudimos verificar tu cuenta. | No pudimos comprobar tu cuenta. Volvé a ingresar. | 7 |
 | I11 | varias (6 acciones) | Tu sesión terminó. Volvé a ingresar. | *mismo texto*, en un solo archivo `features/admin/copy.ts` | 3 (centralizar) |
 | I12 | `features/admin/menu/actions.ts:54` · `news/actions.ts:56` · `specials/actions.ts:43` | Algún dato no es válido. Revisá el formulario. | Hay un dato para corregir. Está marcado en rojo. | 2, 7 |
@@ -313,6 +313,29 @@ no figura en estas tablas **ya cumple** los criterios (marcado ✓ en el Anexo).
 - **Hoy no lo puedo verificar.**
 
 ---
+
+## Etapa 2 · Aplicado (01/12/2026, con el OK de Mati)
+
+- **Textos:** los 77 cambios de la sección 5. Los repetidos quedaron en
+  `src/features/admin/copy.ts` (sesión vencida, permisos, «datos para corregir»). El texto de
+  «no es una foto» quedó en `lib/storage/image-rules.ts` (`NOT_A_PHOTO`), que usan el navegador y
+  el servidor.
+- **Además, por coherencia con el glosario:** el formulario para editar una subsección se titula
+  «Editar subsección».
+- **Decisión A (fotos por defecto):**
+  - `scripts/seed-product-photos.mjs` carga las 3 fotos reales como foto propia de cada producto.
+    Nunca pisa una foto cargada desde el panel. Corrido en local dos veces: 3 cargadas, después 0.
+  - El panel ya no muestra fotos de respaldo: muestra la misma foto que la web, o ninguna.
+  - Se sacó `LOCAL_PRODUCT_PHOTOS`.
+- **Decisión B (ordenar productos):** queda para otro prompt. El manual (Etapa 3) dice que se ven en
+  el orden en que se cargaron.
+- **Decisión C (fotos pesadas):**
+  - Al elegirla: solo se controla que sea una foto y que no pase de 40 MB (tope para que el
+    navegador no se trabe).
+  - Antes de subirla: se achica y recién ahí se controlan los 8 MB.
+  - El servidor controla lo mismo que antes.
+- **Decisión D (video de iPhone):** lo prueban Mati y los dueños.
+- **Contacto para el manual:** WhatsApp de Mati (va en la Etapa 3).
 
 ## 7. Lo que sigue (Etapas 2 y 3, con tu OK)
 

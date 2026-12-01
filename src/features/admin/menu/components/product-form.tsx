@@ -124,15 +124,8 @@ export function ProductForm({
         <FormErrorSummary errors={errors} submitCount={formState.submitCount} />
         <ImageField
           label="Foto del producto"
-          hint="Una foto horizontal se ve mejor (la tarjeta es 4:3)."
+          hint="Opcional. Va arriba de la tarjeta del producto en la carta. Una foto horizontal queda mejor."
           currentUrl={product?.thumbUrl ?? null}
-          currentNote={
-            product && !hasOwnPhoto && product.thumbUrl
-              ? product.thumbIsIllustrative
-                ? "Imagen ilustrativa (todavía sin foto propia)"
-                : "Foto por defecto"
-              : null
-          }
           removable={hasOwnPhoto}
           value={image}
           onChange={setImage}
@@ -196,7 +189,7 @@ export function ProductForm({
         <FormField
           id={ids.description}
           label="Descripción"
-          hint="Una o dos frases que lo presenten."
+          hint="Opcional. Una o dos frases que lo presenten."
           error={errors.description?.message}
         >
           <Textarea
@@ -211,7 +204,7 @@ export function ProductForm({
         <FormField
           id={ids.ingredients}
           label="Ingredientes"
-          hint="Separalos con comas. Es opcional."
+          hint="Opcional. Separalos con comas, por ejemplo «pan de masa madre, palta, huevo»."
           error={errors.ingredients?.message}
         >
           <Textarea
@@ -226,7 +219,7 @@ export function ProductForm({
         <div className="flex flex-col gap-3">
           <SwitchRow
             title="De la casa"
-            description="Lo destaca con la etiqueta «De la casa»."
+            description="Le suma la etiqueta «De la casa» en la carta, para destacar algo propio del bar."
             control={
               <Controller
                 control={control}

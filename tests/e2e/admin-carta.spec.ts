@@ -54,9 +54,9 @@ test("crear la sección «Tragos suizos» con banner y texto, y verla en la cart
   const form = page.getByRole("dialog", { name: "Nueva sección" });
   await expect(form).toBeVisible();
 
-  await form.getByLabel("Foto del banner").setInputFiles(PHOTO);
+  await form.getByLabel("Foto de la sección").setInputFiles(PHOTO);
   await expect(form.getByText("Foto nueva: se sube al guardar")).toBeVisible();
-  await form.getByLabel("Título", { exact: true }).fill(sectionName);
+  await form.getByLabel("Nombre de la sección", { exact: true }).fill(sectionName);
   await form.getByLabel("Texto breve").fill("Clásicos de los Alpes, servidos acá");
   await form.getByText("Tarde / Noche", { exact: true }).click();
   // Vista previa en vivo con el mismo banner de la web.
@@ -189,7 +189,7 @@ test("producto: crear, editar, precio rápido, mover, sin stock hoy y eliminar (
   await productAction(renamed, "Eliminar");
   const confirm = page.getByRole("alertdialog", { name: `¿Eliminar «${renamed}»?` });
   await expect(confirm).toBeVisible();
-  await confirm.getByRole("button", { name: "Eliminar" }).click();
+  await confirm.getByRole("button", { name: "Eliminar producto" }).click();
   await expect(toast("Producto eliminado")).toBeVisible();
 
   expect(await select("products", `select=id&id=eq.${created.id}`)).toHaveLength(0);
@@ -211,7 +211,7 @@ test("subsección: sin foto, con vista previa del encabezado, y se ve dentro de 
   await expect(form).toBeVisible();
 
   // Una subsección no lleva foto (en la web no tiene banner).
-  await expect(form.getByLabel("Foto del banner")).toHaveCount(0);
+  await expect(form.getByLabel("Foto de la sección")).toHaveCount(0);
   await expect(form.getByText("Así se ve dentro de «Pastelería»")).toBeVisible();
 
   await form.getByLabel("Nombre de la subsección").fill(subName);
@@ -248,7 +248,7 @@ test("eliminar una sección con productos se bloquea con un mensaje claro", asyn
   await page.goto("/admin/carta");
   await page.getByRole("button", { name: "Opciones de la sección Cafetería" }).click();
   await page.getByRole("menuitem", { name: "Eliminar sección" }).click();
-  await expect(toast(/Movelos o eliminalos primero/)).toBeVisible();
+  await expect(toast(/Primero pasalos a otra sección o eliminalos/)).toBeVisible();
   expect(await select("categories", "select=id&slug=eq.cafeteria")).toHaveLength(1);
 });
 
@@ -264,7 +264,7 @@ test("acceso rápido «Nuevo producto», validación de la foto y aviso de cambi
 
   // Un archivo que no es imagen se rechaza antes de subir.
   await form.getByLabel("Foto del producto").setInputFiles(NOT_AN_IMAGE);
-  await expect(form.getByRole("alert")).toContainText("Esa imagen no sirve");
+  await expect(form.getByRole("alert")).toContainText("Ese archivo no es una foto");
 
   // Validación del formulario.
   await form.getByRole("button", { name: "Crear producto" }).click();
@@ -293,9 +293,9 @@ test("buscador y filtros de la carta", async () => {
   await expect(page.getByText("Cortado", { exact: true })).toBeVisible();
 
   await page.getByRole("searchbox", { name: "Buscar en la carta" }).fill("");
-  await page.getByRole("button", { name: "Sin foto propia" }).click();
+  await page.getByRole("button", { name: "Sin foto" }).click();
   await expect(page).toHaveURL(/filtro=sin-foto/);
-  await expect(page.getByRole("button", { name: "Sin foto propia" })).toHaveAttribute(
+  await expect(page.getByRole("button", { name: "Sin foto" })).toHaveAttribute(
     "aria-pressed",
     "true",
   );

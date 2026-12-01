@@ -14,6 +14,7 @@ import {
   type LoginInput,
   type PasswordChangeInput,
 } from "./schemas";
+import { ADMIN_COPY } from "@/features/admin/copy";
 
 export type LoginResult = { error: string } | undefined;
 
@@ -53,7 +54,7 @@ export type ActionResult = { ok: true } | { ok: false; error: string };
 export async function changePasswordAction(input: PasswordChangeInput): Promise<ActionResult> {
   const parsed = passwordChangeSchema.safeParse(input);
   if (!parsed.success) {
-    return { ok: false, error: parsed.error.issues[0]?.message ?? "Revisá los datos." };
+    return { ok: false, error: parsed.error.issues[0]?.message ?? ADMIN_COPY.fixMany };
   }
 
   // Sesión vencida → login con aviso, y de vuelta a Mi cuenta (fuera del try).
@@ -62,9 +63,9 @@ export async function changePasswordAction(input: PasswordChangeInput): Promise<
   try {
     session = await requireAdmin();
   } catch {
-    return { ok: false, error: "Tu sesión terminó. Volvé a ingresar." };
+    return { ok: false, error: ADMIN_COPY.sessionExpired };
   }
-  if (!session.email) return { ok: false, error: "No pudimos verificar tu cuenta." };
+  if (!session.email) return { ok: false, error: "No pudimos comprobar tu cuenta. Volvé a ingresar." };
 
   const verifier = createSupabaseClient(supabaseEnv.url, supabaseEnv.publishableKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },

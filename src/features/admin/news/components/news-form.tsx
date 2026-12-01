@@ -162,7 +162,7 @@ export function NewsForm({
           );
         } else {
           toast.success(
-            post?.isPublished ? "Novedad ocultada" : "Borrador guardado",
+            post?.isPublished ? "Novedad quitada de la web" : "Guardada sin publicar",
             "No se ve en la web hasta que la publiques.",
           );
         }
@@ -389,8 +389,8 @@ export function NewsForm({
             {pending === "draft"
               ? (uploadLabel ?? "Guardando…")
               : post?.isPublished
-                ? "Ocultar de la web"
-                : "Guardar borrador"}
+                ? "Quitar de la web"
+                : "Guardar sin publicar"}
           </Button>
           <Button
             type="button"

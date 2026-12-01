@@ -23,7 +23,7 @@ export function videoProblem(file: { type: string; size: number }): string | nul
   if (!isVideoType(file.type)) return "Ese video no sirve: subí un video MP4 o WebM.";
   if (file.size > MAX_VIDEO_BYTES)
     return "El video pesa más de 50 MB. Probá con uno más corto o más liviano.";
-  if (file.size === 0) return "El archivo está vacío.";
+  if (file.size === 0) return "Ese video está vacío o dañado. Elegí otro.";
   return null;
 }
 

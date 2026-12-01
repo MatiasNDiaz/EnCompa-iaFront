@@ -56,7 +56,7 @@ async function editBanner(file: string | null) {
   await openSection();
   await admin.getByRole("button", { name: "Editar sección" }).click();
   const form = admin.getByRole("dialog", { name: "Editar sección" });
-  if (file) await form.getByLabel("Foto del banner").setInputFiles(file);
+  if (file) await form.getByLabel("Foto de la sección").setInputFiles(file);
   else await form.getByRole("button", { name: "Quitar" }).click();
   await form.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(toast("Sección guardada")).toBeVisible();
@@ -96,7 +96,7 @@ test.beforeAll(async ({ browser }, testInfo) => {
   await admin.goto("/admin/carta");
   await admin.getByRole("button", { name: "Nueva sección" }).click();
   const form = admin.getByRole("dialog", { name: "Nueva sección" });
-  await form.getByLabel("Título", { exact: true }).fill(sectionName);
+  await form.getByLabel("Nombre de la sección", { exact: true }).fill(sectionName);
   await form.getByRole("button", { name: "Crear sección" }).click();
   await expect(toast("Sección creada")).toBeVisible();
   await openSection();

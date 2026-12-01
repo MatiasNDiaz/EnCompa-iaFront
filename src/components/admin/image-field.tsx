@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState, type DragEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { ImageFieldValue } from "@/features/admin/media/upload";
-import { IMAGE_ACCEPT, imageProblem } from "@/lib/storage/image-rules";
+import { IMAGE_ACCEPT, pickedImageProblem } from "@/lib/storage/image-rules";
 import { cn } from "@/lib/utils";
 
 /**
@@ -51,7 +51,8 @@ export function ImageField({
 
   const pick = (file: File | undefined) => {
     if (!file) return;
-    const problem = imageProblem(file);
+    // El peso final (8 MB) se controla al subir, después de achicarla.
+    const problem = pickedImageProblem(file);
     if (problem) {
       setError(problem);
       return;
@@ -97,7 +98,9 @@ export function ImageField({
           >
             <ImagePlus aria-hidden strokeWidth={1.4} className="size-9 text-olive" />
             <span className="font-medium text-foreground">Subí una foto</span>
-            <span className="text-sm">Tocá acá o arrastrala. JPG, PNG, WebP o AVIF, hasta 8 MB.</span>
+            <span className="text-sm">
+              Tocá acá para elegir una foto (hasta 8 MB). En la compu también podés arrastrarla.
+            </span>
           </button>
         )}
         {shown && value.kind === "keep" && currentNote && (

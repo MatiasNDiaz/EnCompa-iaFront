@@ -225,7 +225,9 @@ export function MenuEditorProvider({ menu, children }: { menu: AdminMenu; childr
     product: sheet?.type === "product" && sheet.product ? "Editar producto" : "Nuevo producto",
     section:
       sheet?.type === "section" && sheet.section
-        ? "Editar sección"
+        ? sheet.section.parentId
+          ? "Editar subsección"
+          : "Editar sección"
         : sheet?.type === "section" && sheet.parentId
           ? "Nueva subsección"
           : "Nueva sección",

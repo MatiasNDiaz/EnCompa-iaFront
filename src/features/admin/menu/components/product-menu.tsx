@@ -51,7 +51,7 @@ export function ProductMenu({ product, className }: { product: AdminProduct; cla
   ) => {
     const result = await action();
     if (result.ok) toast.success(...success);
-    else toast.error("No se pudo completar", result.error);
+    else toast.error("No se pudo hacer el cambio", result.error);
   };
 
   /** Un toque: el cambio se ve al instante; si el servidor falla, vuelve y avisa. */
@@ -73,7 +73,7 @@ export function ProductMenu({ product, className }: { product: AdminProduct; cla
       description: product.imagePath
         ? "Se borra de la carta junto con su foto. No se puede deshacer."
         : "Se borra de la carta. No se puede deshacer.",
-      confirmLabel: "Eliminar",
+      confirmLabel: "Eliminar producto",
       tone: "danger",
     });
     if (ok)

@@ -13,7 +13,7 @@ export default async function AdminNewsPage() {
       <AdminPageHeader
         eyebrow="Novedades"
         title="Novedades"
-        description="Eventos, promociones y propuestas especiales. Se ven en «Novedades», en el menú de la web, de la más reciente a la más vieja. Solo se ven las publicadas."
+        description="Eventos, promociones y propuestas especiales. Se ven en «Novedades», en el menú de la web, de la más reciente a la más vieja. Solo se ven las publicadas. Para avisar un feriado o un día con otro horario, también publicá una novedad."
       />
       <NewsBoard posts={posts} />
     </>

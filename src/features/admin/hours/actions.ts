@@ -10,6 +10,7 @@ import { CACHE_TAGS } from "@/lib/cache/tags";
 import { notifySiteUpdate } from "@/lib/live/notify";
 
 import { validateWeek, weekSchema, weekToStored, type WeekDayValues } from "./schemas";
+import { ADMIN_COPY } from "@/features/admin/copy";
 
 /**
  * Server Actions de horarios. Igual que el resto del panel: requireAdmin() + las mismas
@@ -18,8 +19,8 @@ import { validateWeek, weekSchema, weekToStored, type WeekDayValues } from "./sc
  * actualizan en el momento. (Los días especiales se sacaron en el Prompt 19.)
  */
 
-const SESSION_ERROR = { ok: false, error: "Tu sesión terminó. Volvé a ingresar." } as const;
-const INVALID = { ok: false, error: "Hay horarios para revisar en el formulario." } as const;
+const SESSION_ERROR = { ok: false, error: ADMIN_COPY.sessionExpired } as const;
+const INVALID = { ok: false, error: "Hay horarios para corregir. Están marcados en rojo." } as const;
 
 async function admin() {
   // Sesión vencida → login con aviso, y de vuelta a esta sección (fuera del try).
@@ -36,9 +37,9 @@ type Supabase = NonNullable<Awaited<ReturnType<typeof admin>>>;
 function friendly(error: PostgrestError, fallback: string): string {
   switch (error.code) {
     case "23514":
-      return "Algún horario no es válido. Revisá el formulario.";
+      return "Hay horarios para corregir. Están marcados en rojo.";
     case "42501":
-      return "No tenés permiso para hacer esto.";
+      return ADMIN_COPY.noPermission;
     default:
       console.error("[horarios]", error.code, error.message);
       return fallback;

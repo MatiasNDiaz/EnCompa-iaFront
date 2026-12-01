@@ -6,7 +6,6 @@
  *   "Render del proyecto" (CLAUDE.md §8.4).
  * Las fotos cargadas desde el CMS tienen prioridad sobre todas estas.
  */
-import type { StaticImageData } from "next/image";
 
 import platoAvocadoToast from "../../../public/images/local/plato-avocado-toast.webp";
 import platoEnsalada2 from "../../../public/images/local/plato-ensalada-2.webp";
@@ -36,12 +35,8 @@ export const LOCAL_RENDERS = {
 
 export const RENDER_CAPTION = "Render del proyecto";
 
-/** Fotos reales por producto (slug). Prioridad: CMS → esta → foto de banco CC0. */
-export const LOCAL_PRODUCT_PHOTOS: Record<string, StaticImageData> = {
-  "avocado-toast": platoAvocadoToast,
-  "huevos-benedictinos": platoHuevosBenedictinos,
-  "french-toast": platoTostadaFrutosRojos,
-};
+// Las fotos de producto (Avocado toast, Huevos benedictinos, French toast) se cargaron en la
+// base como foto propia: scripts/seed-product-photos.mjs (Prompt 20).
 
 // Los banners de la carta (incluidas las fotos reales de Desayunos y Almuerzos) ya no
 // salen de acá: están en la base (categories.image_path) y en Storage. Ver

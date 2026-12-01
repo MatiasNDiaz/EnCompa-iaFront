@@ -24,7 +24,7 @@ export const sectionSchema = z.object({
   // En el <select>, "" = sección principal (sin padre).
   parentId: z.preprocess(
     (value) => (value === "" ? null : value),
-    z.uuid({ error: "Elegí una sección válida." }).nullable(),
+    z.uuid({ error: "Elegí una sección de la lista." }).nullable(),
   ),
   isActive: z.boolean(),
 });
@@ -39,7 +39,7 @@ export const priceField = z
     error: "Escribí el precio solo con números (por ejemplo 8500).",
   })
   .refine((value) => value === null || value >= 0, { error: "El precio no puede ser negativo." })
-  .refine((value) => value === null || value < 100_000_000, { error: "El precio es demasiado alto." });
+  .refine((value) => value === null || value < 100_000_000, { error: "Revisá el precio: es demasiado alto." });
 
 export const productSchema = z.object({
   categoryId: z.uuid({ error: "Elegí una sección." }),

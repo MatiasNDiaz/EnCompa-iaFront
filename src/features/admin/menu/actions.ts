@@ -19,6 +19,7 @@ import {
   type SectionInput,
 } from "./schemas";
 import type { ActionResult } from "./types";
+import { ADMIN_COPY } from "@/features/admin/copy";
 
 /**
  * Server Actions de la carta. Cada una:
@@ -29,8 +30,8 @@ import type { ActionResult } from "./types";
  * Mostrar u ocultar botones en la UI no es seguridad: la barrera real es esto + la RLS.
  */
 
-const SESSION_ERROR = { ok: false, error: "Tu sesión terminó. Volvé a ingresar." } as const;
-const HAS_CHILDREN = "Esta sección tiene productos o subsecciones. Movelos o eliminalos primero.";
+const SESSION_ERROR = { ok: false, error: ADMIN_COPY.sessionExpired } as const;
+const HAS_CHILDREN = "Esta sección tiene productos o subsecciones. Primero pasalos a otra sección o eliminalos.";
 
 async function admin() {
   // Sesión vencida → login con aviso, y de vuelta a esta sección (fuera del try).
@@ -49,11 +50,11 @@ function friendly(error: PostgrestError, fallback: string): string {
     case "23503":
       return HAS_CHILDREN;
     case "23505":
-      return "Ya existe algo con ese nombre. Probá con otro.";
+      return "Ya hay una sección o un producto con ese nombre. Cambiale algo al nombre.";
     case "23514":
-      return "Algún dato no es válido. Revisá el formulario.";
+      return ADMIN_COPY.fixOne;
     case "42501":
-      return "No tenés permiso para hacer esto.";
+      return ADMIN_COPY.noPermission;
     default:
       console.error("[carta]", error.code, error.message);
       return fallback;
@@ -68,7 +69,7 @@ async function published(supabase: Supabase) {
 }
 
 const firstIssue = (error: { issues: { message: string }[] }) =>
-  error.issues[0]?.message ?? "Revisá los datos.";
+  error.issues[0]?.message ?? ADMIN_COPY.fixMany;
 
 async function freeSlug(supabase: Supabase, table: "categories" | "products", name: string) {
   const base = slugify(name);
@@ -131,7 +132,7 @@ export async function saveSection(
   if (!parsed.success) return { ok: false, error: firstIssue(parsed.error) };
   const data = parsed.data;
   if (id && data.parentId === id)
-    return { ok: false, error: "Una sección no puede estar dentro de sí misma." };
+    return { ok: false, error: "Elegí otra sección: no puede ir dentro de sí misma." };
 
   const resolved = await resolveImage(supabase, image, "categories");
   if ("error" in resolved) return { ok: false, error: resolved.error };
@@ -218,7 +219,7 @@ export async function deleteSection(id: string): Promise<ActionResult> {
     .delete()
     .eq("id", id)
     .select("id");
-  if (error) return { ok: false, error: friendly(error, "No pudimos eliminar la sección.") };
+  if (error) return { ok: false, error: friendly(error, "No pudimos eliminar la sección. Probá de nuevo.") };
   if (deleted.length === 0)
     return { ok: false, error: "No encontramos esa sección. Recargá la página." };
 
@@ -236,7 +237,7 @@ export async function setSectionVisibility(id: string, isActive: boolean): Promi
     .eq("id", id)
     .select("id")
     .single();
-  if (error) return { ok: false, error: friendly(error, "No pudimos cambiar la visibilidad.") };
+  if (error) return { ok: false, error: friendly(error, "No pudimos ocultarlo ni mostrarlo. Probá de nuevo.") };
   await published(supabase);
   return { ok: true, data: undefined };
 }
@@ -245,7 +246,7 @@ export async function reorderSections(ids: string[]): Promise<ActionResult> {
   const supabase = await admin();
   if (!supabase) return SESSION_ERROR;
   const { error } = await supabase.rpc("reorder_categories", { ids });
-  if (error) return { ok: false, error: friendly(error, "No pudimos guardar el orden.") };
+  if (error) return { ok: false, error: friendly(error, "No pudimos guardar el orden. Probá de nuevo.") };
   await published(supabase);
   return { ok: true, data: undefined };
 }
@@ -343,7 +344,7 @@ export async function deleteProduct(id: string): Promise<ActionResult> {
     .eq("id", id)
     .select("image_path")
     .maybeSingle();
-  if (error) return { ok: false, error: friendly(error, "No pudimos eliminar el producto.") };
+  if (error) return { ok: false, error: friendly(error, "No pudimos eliminar el producto. Probá de nuevo.") };
   if (!data) return { ok: false, error: "No encontramos ese producto. Recargá la página." };
 
   // Primero la fila (lo importante), después la foto.
@@ -366,7 +367,7 @@ export async function moveProduct(id: string, categoryId: string): Promise<Actio
     .select("id")
     .single();
   if (error)
-    return { ok: false, error: friendly(error, "No pudimos cambiar el producto de sección.") };
+    return { ok: false, error: friendly(error, "No pudimos cambiar el producto de sección. Probá de nuevo.") };
   await published(supabase);
   return { ok: true, data: undefined };
 }
@@ -382,7 +383,7 @@ export async function setProductStock(id: string, outToday: boolean): Promise<Ac
     .eq("id", id)
     .select("id")
     .single();
-  if (error) return { ok: false, error: friendly(error, "No pudimos cambiar el stock.") };
+  if (error) return { ok: false, error: friendly(error, "No pudimos marcarlo sin stock. Probá de nuevo.") };
   await published(supabase);
   return { ok: true, data: undefined };
 }
@@ -400,7 +401,7 @@ export async function setProductVisibility(
     .eq("id", id)
     .select("id")
     .single();
-  if (error) return { ok: false, error: friendly(error, "No pudimos cambiar la visibilidad.") };
+  if (error) return { ok: false, error: friendly(error, "No pudimos ocultarlo ni mostrarlo. Probá de nuevo.") };
   await published(supabase);
   return { ok: true, data: undefined };
 }
@@ -421,7 +422,7 @@ export async function updateProductPrice(
     .eq("id", id)
     .select("id")
     .single();
-  if (error) return { ok: false, error: friendly(error, "No pudimos guardar el precio.") };
+  if (error) return { ok: false, error: friendly(error, "No pudimos guardar el precio. Probá de nuevo.") };
   await published(supabase);
   return { ok: true, data: { price: parsed.data } };
 }

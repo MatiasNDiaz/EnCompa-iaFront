@@ -58,7 +58,7 @@ export function CartaIndex() {
       <AdminPageHeader
         eyebrow="Carta"
         title="La carta"
-        description="Tocá una sección para ver sus productos. Los cambios se ven en la web al instante."
+        description="Tu carta, como se ve en «Nuestra carta» de la web. Tocá una sección para cambiar sus productos. Con las flechas cambiás el orden de las secciones."
         actions={
           <>
             <Button variant="outline" className="h-12 px-5 text-[0.95rem]" onClick={() => editor.openSection()}>

@@ -75,7 +75,7 @@ export function VideoField({
           >
             <Film aria-hidden strokeWidth={1.4} className="size-9 text-olive" />
             <span className="font-medium text-foreground">Subí un video</span>
-            <span className="text-sm">Tocá acá. MP4 o WebM, hasta 50 MB.</span>
+            <span className="text-sm">Tocá acá para elegir un video MP4 (hasta 50 MB).</span>
           </button>
         )}
         {value.kind === "new" && (

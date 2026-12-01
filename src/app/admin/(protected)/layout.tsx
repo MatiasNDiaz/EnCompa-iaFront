@@ -24,9 +24,9 @@ export default async function ProtectedAdminLayout({ children }: LayoutProps<"/a
     return (
       <main className="flex min-h-dvh items-center justify-center bg-background px-4">
         <div className="max-w-md text-center">
-          <h1 className="mb-3 text-2xl font-semibold">Acceso denegado</h1>
+          <h1 className="mb-3 text-2xl font-semibold">Esta cuenta no puede usar el panel</h1>
           <p className="mb-8 text-muted-foreground">
-            Tu cuenta no tiene permisos para administrar este sitio.
+            Cerrá sesión y volvé a ingresar con la cuenta del panel.
           </p>
           <div className="flex justify-center">
             <LogoutButton />

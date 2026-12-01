@@ -17,6 +17,7 @@ import {
   VIDEO_UPLOAD_PATH,
   videoProblem,
 } from "@/lib/storage/video-rules";
+import { ADMIN_COPY } from "@/features/admin/copy";
 
 const FOLDERS: ImageFolder[] = ["products", "categories", "specials", "news"];
 
@@ -41,13 +42,13 @@ export async function requestImageUpload(input: {
   try {
     ({ supabase } = await requireAdmin());
   } catch {
-    return { ok: false, error: "Tu sesión terminó. Volvé a ingresar." };
+    return { ok: false, error: ADMIN_COPY.sessionExpired };
   }
 
-  if (!FOLDERS.includes(input.folder)) return { ok: false, error: "Carpeta no permitida." };
+  if (!FOLDERS.includes(input.folder)) return { ok: false, error: "No pudimos subir el archivo. Recargá la página y probá de nuevo." };
   const problem = imageProblem(input);
   if (problem || !isImageType(input.type))
-    return { ok: false, error: problem ?? "Foto no válida." };
+    return { ok: false, error: problem ?? "Esa foto no se puede usar. Probá con otra." };
 
   const path = `${input.folder}/${randomUUID()}.${IMAGE_TYPES[input.type]}`;
   const { data, error } = await supabase.storage.from(MEDIA_BUCKET).createSignedUploadUrl(path);
@@ -85,12 +86,12 @@ export async function requestVideoUpload(input: {
   try {
     ({ supabase } = await requireAdmin());
   } catch {
-    return { ok: false, error: "Tu sesión terminó. Volvé a ingresar." };
+    return { ok: false, error: ADMIN_COPY.sessionExpired };
   }
 
   const problem = videoProblem(input);
   if (problem || !isVideoType(input.type))
-    return { ok: false, error: problem ?? "Video no válido." };
+    return { ok: false, error: problem ?? "Ese video no se puede usar. Probá con otro MP4 de hasta 50 MB." };
 
   const path = `news/${randomUUID()}.${VIDEO_TYPES[input.type]}`;
   const { data, error } = await supabase.storage.from(MEDIA_BUCKET).createSignedUploadUrl(path);

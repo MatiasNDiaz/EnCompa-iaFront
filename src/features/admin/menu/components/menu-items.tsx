@@ -71,7 +71,7 @@ export function MomentIcons({
   if (moments.length === 0) return null;
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5">
-      {inherited && <span className="text-xs text-muted-foreground">Hereda:</span>}
+      {inherited && <span className="text-xs text-muted-foreground">Igual que su sección:</span>}
       {moments.map((m) => (
         <span
           key={m}
@@ -170,6 +170,9 @@ export function SectionMenu({
   const root = section.parentId
     ? editor.menu.sections.find((s) => s.id === section.parentId)
     : section;
+  // Glosario (Prompt 20): una subsección se nombra «subsección» en su menú, confirmación y avisos.
+  const noun = section.parentId ? "subsección" : "sección";
+  const Noun = section.parentId ? "Subsección" : "Sección";
 
   const onDelete = async () => {
     if (productCount > 0 || childCount > 0) {
@@ -179,15 +182,16 @@ export function SectionMenu({
       ].filter(Boolean);
       toast.error(
         `No se puede eliminar «${section.name}»`,
-        `Tiene ${parts.join(" y ")}. Movelos o eliminalos primero.`,
+        `Tiene ${parts.join(" y ")}. Primero pasalos a otra sección o eliminalos.`,
       );
       return;
     }
     const ok = await confirm({
       title: `¿Eliminar «${section.name}»?`,
-      description:
-        "La sección está vacía. Se borra junto con la foto del banner. No se puede deshacer.",
-      confirmLabel: "Eliminar",
+      description: section.parentId
+        ? "La subsección está vacía. Se borra y no se puede deshacer."
+        : "La sección está vacía. Se borra junto con su foto. No se puede deshacer.",
+      confirmLabel: `Eliminar ${noun}`,
       tone: "danger",
     });
     if (!ok) return;
@@ -196,7 +200,7 @@ export function SectionMenu({
       toast.error("No se pudo eliminar", result.error);
       return;
     }
-    toast.success("Sección eliminada");
+    toast.success(`${Noun} eliminada`, "Ya no aparece en la web.");
     onDeleted?.();
   };
 
@@ -209,7 +213,7 @@ export function SectionMenu({
       (result) =>
         result.ok
           ? toast.success(
-              hide ? "Sección oculta" : "Sección visible",
+              hide ? `${Noun} oculta` : `${Noun} visible`,
               hide ? "Ya no aparece en la web." : "Ya se ve en la web.",
             )
           : toast.error(hide ? "No se pudo ocultar" : "No se pudo mostrar", result.error),
@@ -230,7 +234,7 @@ export function SectionMenu({
       </MenuTrigger>
       <MenuContent>
         <MenuItem onClick={() => editor.openSection({ section })}>
-          <Pencil aria-hidden /> Editar sección
+          <Pencil aria-hidden /> Editar {noun}
         </MenuItem>
         {root && (
           <MenuItem onClick={() => window.open(`/carta/${root.slug}`, "_blank", "noopener")}>
@@ -243,7 +247,7 @@ export function SectionMenu({
         </MenuItem>
         <MenuSeparator />
         <MenuItem tone="danger" onClick={() => void onDelete()}>
-          <Trash2 aria-hidden /> Eliminar sección
+          <Trash2 aria-hidden /> Eliminar {noun}
         </MenuItem>
       </MenuContent>
     </MenuRoot>

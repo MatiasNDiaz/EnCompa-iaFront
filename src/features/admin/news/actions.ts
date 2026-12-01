@@ -24,6 +24,7 @@ import {
   type MediaChange,
   type NewsFormValues,
 } from "./schemas";
+import { ADMIN_COPY } from "@/features/admin/copy";
 
 /**
  * Server Actions de Novedades. Igual que el resto del panel: requireAdmin() + el mismo
@@ -35,7 +36,7 @@ import {
 
 type Client = SupabaseClient<Database>;
 
-const SESSION_ERROR = { ok: false, error: "Tu sesión terminó. Volvé a ingresar." } as const;
+const SESSION_ERROR = { ok: false, error: ADMIN_COPY.sessionExpired } as const;
 const NOT_FOUND = { ok: false, error: "No encontramos esa novedad. Recargá la página." } as const;
 
 async function admin() {
@@ -53,9 +54,9 @@ type Supabase = NonNullable<Awaited<ReturnType<typeof admin>>>;
 function friendly(error: PostgrestError, fallback: string): string {
   switch (error.code) {
     case "23514":
-      return "Algún dato no es válido. Revisá el formulario.";
+      return ADMIN_COPY.fixOne;
     case "42501":
-      return "No tenés permiso para hacer esto.";
+      return ADMIN_COPY.noPermission;
     default:
       console.error("[novedades]", error.code, error.message);
       return fallback;
@@ -70,7 +71,7 @@ async function changed(supabase: Supabase) {
 }
 
 const firstIssue = (error: { issues: { message: string }[] }) =>
-  error.issues[0]?.message ?? "Revisá los datos.";
+  error.issues[0]?.message ?? ADMIN_COPY.fixMany;
 
 async function freeSlug(supabase: Client, title: string): Promise<string> {
   const base = slugify(title);

@@ -97,7 +97,7 @@ export function SpecialsBoard({ specials }: { specials: AdminSpecial[] }) {
         title={current ? `Plato del día · ${momentLabel(current.moment)}` : ""}
         description={
           current
-            ? `Se muestra primero de ${scheduleLabel(current.moment)} (hora de Córdoba).`
+            ? `De ${scheduleLabel(current.moment)} (hora de Córdoba) aparece primero en «Platos del día».`
             : undefined
         }
       >
@@ -153,7 +153,7 @@ function SpecialCard({ special, onEdit }: { special: AdminSpecial; onEdit: () =>
       title: `¿Vaciar el plato de ${label.toLowerCase()}?`,
       description:
         "Se borran la foto y los textos, y deja de verse en la web. No se puede deshacer.",
-      confirmLabel: "Vaciar",
+      confirmLabel: "Vaciar plato",
       cancelLabel: "Cancelar",
       tone: "danger",
     });
@@ -165,7 +165,7 @@ function SpecialCard({ special, onEdit }: { special: AdminSpecial; onEdit: () =>
         return;
       }
       toast.success(
-        "Espacio vacío",
+        "Plato vaciado",
         `El plato de ${label.toLowerCase()} quedó listo para cargar uno nuevo.`,
       );
     });

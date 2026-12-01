@@ -74,7 +74,7 @@ test.describe("Admin · autenticación y protección", () => {
   test("un usuario autenticado SIN rol admin ve 'acceso denegado'", async ({ page }) => {
     const { user } = e2eUsers();
     await login(page, user.email, user.password);
-    await expect(page.getByRole("heading", { name: "Acceso denegado" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Esta cuenta no puede usar el panel" })).toBeVisible();
     await expect(page.getByRole("heading", { name: GREETING })).toHaveCount(0);
   });
 

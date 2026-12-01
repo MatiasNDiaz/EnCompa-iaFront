@@ -25,7 +25,7 @@ export default async function AdminLoginPage({ searchParams }: PageProps<"/admin
       <div className="w-full max-w-sm rounded-3xl border border-caramel/25 bg-card p-8 shadow-[0_12px_32px_-24px_rgb(72_54_41/0.45)]">
         <h1 className="mb-1 font-serif text-[2rem] leading-tight">Panel de En Compañía</h1>
         <p className="mb-8 text-sm text-muted-foreground">
-          Ingresá con tu cuenta de administrador.
+          Ingresá con tu email y tu contraseña.
         </p>
         {/* Sesión vencida en medio de una acción: aviso y, al entrar, vuelve a esa sección. */}
         {expired && (

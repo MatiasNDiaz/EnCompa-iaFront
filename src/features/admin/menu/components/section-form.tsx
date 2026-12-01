@@ -183,17 +183,17 @@ export function SectionForm({
                       }
                     : { src: BRAND_IMAGES.texturaEspresso, isStock: false, isPending: true }
                 }
-                title={name.trim() || "Título de la sección"}
+                title={name.trim() || "Nombre de la sección"}
                 subtitle={description.trim() || null}
                 unoptimized={typeof previewSrc === "string"}
               />
             </div>
 
             <ImageField
-              label="Foto del banner"
-              hint="Se ve a la derecha del título. Una foto horizontal funciona mejor."
+              label="Foto de la sección"
+              hint="Es la foto grande de la sección en la carta. Usá una foto horizontal: el lado izquierdo queda detrás del título."
               currentUrl={section?.imageUrl ?? null}
-              currentNote={section?.imageIsIllustrative ? "Imagen ilustrativa" : null}
+              currentNote={section?.imageIsIllustrative ? "Foto de muestra (no es del bar). Subí una foto real para reemplazarla." : null}
               value={image}
               onChange={setImage}
               aspect="banner"
@@ -203,7 +203,7 @@ export function SectionForm({
 
         <FormField
           id={ids.name}
-          label={isSub ? "Nombre de la subsección" : "Título"}
+          label={isSub ? "Nombre de la subsección" : "Nombre de la sección"}
           error={errors.name?.message}
         >
           <Input
@@ -222,7 +222,7 @@ export function SectionForm({
           hint={
             isSub
               ? "Opcional. Una frase que explique qué hay en esta subsección."
-              : "Una frase que presente la sección, debajo del título."
+              : "Opcional. Una frase que se ve debajo del título, por ejemplo «El arte de preparar una buena taza»."
           }
           error={errors.description?.message}
         >
@@ -241,7 +241,7 @@ export function SectionForm({
           hint={
             hasChildren
               ? "Esta sección tiene subsecciones, así que es una sección principal."
-              : "Elegí una solo si es una subsección (por ejemplo, «Menú del día» dentro de «Almuerzos»)."
+              : "Elegí una solo si es una subsección (por ejemplo, «Sin alcohol» dentro de «Bebidas»)."
           }
         >
           <select
@@ -309,8 +309,8 @@ export function SectionForm({
           />
           <p id={`${ids.moments}-hint`} className="text-sm text-muted-foreground">
             {parent
-              ? `Si no elegís ninguno, usa los de «${parent.name}».`
-              : "Las tarjetas de la home filtran la carta por momento. Sin ninguno, la sección aparece solo en la carta completa."}
+              ? `Si no elegís ninguno, usa los mismos que «${parent.name}».`
+              : "En el inicio de la web, cada momento muestra solo sus secciones. Si no elegís ninguno, la sección se ve solo en la carta completa."}
           </p>
         </fieldset>
 

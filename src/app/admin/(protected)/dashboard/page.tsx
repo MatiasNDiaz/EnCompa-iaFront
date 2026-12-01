@@ -81,7 +81,7 @@ export default async function AdminDashboardPage() {
     {
       count: health.withoutPhoto,
       label: health.withoutPhoto === 1 ? "producto sin foto propia" : "productos sin foto propia",
-      hint: "Hoy muestran una imagen ilustrativa. Cuando puedas, subí la foto real.",
+      hint: "En la web se ven sin foto. Cuando puedas, subí una.",
       href: "/admin/carta?filtro=sin-foto",
     },
     {
@@ -98,7 +98,7 @@ export default async function AdminDashboardPage() {
       <AdminPageHeader
         eyebrow={barLongDate()}
         title={`${greeting(barMinutes())}${firstName ? `, ${firstName}` : ""}`}
-        description="Desde acá actualizás la carta y el plato del día. Los cambios se ven en la web al instante."
+        description="Desde acá cambiás la carta, el plato del día, los horarios y las novedades. Lo que guardás se ve en la web al instante."
       />
 
       <section aria-labelledby="accesos" className="mb-12">
@@ -138,7 +138,8 @@ export default async function AdminDashboardPage() {
         <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
           <h2 className="font-serif text-[1.9rem] leading-tight">Para revisar</h2>
           <p className="text-sm text-muted-foreground">
-            {health.products} {health.products === 1 ? "producto" : "productos"} en la carta
+            {health.products} {health.products === 1 ? "producto" : "productos"} en la carta. Tocá
+            cada punto para ver esos productos.
           </p>
         </div>
 

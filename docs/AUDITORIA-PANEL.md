@@ -214,7 +214,7 @@ incluida la web pública, y P1 + P2 ya alcanzan los objetivos.
 
 ## 8. Decisiones pendientes
 
-1. **Región (2.3):** recomiendo `gru1`. Dime si lo cambiás vos en el dashboard o si agrego `vercel.json`.
+1. **Región (2.3):** recomiendo `gru1`. Decime si lo cambiás vos en el dashboard o si agrego `vercel.json`.
 2. **UI optimista (3.2):** recomiendo la opción recomendada del prompt, que es optimista solo en las
    acciones rápidas de un toque.
 3. **Medición en un Preview** con `Server-Timing` temporal, sin escribir datos: confirma C2, C3 y el

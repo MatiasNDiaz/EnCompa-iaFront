@@ -22,7 +22,6 @@ import { getMenu } from "@/features/menu/queries";
 import { getContentLang } from "@/i18n/content-lang-server";
 import { alternatesFor, toLocale } from "@/i18n/metadata";
 import { getTranslations } from "next-intl/server";
-import { realCategoryImage } from "@/features/menu/real-photos";
 
 /** Ícono de marca para las tarjetas sin foto. */
 const CATEGORY_ICONS: Record<string, BrandIconName> = {
@@ -110,7 +109,7 @@ export default async function MenuCategoryPage({
       </div>
 
       <CategoryBanner
-        image={realCategoryImage(category.slug) ?? getCategoryImage(category, index)}
+        image={getCategoryImage(category, index)}
         title={category.name}
         subtitle={category.description}
         as="h1"

@@ -145,3 +145,71 @@ hace falta tocarlo.
    sección y productos con foto.
 2. **Orden:** hacer la Etapa 3 (banners en la base) **antes** de publicar la Etapa 2, para que la web no
    cambie de foto en el medio.
+
+---
+
+## Producción (solo lectura, 01/12)
+
+| | Resultado |
+|---|---|
+| Días especiales | **0** (ninguno de hoy en adelante) |
+| Días con más de una franja | **Ninguno** |
+| Banners en la base | Los 8 originales (19/11). **Bebidas y Destilados sin banner** |
+| Productos con foto propia | **0 de 172** |
+| Storage `site-media` | Solo los 8 banners originales del 19/11 |
+| Filas `bebidas` y `britvic-ginger-ale` | Sin descripción y sin imagen; editadas el 30/11 entre las 22:51 y las 22:59 |
+
+**Lectura:** la captura 1 muestra un banner en el panel, y el panel **solo** muestra lo que está en la
+base (sin foto: textura). O sea, la subida funcionó. Después, al limpiar los datos de prueba ("lllll",
+"xdxd", "Quitar imagen"), la acción borró la fila y el archivo, como corresponde. **No hay evidencia de
+que una imagen se pierda al guardar**, y el test de punta a punta de la Etapa 2 lo confirma.
+
+---
+
+## Etapa 3 · Banners en la base (hecha primero, en local)
+
+- **Script:** `scripts/seed-category-banners.mjs`. Idempotente (compara el md5 del contenido), nombre
+  único `categories/<uuid>.webp`, no borra los anteriores.
+- **Local:** actualizó 7 secciones (Cafetería, Desayunos & Brunch, Pastelería, Tapeo & para compartir,
+  Postres, Cocktails y Bebidas). Al correrlo por segunda vez, 0 cambios.
+- **Banners anteriores sin uso, no borrados** (se borran aparte, con tu OK): `categories/cafeteria.webp`,
+  `desayunos-y-brunch.webp`, `pasteleria.webp`, `tapas-y-para-compartir.webp`, `postres.webp` y
+  `cocteleria.webp`. En producción, el de Tapeo se llama `tapeo-y-para-compartir.webp`.
+- **No se tocan:** Sandwiches (ya estaba en la base), Almuerzos y Destilados (tu decisión), y las
+  subsecciones (no tienen banner).
+
+**Producción (lo corrés vos, en PowerShell, desde `EnCompa-iaFront`):**
+```
+$env:SUPABASE_URL = "https://spvhjzmoxvsgxbushowo.supabase.co"
+$env:SUPABASE_SECRET_KEY = "<tu clave secreta>"
+node scripts/seed-category-banners.mjs
+Remove-Item Env:SUPABASE_SECRET_KEY
+```
+Te pide escribir el host para confirmar. **Hay que correrlo ANTES del deploy de la Etapa 2.**
+
+## Etapa 2 · La web lee la base (hecha en local)
+
+| Cambio | Archivo |
+|---|---|
+| El banner sale de la base; sin banner, textura de marca. Se sacó el catálogo fijo | `carta/page.tsx`, `carta/[categoria]/page.tsx`; se borró `features/menu/real-photos.ts` (ya nadie lo usaba) |
+| Foto del producto arriba de la tarjeta (4:3, `next/image` lazy) si tiene una; si no, la tarjeta queda igual | `features/menu/components/product-list.tsx` |
+| El guardado no se tocó: ya cumplía 2.2 y 2.3 | — |
+
+**Verificación**
+- **E2E nuevo `admin-carta-images.spec.ts` (desktop y 390 px): 4 de 4.**
+  - A: sección sin banner → subir. B: cambiar el banner con la web abierta: se ve en menos de 5 s sin
+    recargar. Después, cambiarlo otra vez seguido y "Quitar".
+  - C: producto sin foto → subir. D: reemplazar la foto.
+  - En cada caso: visita nueva en `/carta/<sección>` y `/en/carta/<sección>`, comparando el `src`; un
+    solo archivo en Storage (el anterior se borra).
+- **Regresión:** web pública (carta, momentos, idiomas, reglas de diseño): 172 pasaron; panel de la
+  carta: 14 pasaron.
+- **Test actualizado:** "fotos reales por sección" ahora verifica que ningún banner sale del catálogo
+  fijo y que las fotos salen de Storage.
+- **Capturas:** los banners de `/carta` coinciden con `3_banners_deseados.png`.
+
+**Aviso — Almuerzos y Destilados:** ahora que manda la base, **cambian en la web**, aunque en la base
+quedan como están:
+- **Destilados** no tiene banner en la base: pasa de la foto fija (botellas en el patio) a la textura con
+  "Foto pendiente".
+- **Almuerzos** pasa de la foto fija `plato-mediodia` a su banner de la base (`categories/almuerzos.webp`).

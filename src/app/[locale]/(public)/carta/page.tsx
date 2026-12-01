@@ -24,7 +24,6 @@ import {
   parseMoment,
 } from "@/features/menu/moments";
 import { getMenu } from "@/features/menu/queries";
-import { realCategoryImage } from "@/features/menu/real-photos";
 import { SpecialsList } from "@/features/specials/components/specials-list";
 import { getPublishedSpecials } from "@/features/specials/queries";
 import { getContentLang } from "@/i18n/content-lang-server";
@@ -172,15 +171,12 @@ export default async function MenuPage({ searchParams }: PageProps<"/[locale]/ca
                           className="block rounded-2xl transition-shadow duration-500 hover:shadow-[0_18px_40px_-20px_rgb(72_54_41/0.6)] focus-visible:outline-offset-4"
                         >
                           <CategoryBanner
-                            // Foto real de En Compañía; si no hay, la de la base. Índice en la
-                            // carta COMPLETA: cada sección conserva su imagen al filtrar.
-                            image={
-                              realCategoryImage(category.slug) ??
-                              getCategoryImage(
-                                category,
-                                menu.findIndex((c) => c.id === category.id),
-                              )
-                            }
+                            // La foto la decide el panel (la base). Sin foto: textura de marca.
+                            // Índice en la carta COMPLETA: cada sección conserva su textura al filtrar.
+                            image={getCategoryImage(
+                              category,
+                              menu.findIndex((c) => c.id === category.id),
+                            )}
                             title={category.name}
                             subtitle={category.description}
                             priority={index < 2}

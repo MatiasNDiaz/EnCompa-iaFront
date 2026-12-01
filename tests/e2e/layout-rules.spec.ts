@@ -11,14 +11,7 @@ import { expect, test } from "@playwright/test";
  * - Ningún banner con número, nada que diga "VERMÚ", "Calidad en cada detalle" y
  *   "Nuestros valores" solo en /nosotros.
  */
-const PAGES = [
-  "/",
-  "/carta",
-  "/nosotros",
-  "/capacitaciones",
-  "/contacto",
-  "/novedades",
-];
+const PAGES = ["/", "/carta", "/nosotros", "/capacitaciones", "/contacto", "/novedades"];
 const NO_BACKDROP = ["/carta", "/contacto", "/novedades"];
 
 test.describe("Reglas de diseño", () => {
@@ -113,7 +106,7 @@ test.describe("Reglas de diseño", () => {
     await expect(page.getByText("Entrá. Recorré. Descubrí.")).toHaveCount(0);
   });
 
-  test("carta: fotos reales por sección (solo Sandwiches ilustrativa) y cinta lenta", async ({
+  test("carta: los banners salen de la base (lo que carga el panel) y cinta lenta", async ({
     page,
   }) => {
     await page.goto("/carta");
@@ -121,9 +114,10 @@ test.describe("Reglas de diseño", () => {
     const srcs = await nav
       .locator("img")
       .evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).getAttribute("src") ?? ""));
-    // 7 de las 8 secciones usan fotos del catálogo propio (/images/fotos/…).
-    expect(srcs.filter((s) => s.startsWith("/images/fotos/")).length).toBeGreaterThanOrEqual(7);
-    expect(srcs.some((s) => s.includes("brindis-foto"))).toBe(true);
+    // Prompt 19: ninguna sección usa una foto fija del catálogo; las fotos son las de Storage
+    // (categories.image_path). Sin banner en la base: textura de marca.
+    expect(srcs.some((s) => s.includes("/images/fotos/"))).toBe(false);
+    expect(srcs.filter((s) => s.includes("site-media")).length).toBeGreaterThanOrEqual(7);
     // Banner: el botellero.
     expect(await page.locator("[data-banner] img").getAttribute("src")).toContain("botellero");
     // Cinta: 100 s por vuelta.

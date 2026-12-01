@@ -335,6 +335,18 @@ no figura en estas tablas **ya cumple** los criterios (marcado ✓ en el Anexo).
   - Antes de subirla: se achica y recién ahí se controlan los 8 MB.
   - El servidor controla lo mismo que antes.
 - **Decisión D (video de iPhone):** lo prueban Mati y los dueños.
+
+**Revertido el 01/12/2026 (Mati):** «No hay que mostrar fotos de producto».
+- Se revirtieron las decisiones A y C. Volvieron:
+  - las fotos de respaldo y las notas «Foto por defecto» en el panel;
+  - el control de 8 MB al elegir la foto.
+- Se borró `seed-product-photos.mjs`.
+- La carta de la web volvió a mostrar los productos **sin foto**. Esto deshace también la foto en
+  la tarjeta que había agregado el Prompt 19, Etapa 2.
+- Volvieron los textos de foto de producto: «Sin foto propia» y la ayuda del campo de foto.
+- Para dejar sin foto los 3 productos cargados en producción: `scripts/quitar-fotos-producto.mjs`
+  (lo corre Mati).
+- El resto de los textos de la Etapa 2 queda como está.
 - **Contacto para el manual:** WhatsApp de Mati (va en la Etapa 3).
 
 ## 7. Lo que sigue (Etapas 2 y 3, con tu OK)

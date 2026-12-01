@@ -1,20 +1,17 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Reveal } from "@/components/motion/reveal";
 import { BrandIcon, type BrandIconName } from "@/components/shared/brand-icon";
 import { staggerDelay } from "@/config/motion";
 import { useContentLang } from "@/i18n/content-lang";
 import { formatPrice } from "@/lib/format";
-import { getMediaUrl } from "@/lib/storage/media";
 import { barToday } from "@/lib/time";
 import { cn } from "@/lib/utils";
 
 import type { MenuProduct } from "../queries";
 import { StockCard } from "./stock-card";
 
-// Foto del producto (Prompt 19, decisión 2.4): solo la que carga el admin en el panel. Si el
-// producto tiene foto, va arriba de la tarjeta (4:3) y el ícono se oculta; si no, la tarjeta
-// queda como siempre (sin fotos de banco ni del catálogo).
+// Los productos de la carta se muestran SIN foto (pedido de Mati, 27-11-2026): ni de banco,
+// ni del local, ni la cargada en el panel. Las fotos quedan solo en los banners de sección.
 
 /**
  * Grilla de tarjetas de producto (referencia del cliente). Descripción, ingredientes y
@@ -43,21 +40,9 @@ function ProductCard({ product, icon }: { product: MenuProduct; icon: BrandIconN
     "data-out-of-stock:border-caramel/25 data-out-of-stock:hover:translate-y-0 data-out-of-stock:hover:shadow-none",
   );
 
-  const photo = getMediaUrl(product.image_path);
+  // Sin fotos (pedido de Mati, 27-11): tarjeta de texto con el ícono de la sección.
   const body = (
     <>
-      {photo && (
-        <div className="relative aspect-[4/3] w-full overflow-hidden group-data-out-of-stock:opacity-60">
-          <Image
-            src={photo}
-            alt=""
-            fill
-            loading="lazy"
-            sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-      )}
       {/* Etiqueta "Sin stock hoy": fuera del bloque atenuado para que se lea bien. */}
       {product.out_of_stock_on && (
         <span className="absolute top-4 right-4 z-10 hidden rounded-full bg-espresso px-3 py-1.5 text-[0.68rem] font-semibold tracking-[0.12em] text-cream uppercase shadow-sm group-data-out-of-stock:inline-flex">
@@ -69,16 +54,14 @@ function ProductCard({ product, icon }: { product: MenuProduct; icon: BrandIconN
         {/* Ramito decorativo: entra desde la esquina inferior derecha, detrás del texto. */}
         <LeafSprig className="pointer-events-none absolute -right-9 -bottom-4 h-40 w-30 -scale-x-100 text-caramel/35" />
 
-        {(!photo || product.is_featured) && (
-          <div className="relative mb-4 flex items-center gap-3">
-            {!photo && <BrandIcon name={icon} className="h-8 w-11 shrink-0 text-terracotta/80" />}
-            {product.is_featured && (
-              <span className="rounded-full bg-olive px-3 py-1 text-[0.65rem] font-semibold tracking-[0.14em] text-cream uppercase">
-                {t("houseSpecial")}
-              </span>
-            )}
-          </div>
-        )}
+        <div className="relative mb-4 flex items-center gap-3">
+          <BrandIcon name={icon} className="h-8 w-11 shrink-0 text-terracotta/80" />
+          {product.is_featured && (
+            <span className="rounded-full bg-olive px-3 py-1 text-[0.65rem] font-semibold tracking-[0.14em] text-cream uppercase">
+              {t("houseSpecial")}
+            </span>
+          )}
+        </div>
 
         <h3
           lang={contentLang}

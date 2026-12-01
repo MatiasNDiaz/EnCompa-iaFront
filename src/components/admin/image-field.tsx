@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState, type DragEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { ImageFieldValue } from "@/features/admin/media/upload";
-import { IMAGE_ACCEPT, pickedImageProblem } from "@/lib/storage/image-rules";
+import { IMAGE_ACCEPT, imageProblem } from "@/lib/storage/image-rules";
 import { cn } from "@/lib/utils";
 
 /**
@@ -51,8 +51,7 @@ export function ImageField({
 
   const pick = (file: File | undefined) => {
     if (!file) return;
-    // El peso final (8 MB) se controla al subir, después de achicarla.
-    const problem = pickedImageProblem(file);
+    const problem = imageProblem(file);
     if (problem) {
       setError(problem);
       return;

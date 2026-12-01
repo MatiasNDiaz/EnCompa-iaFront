@@ -40,7 +40,7 @@ export const isOutToday = (product: Pick<AdminProduct, "outOfStockOn">, today: s
 
 export const FILTERS = {
   "sin-precio": { label: "Sin precio", test: (p: AdminProduct) => p.price === null },
-  "sin-foto": { label: "Sin foto", test: (p: AdminProduct) => p.imagePath === null },
+  "sin-foto": { label: "Sin foto propia", test: (p: AdminProduct) => p.imagePath === null },
   ocultos: { label: "Ocultos", test: (p: AdminProduct) => !p.isAvailable },
   "sin-stock": { label: "Sin stock hoy", test: () => false }, // se resuelve con `today`
 } as const;

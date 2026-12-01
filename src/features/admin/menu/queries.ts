@@ -2,6 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 
+import { LOCAL_PRODUCT_PHOTOS } from "@/assets/local";
 import { requireAdmin } from "@/lib/auth/admin";
 import { getMediaUrl } from "@/lib/storage/media";
 import { QueryError } from "@/lib/supabase/query-error";
@@ -52,9 +53,9 @@ export const getAdminMenu = cache(async (): Promise<AdminMenu> => {
   }));
 
   const products: AdminProduct[] = productsResult.data.map((p) => {
-    // Solo la foto propia, igual que la web (Prompt 20): el panel no muestra fotos que
-    // la carta no tenga.
     const own = getMediaUrl(p.image_path);
+    // Sin fotos de banco: solo la del panel o la foto real del local.
+    const fallback = LOCAL_PRODUCT_PHOTOS[p.slug];
     return {
       id: p.id,
       categoryId: p.category_id,
@@ -64,7 +65,8 @@ export const getAdminMenu = cache(async (): Promise<AdminMenu> => {
       ingredients: p.ingredients,
       price: p.price,
       imagePath: p.image_path,
-      thumbUrl: own,
+      thumbUrl: own ?? fallback?.src ?? null,
+      thumbIsIllustrative: false,
       isFeatured: p.is_featured,
       isAvailable: p.is_available,
       outOfStockOn: p.out_of_stock_on,

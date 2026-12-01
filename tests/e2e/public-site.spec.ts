@@ -147,8 +147,9 @@ test.describe("Web pública · carta", () => {
     expect(withPrice).toBe(expected.price);
     expect(withDescription).toBe(expected.description);
     expect(withIngredients).toBe(expected.ingredients);
-    // Desde el Prompt 19 la tarjeta muestra la foto propia si la tiene (sin foto, como antes).
-    expect(withImage).toBe(expected.ownPhoto);
+    // Los productos se muestran sin foto (pedido de Mati, 27-11 y de nuevo 01-12): solo los
+    // banners de sección llevan foto.
+    expect(withImage).toBe(0);
   });
 
   test("clic en una sección abre su detalle y 'Volver' (siempre visible) regresa", async ({

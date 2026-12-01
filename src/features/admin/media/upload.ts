@@ -1,11 +1,6 @@
 import { compressImage } from "@/lib/storage/compress-image";
 import { MEDIA_BUCKET } from "@/lib/storage/media";
-import {
-  imageProblem,
-  pickedImageProblem,
-  type ImageChange,
-  type ImageFolder,
-} from "@/lib/storage/image-rules";
+import { imageProblem, type ImageChange, type ImageFolder } from "@/lib/storage/image-rules";
 import { createClient } from "@/lib/supabase/client";
 import { videoProblem } from "@/lib/storage/video-rules";
 
@@ -19,9 +14,8 @@ export type ImageFieldValue =
 
 /**
  * Sube la foto elegida (si hay una nueva) y devuelve el cambio para la Server Action.
- * 1. Valida el original (tipo, vacía, tope de 40 MiB).
- * 2. La achica y la comprime en el navegador (WebP, máx. 2400 px; ver compress-image.ts)
- *    y RECIÉN AHÍ controla los 8 MiB (Prompt 20): una foto de celular pesada entra.
+ * 1. Valida en el cliente (tipo y 8 MiB) para avisar enseguida.
+ * 2. La achica y la comprime en el navegador (WebP, máx. 2400 px; ver compress-image.ts).
  * 3. Pide al servidor una URL de subida firmada (requireAdmin + validación).
  * 4. Sube directo a Storage. La acción que guarda vuelve a revisar el archivo real.
  */
@@ -31,12 +25,10 @@ export async function prepareImage(
 ): Promise<{ ok: true; change: ImageChange } | { ok: false; error: string }> {
   if (value.kind !== "new") return { ok: true, change: value };
 
-  const picked = pickedImageProblem(value.file);
-  if (picked) return { ok: false, error: picked };
+  const problem = imageProblem(value.file);
+  if (problem) return { ok: false, error: problem };
 
   const file = await compressImage(value.file);
-  const problem = imageProblem(file);
-  if (problem) return { ok: false, error: problem };
 
   const ticket = await requestImageUpload({ folder, type: file.type, size: file.size });
   if (!ticket.ok) return ticket;

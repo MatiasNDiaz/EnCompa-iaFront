@@ -161,24 +161,24 @@ test("A y B: el banner que guarda el admin es el que se ve (también en vivo y e
   expect(await publicShows(browser, `/carta/${slug}`, fileId(third))).toBe(false);
 });
 
-test("C y D: la foto del producto se ve arriba de su tarjeta, y la anterior se borra", async ({
+test("C y D: la foto del producto se guarda en el panel, la anterior se borra y la carta no muestra fotos de producto", async ({
   browser,
 }) => {
   test.setTimeout(90_000);
-  // Sin foto: la tarjeta no tiene imagen (queda como siempre, con el ícono).
   expect((await productRow()).image_path).toBeNull();
 
-  // C · subir foto.
+  // C · subir foto: queda guardada, pero la carta de la web no muestra fotos de producto
+  // (pedido de Mati, 27-11 y de nuevo 01-12).
   await editProductPhoto(PHOTO);
   const first = (await productRow()).image_path!;
   expect(first).toMatch(/^products\/[0-9a-f-]{36}\.webp$/);
-  expect(await publicShows(browser, `/carta/${slug}`, fileId(first))).toBe(true);
-  expect(await publicShows(browser, `/en/carta/${slug}`, fileId(first))).toBe(true);
+  expect(await publicShows(browser, `/carta/${slug}`, fileId(first))).toBe(false);
+  expect(await publicShows(browser, `/en/carta/${slug}`, fileId(first))).toBe(false);
 
-  // D · reemplazar.
+  // D · reemplazar: un solo archivo en Storage.
   await editProductPhoto(PHOTO_2);
   const second = (await productRow()).image_path!;
   expect(second).not.toBe(first);
   expect(await storageHas(first)).toBe(false);
-  expect(await publicShows(browser, `/carta/${slug}`, fileId(second))).toBe(true);
+  expect(await publicShows(browser, `/carta/${slug}`, fileId(second))).toBe(false);
 });

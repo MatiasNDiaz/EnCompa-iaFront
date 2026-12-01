@@ -293,9 +293,9 @@ test("buscador y filtros de la carta", async () => {
   await expect(page.getByText("Cortado", { exact: true })).toBeVisible();
 
   await page.getByRole("searchbox", { name: "Buscar en la carta" }).fill("");
-  await page.getByRole("button", { name: "Sin foto" }).click();
+  await page.getByRole("button", { name: "Sin foto propia" }).click();
   await expect(page).toHaveURL(/filtro=sin-foto/);
-  await expect(page.getByRole("button", { name: "Sin foto" })).toHaveAttribute(
+  await expect(page.getByRole("button", { name: "Sin foto propia" })).toHaveAttribute(
     "aria-pressed",
     "true",
   );

@@ -371,10 +371,7 @@ test("21 · errores comunes: foto pesada, archivo que no es foto, sin nombre", a
     mimeType: "image/jpeg",
     buffer: Buffer.alloc(9 * 1024 * 1024, 1),
   });
-  // Prompt 20: la foto se achica antes de controlar el peso, así que una de 9 MB se acepta.
-  await check("Foto de 9 MB: se acepta al elegirla (se achica antes de subir)", async () =>
-    (await form.getByText(/pesa más de 8 MB/).count()) === 0,
-  );
+  await check("Foto de 9 MB: «La foto pesa más de 8 MB…»", () => seen(form.getByText(/pesa más de 8 MB/)));
   await shot("21-foto-pesada");
   await form.getByLabel("Foto del producto").setInputFiles("tests/fixtures/no-es-imagen.txt");
   await check("Archivo .txt: «Ese archivo no es una foto…»", () => seen(form.getByText(/Ese archivo no es una foto/)));

@@ -124,8 +124,15 @@ export function ProductForm({
         <FormErrorSummary errors={errors} submitCount={formState.submitCount} />
         <ImageField
           label="Foto del producto"
-          hint="Opcional. Va arriba de la tarjeta del producto en la carta. Una foto horizontal queda mejor."
+          hint="Una foto horizontal se ve mejor (la tarjeta es 4:3)."
           currentUrl={product?.thumbUrl ?? null}
+          currentNote={
+            product && !hasOwnPhoto && product.thumbUrl
+              ? product.thumbIsIllustrative
+                ? "Imagen ilustrativa (todavía sin foto propia)"
+                : "Foto por defecto"
+              : null
+          }
           removable={hasOwnPhoto}
           value={image}
           onChange={setImage}

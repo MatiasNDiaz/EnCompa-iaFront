@@ -23,26 +23,10 @@ export function isImageType(type: string): type is ImageType {
   return type in IMAGE_TYPES;
 }
 
-/**
- * Tope de la foto ORIGINAL que se elige en el panel (Prompt 20). El navegador la achica
- * antes de subirla (compress-image.ts) y recién ahí se controla MAX_IMAGE_BYTES: así una
- * foto de celular de 12 MB entra. Este tope solo evita que el navegador se trabe.
- */
-export const MAX_ORIGINAL_IMAGE_BYTES = 40 * 1024 * 1024;
-
 /** Lo mismo dice el navegador y el servidor cuando el archivo no es una foto. */
 export const NOT_A_PHOTO = "Ese archivo no es una foto. Elegí una foto de tu celular o tu compu.";
 
-/** Al ELEGIR la foto (antes de achicarla): tipo, vacía y el tope del original. */
-export function pickedImageProblem(file: { type: string; size: number }): string | null {
-  if (!isImageType(file.type)) return NOT_A_PHOTO;
-  if (file.size === 0) return "Esa foto está vacía o dañada. Elegí otra.";
-  if (file.size > MAX_ORIGINAL_IMAGE_BYTES)
-    return "La foto es demasiado grande (más de 40 MB). Probá con otra.";
-  return null;
-}
-
-/** La foto que se SUBE (ya achicada) y la que revisa el servidor: mensaje, o null si sirve. */
+/** Mensaje para la persona, o null si la imagen sirve. */
 export function imageProblem(file: { type: string; size: number }): string | null {
   if (!isImageType(file.type)) return NOT_A_PHOTO;
   if (file.size > MAX_IMAGE_BYTES) return "La foto pesa más de 8 MB. Probá con una más liviana.";

@@ -30,8 +30,9 @@ export type AdminProduct = {
   ingredients: string | null;
   price: number | null;
   imagePath: string | null;
-  /** Foto propia (Storage), la misma que muestra la web; null si no tiene. */
+  /** Foto propia (Storage) o, si no hay, la ilustrativa/real que muestra hoy la web. */
   thumbUrl: string | null;
+  thumbIsIllustrative: boolean;
   isFeatured: boolean;
   isAvailable: boolean;
   /** Fecha `YYYY-MM-DD` en que se marcó sin stock (solo cuenta si es hoy). */

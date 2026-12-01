@@ -50,3 +50,6 @@ next-env.d.ts
 
 # capturas originales del manual (se versionan los WebP de docs/manual/)
 /docs/manual/originales/
+
+# Mediciones de rendimiento del panel (Prompt 18)
+perf-results/

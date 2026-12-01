@@ -1,4 +1,4 @@
-import { addDays, weekdayName, weekdayOf } from "@/lib/time";
+import { weekdayName, weekdayOf } from "@/lib/time";
 
 // Sin Zod: este archivo lo usa el footer en el navegador (ver constants.ts).
 import { WEEKDAYS, type TimeRange, type Weekday } from "./constants";
@@ -9,7 +9,7 @@ import { WEEKDAYS, type TimeRange, type Weekday } from "./constants";
  */
 export type HoursWords = { closed: string; to: string; and: string };
 export const ES_HOURS: HoursWords = { closed: "Cerrado", to: "a", and: "y" };
-import type { OpeningException, OpeningHours } from "./schemas";
+import type { OpeningHours } from "./schemas";
 
 /** "09:00" → "9:00". */
 export const formatTime = (time: string) => time.replace(/^0(\d)/, "$1");
@@ -41,33 +41,13 @@ export function weekRows(
   }));
 }
 
-/** Días especiales entre hoy y hoy + `days - 1`, en orden. */
-export function upcomingExceptions(
-  exceptions: OpeningException[],
-  today: string,
-  days = 7,
-): OpeningException[] {
-  const last = addDays(today, days - 1);
-  return exceptions
-    .filter((e) => e.date >= today && e.date <= last)
-    .sort((a, b) => a.date.localeCompare(b.date));
-}
-
-/** "Cerrado" o "9:00 a 13:00" para un día especial. */
-export const exceptionHours = (exception: OpeningException, words: HoursWords = ES_HOURS) =>
-  exception.type === "closed" ? words.closed : formatRanges(exception.ranges, words);
-
-/** Horario de una fecha: el día especial si hay uno, si no el semanal. */
+/** Horario de una fecha, según el horario semanal (los días especiales se sacaron, Prompt 19). */
 export function hoursFor(
   date: string,
   hours: OpeningHours | null,
-  exceptions: OpeningException[],
   words: HoursWords = ES_HOURS,
-): { value: string; note: string | null; special: boolean } | null {
-  const exception = exceptions.find((e) => e.date === date);
-  if (exception)
-    return { value: exceptionHours(exception, words), note: exception.note, special: true };
+): { value: string } | null {
   if (!hours) return null;
   const day = hours.find((h) => h.day === weekdayOf(date));
-  return { value: formatRanges(day?.ranges, words), note: null, special: false };
+  return { value: formatRanges(day?.ranges, words) };
 }

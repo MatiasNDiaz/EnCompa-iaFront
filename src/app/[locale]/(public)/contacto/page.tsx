@@ -11,7 +11,6 @@ import { LinkButton } from "@/components/shared/link-button";
 import { SocialIcon } from "@/components/shared/social-icon";
 import { SITE } from "@/config/site";
 import { OpeningHoursBlock } from "@/features/hours/components/opening-hours";
-import { getOpeningExceptions } from "@/features/hours/queries";
 import { getSocialLinks, mailHref, phoneHref, whatsappHref } from "@/features/settings/format";
 import { getSiteSettings } from "@/features/settings/queries";
 import { barToday } from "@/lib/time";
@@ -33,7 +32,7 @@ export async function generateMetadata({
 export default async function ContactPage() {
   await connection();
   const [t, contentLang] = await Promise.all([getTranslations(), getContentLang()]);
-  const [settings, exceptions] = await Promise.all([getSiteSettings(), getOpeningExceptions()]);
+  const settings = await getSiteSettings();
   const hours = settings?.opening_hours ?? null;
   const socials = getSocialLinks(settings);
   const hasAnyContact = Boolean(settings?.whatsapp || settings?.phone || settings?.email);
@@ -77,12 +76,7 @@ export default async function ContactPage() {
 
             {hours && (
               <Block eager id="horarios" icon={<Clock aria-hidden />} title={t("location.hours")}>
-                <OpeningHoursBlock
-                  hours={hours}
-                  exceptions={exceptions}
-                  renderedOn={barToday()}
-                  fallback={null}
-                />
+                <OpeningHoursBlock hours={hours} renderedOn={barToday()} fallback={null} />
               </Block>
             )}
 

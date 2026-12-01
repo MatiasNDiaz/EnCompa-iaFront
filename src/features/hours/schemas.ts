@@ -4,10 +4,9 @@ import { z } from "zod";
  * Horarios del local. Mismas reglas que la base (migración 21,
  * private.is_valid_opening_hours / is_valid_opening_ranges):
  * - Horario semanal: los 7 días, una vez cada uno. Día sin franjas = cerrado.
- * - Hasta 2 franjas por día, en orden y sin superponerse.
+ * - Una franja por día (Prompt 19). La forma sigue siendo un arreglo de franjas.
  * - Cierre menor que la apertura = termina al día siguiente (ej. 19:00 → 01:00). Solo la
  *   última franja del día puede cruzar la medianoche, y no puede pisar el día siguiente.
- * - Días especiales: una fecha cerrada o con 1–2 franjas, y una nota opcional.
  * Las constantes y cálculos simples (sin Zod) están en constants.ts.
  */
 
@@ -69,7 +68,8 @@ export function rangeIssues(ranges: (TimeRange & { nextDay?: boolean })[], expli
       issues.push({
         index,
         field: "nextDay",
-        message: "Si cierra al día siguiente, el cierre tiene que ser más temprano que la apertura.",
+        message:
+          "Si cierra al día siguiente, el cierre tiene que ser más temprano que la apertura.",
       });
       return;
     }
@@ -143,16 +143,3 @@ export const openingHoursSchema = z
   });
 
 export type OpeningHours = z.infer<typeof openingHoursSchema>;
-
-/** Fila de `opening_exceptions` tal como la lee la web. */
-export const openingExceptionSchema = z
-  .object({
-    id: z.string(),
-    date: z.iso.date(),
-    type: z.enum(["closed", "custom"]),
-    ranges: storedRangesSchema.nullable(),
-    note: z.string().nullable(),
-  })
-  .refine((row) => (row.type === "closed" ? row.ranges === null : (row.ranges?.length ?? 0) > 0));
-
-export type OpeningException = z.infer<typeof openingExceptionSchema>;

@@ -19,6 +19,16 @@ export async function select<T>(table: string, query: string): Promise<T[]> {
   return (await res.json()) as T[];
 }
 
+export async function insert(table: string, body: object) {
+  const { url, headers } = api();
+  const res = await fetch(`${url}/rest/v1/${table}`, {
+    method: "POST",
+    headers: { ...headers, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`insert ${table}: ${res.status} ${await res.text()}`);
+}
+
 export async function update(table: string, query: string, body: object) {
   const { url, headers } = api();
   const res = await fetch(`${url}/rest/v1/${table}?${query}`, {

@@ -147,7 +147,6 @@ No se edita a mano: para cambiar un texto, se cambia en `messages/` y se vuelve 
 | Hoy | Today | `hours.today` |
 | Hoy: | Today: | `hours.todayColon` |
 | Ver horarios | See opening hours | `hours.seeHours` |
-| Días especiales | Special days | `hours.specialDays` |
 
 ## Página no encontrada (404)
 

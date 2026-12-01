@@ -1,9 +1,7 @@
 import { z } from "zod";
 
-import { optionalText } from "@/features/admin/menu/schemas";
 import {
   crossesMidnight,
-  MAX_NOTE_LENGTH,
   MAX_RANGES,
   overlappingDay,
   rangeIssues,
@@ -31,8 +29,10 @@ export type RangeErrors = Record<string, string>;
 export function validateRanges(ranges: FormRange[], prefix = "ranges"): RangeErrors {
   const errors: RangeErrors = {};
   ranges.forEach((range, i) => {
-    if (!timeSchema.safeParse(range.open).success) errors[`${prefix}.${i}.open`] = "Elegí una hora.";
-    if (!timeSchema.safeParse(range.close).success) errors[`${prefix}.${i}.close`] = "Elegí una hora.";
+    if (!timeSchema.safeParse(range.open).success)
+      errors[`${prefix}.${i}.open`] = "Elegí una hora.";
+    if (!timeSchema.safeParse(range.close).success)
+      errors[`${prefix}.${i}.close`] = "Elegí una hora.";
   });
   for (const issue of rangeIssues(ranges, true))
     errors[`${prefix}.${issue.index}.${issue.field}`] ??= issue.message;
@@ -97,45 +97,3 @@ export function weekFromStored(hours: OpeningHours | null): WeekDayValues[] {
     return { day: name, isOpen: ranges.length > 0, ranges };
   });
 }
-
-// -----------------------------------------------------------------------------
-// Días especiales
-// -----------------------------------------------------------------------------
-
-export type ExceptionValues = {
-  date: string;
-  type: "closed" | "custom";
-  ranges: FormRange[];
-  note: string;
-};
-
-export const exceptionSchema = z.object({
-  date: z.iso.date({ error: "Elegí una fecha." }),
-  type: z.enum(["closed", "custom"]),
-  ranges: z.array(formRangeSchema).max(MAX_RANGES),
-  note: optionalText(
-    MAX_NOTE_LENGTH,
-    `La nota es muy larga (máximo ${MAX_NOTE_LENGTH} caracteres).`,
-  ),
-});
-
-/** Errores del día especial (`date`, `note`, `ranges`, `ranges.<i>.<campo>`). */
-export function validateException(values: ExceptionValues, today: string): RangeErrors {
-  const errors: RangeErrors = {};
-  if (!z.iso.date().safeParse(values.date).success) errors.date = "Elegí una fecha.";
-  else if (values.date < today) errors.date = "Elegí hoy o una fecha que todavía no pasó.";
-  if (values.note.trim().length > MAX_NOTE_LENGTH)
-    errors.note = `La nota es muy larga (máximo ${MAX_NOTE_LENGTH} caracteres).`;
-  if (values.type === "custom") {
-    if (values.ranges.length === 0) errors.ranges = "Agregá al menos un horario.";
-    Object.assign(errors, validateRanges(values.ranges));
-  }
-  return errors;
-}
-
-export const exceptionToStored = (values: ExceptionValues) => ({
-  date: values.date,
-  type: values.type,
-  ranges: values.type === "custom" ? toStored(values.ranges) : null,
-  note: values.note.trim() === "" ? null : values.note.trim(),
-});

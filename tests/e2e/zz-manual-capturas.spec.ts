@@ -100,13 +100,9 @@ test("capturas del manual (celular)", async ({ page }) => {
   await shot(page, "10-plato-formulario");
   await closeSheet(page);
 
-  // 5. Horarios y día especial
+  // 5. Horarios (los días especiales se sacaron en el Prompt 19)
   await page.goto("/admin/horarios");
   await shot(page, "11-horarios");
-  await page.getByRole("button", { name: "Agregar día especial" }).click();
-  await expect(page.getByRole("dialog", { name: "Nuevo día especial" })).toBeVisible();
-  await shot(page, "12-dia-especial");
-  await closeSheet(page);
 
   // 6. Novedades
   await page.goto("/admin/novedades");

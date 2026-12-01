@@ -11,7 +11,7 @@
  *   único, sin upsert) y actualiza categories.image_path + image_is_illustrative = false.
  * - Idempotente: si la sección ya tiene ESA foto (mismo contenido, md5), no hace nada.
  * - NO borra el banner anterior: lo lista al final para borrarlo aparte, con OK.
- * - Almuerzos y Destilados no se tocan (decisión de Mati); Sandwiches ya está en la base.
+ * - Sandwiches no está: ya usaba la foto de la base.
  * - Contra un proyecto remoto pide escribir el host exacto. La clave secreta nunca se
  *   imprime ni se guarda.
  */
@@ -28,7 +28,7 @@ const frontRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const backRoot = resolve(frontRoot, "../EnCompa-iaBack");
 const BUCKET = "site-media";
 
-/** Sección → foto del catálogo (las que hoy fija REAL_CATEGORY_PHOTOS, sin Almuerzos ni Destilados). */
+/** Sección → foto del catálogo (las que mostraba la web, REAL_CATEGORY_PHOTOS del Prompt 15). */
 const BANNERS = {
   cafeteria: "latte-taza",
   "desayunos-y-brunch": "french-toast-frutas",
@@ -37,6 +37,9 @@ const BANNERS = {
   postres: "macarons",
   cocteleria: "brindis-foto",
   bebidas: "vasos-fila",
+  // Con la foto que mostraba la web (pedido de Mati, 01/12).
+  almuerzos: "plato-mediodia",
+  destilados: "patio-botellas",
 };
 
 const fail = (message) => {

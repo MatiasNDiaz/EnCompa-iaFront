@@ -11,7 +11,6 @@ import img08NuevaSeccion from "../../../docs/manual/08-nueva-seccion.webp";
 import img09PlatoDelDia from "../../../docs/manual/09-plato-del-dia.webp";
 import img10PlatoFormulario from "../../../docs/manual/10-plato-formulario.webp";
 import img11Horarios from "../../../docs/manual/11-horarios.webp";
-import img12DiaEspecial from "../../../docs/manual/12-dia-especial.webp";
 import img13Novedades from "../../../docs/manual/13-novedades.webp";
 import img14NovedadFormulario from "../../../docs/manual/14-novedad-formulario.webp";
 
@@ -32,7 +31,6 @@ export const MANUAL_IMAGES: Record<string, StaticImageData> = {
   "manual/09-plato-del-dia.webp": img09PlatoDelDia,
   "manual/10-plato-formulario.webp": img10PlatoFormulario,
   "manual/11-horarios.webp": img11Horarios,
-  "manual/12-dia-especial.webp": img12DiaEspecial,
   "manual/13-novedades.webp": img13Novedades,
   "manual/14-novedad-formulario.webp": img14NovedadFormulario,
 };

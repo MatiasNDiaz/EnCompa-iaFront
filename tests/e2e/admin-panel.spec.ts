@@ -104,7 +104,8 @@ test.describe("Panel · estructura e inicio", () => {
     ).toBeInViewport();
     // Capturas: todas con texto alternativo y cargadas.
     const images = page.getByRole("main").locator("figure img");
-    await expect(images).toHaveCount(14);
+    // 13: la del día especial se sacó en el Prompt 19.
+    await expect(images).toHaveCount(13);
     for (const image of await images.all()) {
       await image.scrollIntoViewIfNeeded();
       await expect(image).not.toHaveAttribute("alt", "");

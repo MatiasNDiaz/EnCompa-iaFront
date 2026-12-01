@@ -9,7 +9,6 @@ import { LinkButton } from "@/components/shared/link-button";
 import { SocialIcon } from "@/components/shared/social-icon";
 import { SITE } from "@/config/site";
 import { TodayHours } from "@/features/hours/components/today-hours";
-import type { OpeningException } from "@/features/hours/schemas";
 import { getSocialLinks } from "@/features/settings/format";
 import type { SiteSettings } from "@/features/settings/queries";
 import { useContentLang } from "@/i18n/content-lang";
@@ -18,13 +17,7 @@ import { useContentLang } from "@/i18n/content-lang";
  * Ubicación: dirección, horario de hoy, "Cómo llegar" y redes, con la fachada de frente.
  * Todo sale de site_settings; sin datos, "Muy pronto".
  */
-export function HomeLocation({
-  settings,
-  exceptions,
-}: {
-  settings: SiteSettings | null;
-  exceptions: OpeningException[];
-}) {
+export function HomeLocation({ settings }: { settings: SiteSettings | null }) {
   const t = useTranslations("common");
   const contentLang = useContentLang();
   const directions = settings?.google_maps_directions_url;
@@ -47,7 +40,7 @@ export function HomeLocation({
           </p>
           {settings?.opening_hours && (
             <p className="mt-3 pl-7 text-muted-foreground">
-              <TodayHours hours={settings.opening_hours} exceptions={exceptions} />
+              <TodayHours hours={settings.opening_hours} />
             </p>
           )}
           <div className="mt-8 flex flex-wrap items-center gap-4">

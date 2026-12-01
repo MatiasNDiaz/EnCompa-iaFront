@@ -91,7 +91,7 @@ En la web, los platos publicados se ven en la carta, en **Platos del día**. Par
 
 1. Tocá **Horarios**.
 2. En cada día, el interruptor dice si está **Abierto** o **Cerrado**.
-3. Cambiá las horas de **Abre** y **Cierra**. Si un día abre en dos turnos, tocá **Agregar otro horario**.
+3. Cambiá las horas de **Abre** y **Cierra** (un horario por día).
 4. Si cierra **después de las 12 de la noche** (por ejemplo, de 19:00 a 01:00), marcá **Cierra al día siguiente**.
 5. Tocá **Guardar horario** (el botón de abajo).
 
@@ -101,20 +101,10 @@ En la web, los platos publicados se ven en la carta, en **Platos del día**. Par
 
 El horario se ve en **Ubicación** (con el día de hoy resaltado) y abajo de todo en la web («Hoy: …»).
 
-## 8. Agregar un día especial
+## 8. Un día distinto (feriado, evento, lluvia)
 
-Para un feriado, un evento o un día que cerrás por lluvia:
-
-1. Tocá **Horarios** y bajá hasta **Días especiales**.
-2. Tocá **Agregar día especial**.
-3. Elegí la **fecha**.
-4. Elegí **Cerrado** u **Horario distinto** (y cargá las horas de ese día).
-5. Si querés, escribí una **nota para la web**, por ejemplo «Cerrado por lluvia».
-6. Tocá **Agregar día especial**.
-
-![Un día especial nuevo](manual/12-dia-especial.webp)
-
-Ese día reemplaza al horario de la semana. En **Ubicación** se ven los días especiales de los próximos 7 días, con su nota. Para cambiarlo o borrarlo, usá **Editar** o **Eliminar** en la lista. Cuando ya pasaron, podés borrarlos todos juntos con **Borrar días que ya pasaron**.
+Si un día cerrás o abrís con otro horario, avisalo con una **novedad** (ver el punto 9): por
+ejemplo «El lunes 8 cerramos por feriado». El horario de la semana no cambia.
 
 ## 9. Publicar una novedad
 

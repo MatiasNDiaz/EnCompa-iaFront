@@ -11,7 +11,6 @@ import { HomeTeam } from "@/components/public/home/home-team";
 import { HomeToday } from "@/components/public/home/home-today";
 import { HomeWelcome } from "@/components/public/home/home-welcome";
 import { LocalBusinessJsonLd } from "@/components/public/local-business-jsonld";
-import { getOpeningExceptions } from "@/features/hours/queries";
 import { getSiteContent } from "@/features/institutional/queries";
 import { getPublishedNews } from "@/features/news/queries";
 import { getSiteSettings } from "@/features/settings/queries";
@@ -36,13 +35,12 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
  * foto del claim. La banda "Entrá. Recorré. Descubrí." se sacó (pedido de Mati, 28-11).
  */
 export default async function HomePage() {
-  const [settings, content, trainings, specials, news, exceptions] = await Promise.all([
+  const [settings, content, trainings, specials, news] = await Promise.all([
     getSiteSettings(),
     getSiteContent(),
     getTrainings(),
     getPublishedSpecials(),
     getPublishedNews(),
-    getOpeningExceptions(),
   ]);
   const special = specials[0];
   const latest = news[0];
@@ -65,7 +63,7 @@ export default async function HomePage() {
         <HomeExperience block={content.experience} />
       )}
       <HomeTeam trainings={trainings} surface="espresso" />
-      <HomeLocation settings={settings} exceptions={exceptions} />
+      <HomeLocation settings={settings} />
     </>
   );
 }

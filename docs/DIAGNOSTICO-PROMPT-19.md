@@ -213,3 +213,30 @@ quedan como están:
 - **Destilados** no tiene banner en la base: pasa de la foto fija (botellas en el patio) a la textura con
   "Foto pendiente".
 - **Almuerzos** pasa de la foto fija `plato-mediodia` a su banner de la base (`categories/almuerzos.webp`).
+
+**Resuelto (pedido de Mati):** el script ahora también carga Almuerzos (`plato-mediodia`) y Destilados
+(`patio-botellas`), así la web queda igual que antes. Probado en local; corrido dos veces, la segunda no
+cambia nada.
+
+## Etapa 4 · Sin «Día especial» y un horario por día (hecha en local)
+
+| Cambio | Archivo |
+|---|---|
+| Se sacó la sección «Días especiales» del panel y sus acciones (guardar, borrar, limpiar los viejos) | `admin/(protected)/horarios/page.tsx`, `features/admin/hours/*`; se borró `special-days.tsx` |
+| La web ya no lee días especiales (Ubicación, footer, inicio, contacto) | `features/hours/*`, `site-footer.tsx`, `home-location.tsx`, layouts; se borró `features/hours/queries.ts` |
+| Un solo horario por día: sin «Agregar otro horario» ni el tachito. Se mantienen Abierto/Cerrado, «Cierra al día siguiente» y «Copiar a todos los días» | `range-fields.tsx`, `constants.ts` (`MAX_RANGES = 1`) |
+| Textos: descripción de Horarios, manual (sección 8 → "Un día distinto": usar Novedades), traducciones | `MANUAL-PANEL.md`, `messages/*.json`, `TRADUCCIONES.md` |
+| Base: regla `site_settings_one_range_per_day` (a lo sumo una franja por día) | Back: `migrations/20261201120000_una_franja_por_dia.sql` |
+
+**No se borró nada de la base.** La tabla `opening_exceptions` y su función de limpieza quedan; la
+propuesta para borrarlas está en el back, `supabase/propuestas/eliminar_dias_especiales.sql` (0 filas en
+local y en producción). Necesita tu OK.
+
+**Verificación**
+- E2E `admin-hours.spec.ts` (desktop y 390 px): sin «Día especial» ni «Agregar otro horario»; miércoles
+  10:00–02:00 con «Cierra al día siguiente», copiar a todos, lunes cerrado → se ve en `/contacto`,
+  `/en/contacto` y el footer; con una fila vieja de día especial para hoy, la web muestra el horario
+  semanal igual.
+- Suite completa: 204 + 2 (corregido el conteo de imágenes del manual) pasaron; proyectos que escriben: 38.
+- pgTAP: 233 pasaron (`05_opening_hours` reescrito: una franja por día y permisos). `db lint` limpio.
+- Capturas de Horarios en compu y celular: un horario por día, sin restos de días especiales.

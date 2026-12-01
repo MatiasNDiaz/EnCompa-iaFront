@@ -7,19 +7,12 @@ import { BrandLogo } from "@/components/shared/brand-logo";
 import { SocialIcon, type SocialIconName } from "@/components/shared/social-icon";
 import { ALL_NAV, SITE } from "@/config/site";
 import { TodayHours } from "@/features/hours/components/today-hours";
-import type { OpeningException } from "@/features/hours/schemas";
 import { getSocialLinks, mailHref, phoneHref, whatsappHref } from "@/features/settings/format";
 import type { SiteSettings } from "@/features/settings/queries";
 import { useContentLang } from "@/i18n/content-lang";
 
 /** Footer institucional. Cada dato aparece solo si existe en site_settings. */
-export function SiteFooter({
-  settings,
-  exceptions,
-}: {
-  settings: SiteSettings | null;
-  exceptions: OpeningException[];
-}) {
+export function SiteFooter({ settings }: { settings: SiteSettings | null }) {
   // Redes + WhatsApp, todas como íconos redondos.
   const socials: { label: string; href: string; icon: SocialIconName }[] = [
     ...getSocialLinks(settings),
@@ -105,7 +98,7 @@ export function SiteFooter({
 
             {settings?.opening_hours && (
               <ContactItem icon={<Clock aria-hidden className="size-5" strokeWidth={1.6} />}>
-                <TodayHours hours={settings.opening_hours} exceptions={exceptions} />
+                <TodayHours hours={settings.opening_hours} />
               </ContactItem>
             )}
 

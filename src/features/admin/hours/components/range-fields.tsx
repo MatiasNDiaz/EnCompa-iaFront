@@ -1,19 +1,15 @@
 "use client";
 
-import { Plus, Trash2 } from "lucide-react";
 import { useId } from "react";
 
-import { Button } from "@/components/ui/button";
-import { MAX_RANGES, type FormRange } from "@/features/hours/schemas";
+import type { FormRange } from "@/features/hours/schemas";
 import { cn } from "@/lib/utils";
 
 import type { RangeErrors } from "../schemas";
 
-const NEW_SECOND_RANGE: FormRange = { open: "19:00", close: "23:00", nextDay: false };
-
 /**
- * Las franjas de un día (hasta 2): "Abre" y "Cierra" con el selector de hora del sistema
- * (cómodo en el celular) y «Cierra al día siguiente» para los horarios de noche.
+ * El horario de un día (uno solo, Prompt 19): "Abre" y "Cierra" con el selector de hora del
+ * sistema (cómodo en el celular) y «Cierra al día siguiente» para los horarios de noche.
  * `errorPrefix` es el comienzo de las claves de error (`<prefix>.<i>.<campo>`).
  */
 export function RangeFields({
@@ -28,7 +24,7 @@ export function RangeFields({
   onChange: (ranges: FormRange[]) => void;
   errors: RangeErrors;
   errorPrefix: string;
-  /** Para los lectores de pantalla: "Lunes", "el día especial". */
+  /** Para los lectores de pantalla: "Lunes". */
   context: string;
   disabled?: boolean;
 }) {
@@ -105,17 +101,6 @@ export function RangeFields({
                   <span className="text-muted-foreground">(después de las 00:00)</span>
                 </span>
               </label>
-              {ranges.length > 1 && (
-                <button
-                  type="button"
-                  disabled={disabled}
-                  onClick={() => onChange(ranges.filter((_, i) => i !== index))}
-                  aria-label={`Quitar el horario ${index + 1} (${context})`}
-                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
-                >
-                  <Trash2 aria-hidden className="size-5" />
-                </button>
-              )}
             </div>
 
             {messages.length > 0 && (
@@ -128,20 +113,6 @@ export function RangeFields({
           </fieldset>
         );
       })}
-
-      {ranges.length < MAX_RANGES && (
-        <Button
-          type="button"
-          variant="outline"
-          disabled={disabled}
-          className="h-11 self-start px-4"
-          onClick={() => onChange([...ranges, { ...NEW_SECOND_RANGE }])}
-        >
-          <Plus aria-hidden />
-          {ranges.length === 0 ? "Agregar horario" : "Agregar otro horario"}
-          {ranges.length > 0 && <span className="sr-only"> ({context})</span>}
-        </Button>
-      )}
     </div>
   );
 }

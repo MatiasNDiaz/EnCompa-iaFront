@@ -25,7 +25,8 @@ export const WEEKDAY_LABELS: Record<Weekday, string> = {
   sunday: "Domingo",
 };
 
-export const MAX_RANGES = 2;
+/** Un solo horario por día (Prompt 19). */
+export const MAX_RANGES = 1;
 export const MAX_NOTE_LENGTH = 120;
 
 export const toMinutes = (time: string) => {

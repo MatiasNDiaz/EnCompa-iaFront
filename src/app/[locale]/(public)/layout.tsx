@@ -6,17 +6,12 @@ import { MobileMenuCta } from "@/components/public/mobile-menu-cta";
 import { ScrollToTop } from "@/components/public/scroll-to-top";
 import { SiteFooter } from "@/components/public/site-footer";
 import { SiteHeader } from "@/components/public/site-header";
-import { getOpeningExceptions } from "@/features/hours/queries";
 import { getPublishedNews } from "@/features/news/queries";
 import { getSiteSettings } from "@/features/settings/queries";
 
 export default async function PublicLayout({ children }: LayoutProps<"/[locale]">) {
   const t = await getTranslations("common");
-  const [settings, exceptions, news] = await Promise.all([
-    getSiteSettings(),
-    getOpeningExceptions(),
-    getPublishedNews(),
-  ]);
+  const [settings, news] = await Promise.all([getSiteSettings(), getPublishedNews()]);
 
   return (
     <>
@@ -32,7 +27,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/[locale]"
       <main id="contenido" className="pb-24 md:pb-0">
         {children}
       </main>
-      <SiteFooter settings={settings} exceptions={exceptions} />
+      <SiteFooter settings={settings} />
       <MobileMenuCta />
       <BackToTop />
       <ScrollToTop />

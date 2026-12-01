@@ -40,7 +40,8 @@ export function WeeklyHoursForm({ initial }: { initial: WeekDayValues[] }) {
     const label = WEEKDAY_LABELS[source.day].toLowerCase();
     const ok = await confirm({
       title: `¿Copiar el horario del ${label} a todos los días?`,
-      description: "Se reemplaza el horario de los otros seis días. Después tocá «Guardar horario».",
+      description:
+        "Se reemplaza el horario de los otros seis días. Después tocá «Guardar horario».",
       confirmLabel: "Copiar",
       cancelLabel: "Cancelar",
     });

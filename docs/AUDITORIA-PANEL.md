@@ -330,3 +330,29 @@ datos.
 - **Por qué no se midió con sesión:** requiere entrar al panel de producción, y los logs del plan Hobby
   guardan solo 1 hora, sin la duración de cada request. **Para confirmarlo:** navegá el panel desde el
   celular. Al tocar una sección tiene que aparecer el skeleton al instante y el contenido enseguida.
+
+---
+
+## Etapa 3 · Feedback (30/11)
+
+Sistema de avisos: **Base UI Toast** (ya instalado; decisión de Mati, sin Sonner).
+
+| Pieza (3.1) | Estado |
+|---|---|
+| Resultado estándar de las acciones | Ya existía: `{ ok: true, data } \| { ok: false, error }` (`admin/menu/types.ts`) en todas |
+| Sesión vencida → login con aviso y vuelta a la sección | **Hecho** en la Etapa 2 (`loginIfSessionExpired`) |
+| Avisos | Ya cumplían: éxito 4 s; error 8 s con prioridad alta (se anuncia como alerta); uno a la vez (no se apilan); en mobile arriba de la barra inferior |
+| "Subiendo foto…" | **Nuevo**: producto, sección, plato del día y novedad ("Subiendo foto…", "Subiendo portada…", "Subiendo video…"); después pasa a "Guardando…" o "Publicando…" |
+| Botones de guardar | Ya se deshabilitaban con "Guardando…" o "Publicando…" |
+| Validación en línea | Ya existía, junto a cada campo y con el mismo Zod; React Hook Form pone el foco en el primer error. **Nuevo**: resumen arriba del formulario al intentar guardar con errores (`FormErrorSummary`) |
+| Confirmaciones al borrar | Ya cumplían: texto concreto, botón en bordó, foco inicial en Cancelar (es el primero) |
+| Acciones reversibles sin confirmación | Sí, ahora además instantáneas (Etapa 2) |
+| Estados vacíos | Ya existían (novedades, búsqueda de la carta, platos, días especiales) |
+| Error de página con "Reintentar" sin perder la sidebar | Ya existía (`(protected)/error.tsx`) |
+| Cambios sin guardar también al usar la sidebar | Ya existía (`useUnsavedChanges`) |
+| Chequeo automático de accesibilidad (axe) | Pendiente: necesita la dependencia de desarrollo `@axe-core/playwright` (te la propongo en la Etapa 4) |
+
+**Verificación**
+- **Typecheck, lint y build:** limpios.
+- **E2E completo:** 205 pasaron + 34 del panel que escribe datos. Un test de `/contacto` falló una vez por
+  tiempo de carga y pasó 50 de 50 al repetirlo.

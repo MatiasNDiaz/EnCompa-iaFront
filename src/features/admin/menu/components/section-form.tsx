@@ -13,6 +13,7 @@ import { SheetBody, SheetFooter } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toaster";
+import { FormErrorSummary } from "@/components/admin/form-error-summary";
 import { prepareImage, type ImageFieldValue } from "@/features/admin/media/upload";
 import { CategoryBanner } from "@/features/menu/components/category-banner";
 import { SubsectionHeading } from "@/features/menu/components/subsection-heading";
@@ -66,6 +67,8 @@ export function SectionForm({
   const ids = { name: useId(), description: useId(), parent: useId(), moments: useId() };
   const [image, setImage] = useState<ImageFieldValue>({ kind: "keep" });
   const [serverError, setServerError] = useState<string | null>(null);
+  // Mientras sube el archivo, el botón lo dice (Prompt 18, 3.1).
+  const [uploadLabel, setUploadLabel] = useState<string | null>(null);
 
   const { register, control, handleSubmit, getValues, formState } = useForm<
     Values,
@@ -113,7 +116,9 @@ export function SectionForm({
     setServerError(null);
     const values = getValues();
     // Una subsección no usa foto: no se sube nada ni se toca la que tuviera.
+    if (!isSub && image.kind === "new") setUploadLabel("Subiendo foto…");
     const uploaded = await prepareImage(isSub ? { kind: "keep" } : image, "categories");
+    setUploadLabel(null);
     if (!uploaded.ok) {
       setServerError(uploaded.error);
       return;
@@ -141,6 +146,7 @@ export function SectionForm({
   return (
     <form onSubmit={onSubmit} noValidate className="flex min-h-0 flex-1 flex-col">
       <SheetBody className="flex flex-col gap-6">
+        <FormErrorSummary errors={errors} submitCount={formState.submitCount} />
         {isSub && parent ? (
           <div>
             <p className="eyebrow mb-2.5 text-[0.65rem] text-muted-foreground">
@@ -342,7 +348,7 @@ export function SectionForm({
         </Button>
         <Button type="submit" className="h-12 px-6 text-base" disabled={isSubmitting}>
           {isSubmitting
-            ? "Guardando…"
+            ? (uploadLabel ?? "Guardando…")
             : section
               ? "Guardar cambios"
               : isSub

@@ -11,6 +11,7 @@ import { SheetBody, SheetFooter } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toaster";
+import { FormErrorSummary } from "@/components/admin/form-error-summary";
 import { prepareImage, type ImageFieldValue } from "@/features/admin/media/upload";
 import { priceToInput } from "@/lib/format";
 
@@ -60,14 +61,14 @@ export function ProductForm({
   };
   const [image, setImage] = useState<ImageFieldValue>({ kind: "keep" });
   const [serverError, setServerError] = useState<string | null>(null);
+  // Mientras sube el archivo, el botón lo dice (Prompt 18, 3.1).
+  const [uploadLabel, setUploadLabel] = useState<string | null>(null);
 
-  const {
-    register,
-    control,
-    handleSubmit,
-    getValues,
-    formState,
-  } = useForm<Values, unknown, ProductInput>({
+  const { register, control, handleSubmit, getValues, formState } = useForm<
+    Values,
+    unknown,
+    ProductInput
+  >({
     // El schema transforma (precio → número): se valida con él, pero al servidor se
     // envían los valores tal cual (el servidor vuelve a validar y transformar).
     resolver: zodResolver(productSchema) as never,
@@ -94,7 +95,9 @@ export function ProductForm({
   const onSubmit = handleSubmit(async () => {
     setServerError(null);
     const values = getValues();
+    if (image.kind === "new") setUploadLabel("Subiendo foto…");
     const uploaded = await prepareImage(image, "products");
+    setUploadLabel(null);
     if (!uploaded.ok) {
       setServerError(uploaded.error);
       return;
@@ -118,6 +121,7 @@ export function ProductForm({
   return (
     <form onSubmit={onSubmit} noValidate className="flex min-h-0 flex-1 flex-col">
       <SheetBody className="flex flex-col gap-6">
+        <FormErrorSummary errors={errors} submitCount={formState.submitCount} />
         <ImageField
           label="Foto del producto"
           hint="Una foto horizontal se ve mejor (la tarjeta es 4:3)."
@@ -171,7 +175,10 @@ export function ProductForm({
           error={errors.price?.message}
         >
           <div className="relative">
-            <span aria-hidden className="absolute top-1/2 left-3.5 -translate-y-1/2 text-muted-foreground">
+            <span
+              aria-hidden
+              className="absolute top-1/2 left-3.5 -translate-y-1/2 text-muted-foreground"
+            >
               $
             </span>
             <Input
@@ -225,7 +232,11 @@ export function ProductForm({
                 control={control}
                 name="isFeatured"
                 render={({ field }) => (
-                  <Switch checked={field.value} onCheckedChange={field.onChange} aria-label="De la casa" />
+                  <Switch
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                    aria-label="De la casa"
+                  />
                 )}
               />
             }
@@ -250,7 +261,10 @@ export function ProductForm({
         </div>
 
         {serverError && (
-          <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
+          <p
+            role="alert"
+            className="rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive"
+          >
             {serverError}
           </p>
         )}
@@ -261,7 +275,11 @@ export function ProductForm({
           Cancelar
         </Button>
         <Button type="submit" className="h-12 px-6 text-base" disabled={isSubmitting}>
-          {isSubmitting ? "Guardando…" : product ? "Guardar cambios" : "Crear producto"}
+          {isSubmitting
+            ? (uploadLabel ?? "Guardando…")
+            : product
+              ? "Guardar cambios"
+              : "Crear producto"}
         </Button>
       </SheetFooter>
     </form>

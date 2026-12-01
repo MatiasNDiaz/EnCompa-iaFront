@@ -12,6 +12,7 @@ import { SheetBody, SheetFooter } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toaster";
 import { describedBy, FormField } from "@/features/admin/menu/components/form-field";
+import { FormErrorSummary } from "@/components/admin/form-error-summary";
 import { prepareImage, type ImageFieldValue } from "@/features/admin/media/upload";
 import { SpecialShowcase } from "@/features/specials/components/special-showcase";
 import { momentLabel, type DailySpecial } from "@/features/specials/moments";
@@ -62,6 +63,8 @@ export function SpecialForm({
   };
   const [image, setImage] = useState<ImageFieldValue>({ kind: "keep" });
   const [serverError, setServerError] = useState<string | null>(null);
+  // Mientras sube el archivo, el botón lo dice (Prompt 18, 3.1).
+  const [uploadLabel, setUploadLabel] = useState<string | null>(null);
   const [view, setView] = useState<"form" | "preview">("form");
   const [pending, setPending] = useState<"publish" | "draft" | null>(null);
 
@@ -103,7 +106,9 @@ export function SpecialForm({
 
         setPending(publish ? "publish" : "draft");
         try {
+          if (image.kind === "new") setUploadLabel("Subiendo foto…");
           const uploaded = await prepareImage(image, "specials");
+          setUploadLabel(null);
           if (!uploaded.ok) {
             setServerError(uploaded.error);
             return;
@@ -145,6 +150,7 @@ export function SpecialForm({
       className="flex min-h-0 flex-1 flex-col"
     >
       <SheetBody className="flex flex-col gap-6">
+        <FormErrorSummary errors={errors} submitCount={formState.submitCount} />
         <div
           role="group"
           aria-label="Modo"
@@ -303,7 +309,7 @@ export function SpecialForm({
             onClick={() => void submit(false)}
           >
             {pending === "draft"
-              ? "Guardando…"
+              ? (uploadLabel ?? "Guardando…")
               : special.isPublished
                 ? "Quitar de la web"
                 : "Guardar sin publicar"}
@@ -315,7 +321,7 @@ export function SpecialForm({
             onClick={() => void submit(true)}
           >
             {pending === "publish"
-              ? "Publicando…"
+              ? (uploadLabel ?? "Publicando…")
               : special.isPublished
                 ? "Guardar cambios"
                 : "Publicar"}

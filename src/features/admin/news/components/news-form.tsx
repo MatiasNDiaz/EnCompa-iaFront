@@ -13,6 +13,7 @@ import { SheetBody, SheetFooter } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toaster";
 import { discardUploads } from "@/features/admin/media/actions";
+import { FormErrorSummary } from "@/components/admin/form-error-summary";
 import { prepareImage, prepareVideo, type ImageFieldValue } from "@/features/admin/media/upload";
 import { describedBy, FormField } from "@/features/admin/menu/components/form-field";
 import { NewsCard } from "@/features/news/components/news-card";
@@ -59,6 +60,8 @@ export function NewsForm({
   const [video, setVideo] = useState<VideoFieldValue>({ kind: "keep" });
   const [poster, setPoster] = useState<ImageFieldValue>({ kind: "keep" });
   const [serverError, setServerError] = useState<string | null>(null);
+  // Mientras sube el archivo, el botón lo dice (Prompt 18, 3.1).
+  const [uploadLabel, setUploadLabel] = useState<string | null>(null);
   const [pending, setPending] = useState<"publish" | "draft" | null>(null);
 
   const { register, control, handleSubmit, getValues, setValue, formState } = useForm<
@@ -109,7 +112,9 @@ export function NewsForm({
           let posterChange: Parameters<typeof saveNews>[3] = { kind: "keep" };
 
           if (mediaType === "image" && image.kind === "new") {
+            setUploadLabel("Subiendo foto…");
             const result = await prepareImage(image, "news");
+            setUploadLabel(null);
             if (!result.ok) return showError(result.error);
             if (result.change.kind === "new") {
               media = { kind: "new", path: result.change.path };
@@ -118,13 +123,17 @@ export function NewsForm({
           }
           if (mediaType === "video") {
             if (poster.kind === "new") {
+              setUploadLabel("Subiendo portada…");
               const result = await prepareImage(poster, "news");
+              setUploadLabel(null);
               if (!result.ok) return showError(result.error);
               posterChange = result.change;
               if (result.change.kind === "new") uploaded.push(result.change.path);
             }
             if (video.kind === "new") {
+              setUploadLabel("Subiendo video…");
               const result = await prepareVideo(video.file);
+              setUploadLabel(null);
               if (!result.ok) {
                 await discardUploads(uploaded);
                 return showError(result.error);
@@ -133,7 +142,13 @@ export function NewsForm({
             }
           }
 
-          const result = await saveNews(post?.id ?? null, getValues(), media, posterChange, publish);
+          const result = await saveNews(
+            post?.id ?? null,
+            getValues(),
+            media,
+            posterChange,
+            publish,
+          );
           if (!result.ok) return showError(result.error); // el servidor ya borró lo subido
         } finally {
           setPending(null);
@@ -141,7 +156,10 @@ export function NewsForm({
 
         onDirtyChange(false);
         if (publish) {
-          toast.success(post?.isPublished ? "Novedad guardada" : "Novedad publicada", "Ya se ve en la web.");
+          toast.success(
+            post?.isPublished ? "Novedad guardada" : "Novedad publicada",
+            "Ya se ve en la web.",
+          );
         } else {
           toast.success(
             post?.isPublished ? "Novedad ocultada" : "Borrador guardado",
@@ -159,16 +177,40 @@ export function NewsForm({
   }
 
   const busy = pending !== null;
-  const previewMedia = buildPreviewMedia(mediaType, { image, video, poster, savedImage, savedVideo, savedPoster });
+  const previewMedia = buildPreviewMedia(mediaType, {
+    image,
+    video,
+    poster,
+    savedImage,
+    savedVideo,
+    savedPoster,
+  });
 
   return (
-    <form onSubmit={(event) => event.preventDefault()} noValidate className="flex min-h-0 flex-1 flex-col">
+    <form
+      onSubmit={(event) => event.preventDefault()}
+      noValidate
+      className="flex min-h-0 flex-1 flex-col"
+    >
       <SheetBody className="flex flex-col gap-6">
-        <div role="group" aria-label="Modo" className="flex gap-1 self-start rounded-full border border-caramel/40 bg-card p-1">
-          <Toggle active={view === "form"} onClick={() => setView("form")} icon={<PencilLine aria-hidden />}>
+        <FormErrorSummary errors={errors} submitCount={formState.submitCount} />
+        <div
+          role="group"
+          aria-label="Modo"
+          className="flex gap-1 self-start rounded-full border border-caramel/40 bg-card p-1"
+        >
+          <Toggle
+            active={view === "form"}
+            onClick={() => setView("form")}
+            icon={<PencilLine aria-hidden />}
+          >
             Datos
           </Toggle>
-          <Toggle active={view === "preview"} onClick={() => setView("preview")} icon={<Eye aria-hidden />}>
+          <Toggle
+            active={view === "preview"}
+            onClick={() => setView("preview")}
+            icon={<Eye aria-hidden />}
+          >
             Vista previa
           </Toggle>
         </div>
@@ -197,7 +239,9 @@ export function NewsForm({
                   key={type}
                   className={cn(
                     "flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-2xl border bg-card px-4 font-medium transition-colors",
-                    mediaType === type ? "border-olive text-olive ring-2 ring-olive/25" : "border-caramel/30",
+                    mediaType === type
+                      ? "border-olive text-olive ring-2 ring-olive/25"
+                      : "border-caramel/30",
                   )}
                 >
                   <input
@@ -315,7 +359,10 @@ export function NewsForm({
         </div>
 
         {serverError && (
-          <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
+          <p
+            role="alert"
+            className="rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive"
+          >
             {serverError}
           </p>
         )}
@@ -339,7 +386,11 @@ export function NewsForm({
             disabled={busy}
             onClick={() => void submit(false)}
           >
-            {pending === "draft" ? "Guardando…" : post?.isPublished ? "Ocultar de la web" : "Guardar borrador"}
+            {pending === "draft"
+              ? (uploadLabel ?? "Guardando…")
+              : post?.isPublished
+                ? "Ocultar de la web"
+                : "Guardar borrador"}
           </Button>
           <Button
             type="button"
@@ -347,7 +398,11 @@ export function NewsForm({
             disabled={busy}
             onClick={() => void submit(true)}
           >
-            {pending === "publish" ? "Publicando…" : post?.isPublished ? "Guardar cambios" : "Publicar"}
+            {pending === "publish"
+              ? (uploadLabel ?? "Publicando…")
+              : post?.isPublished
+                ? "Guardar cambios"
+                : "Publicar"}
           </Button>
         </div>
       </SheetFooter>
@@ -367,12 +422,21 @@ function buildPreviewMedia(
   },
 ): NewsMedia | null {
   if (mediaType === "image") {
-    const url = files.image.kind === "new" ? files.image.preview : files.image.kind === "keep" ? files.savedImage : null;
+    const url =
+      files.image.kind === "new"
+        ? files.image.preview
+        : files.image.kind === "keep"
+          ? files.savedImage
+          : null;
     return url ? { type: "image", url } : null;
   }
   const url = files.video.kind === "new" ? files.video.preview : files.savedVideo;
   const posterUrl =
-    files.poster.kind === "new" ? files.poster.preview : files.poster.kind === "keep" ? files.savedPoster : null;
+    files.poster.kind === "new"
+      ? files.poster.preview
+      : files.poster.kind === "keep"
+        ? files.savedPoster
+        : null;
   return url && posterUrl ? { type: "video", url, posterUrl } : null;
 }
 
@@ -415,7 +479,8 @@ function Preview({
     <div className="flex flex-col gap-8">
       <section aria-label="Vista previa" className="flex flex-col gap-3">
         <p className="text-sm text-muted-foreground">
-          Así se ve en Novedades: la novedad completa está en su tarjeta (no tiene una página aparte).
+          Así se ve en Novedades: la novedad completa está en su tarjeta (no tiene una página
+          aparte).
         </p>
         <p className="text-sm font-medium">En la computadora</p>
         <ScaledDesktop>

@@ -211,7 +211,7 @@ function SpecialCard({ special, onEdit }: { special: AdminSpecial; onEdit: () =>
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <p className="eyebrow flex items-center gap-2 text-terracotta">
+        <p className="eyebrow flex items-center gap-2 text-terracotta-ink">
           <BrandIcon name={MOMENT_ICONS[special.moment]} className="h-4 w-5" />
           {scheduleLabel(special.moment)}
         </p>

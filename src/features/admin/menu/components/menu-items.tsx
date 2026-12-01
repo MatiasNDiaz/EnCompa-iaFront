@@ -75,7 +75,7 @@ export function MomentIcons({
       {moments.map((m) => (
         <span
           key={m}
-          className="inline-flex items-center gap-1 rounded-full bg-terracotta/10 px-2 py-0.5 text-[0.72rem] font-semibold text-terracotta"
+          className="inline-flex items-center gap-1 rounded-full bg-terracotta/10 px-2 py-0.5 text-[0.72rem] font-semibold text-terracotta-ink"
         >
           <BrandIcon name={MOMENT_ICON[m]} className="h-3.5 w-4" />
           {MOMENT_LABEL[m]}

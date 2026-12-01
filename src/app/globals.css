@@ -29,6 +29,8 @@
   --color-espresso: #483629;
   --color-olive: #536b50;
   --color-terracotta: #a66f4e;
+  /* Terracota para TEXTO chico sobre crema: ≥ 4.7:1 (AA). La de arriba da 3.3–4.0:1. */
+  --color-terracotta-ink: #8a5739;
   --color-caramel: #c99b68;
   --color-vermouth: #782f35;
 

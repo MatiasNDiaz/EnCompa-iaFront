@@ -228,9 +228,9 @@ cambia nada.
 | Textos: descripción de Horarios, manual (sección 8 → "Un día distinto": usar Novedades), traducciones | `MANUAL-PANEL.md`, `messages/*.json`, `TRADUCCIONES.md` |
 | Base: regla `site_settings_one_range_per_day` (a lo sumo una franja por día) | Back: `migrations/20261201120000_una_franja_por_dia.sql` |
 
-**No se borró nada de la base.** La tabla `opening_exceptions` y su función de limpieza quedan; la
-propuesta para borrarlas está en el back, `supabase/propuestas/eliminar_dias_especiales.sql` (0 filas en
-local y en producción). Necesita tu OK.
+**Días especiales en la base:** con el OK de Mati (01/12) la propuesta pasó a migración:
+`20261201130000_eliminar_dias_especiales.sql` borra `opening_exceptions` (0 filas en local y en
+producción) y `purge_past_opening_exceptions()`. En producción va **después** de publicar la web.
 
 **Verificación**
 - E2E `admin-hours.spec.ts` (desktop y 390 px): sin «Día especial» ni «Agregar otro horario»; miércoles
@@ -240,3 +240,62 @@ local y en producción). Necesita tu OK.
 - Suite completa: 204 + 2 (corregido el conteo de imágenes del manual) pasaron; proyectos que escriben: 38.
 - pgTAP: 233 pasaron (`05_opening_hours` reescrito: una franja por día y permisos). `db lint` limpio.
 - Capturas de Horarios en compu y celular: un horario por día, sin restos de días especiales.
+
+## Producción (01/12)
+
+| Paso | Quién | Estado |
+|---|---|---|
+| Banners en la base (`seed-category-banners.mjs`) | Mati | ✓ 9 secciones, incluidas Bebidas, Almuerzos y Destilados |
+| Push de la web (Etapas 2–4) | Claude | ✓ deploy Ready, región `gru1`; `/carta` y `/carta/bebidas` sirven los banners desde Storage |
+| `npx supabase db push` (un horario por día + borrar días especiales) | Mati | pendiente al escribir esto |
+| Borrar los 7 banners viejos (`remove-unused-category-banners.mjs --borrar`) | Mati | pendiente al escribir esto |
+
+El script de borrado solo toca archivos de `categories/` con nombre fijo (no uuid) que ninguna sección ni
+producto usa; Sandwiches conserva el suyo. En local encontró y borró exactamente 7.
+
+## Etapa 5 · Cierre
+
+**Accesibilidad (axe-core, WCAG 2.1 A y AA).** `tests/e2e/a11y-panel.spec.ts`, en compu y celular:
+ingreso, las 7 pantallas del panel, una sección de la carta, el diálogo «Editar producto» y la
+confirmación «Copiar a todos los días». Solo lee: no guarda nada.
+
+- Encontró **un solo tipo de problema**, en todas las pantallas: el texto chico terracota
+  (`#A66F4E`) sobre crema daba 3.3–4.0:1 (mínimo 4.5:1). Eran el rótulo arriba de cada título
+  («HORARIOS», «PLATO DEL DÍA»…), los rótulos de mañana/mediodía/noche del plato del día, «Temas» en
+  Ayuda y las etiquetas de momento de cada sección («Mañana», «Mediodía», «Tarde / Noche»).
+- Corrección: token nuevo `terracotta-ink` (`#8A5739`, ≥ 4.7:1), solo para esos textos del panel.
+  Los íconos y la web pública no cambian. Documentado en `docs/DESIGN.md` y en `CLAUDE.md` §8.1.
+- Resultado: 20 de 20 sin problemas.
+- No se probó un aviso emergente (toast): para que aparezca hay que guardar algo, y la prueba no
+  escribe. Queda para una prueba que escriba (por ejemplo, dentro de `admin-hours.spec.ts`).
+
+**Capturas «después»** (en `perf-results/`, no van al repo): `p19-panel-bebidas-*`,
+`p19-carta-bebidas-*`, `p19-horarios-*` (compu y celular). El «antes» son las capturas que mandó
+Mati (`3_banners_deseados.png` y las del panel con «Día especial»).
+
+**Pruebas finales (01/12):** suite completa 264 pasaron, 0 fallaron (14 saltadas: capturas y medición, solo a pedido), incluidas las 20 de accesibilidad. pgTAP 233/233. `db lint` limpio. Seguridad de la API 55/56 (la que falla busca «Menú del día», que ya no existe en la base local; viene de antes).
+
+## Para probar a mano (en el celular, ya publicado)
+
+**Banners de la carta**
+1. Entrá a la web, tocá «Nuestra carta»: cada sección tiene su foto, incluidas Bebidas, Almuerzos y
+   Destilados.
+2. En el panel: Carta → Bebidas → «Editar sección» → cambiá la foto y guardá. Abrí la carta en otra
+   pestaña: en unos segundos aparece la foto nueva. Después volvé a poner la que estaba (o dejala).
+3. Probá «Quitar» la foto de una sección: en la web queda la textura con «Foto pendiente». Volvé a
+   subirla.
+
+**Fotos de productos**
+4. Carta → cualquier sección → los tres puntitos de un producto → Editar → subí una foto → Guardar.
+   En la web, esa tarjeta ahora tiene la foto arriba. Las que no tienen foto se ven como siempre.
+5. Cambiá esa foto por otra y después quitala: la tarjeta vuelve a verse sin foto.
+
+**Horarios**
+6. Horarios: cada día tiene un solo horario (Abre / Cierra). Ya no están «Día especial» ni
+   «Agregar otro horario».
+7. Si un día cierra después de medianoche, marcá «Cierra al día siguiente».
+8. «Copiar a todos los días» copia el horario de ese día a toda la semana (pregunta antes).
+9. Guardá y fijate el horario de hoy en Ubicación y en el pie de la web.
+10. Para un feriado o un evento: publicá una Novedad («Este lunes cerramos por feriado»).
+
+**Si algo no anda:** sacá una captura y mandala con la hora aproximada.

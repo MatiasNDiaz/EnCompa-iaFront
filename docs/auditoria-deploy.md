@@ -53,10 +53,8 @@ con `updateTag()` y refrescan el panel con `refresh()`.
 | Producto: precio rápido · mover · ocultar · sin stock hoy | `products` (solo la columna que cambia) | ✓ | `menu` |
 | Producto: eliminar | `products` + borra foto | ✓ (devuelve `image_path`) | `menu` |
 | Plato del día: guardar · publicar/quitar · vaciar | `daily_specials`, `specials/` | ✓ | `specials` |
-| Horario semanal | `site_settings.opening_hours` | ✓ | `settings` + `hours` |
-| Día especial: crear / editar | `opening_exceptions` | ✓ | `settings` + `hours` |
-| Día especial: eliminar | `opening_exceptions` | ✗ | `settings` + `hours` |
-| Días especiales pasados: borrar | RPC `purge_past_opening_exceptions` | — (RPC) | `settings` + `hours` |
+| Horario semanal (un horario por día desde el Prompt 19) | `site_settings.opening_hours` | ✓ | `settings` |
+| ~~Días especiales~~ | se sacaron en el Prompt 19 (tabla borrada; se avisa con Novedades) | — | — |
 | Novedad: crear / editar (imagen o video + portada) | `news_posts`, `news/` | ✓ | `news` |
 | Novedad: publicar / ocultar | `news_posts` | ✓ | `news` |
 | Novedad: eliminar | `news_posts` + borra media y portada | ✗ | `news` |
@@ -80,7 +78,7 @@ página pública lee cookies**, por eso pueden ser estáticas.
 |---|---|---|---|---|
 | `getMenu` | `categories_with_moments` + `products` | explícitas | `menu` | `/carta`, `/carta/[sección]`, sitemap |
 | `getPublishedSpecials` | `daily_specials` | explícitas | `specials` | inicio, `/carta` |
-| `getOpeningExceptions` | `opening_exceptions` | explícitas, `limit 120` | `hours` | **layout (footer de todas las páginas)**, inicio, Ubicación |
+| ~~`getOpeningExceptions`~~ | se borró en el Prompt 19 (sin días especiales) | — | — | — |
 | `getPublishedNews` | `news_posts` | explícitas, `limit 60` | `news` | **layout (navbar)**, inicio, `/novedades`, sitemap |
 | `getSiteSettings` | `site_settings` | `*` | `settings` | layout (footer), inicio, Ubicación |
 | `getSiteContent` | `site_content` | `*` | `institutional` | inicio, Nosotros, Formación |

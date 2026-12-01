@@ -24,7 +24,7 @@ export function AdminPageHeader({
       )}
     >
       <div>
-        {eyebrow && <p className="eyebrow mb-3 text-terracotta">{eyebrow}</p>}
+        {eyebrow && <p className="eyebrow mb-3 text-terracotta-ink">{eyebrow}</p>}
         <h1 className="font-serif text-[2.4rem] leading-[1.05] md:text-[3.2rem]">{title}</h1>
         {description && (
           <p className="mt-3 max-w-xl text-[0.95rem] leading-relaxed text-muted-foreground">

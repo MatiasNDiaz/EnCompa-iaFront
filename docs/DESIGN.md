@@ -10,7 +10,8 @@ Fuente: `CLAUDE.md` §8, Prompt 5 (paleta e imágenes) y documento de dirección
 | `cream` | `#FEF9ED` | Fondo general (`background`) |
 | `espresso` | `#483629` | Texto (`foreground`), superficie oscura puntual (`surface`) |
 | `olive` | `#536B50` | Acción principal (`primary`), foco, rótulos |
-| `terracotta` | `#A66F4E` | Íconos de marca, detalles |
+| `terracotta` | `#A66F4E` | Íconos de marca, detalles (texto chico sobre crema: 3.3–4.0:1, no llega a AA) |
+| `terracotta-ink` | `#8A5739` | Texto chico terracota del panel (rótulos, etiquetas): ≥ 4.7:1 sobre crema (Prompt 19, axe) |
 | `caramel` | `#C99B68` | Líneas, bordes, ornamentos (nunca texto sobre crema) |
 | `vermouth` | `#782F35` | Acento (`accent`): "Ver carta"; errores del CMS (`destructive`) |
 

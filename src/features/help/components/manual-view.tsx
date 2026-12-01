@@ -103,7 +103,7 @@ export function ManualView({ manual }: { manual: Manual }) {
         aria-label="Temas del manual"
         className="rounded-3xl border border-caramel/25 bg-card p-5 sm:p-6"
       >
-        <p className="eyebrow mb-4 text-terracotta">Temas</p>
+        <p className="eyebrow mb-4 text-terracotta-ink">Temas</p>
         <ol className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
           {manual.sections.map((section) => (
             <li key={section.id}>

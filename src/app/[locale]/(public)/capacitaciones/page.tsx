@@ -412,13 +412,27 @@ function TrainingModule({
               <BrandIcon name={iconOf(training)} className="h-9 w-12 shrink-0 text-caramel" />
               <h3
                 lang={contentLang}
-                className="font-serif text-[clamp(1.6rem,1.2rem+1.2vw,2.2rem)] leading-tight italic"
+                className={cn(
+                  "font-serif leading-tight italic",
+                  // Sobre la foto de la barra (Coctelería): más grande y en blanco (pedido de Mati).
+                  backdrop
+                    ? "text-[clamp(2.1rem,1.5rem+2vw,3.1rem)] text-white"
+                    : "text-[clamp(1.6rem,1.2rem+1.2vw,2.2rem)]",
+                )}
               >
                 {smallTitle(training.title)}
               </h3>
             </Reveal>
           )}
-          <div lang={contentLang} className="flex flex-col gap-4 text-muted-foreground">
+          <div
+            lang={contentLang}
+            className={cn(
+              "flex flex-col gap-4",
+              backdrop
+                ? "text-[1.0625rem] leading-relaxed text-white md:text-lg"
+                : "text-muted-foreground",
+            )}
+          >
             {toParagraphs(training.description)
               // El claim ya está en el hero, el fondo fijo del inicio y el footer.
               .filter((paragraph) => !paragraph.includes(SITE.claim) && !paragraph.includes(claim))

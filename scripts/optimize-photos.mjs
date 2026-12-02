@@ -13,8 +13,9 @@ import sharp from "sharp";
 
 const SOURCE = "../assets-fuente/Imagenes inauguracion";
 const TARGET = "public/images/fotos";
-/** Banners y fondos fijos van más grandes. */
-const LARGE = [828, 1280, 2560];
+/** Banners y fondos fijos van más grandes. 1920 (Prompt 21): sin él, una pantalla de
+ *  1440 px saltaba de 1280 a la de 2560 (el doble de peso). */
+const LARGE = [828, 1280, 1920, 2560];
 const NORMAL = [640, 1080, 1600];
 
 const shot = (n) => `EN COMPAÑIA INAUGURACION-${n}.jpg`;
@@ -104,7 +105,7 @@ for (const [file, slug, large] of PHOTOS) {
   const turned = (meta.orientation ?? 1) >= 5;
   const [w, h] = turned ? [meta.height, meta.width] : [meta.width, meta.height];
   // Nunca agrandar: los anchos se recortan al lado mayor del original.
-  const max = Math.round((large ? LARGE[2] : NORMAL[2]) * Math.min(1, w / h));
+  const max = Math.round((large ? LARGE : NORMAL).at(-1) * Math.min(1, w / h));
   const widths = [...new Set((large ? LARGE : NORMAL).map((s) => Math.min(s, max, w)))];
   for (const width of widths) {
     const out = join(TARGET, `${slug}-${width}.webp`);

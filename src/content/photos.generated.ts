@@ -27,6 +27,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -38,6 +39,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -49,6 +51,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -60,6 +63,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -82,6 +86,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -93,6 +98,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -104,6 +110,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -115,6 +122,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -126,6 +134,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -214,6 +223,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -225,6 +235,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -280,6 +291,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -313,6 +325,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -324,6 +337,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -357,6 +371,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -434,6 +449,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -554,6 +570,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -565,6 +582,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -641,6 +659,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -652,6 +671,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -663,6 +683,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -674,6 +695,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,
@@ -685,6 +707,7 @@ export const PHOTO_FILES = {
     "widths": [
       828,
       1280,
+      1920,
       2560
     ],
     "width": 2560,

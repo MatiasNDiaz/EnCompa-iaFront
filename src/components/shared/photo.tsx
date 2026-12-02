@@ -3,6 +3,8 @@ import { useTranslations } from "next-intl";
 import { photo as resolve, srcSet, src, type PhotoId } from "@/content/photos";
 import { cn } from "@/lib/utils";
 
+import { EagerImg } from "./eager-img";
+
 /**
  * Foto del catálogo (src/content/photos.ts) con srcset propio: el navegador elige el
  * tamaño (el optimizador de Vercel está apagado). Llena su contenedor (`fill`, que debe
@@ -28,9 +30,10 @@ export function Photo({
 }) {
   const t = useTranslations("photos");
   const p = resolve(id);
+  // Con prioridad, desde un componente cliente: ver EagerImg (precarga de otras páginas).
+  const Img = priority ? EagerImg : "img";
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- srcset propio
-    <img
+    <Img
       src={src(p)}
       srcSet={srcSet(p)}
       sizes={sizes}

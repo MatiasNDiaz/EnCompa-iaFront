@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import { useTranslations } from "next-intl";
 
+import { EagerImg } from "@/components/shared/eager-img";
 import { Photo } from "@/components/shared/photo";
 import { photo, src, srcSet, type PhotoId } from "@/content/photos";
 import { cn } from "@/lib/utils";
@@ -86,6 +87,8 @@ export function Pic({
   decorative?: boolean;
 }) {
   const altOf = usePicAlt();
+  // Con prioridad, desde un componente cliente: ver EagerImg (precarga de otras páginas).
+  const Img = priority ? EagerImg : "img";
   if (typeof source === "string") {
     return (
       <Photo
@@ -100,8 +103,7 @@ export function Pic({
   }
   if ("url" in source) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element -- foto del panel (Storage)
-      <img
+      <Img
         src={source.url}
         alt={decorative ? "" : source.alt}
         loading={priority ? "eager" : "lazy"}
@@ -114,8 +116,7 @@ export function Pic({
   const { image, focal = "50% 50%" } = source;
   const alt = altOf(source);
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- archivo ya optimizado
-    <img
+    <Img
       src={image.src}
       width={image.width}
       height={image.height}

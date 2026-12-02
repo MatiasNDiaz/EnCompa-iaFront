@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Taza de café con humito (trazo lineal, mismo estilo que los íconos de Lucide).
- * Las tres líneas de vapor suben y se desvanecen; quietas con prefers-reduced-motion.
+ * El vapor va quieto: animar trazos SVG en bucle frenaba la carta en el celular (Prompt 21).
  */
 export function SteamingCup({ className }: { className?: string }) {
   return (
@@ -17,11 +17,8 @@ export function SteamingCup({ className }: { className?: string }) {
       focusable="false"
       className={cn("size-5", className)}
     >
-      <g>
-        <path className="steam-line" d="M8 2.5c-.6.8-.6 1.7 0 2.5" />
-        <path className="steam-line" d="M11.5 2.5c-.6.8-.6 1.7 0 2.5" />
-        <path className="steam-line" d="M15 2.5c-.6.8-.6 1.7 0 2.5" />
-      </g>
+      {/* vapor */}
+      <path d="M8 2.5c-.6.8-.6 1.7 0 2.5M11.5 2.5c-.6.8-.6 1.7 0 2.5M15 2.5c-.6.8-.6 1.7 0 2.5" />
       {/* taza */}
       <path d="M4 8h14v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" />
       {/* asa */}

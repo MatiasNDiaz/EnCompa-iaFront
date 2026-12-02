@@ -59,6 +59,7 @@ export function HomeHero({
           <BrandLogo
             variant="light"
             priority
+            onlyFrom="(min-width: 768px)"
             sizes="(min-width: 1024px) 20rem, 18rem"
             className="w-72 lg:w-80"
           />

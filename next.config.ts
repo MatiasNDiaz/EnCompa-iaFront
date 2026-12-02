@@ -84,7 +84,19 @@ const nextConfig: NextConfig = {
   // No anunciar con qué está hecho el sitio (encabezado X-Powered-By).
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    // Fotos y logos de public/ (Prompt 21): antes max-age=0, el navegador volvía a preguntar
+    // por cada foto en cada visita. Un día de caché, y hasta una semana sirviendo la copia
+    // guardada mientras se actualiza de fondo. NO un año con "immutable": los nombres de
+    // archivo no cambian cuando se reemplaza una foto (fachada-calle-1280.webp), así que
+    // los visitantes la verían vieja. Los archivos de /_next/static ya traen caché larga.
+    const publicAssetCache = [
+      { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+    ];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/images/:path*", headers: publicAssetCache },
+      { source: "/brand/:path*", headers: publicAssetCache },
+    ];
   },
   // /admin/ayuda lee el manual (docs/MANUAL-PANEL.md) del disco: que viaje en el deploy.
   outputFileTracingIncludes: { "/admin/ayuda": ["./docs/MANUAL-PANEL.md"] },

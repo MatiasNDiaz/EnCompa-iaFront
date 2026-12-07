@@ -7,7 +7,7 @@ import { barToday } from "@/lib/time";
 export type MenuHealth = {
   products: number;
   withoutPrice: number;
-  /** Sin foto propia (en la web muestran una imagen ilustrativa o nada). */
+  /** Sin foto propia (en la web, tarjeta solo de texto). */
   withoutPhoto: number;
   hidden: number;
   /** Marcados "Sin stock hoy" (fecha de hoy en Córdoba). */

@@ -1,17 +1,20 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Reveal } from "@/components/motion/reveal";
 import { BrandIcon, type BrandIconName } from "@/components/shared/brand-icon";
 import { staggerDelay } from "@/config/motion";
 import { useContentLang } from "@/i18n/content-lang";
 import { formatPrice } from "@/lib/format";
+import { getMediaUrl } from "@/lib/storage/media";
 import { barToday } from "@/lib/time";
 import { cn } from "@/lib/utils";
 
 import type { MenuProduct } from "../queries";
 import { StockCard } from "./stock-card";
 
-// Los productos de la carta se muestran SIN foto (pedido de Mati, 27-11-2026): ni de banco,
-// ni del local, ni la cargada en el panel. Las fotos quedan solo en los banners de sección.
+// La foto del producto se muestra solo si se cargó desde el panel (Prompt 23): nunca fotos de
+// banco, del local ni la foto por defecto del panel. Sin foto, la tarjeta es de texto con el
+// ícono de la sección (como desde el 27-11-2026).
 
 /**
  * Grilla de tarjetas de producto (referencia del cliente). Descripción, ingredientes y
@@ -40,7 +43,9 @@ function ProductCard({ product, icon }: { product: MenuProduct; icon: BrandIconN
     "data-out-of-stock:border-caramel/25 data-out-of-stock:hover:translate-y-0 data-out-of-stock:hover:shadow-none",
   );
 
-  // Sin fotos (pedido de Mati, 27-11): tarjeta de texto con el ícono de la sección.
+  // Solo la foto propia (products.image_path); sin ella no se pide ninguna imagen.
+  const photoUrl = getMediaUrl(product.image_path);
+
   const body = (
     <>
       {/* Etiqueta "Sin stock hoy": fuera del bloque atenuado para que se lea bien. */}
@@ -48,6 +53,22 @@ function ProductCard({ product, icon }: { product: MenuProduct; icon: BrandIconN
         <span className="absolute top-4 right-4 z-10 hidden rounded-full bg-espresso px-3 py-1.5 text-[0.68rem] font-semibold tracking-[0.12em] text-cream uppercase shadow-sm group-data-out-of-stock:inline-flex">
           {t("outOfStock")}
         </span>
+      )}
+
+      {photoUrl && (
+        // 4:3, como avisa el panel al cargarla. Se atenúa junto con el texto si no hay stock.
+        <div
+          lang={contentLang}
+          className="relative aspect-[4/3] shrink-0 overflow-hidden bg-secondary group-data-out-of-stock:opacity-60"
+        >
+          <Image
+            src={photoUrl}
+            alt={product.name}
+            fill
+            sizes="(min-width: 1280px) 22rem, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
+            className="object-cover group-data-out-of-stock:group-hover:scale-100 motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-soft motion-safe:group-hover:scale-[1.03]"
+          />
+        </div>
       )}
 
       <div className="relative flex flex-1 flex-col px-6 pt-6 pb-6 group-data-out-of-stock:opacity-60 sm:px-7">

@@ -89,7 +89,7 @@ Tocá **Carta** para ver todas las secciones. Tocá una para ver sus productos.
 
 ![El formulario para editar un producto](manual/09-editar-producto.webp)
 
-> El formulario tiene un lugar para la **foto del producto**, pero **la carta de la web no muestra fotos de producto**: solo las secciones llevan foto. La foto del producto se ve únicamente en el panel.
+> La **foto del producto** es opcional. Si la cargás, se ve arriba de su tarjeta en la carta de la web (una foto horizontal queda mejor). Si no cargás ninguna, la tarjeta se ve solo con texto. Para sacarla, tocá **Quitar** y después **Guardar cambios**.
 
 ### Destacar un producto «De la casa»
 

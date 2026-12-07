@@ -81,7 +81,7 @@ export default async function AdminDashboardPage() {
     {
       count: health.withoutPhoto,
       label: health.withoutPhoto === 1 ? "producto sin foto propia" : "productos sin foto propia",
-      hint: "No tienen foto cargada en el panel. La carta de la web no muestra fotos de producto.",
+      hint: "No tienen foto cargada en el panel: en la carta se ven solo con texto.",
       href: "/admin/carta?filtro=sin-foto",
     },
     {

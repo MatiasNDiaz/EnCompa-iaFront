@@ -147,9 +147,8 @@ test.describe("Web pública · carta", () => {
     expect(withPrice).toBe(expected.price);
     expect(withDescription).toBe(expected.description);
     expect(withIngredients).toBe(expected.ingredients);
-    // Los productos se muestran sin foto (pedido de Mati, 27-11 y de nuevo 01-12): solo los
-    // banners de sección llevan foto.
-    expect(withImage).toBe(0);
+    // Prompt 23: solo los productos con foto cargada en el panel la muestran (nada de banco).
+    expect(withImage).toBe(expected.ownPhoto);
   });
 
   test("clic en una sección abre su detalle y 'Volver' (siempre visible) regresa", async ({

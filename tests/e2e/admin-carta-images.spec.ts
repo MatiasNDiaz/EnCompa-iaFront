@@ -6,7 +6,7 @@ import { openAdmin } from "../support/session";
 /**
  * Prompt 19 · Etapa 2: lo que el admin guarda como imagen se ve en la web.
  * Casos A (sección sin banner → subir), B (cambiar banner), C (producto sin foto → subir),
- * D (cambiar foto del producto), además: visita nueva en es y en, en vivo sin recargar,
+ * D (cambiar foto del producto), E (quitar la foto del producto), además: visita nueva en es y en, en vivo sin recargar,
  * un solo archivo por imagen en Storage (el anterior se borra) y "Quitar" vuelve al fallback.
  * Corre en los proyectos de escritura de la carta (admin-carta.*), nunca en paralelo.
  */
@@ -63,12 +63,13 @@ async function editBanner(file: string | null) {
   await expect(form).toBeHidden();
 }
 
-async function editProductPhoto(file: string) {
+async function editProductPhoto(file: string | null) {
   await openSection();
   await admin.getByRole("button", { name: `Opciones de ${productName}` }).click();
   await admin.getByRole("menuitem", { name: "Editar" }).click();
   const form = admin.getByRole("dialog", { name: "Editar producto" });
-  await form.getByLabel("Foto del producto").setInputFiles(file);
+  if (file) await form.getByLabel("Foto del producto").setInputFiles(file);
+  else await form.getByRole("button", { name: "Quitar" }).click();
   await form.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(toast("Producto guardado")).toBeVisible();
   await expect(form).toBeHidden();
@@ -161,24 +162,35 @@ test("A y B: el banner que guarda el admin es el que se ve (también en vivo y e
   expect(await publicShows(browser, `/carta/${slug}`, fileId(third))).toBe(false);
 });
 
-test("C y D: la foto del producto se guarda en el panel, la anterior se borra y la carta no muestra fotos de producto", async ({
+test("C, D y E: la foto del producto que guarda el admin se ve en la carta; al quitarla vuelve la tarjeta de texto", async ({
   browser,
 }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(120_000);
   expect((await productRow()).image_path).toBeNull();
 
-  // C · subir foto: queda guardada, pero la carta de la web no muestra fotos de producto
-  // (pedido de Mati, 27-11 y de nuevo 01-12).
+  // C · subir foto: se ve en su tarjeta de la carta (Prompt 23), en es y en en.
   await editProductPhoto(PHOTO);
   const first = (await productRow()).image_path!;
   expect(first).toMatch(/^products\/[0-9a-f-]{36}\.webp$/);
-  expect(await publicShows(browser, `/carta/${slug}`, fileId(first))).toBe(false);
-  expect(await publicShows(browser, `/en/carta/${slug}`, fileId(first))).toBe(false);
+  expect(await publicShows(browser, `/carta/${slug}`, fileId(first))).toBe(true);
+  expect(await publicShows(browser, `/en/carta/${slug}`, fileId(first))).toBe(true);
 
-  // D · reemplazar: un solo archivo en Storage.
+  // D · reemplazar: un solo archivo en Storage y la carta muestra la nueva.
   await editProductPhoto(PHOTO_2);
   const second = (await productRow()).image_path!;
   expect(second).not.toBe(first);
   expect(await storageHas(first)).toBe(false);
-  expect(await publicShows(browser, `/carta/${slug}`, fileId(second))).toBe(false);
+  expect(await publicShows(browser, `/carta/${slug}`, fileId(second))).toBe(true);
+
+  // E · quitar: se borra el archivo y la tarjeta vuelve a ser solo texto (sin ninguna imagen).
+  await editProductPhoto(null);
+  expect((await productRow()).image_path).toBeNull();
+  expect(await storageHas(second)).toBe(false);
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto(`/carta/${slug}`);
+  const card = page.locator("#contenido article").filter({ hasText: productName });
+  await expect(card).toBeVisible();
+  await expect(card.locator("img")).toHaveCount(0);
+  await ctx.close();
 });
